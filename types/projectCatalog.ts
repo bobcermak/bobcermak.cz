@@ -106,7 +106,7 @@ export const PROJECT_GROUPS: ProjectGroup[] = [
       },
       {
         slug: "admin",
-        title: "Dílenský systém CarElectronic",
+        title: "Admin systém",
         year: "2026",
         desc: "Společná administrace webů CarElectronic a DPF Renovace — poptávky, zakázky, měření na dynu, certifikáty, zákazníci, obsah webů a média na jednom místě. Role pro admina, mechanika i editora, světlý a tmavý režim.",
         types: ["Systém/CMS"],
