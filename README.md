@@ -1,4 +1,4 @@
-# Bob Čermák | Full stack developer - websites, systems & mobile apps
+# Bob Čermák | Full stack developer - weby, systémy & mobilní appky
 
 ![bobcermak.cz portfolio preview](/public/images/content/bobcermak-mockup.png)
 
