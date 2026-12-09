@@ -84,6 +84,12 @@ html {
   text-rendering: optimizeLegibility;
   overscroll-behavior: none;
   overflow-x: clip;
+  /* Nativní scrollbar skrytý, používáme vlastní ScrollProgress. */
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
 }
 
 body {
