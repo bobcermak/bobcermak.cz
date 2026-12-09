@@ -189,6 +189,7 @@ export const PROJECT_GROUPS: ProjectGroup[] = [
         img: "/images/content/balancgate-poster.png",
         fit: "contain",
         imgBg: "black",
+        links: [{ kind: "web", href: "https://balancgate.cz/" }],
       },
     ],
   },
