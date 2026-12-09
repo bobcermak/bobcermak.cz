@@ -1,81 +1,81 @@
-# Bob Čermák | Full stack developer — weby, systémy & mobilní appky
+# Bob Čermák | Full stack developer - websites, systems & mobile apps
 
-![Náhled portfolia bobcermak.cz](/public/images/content/bobcermak-mockup.png)
+![bobcermak.cz portfolio preview](/public/images/content/bobcermak-mockup.png)
 
-> 🌐 Osobní portfolio – moderní, responzivní, postavené v **Next.js**
+> 🌐 Personal portfolio - modern, responsive, built with **Next.js**
 
-[🚀 Otevřít web](https://bobcermak.cz)
+[🚀 Open website](https://bobcermak.cz)
 
-> 🛠️ Portfolio full stack developera — weby s administrací, rezervační & vlastní systémy a mobilní appky. Postaveno v **Next.js 16** (App Router) + **TypeScript**.
+> 🛠️ Portfolio of a full stack developer - websites with admin panels, booking & custom systems and mobile apps. Built with **Next.js 16** (App Router) + **TypeScript**.
 
 ---
 
-## O projektu
+## About the project
 
-Jsem **Bob Čermák**, 19, full stack developer z Prahy a Liberce — freelancer. Tenhle web je moje portfolio: ukazuje, co dělám, za kolik, a na čem právě teď pracuju. Žádný korporátní žargon, žádné stockové fotky — jen věci, co si na nic nehrajou.
+I'm **Bob Čermák**, 19, a freelance full stack developer from Prague and Liberec. This website is my portfolio: it shows what I do, what it costs and what I'm working on right now. No corporate jargon, no stock photos - just things that don't pretend to be something they're not.
 
-Web zahrnuje:
+The website includes:
 
-- 🌐 **prezentaci služeb** (Weby s administrací · Rezervační & vlastní systémy · Mobilní appky),
-- 🧮 interaktivní **kalkulačku ceny** webu / appky,
-- 💼 **přehled projektů** (klientské i vlastní / soutěžní),
-- ⚡ sekci **„Co teď kóduju"** připravenou na napojení na GitHub API,
-- ✉️ **poptávkový formulář** s odesíláním e-mailů.
+- 🌐 a **services overview** (Websites with admin panels | Booking & custom systems | Mobile apps),
+- 🧮 an interactive **price calculator** for a website / app,
+- 💼 a **project overview** (client work and my own / competition projects),
+- ⚡ a **"What I'm coding now"** section ready to be connected to the GitHub API,
+- ✉️ an **inquiry form** that sends emails.
 
 ---
 
 ## Tech stack
 
-| Vrstva | Technologie |
+| Layer | Technology |
 |---|---|
 | Framework | Next.js 16 (App Router), TypeScript (strict) |
-| Styling | Tailwind CSS v4 (`@theme`, design tokeny), `tailwind-merge` |
-| Animace | GSAP + `@gsap/react`, Lenis (smooth scroll) |
+| Styling | Tailwind CSS v4 (`@theme`, design tokens), `tailwind-merge` |
+| Animations | GSAP + `@gsap/react`, Lenis (smooth scroll) |
 | DB / Auth / Storage | Supabase (Postgres, Auth, Storage) |
-| Kalendář a data | `react-day-picker`, `date-fns` |
-| Ikony | `@phosphor-icons/react` |
-| E-maily | Resend + `@react-email/components` |
+| Calendar and dates | `react-day-picker`, `date-fns` |
+| Icons | `@phosphor-icons/react` |
+| Emails | Resend + `@react-email/components` |
 
 ---
 
 ## Design
 
-Vizuální styl staví na neutrální paletě (černá `#111111`, teplé off-white plochy) doplněné o drobné akcenty (levandulová, broskvová, fialová) — **neutrály nesou ~95 % plochy, akcenty jsou jen koření** (logo tečky, proužky karet, grafy). Typografie: **Montserrat**. Kompletní design systém a obsah jsou v [`AGENTS.md`](AGENTS.md).
+The visual style is built on a neutral palette (black `#111111`, warm off-white surfaces) with small accents (lavender, peach, purple) - **neutrals cover ~95 % of the surface, accents are just the seasoning** (logo dots, card stripes, charts). Typography: **Montserrat**. The complete design system and content are in [`AGENTS.md`](AGENTS.md).
 
 ---
 
-## Spuštění projektu
+## Running the project
 
 ```bash
 npm install
-npm run dev        # vývojový server (http://localhost:3000)
-npm run build      # produkční build
-npm run start      # spuštění buildu
+npm run dev        # dev server (http://localhost:3000)
+npm run build      # production build
+npm run start      # run the build
 npm run lint       # eslint
 ```
 
 ---
 
-## Struktura
+## Structure
 
 ```
-app/                # routy (App Router), globals.css, layout, loading, not-found
+app/                # routes (App Router), globals.css, layout, loading, not-found
 components/
-  buttons/          # sdílené UI (Button s variantami primary/secondary/tertiary/danger/light)
-  layout/           # FloatNav (plovoucí navigace), HeroSection, Footer
+  buttons/          # shared UI (Button with primary/secondary/tertiary/danger/light variants)
+  layout/           # FloatNav (floating navigation), HeroSection, Footer
   layout/wrappers/  # PageWrapper (Lenis + GSAP), RevealSection
-  animations/       # znovupoužitelné animační hooky (useRevealAnimation přes GSAP)
-public/images/      # statická obrazová data
+  animations/       # reusable animation hooks (useRevealAnimation with GSAP)
+public/images/      # static images
 ```
 
 ---
 
-## Licence
+## License
 
-Open source pod licencí **MIT** — kód si můžeš prohlédnout, učit se z něj i použít ve vlastních projektech. Podrobnosti v souboru [LICENSE](LICENSE.txt).
+Open source under the **MIT** license - feel free to browse the code, learn from it and use it in your own projects. Details in the [LICENSE](LICENSE.txt) file.
 
 ---
 
-**Autor:** Bob Čermák 🛠️ · [bobcermak.cz](https://bobcermak.cz) · [@bobcermak](https://github.com/bobcermak) · bob.cermak.dev@gmail.com
+**Author:** Bob Čermák 🛠️ | [bobcermak.cz](https://bobcermak.cz) | [@bobcermak](https://github.com/bobcermak) | bob.cermak.dev@gmail.com
 
-> ⚡ „Stavím weby a appky, které si na nic nehrajou."
+> ⚡ "I build websites and apps that don't pretend to be something they're not."
