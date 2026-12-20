@@ -83,7 +83,7 @@ export const PROJECT_GROUPS: ProjectGroup[] = [
         title: "CarElectronic",
         year: "2026",
         desc: "Web dílny na chiptuning a autoelektroniku v Liberci. Má konfigurátor výkonu podle konkrétního vozu, dárkové vouchery s platební bránou Comgate, měření na vlastním dynu a reference před a po.",
-        types: ["Web", "Systém/CMS"],
+        types: ["Web", "Systém/CMS", "Platební brána"],
         context: "Klientské",
         stack: ["Web", "CMS", "Konfigurátor na míru", "Comgate"],
         img: "/images/content/carelectronic-mockup.png",
