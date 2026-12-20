@@ -56,7 +56,7 @@ export const PROJECT_GROUPS: ProjectGroup[] = [
         slug: "bezecka-skola",
         title: "Běžecká škola Miloše Škorpila",
         desc: "Web běžecké školy s blogem, tréninkovými plány, e-shopem a kalendářem akcí.",
-        types: ["Web", "Systém/CMS"],
+        types: ["Web", "Systém/CMS", "Platební brána"],
         context: "Klientské",
         stack: ["Web", "E-shop"],
         img: "/images/content/bezecka-skola-mockup.png",
