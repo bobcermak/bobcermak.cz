@@ -27,6 +27,6 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   promoCta: "Uplatnit slevu",
   promoDelayMs: 3000,
   promoClaimLabel: "Sleva 10 % pro prvních 5 zájemců",
-  promoClaimNote: "Nárok mám uplatněný — připomenu ho v nabídce.",
+  promoClaimNote: "Slevu máš uplatněnou, připomenu ji v nabídce.",
   promoSubjectTag: "sleva 10 %",
 };

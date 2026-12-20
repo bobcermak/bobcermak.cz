@@ -25,7 +25,7 @@ const ProjectGroupSection: FC<ProjectGroupSectionProps> = ({ group, visible, onO
       <div onClick={handleOpen}>
         {swipe ? (
           <CardSwiper
-            label={`Projekty — ${group.id}`}
+            label={`Projekty: ${group.id}`}
             slides={cards.map((project) => ({ key: project.slug, content: project.content }))}
           />
         ) : (

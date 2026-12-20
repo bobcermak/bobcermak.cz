@@ -9,7 +9,7 @@ type HeroSectionProps = {
   title?: string,
   subtitle?: string
 };
-const HeroSection: FC<HeroSectionProps> = ({ eyebrow, title = "Stavím weby a appky, které si na nic nehrajou.", subtitle = "Full stack developer — Next.js, React Native, Supabase. Od statického webu po rezervační systém s vlastním CMS." }) => {
+const HeroSection: FC<HeroSectionProps> = ({ eyebrow, title = "Stavím weby a appky, které si na nic nehrajou.", subtitle = "Jsem full stack developer a pracuju s Next.js, React Native a Supabase. Udělám ti jednoduchý web i rezervační systém s vlastním CMS." }) => {
   return (
     <RevealSection scrollTrigger={false} id="hero" aria-label="Úvod" className="relative w-full overflow-hidden">
       <div className="pointer-events-none relative mx-auto flex min-h-[150dvh] w-container flex-col justify-start pt-44 stablet:pt-48 tablet:min-h-dvh tablet:justify-center tablet:pt-0 laptop:w-section">

@@ -23,7 +23,7 @@ const ApiRow: FC<ApiRowProps> = ({ api }) => {
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`${name} — otevřít v novém okně`}
+      aria-label={`${name}, otevřít v novém okně`}
       className="group grid grid-cols-[auto_auto_minmax(0,1fr)_auto] items-center gap-x-[clamp(12px,2.6vw,32px)] gap-y-3.5 border-b border-border-mint px-6 py-[clamp(28px,2.6vw,36px)] transition-[padding,background-color] duration-250 ease-[cubic-bezier(.2,.8,.25,1)] hover:bg-white/70 hover:pl-5 active:bg-white/70 active:pl-5 laptop:grid-cols-[auto_auto_minmax(0,1.05fr)_minmax(0,1.3fr)_auto]"
     >
       <p className="col-start-1 mt-4 xphone:mt-0 row-start-1 w-[clamp(38px,6vw,72px)] text-[clamp(1.6rem,3.4vw,2.6rem)] font-light leading-[0.9] tracking-[-0.03em] text-muted-num transition-colors duration-250 group-hover:text-ink group-active:text-ink">

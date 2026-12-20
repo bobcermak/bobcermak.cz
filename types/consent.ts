@@ -13,7 +13,7 @@ export type ConsentValue = {
 };
 export const CONSENT_TEXTS = {
   title: "Cookies",
-  lead: "Nezbytné cookies web potřebuje k provozu. Rád bych navíc měřil, jak se tu lidem prochází — pomáhá mi to web zlepšovat.",
+  lead: "Nezbytné cookies web potřebuje k provozu. Rád bych navíc měřil, jak se tu lidem prochází. Pomáhá mi to web zlepšovat.",
   detail: "Analytika neukládá jméno ani e-mail a data se nikomu neprodávají.",
   accept: "Přijmout vše",
   reject: "Jen nezbytné",

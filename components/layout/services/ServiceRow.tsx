@@ -18,7 +18,7 @@ const ServiceRow: FC<ServiceRowProps> = ({ service }) => {
         e.preventDefault();
         openCalculator(calc);
       }}
-      aria-label={`${title} — spočítat cenu v kalkulačce`}
+      aria-label={`${title}, spočítat cenu v kalkulačce`}
       className="group grid cursor-pointer grid-cols-[auto_minmax(0,1fr)_auto] items-center tablet:items-start gap-4 border-b border-border px-6 transition-[padding,background-color] duration-250 ease-[cubic-bezier(.2,.8,.25,1)] hover:bg-bg-tint hover:pl-6 active:bg-bg-tint active:pl-6 laptop:items-center laptop:gap-8 py-6"
     >
       <header>

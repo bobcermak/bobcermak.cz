@@ -14,7 +14,7 @@ import { PROJECT_GROUPS, PROJECTS_TITLE, PROJECTS_TOTAL } from "@/types/projectC
 
 export const metadata: Metadata = pageMetadata({
   title: "Projekty",
-  description: "Weby s administrací, rezervační systémy a mobilní appky — klientské zakázky i vlastní produkty a soutěžní projekty.",
+  description: "Weby s administrací, rezervační systémy a mobilní appky. Klientské zakázky, vlastní produkty i soutěžní projekty.",
   path: "/projekty",
 });
 const ProjectsPage = async () => {

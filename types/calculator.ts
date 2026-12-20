@@ -35,7 +35,7 @@ export const projectTypes: ProjectType[] = [
   {
     id: "admin",
     label: "Web s vlastní administrací",
-    desc: "Sami si měníte texty, fotky a obsah — bez programátora",
+    desc: "Sami si měníte texty, fotky a obsah, bez programátora",
     base: 20000,
     priceLabel: "od 20 000 Kč",
     discount: 30,
@@ -44,7 +44,7 @@ export const projectTypes: ProjectType[] = [
   {
     id: "system",
     label: "Web s vlastním systémem",
-    desc: "Web + váš vlastní systém na míru (rezervace, správa obsahu, e-mailové šablony…) — přesně po domluvě",
+    desc: "Web a k němu systém na míru podle domluvy (třeba rezervace, správa obsahu nebo e-mailové šablony)",
     base: 37000,
     priceLabel: "od 37 000 Kč",
     discount: 40,
@@ -53,7 +53,7 @@ export const projectTypes: ProjectType[] = [
   {
     id: "app",
     label: "Mobilní aplikace",
-    desc: "React Native, iOS + Android",
+    desc: "React Native, iOS i Android",
     base: 55000,
     priceLabel: "od 55 000 Kč*",
     discount: 50,
@@ -66,7 +66,7 @@ export const calculatorExtras: CalculatorExtra[] = [
   { id: "eshop", label: "E-shop / platby (Stripe)", price: 12000 },
   { id: "blog", label: "Blog / články", price: 4000 },
   { id: "newsletter", label: "Newsletter / emailing", price: 3000 },
-  { id: "seo", label: "SEO & výkon", price: 3500 },
+  { id: "seo", label: "SEO a výkon", price: 3500 },
 ];
 export const DEFAULT_TYPE: CalculatorType = "admin";
 export const PAGES_MIN = 1;

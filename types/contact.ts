@@ -24,8 +24,8 @@ export const CONTACT_INFO: ContactInfoItem[] = [
   { icon: "mail", label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
   { icon: "phone", label: CONTACT_PHONE, href: CONTACT_PHONE_HREF },
   { icon: "speed", label: "odpověď do 24 h" },
-  { icon: "place", label: "Praha · Liberec · online" },
+  { icon: "place", label: "Praha, Liberec, online" },
 ];
-export const CONTACT_EYEBROW = "Spolupráce & dotazy";
+export const CONTACT_EYEBROW = "Spolupráce a dotazy";
 export const CONTACT_TITLE = "Napiš mi.";
-export const CONTACT_LEAD = "Chceš se domluvit na spolupráci, nebo se jen na něco zeptat? Sem s tím — ozvu se osobně do 24 hodin, nezávazně.";
+export const CONTACT_LEAD = "Chceš se domluvit na spolupráci, nebo se jen na něco zeptat? Napiš mi, ozvu se osobně do 24 hodin. K ničemu tě to nezavazuje.";

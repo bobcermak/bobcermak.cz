@@ -25,7 +25,7 @@ export const sendLeadEmails = async (args: LeadEmailArgs): Promise<LeadEmailOutc
     return { customerSent: false };
   }
   const settings = await getSiteSettings();
-  const subject = `Potvrzení ceny${args.promo ? ` · ${settings.promoSubjectTag}` : ""} — ozvu se do ${REPLY_WITHIN_HOURS} hodin`;
+  const subject = `Potvrzení ceny${args.promo ? ` (${settings.promoSubjectTag})` : ""}, ozvu se do ${REPLY_WITHIN_HOURS} hodin`;
   const email = (
     <LeadCustomerEmail
       name={args.name}

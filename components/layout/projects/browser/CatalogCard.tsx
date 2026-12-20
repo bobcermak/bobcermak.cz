@@ -52,7 +52,7 @@ const CatalogCard: FC<CatalogCardProps> = ({ project, num, badge, accent }) => {
                 href={github}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${title} — GitHub`}
+                aria-label={`${title}, GitHub`}
                 className={ICON}
               >
                 <GithubLogoIcon size={15} weight="fill"/>
@@ -63,7 +63,7 @@ const CatalogCard: FC<CatalogCardProps> = ({ project, num, badge, accent }) => {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${title} — otevřít web`}
+                aria-label={`${title}, otevřít web`}
                 className={ICON}
               >
                 <ArrowSquareOutIcon size={15} weight="bold"/>

@@ -82,7 +82,7 @@ const PriceCard: FC<PriceCardProps> = ({ result, selection }) => {
                   Ušetříš
                 </p>
                 <p className="mt-1.5 text-[1.45rem] font-semibold leading-none tabular-nums text-white">
-                  {result.showCompare ? result.savedLabel : "—"}
+                  {result.showCompare ? result.savedLabel : "0 Kč"}
                   {result.showCompare && (
                     <span className="ml-1.5 text-[13px] font-medium text-white/50">({100 - paidPct} %)</span>
                   )}
@@ -101,7 +101,7 @@ const PriceCard: FC<PriceCardProps> = ({ result, selection }) => {
           {result.rangeLabel}
         </p>
         <p className="mt-1.5 text-xs text-white/70">
-          jednorázově · + {formatCzk(YEARLY_PRICE)} Kč / rok za správu
+          jednorázově a k tomu {formatCzk(YEARLY_PRICE)} Kč/rok za správu
         </p>
         {submitted ? (
           <div className="mt-6">
@@ -183,7 +183,7 @@ const PriceCard: FC<PriceCardProps> = ({ result, selection }) => {
               </p>
             )}
             <Button type="submit" variant="primary-light" wFull disabled={sending} ariaLabel="Odeslat poptávku a zobrazit rozpad ceny" className="mt-1.5">
-              {sending ? "Odesílám…" : "Zobrazit rozpad ceny"}
+              {sending ? "Odesílám..." : "Zobrazit rozpad ceny"}
             </Button>
             <p className="text-center text-[11.5px] text-white/60">
               Žádný spam. Pošlu ti shrnutí a ozvu se osobně.

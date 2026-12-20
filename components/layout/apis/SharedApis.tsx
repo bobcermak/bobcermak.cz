@@ -19,7 +19,7 @@ const SharedApis = () => {
         </header>
         <p data-reveal className="mb-8 max-w-[54ch]">
           Když někdo staví projekt, rád poradím. Tohle jsou služby se štědrým free tierem, po
-          kterých sáhnu jako první — ať se dá začít bez placeného předplatného.
+          kterých sáhnu jako první, ať se dá začít bez placeného předplatného.
         </p>
         <ApiFilter
           filters={apiFilters}

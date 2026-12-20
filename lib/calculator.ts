@@ -15,7 +15,7 @@ export const formatCzk = (value: number) =>
   String(Math.round(value)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 export const pagesFee = (pages: number) => (pages <= 3 ? 0 : pages <= 7 ? 5000 : 11000);
 export const pagesLabel = (pages: number) =>
-  pages <= 3 ? "1–3 stránky" : pages <= 7 ? "4–7 stránek" : "8+ stránek";
+  pages <= 3 ? "1 až 3 stránky" : pages <= 7 ? "4 až 7 stránek" : "8+ stránek";
 export const isOpenScope = (pages: number) => pages > 7;
 export const pagesFeeLabel = (pages: number) => {
   const fee = pagesFee(pages);
@@ -42,7 +42,7 @@ export const calculatePrice = ({ type, pages, extras, rush }: CalculatorInput) =
   const rows: BreakdownRow[] = [
     { label: type.label, value: type.base ? `${formatCzk(type.base)} Kč` : "od 0 Kč*" },
   ];
-  if (scope) rows.push({ label: `Rozsah — ${pagesLabel(pages)} (${pages})`, value: `+${formatCzk(scope)} Kč` });
+  if (scope) rows.push({ label: `Rozsah: ${pagesLabel(pages)} (${pages})`, value: `+${formatCzk(scope)} Kč` });
   extras.forEach((extra) => rows.push({ label: extra.label, value: `+${formatCzk(extra.price)} Kč` }));
   if (rush) rows.push({ label: "Spěchá to (+20 %)", value: `+${formatCzk(oneTime - subtotal)} Kč` });
   rows.push({
@@ -59,7 +59,7 @@ export const calculatePrice = ({ type, pages, extras, rush }: CalculatorInput) =
         ? "od 0 Kč*"
         : oneTime === high
           ? `${formatCzk(oneTime)} Kč`
-          : `${formatCzk(oneTime)} – ${formatCzk(high)} Kč`,
+          : `${formatCzk(oneTime)} až ${formatCzk(high)} Kč`,
     showCompare: before > 0,
     beforeLabel: `${formatCzk(before)} Kč`,
     savedLabel: `${formatCzk(before - oneTime)} Kč`,

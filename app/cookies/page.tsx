@@ -18,16 +18,16 @@ const CookiesPage = () => (
     <ConsentControls/>
     <h2>Co je nezbytné</h2>
     <p>
-      Tyhle položky si web ukládá do prohlížeče sám a souhlas na ně nepotřebuje — bez nich by
+      Tyhle položky si web ukládá do prohlížeče sám a souhlas na ně nepotřebuje. Bez nich by
       nefungoval nebo by vás otravoval dokola.
     </p>
     <ul>
       <li>
-        <strong>Vaše volba u cookies</strong> — abych se neptal při každém načtení. Ukládá se do
+        <strong>Vaše volba u cookies</strong>, abych se neptal při každém načtení. Ukládá se do
         localStorage prohlížeče, ne do cookie, a neodchází nikam na server.
       </li>
       <li>
-        <strong>Zavření nabídky slevy</strong> — drží se jen po dobu jedné návštěvy
+        <strong>Zavření nabídky slevy</strong> se drží jen po dobu jedné návštěvy
         (sessionStorage).
       </li>
       <li>
@@ -35,32 +35,32 @@ const CookiesPage = () => (
         hosting při každém načtení stránky. Bez toho by web nešel doručit.
       </li>
       <li>
-        <strong>Ochrana formulářů</strong> — u odeslané zprávy se krátkodobě eviduje IP adresa,
+        <strong>Ochrana formulářů:</strong> u odeslané zprávy se krátkodobě eviduje IP adresa,
         aby web nešlo zaplavit spamem.
       </li>
     </ul>
     <h2>Co běží jen se souhlasem</h2>
     <ul>
       <li>
-        <strong>Microsoft Clarity</strong> — anonymní měření návštěvnosti a chování na stránce.
+        <strong>Microsoft Clarity</strong> anonymně měří návštěvnost a chování na stránce.
         Ukazuje mi, kam lidé klikají a kde se v kalkulačce zaseknou, abych web mohl zlepšovat.
         Clarity si k tomu ukládá cookies do vašeho prohlížeče.
       </li>
     </ul>
     <p>
-      Clarity <strong>neukládá jméno, e-mail ani nic, co jste vyplnili do formuláře</strong> —
-      texty v polích jsou v nahrávkách maskované. Data se nikomu neprodávají a nepoužívají se
+      Clarity <strong>neukládá jméno, e-mail ani nic, co jste vyplnili do formuláře</strong>.
+      Texty v polích jsou v nahrávkách maskované. Data se nikomu neprodávají a nepoužívají se
       k reklamnímu cílení. Provozovatelem je Microsoft Ireland Operations Limited, data se
       uchovávají nejdéle 13 měsíců a pak se automaticky mažou.
     </p>
     <h2>Co se nepoužívá vůbec</h2>
     <p>
-      Žádné reklamní pixely, žádný remarketing, žádné sdílení dat s inzertními sítěmi. Web
+      Reklamní pixely, remarketing ani sdílení dat s inzertními sítěmi tu nenajdete. Web
       neprodává ani nepředává vaše údaje třetím stranám k jejich vlastním účelům.
     </p>
     <h2>Jak souhlas změnit</h2>
     <p>
-      Kdykoli — přepínačem výš na téhle stránce. Cookies, které už Clarity vytvořil, můžete navíc
+      Kdykoli přepínačem výš na téhle stránce. Cookies, které už Clarity vytvořil, můžete navíc
       smazat v nastavení prohlížeče spolu s ostatními daty webu.
     </p>
     <h2>Kdyby se to změnilo</h2>

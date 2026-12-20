@@ -16,7 +16,7 @@ const ProcessSteps: FC<ProcessStepsProps> = ({ accent }) => (
         <Column style={stepCell}>
           <Text style={stepTitle}>
             {step.title}
-            <span style={stepDesc}> — {step.desc}</span>
+            <span style={stepDesc}>: {step.desc}</span>
           </Text>
         </Column>
       </Row>

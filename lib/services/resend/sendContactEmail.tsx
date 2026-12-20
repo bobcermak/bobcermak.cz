@@ -20,7 +20,7 @@ export const sendContactEmail = async ({ name, email, topic, message, promo }: C
     return { confirmationSent: false };
   }
   const settings = await getSiteSettings();
-  const subject = `Dotazy — ${topic}${promo ? ` · ${settings.promoSubjectTag}` : ""} · ozvu se do ${REPLY_WITHIN_HOURS} hodin`;
+  const subject = `Dotazy: ${topic}${promo ? ` (${settings.promoSubjectTag})` : ""}, ozvu se do ${REPLY_WITHIN_HOURS} hodin`;
   const element = (
     <ContactEmail
       name={name}

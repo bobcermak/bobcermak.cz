@@ -14,14 +14,14 @@ const PrivacyPage = () => (
   <LegalPage title="Zásady ochrany osobních údajů" updated="14. 10. 2026" path="/zasady-ochrany-osobnich-udaju">
     <p>
       Tenhle web provozuju já, Bohuslav Čermák. Když mi přes formulář napíšete, zpracovávám vaše údaje
-      jako správce. Níže je popsané přesně to, co se s nimi děje — žádné obecné fráze.
+      jako správce. Níže je popsané, co se s nimi děje.
     </p>
     <h2>Kdo je správce</h2>
     <p>
       {BUSINESS_NAME}, IČO {BUSINESS_ICO}, se sídlem {BUSINESS_ADDRESS}. Kontakt{" "}
       <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, telefon{" "}
       <a href={CONTACT_PHONE_HREF}>{CONTACT_PHONE}</a>. Pověřence pro ochranu osobních údajů
-      nemám jmenovaného — na všechno odpovídám přímo já.
+      nemám jmenovaného, na všechno odpovídám přímo já.
     </p>
     <h2>Jaké údaje sbírám</h2>
     <ul>
@@ -34,7 +34,7 @@ const PrivacyPage = () => (
       </li>
     </ul>
     <p>
-      Nad rámec formulářů se měří návštěvnost — ale <strong>jen pokud k tomu dáte souhlas</strong>{" "}
+      Nad rámec formulářů se měří návštěvnost, ale <strong>jen pokud k tomu dáte souhlas</strong>{" "}
       v liště, která vyskočí při první návštěvě. Měření je anonymní, neváže se na vaše jméno ani
       e-mail a nepoužívá se k profilování ani k reklamě. Podrobnosti a přepínač souhlasu najdete
       na stránce <Link href="/cookies">Cookies</Link>.
@@ -43,24 +43,24 @@ const PrivacyPage = () => (
     <p>
       Jediný důvod je odpovědět vám na poptávku nebo dotaz a případně se domluvit na spolupráci.
       Právním základem je váš souhlas, který udělujete zaškrtnutím políčka ve formuláři. Souhlas
-      můžete kdykoli odvolat e-mailem — údaje pak smažu.
+      můžete kdykoli odvolat e-mailem a údaje pak smažu.
     </p>
     <h2>Komu se dostanou</h2>
-    <p>Používám dvě služby, které fungují jako zpracovatelé:</p>
+    <p>Používám tyto služby, které fungují jako zpracovatelé:</p>
     <ul>
       <li>
-        <a href="https://supabase.com" target="_blank" rel="noopener noreferrer">Supabase</a> —
+        <a href="https://supabase.com" target="_blank" rel="noopener noreferrer">Supabase</a>,
         databáze, ve které je poptávka uložená. Server ve Frankfurtu (EU).
       </li>
       <li>
-        <a href="https://resend.com" target="_blank" rel="noopener noreferrer">Resend</a> —
-        odeslání potvrzovacího e-mailu. Server v Irsku (EU).
+        <a href="https://resend.com" target="_blank" rel="noopener noreferrer">Resend</a>,
+        služba, která odesílá potvrzovací e-mail. Server v Irsku (EU).
       </li>
       <li>
         <a href="https://clarity.microsoft.com" target="_blank" rel="noopener noreferrer">
           Microsoft Clarity
-        </a>{" "}
-        — anonymní měření návštěvnosti. Zapne se výhradně s vaším souhlasem, provozuje ho
+        </a>
+        , anonymní měření návštěvnosti. Zapne se výhradně s vaším souhlasem, provozuje ho
         Microsoft Ireland Operations Limited a data se mažou po 13 měsících.
       </li>
     </ul>

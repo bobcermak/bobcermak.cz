@@ -121,7 +121,7 @@ const ContactForm = () => {
             required
             rows={5}
             maxLength={MESSAGE_MAX}
-            placeholder="S čím můžu pomoct? Pár vět stačí…"
+            placeholder="S čím můžu pomoct? Pár vět stačí."
             value={message}
             onChange={(event) => {
               setMessage(event.target.value);
@@ -165,7 +165,7 @@ const ContactForm = () => {
           </p>
         )}
         <Button type="submit" wFull disabled={sending} ariaLabel="Odeslat zprávu" className="mt-1">
-          {sending ? "Odesílám…" : "Odeslat zprávu"}
+          {sending ? "Odesílám..." : "Odeslat zprávu"}
         </Button>
       </form>
       <FormSuccessModal

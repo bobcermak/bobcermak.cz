@@ -24,7 +24,7 @@ export const personSchema = () => ({
   taxID: BUSINESS_ICO,
   jobTitle: "Full stack developer",
   description:
-    "Full stack developer — weby s administrací, rezervační a vlastní systémy a mobilní aplikace v Next.js, React Native a Supabase.",
+    "Full stack developer. Dělá weby s administrací, rezervační a vlastní systémy a mobilní aplikace v Next.js, React Native a Supabase.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Praha",

@@ -35,7 +35,7 @@ const FormSuccessModal: FC<FormSuccessModalProps> = ({
         </>
       ) : (
         <>
-          Mám to. Potvrzovací e-mail se ale nepodařilo odeslat — ozvu se ti na{" "}
+          Mám to. Potvrzovací e-mail se ale nepodařilo odeslat. Ozvu se ti na{" "}
           <span className="font-semibold text-ink">{email}</span> i tak.
         </>
       )}
@@ -46,7 +46,7 @@ const FormSuccessModal: FC<FormSuccessModalProps> = ({
       Ozvu se osobně do {REPLY_WITHIN_HOURS} hodin
     </p>
     <p className="mt-2 text-center text-[12.5px] text-text-3">
-      Nezávazně — jen si projdeme, co přesně potřebuješ.
+      Nezávazně si projdeme, co potřebuješ.
     </p>
     <Button type="button" onClick={onClose} wFull isArrow={false} ariaLabel="Zavřít" className="mt-6">
       Zavřít

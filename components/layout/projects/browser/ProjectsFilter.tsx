@@ -27,7 +27,7 @@ const ProjectsFilter: FC<ProjectsFilterProps> = ({ filters, onChange, shown, tot
           type="search"
           value={filters.query}
           onChange={(event) => patch({ query: event.target.value })}
-          placeholder="Hledat projekt, tag, technologii…"
+          placeholder="Hledat projekt, tag, technologii"
           aria-label="Hledat mezi projekty"
           className="w-full rounded-xl border border-border-mid bg-white py-3.5 pl-11 pr-4 text-[15px] text-ink outline-none transition-colors duration-250 placeholder:text-placeholder focus:border-ink"
         />

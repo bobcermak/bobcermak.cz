@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({
 const TermsPage = () => (
   <LegalPage title="Obchodní podmínky" updated="14. 10. 2026" path="/obchodni-podminky">
     <p>
-      Tenhle text popisuje, jak u mě probíhá spolupráce. Nenahrazuje smlouvu — tu na každou
+      Tenhle text popisuje, jak u mě probíhá spolupráce. Nenahrazuje smlouvu. Tu na každou
       zakázku uzavíráme zvlášť a má přednost před tím, co je tady.
     </p>
     <h2>Kdo je dodavatel</h2>
@@ -25,12 +25,12 @@ const TermsPage = () => (
       <a href={CONTACT_PHONE_HREF}>{CONTACT_PHONE}</a>.
     </p>
     <p>
-      <strong>Nejsem plátce DPH</strong> — všechny ceny, které ode mě dostanete, jsou konečné a
+      <strong>Nejsem plátce DPH.</strong> Všechny ceny, které ode mě dostanete, jsou konečné a
       DPH se k nim nepřipočítává.
     </p>
     <h2>Cena z kalkulačky je orientační</h2>
     <p>
-      Částka, kterou vám kalkulačka spočítá, je odhad — ne nabídka a ne závazek. Slouží k tomu,
+      Částka, kterou vám kalkulačka spočítá, je odhad. Není to nabídka ani závazek. Slouží k tomu,
       abyste věděli, v jakém řádu se projekt pohybuje. Závaznou cenu dostanete až po tom, co si
       projdeme zadání.
     </p>
@@ -55,7 +55,7 @@ const TermsPage = () => (
     <h2>Placení a záloha</h2>
     <p>
       Ceny jsou konečné, nejsem plátce DPH. Faktury jsou splatné do dvou týdnů od vystavení. Jestli
-      se platí záloha a jak velká, se domlouváme u každé zakázky zvlášť — u malých projektů
+      se platí záloha a jak velká, se domlouváme u každé zakázky zvlášť. U malých projektů
       obvykle žádná není, u větších se na ní dohodneme předem a vždycky ji máte v nabídce,
       kterou odsouhlasíte. Nikdy vás nepřekvapí až na faktuře.
     </p>
@@ -77,7 +77,7 @@ const TermsPage = () => (
       Nikdy nic nevypínám bez předchozího upozornění.
     </p>
     <p>
-      Po vypnutí držím zálohu dat 12 měsíců pro případ, že se domluvíme na obnovení — pak ji mažu.
+      Po vypnutí držím zálohu dat 12 měsíců pro případ, že se domluvíme na obnovení. Pak ji smažu.
       Export dat vám na vyžádání pošlu kdykoliv.
     </p>
     <p>

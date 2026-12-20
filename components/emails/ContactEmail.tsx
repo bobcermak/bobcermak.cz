@@ -26,7 +26,7 @@ const ContactEmail: FC<ContactEmailProps> = ({
   promoClaimNote = DEFAULT_SITE_SETTINGS.promoClaimNote,
 }) => (
   <EmailShell
-    preview={`Zpráva dorazila — ozvu se do ${REPLY_WITHIN_HOURS} hodin.`}
+    preview={`Zpráva dorazila, ozvu se do ${REPLY_WITHIN_HOURS} hodin.`}
     label="Zpráva"
     accent={accent}
   >
@@ -49,7 +49,7 @@ const ContactEmail: FC<ContactEmailProps> = ({
         </Text>
       </Section>
     )}
-    <Text style={small}>Tohle je opis toho, co jsi odeslal — pro tvoji kontrolu.</Text>
+    <Text style={small}>Tohle je opis toho, co jsi odeslal, pro tvoji kontrolu.</Text>
     <Hr style={divider} />
     <Text style={{ ...paragraph, margin: 0 }}>
       Zapomněl jsi na něco? Stačí odpovědět na tenhle e-mail.

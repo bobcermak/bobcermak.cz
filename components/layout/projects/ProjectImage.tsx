@@ -22,7 +22,7 @@ const ProjectImage = ({ src, title, sizes, fit = "cover" }: ProjectImageProps) =
   return (
     <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-4 text-center">
       <ImageIcon size={30} className="text-text-3"/>
-      <span className="text-[13px] font-medium text-text-2">Screenshot — {title}</span>
+      <span className="text-[13px] font-medium text-text-2">Screenshot: {title}</span>
     </div>
   );
 };

@@ -32,7 +32,7 @@ export const apis: Api[] = [
     icon: "sparkle",
     cats: ["AI"],
     tags: ["AI", "LLM", "Vision"],
-    desc: "Flash modely mají velký free tier — ideální na prototypy a AI featury bez nákladů.",
+    desc: "Flash modely mají velký free tier, takže se hodí na prototypy a AI featury bez nákladů.",
     url: "https://ai.google.dev",
   },
   {
@@ -82,7 +82,7 @@ export const apis: Api[] = [
     icon: "fork",
     cats: ["Data"],
     tags: ["Data", "Nutrice", "Potraviny"],
-    desc: "Oficiální nutriční databáze USDA — přesné hodnoty pro tisíce potravin. Klíč zdarma, 1 000 dotazů za hodinu.",
+    desc: "Oficiální nutriční databáze USDA s přesnými hodnotami pro tisíce potravin. Klíč zdarma, 1 000 dotazů za hodinu.",
     url: "https://fdc.nal.usda.gov",
   },
 ];

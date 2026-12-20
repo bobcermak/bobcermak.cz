@@ -26,7 +26,7 @@ const FormErrorModal: FC<FormErrorModalProps> = ({ open, onClose, kind, message 
       <div className="my-6 h-px bg-border"/>
       {isForm ? (
         <p className="text-center text-[13px] leading-normal text-text-2">
-          Doplňte to prosím ve formuláři a zkuste to znovu — vyplněné údaje zůstávají.
+          Doplňte to prosím ve formuláři a zkuste to znovu. Co jste vyplnili, zůstane.
         </p>
       ) : (
         <p className="text-center text-[13px] leading-normal text-text-2">
@@ -37,8 +37,8 @@ const FormErrorModal: FC<FormErrorModalProps> = ({ open, onClose, kind, message 
             className="font-semibold text-ink underline transition-colors duration-250 hover:text-text-2 active:text-text-2"
           >
             {FALLBACK_CONTACT}
-          </a>{" "}
-          — dorazí to stejně.
+          </a>
+          .
         </p>
       )}
       <Button

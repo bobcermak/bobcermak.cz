@@ -77,7 +77,7 @@ const ApiFilter = ({ filters, items }: ApiFilterProps) => {
         ))}
         {active !== API_ALL && (
           <p className="pt-6 text-center text-[13px] text-text-3">
-            Zobrazuji {visible.length} z {items.length} — zbytek najdeš pod „{API_ALL}“.
+            Zobrazuji {visible.length} z {items.length}, zbytek najdeš pod „{API_ALL}“.
           </p>
         )}
       </div>

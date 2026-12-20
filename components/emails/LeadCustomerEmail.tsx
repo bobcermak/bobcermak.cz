@@ -29,20 +29,20 @@ const LeadCustomerEmail: FC<LeadCustomerEmailProps> = ({
   promoClaimNote = DEFAULT_SITE_SETTINGS.promoClaimNote,
 }) => (
   <EmailShell
-    preview={`${result.rangeLabel} — ozvu se do ${REPLY_WITHIN_HOURS} hodin.`}
+    preview={`${result.rangeLabel}. Ozvu se do ${REPLY_WITHIN_HOURS} hodin.`}
     label="Potvrzení ceny"
     accent={accent}
   >
     <Text style={heading}>Díky, {name || "kámo"} 👋</Text>
     <Text style={paragraph}>
-      Cena z kalkulačky mi dorazila. Projdu si ji a ozvu se osobně do {REPLY_WITHIN_HOURS} hodin —
-      nezávazně, jen si řekneme, co přesně potřebuješ.
+      Cena z kalkulačky mi dorazila. Projdu si ji a ozvu se osobně do {REPLY_WITHIN_HOURS} hodin.
+      Nezávazně si řekneme, co potřebuješ.
     </Text>
     <Section style={priceBox}>
       <Text style={eyebrow}>{typeLabel}</Text>
       <Text style={price}>{result.rangeLabel}</Text>
       <Text style={{ ...small, margin: "10px 0 0" }}>
-        Orientační odhad — přesnou cenu doladíme podle detailů.
+        Je to orientační odhad, přesnou cenu doladíme podle detailů.
       </Text>
     </Section>
     {promo && (

@@ -43,12 +43,12 @@ const EmailShell: FC<EmailShellProps> = ({ preview, label, accent, children }) =
         <Link href="https://bobcermak.cz" style={{ color: EMAIL_COLORS.text3, textDecoration: "none" }}>
           bobcermak.cz
         </Link>
-        {" · "}
+        {" | "}
         <Link href={CONTACT_PHONE_HREF} style={{ color: EMAIL_COLORS.text3, textDecoration: "none" }}>
           {CONTACT_PHONE}
         </Link>
         <br />
-        Full stack developer — weby, systémy a mobilní appky
+        Full stack developer: weby, systémy a mobilní appky
       </Text>
     </Body>
   </Html>

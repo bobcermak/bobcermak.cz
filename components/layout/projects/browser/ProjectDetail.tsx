@@ -24,7 +24,7 @@ const ProjectDetail: FC<{ project: CatalogProject }> = ({ project }) => {
           </h2>
           {(status || year) && (
             <span className="text-[13px] text-text-3 tabular-nums">
-              {[status, year].filter(Boolean).join(" · ")}
+              {[status, year].filter(Boolean).join(", ")}
             </span>
           )}
         </header>
@@ -37,7 +37,7 @@ const ProjectDetail: FC<{ project: CatalogProject }> = ({ project }) => {
         <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-text-3">
           Stack
         </p>
-        <p className="mb-7 text-[14px] text-ink">{stack.join(" · ")}</p>
+        <p className="mb-7 text-[14px] text-ink">{stack.join(", ")}</p>
         {links.length > 0 && (
           <div className="flex flex-wrap gap-3">
             {links.map((link, index) => {
@@ -50,7 +50,7 @@ const ProjectDetail: FC<{ project: CatalogProject }> = ({ project }) => {
                   href={link.href}
                   variant={index === 0 ? "primary" : "secondary"}
                   hover={index === 0 ? "hover:translate-y-[-2px] active:translate-y-[-2px] duration-250" : ""}
-                  ariaLabel={`${title} — ${label}`}
+                  ariaLabel={`${title}, ${label}`}
                   size="sm"
                   isArrow={false}
                 >

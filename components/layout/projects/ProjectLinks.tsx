@@ -15,7 +15,7 @@ const ProjectLinks = ({ href, github, title }: ProjectLinksProps) => (
           href={github}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`${title} — GitHub`}
+          aria-label={`${title}, GitHub`}
           className="pointer-events-auto text-text-3 transition-colors duration-250 hover:text-ink active:text-ink"
         >
           <GithubLogoIcon size={20} weight="fill" />
