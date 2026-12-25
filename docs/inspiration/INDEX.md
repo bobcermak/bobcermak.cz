@@ -82,17 +82,33 @@ Ukládání: vše jen lokálně, v gitu je pouze tento katalog
 - Stav: nová
 
 ### I-010 Pixelmate: stavba prodejního webu
-- Soubory: žádné, snímek chybí
+- Soubory: 2026-12-25-pixelmate-rohy.png
 - Zdroj: https://pixelmate.cz/vyvoj-a-tvorba-software-na-miru, z Bobova zadání
 - Štítky: rozvržení, texty, tok; homepage, landing stránky
-- Líbí se: nadpis stránky je název služby; důkazy hned pod hero; reference se štítky; proces v krocích; případová studie s čísly; časté otázky na obavy kupujícího; výzva k akci po každé sekci
+- Líbí se: nadpis stránky je název služby; důkazy hned pod hero; reference se štítky; proces v krocích; případová studie s čísly; časté otázky na obavy kupujícího; výzva k akci po každé sekci; tři rohy oblé a levý dolní ostrý, u nás na tlačítkách
 - Nebrat: stejný text u všech kroků procesu, formulář jen na jiné stránce, texty a barvy
 - Stav: nová
 
 ### I-011 bpr.cz: vzhled
-- Soubory: žádné, snímek chybí
+- Soubory: 2026-12-25-bpr-cara.png
 - Zdroj: https://bpr.cz, z Bobova zadání
 - Štítky: typografie, rozvržení; hero, reference, o mně
-- Líbí se: velký krátký claim v hero; karty případových studií s náhledem a názvem; velké fotky lidí
+- Líbí se: velký krátký claim v hero; karty případových studií s náhledem a názvem; velké fotky lidí; tlustá čára, která vychází ze svislého nápisu a vine se za textem, u nás v části o mně, ne v hero
 - Nebrat: loga klientů, fotky, texty; není to klient ani reference
+- Stav: nová
+
+### I-012 dots and lines: obří slova v řádcích
+- Soubory: 2026-12-25-dots-and-lines-slova.png
+- Zdroj: od uživatele, 2026-12-25
+- Štítky: typografie, rozvržení, pohyb; služby, přechod z hero
+- Líbí se: obří slova pod sebou s číslem, uříznutá linkou; bílá karta s oblým rohem přes limetkovou plochu; dole malý text se seznamem vlevo a velký náhled vpravo
+- Nebrat: logo, texty, fotka notebooku
+- Stav: nová
+
+### I-013 Seznam služeb s ikonami
+- Soubory: 2026-12-25-seznam-sluzeb.png
+- Zdroj: od uživatele, 2026-12-25
+- Štítky: rozvržení; hero
+- Líbí se: dvanáct služeb ve třech sloupcích, u každé jednoduchá ikona, vše hned pod nadpisem
+- Nebrat: modrá barva a texty
 - Stav: nová

@@ -38,5 +38,5 @@ Co který spec pokrývá a kde je jeho kód.
 - Vývoj a náhledy větve `redesign` používají stejnou databázi a e-maily jako živý web. Jak oddělit zkušební poptávky a nové texty akce?
 - Kam povede `/projekty`, až projekty dostanou stránky `/reference/[slug]`, a vznikne i přehled `/reference`? Na `/projekty` vedou i odeslané e-maily a repo zatím nemá žádná přesměrování.
 - Která služba zajistí rezervaci hovoru (FR-016)?
-- Kde budou uložené návrhy z konfigurátorů (FR-010, FR-011) a jak dlouho?
+- Kde budou uložené návrhy z konfigurátoru voucheru (FR-010) a jak dlouho?
 - Kdo a jak maže poptávky po 3 letech, které web slibuje?

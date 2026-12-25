@@ -1,6 +1,8 @@
 # Zadání vzhledu: bobcermak.cz
 
-Navrhni novou vizuální identitu a web Boba Čermáka. Bob staví weby, rezervační systémy a mobilní aplikace pro malé podniky z Libereckého kraje: penziony, restaurace, salony, autoservisy. Pracuje sám a klient jedná přímo s ním. Značka může později přerůst v agenturu.
+> Původní zadání z 2026-12-25. Kde se liší od D-010 až D-019 v `DECISIONS.md` nebo od `REQUIREMENTS.md`, platí ty.
+
+Navrhni novou vizuální identitu a web Boba Čermáka. Bob staví weby, systémy na míru a mobilní aplikace a dělá grafiku pro firmy z celého Česka. Pracuje sám a klient jedná přímo s ním. Značka může později přerůst v agenturu.
 
 Návštěvník je majitel podniku, často na telefonu. Během první vteřiny má pochopit, co Bob nabízí, a pak si spočítat cenu a poslat poptávku.
 
@@ -10,7 +12,6 @@ Návštěvník je majitel podniku, často na telefonu. Během první vteřiny m�
 - Zaoblené bloky různých velikostí, které do sebe zapadají výřezy v rozích.
 - Obří typografie s výraznými skoky ve velikosti. Písmo musí mít kompletní českou diakritiku.
 - Nadpisy sekcí podbarvené limetkovou jako zvýrazňovačem.
-- Vystřižená fotka Boba přes jednu limetkovou plochu.
 - Působí futuristicky, precizně a důvěryhodně.
 
 Nepoužívej gradientový text, emoji v nadpisech, řadu tří stejných karet, vše zarovnané na střed ani cizí loga, fotky a texty z přiložených inspirací.
@@ -34,13 +35,13 @@ Všechny pohyby mají společnou křivku a podobné časy. Text jde číst a na 
 ## 2. Homepage, mobil i desktop
 Hlavička: logo, Služby, Reference, Ceník, O mně, Kontakt, telefon a tlačítko „Spočítat cenu“. Na mobilu je dole stálá lišta „Spočítat cenu“ a „Zavolat“.
 
-1. **Hero:** nadpis „Weby a rezervační systémy pro podniky z Libereckého kraje“. Text „Web, který si sami spravujete a který vám přináší poptávky, rezervace a prodané vouchery.“ Tlačítka „Spočítat cenu“ a „Nezávazný 20min hovor“. Místo pro tři čísla `[DOPLNIT]`.
+1. **Hero:** nadpis „Co vaší firmě chybí online, to postavím“. Text „Weby, systémy na míru, aplikace a grafika. Od prvního návrhu až po péči po spuštění.“ Tlačítka „Spočítat cenu“ a „Nezávazný 20min hovor“. Místo pro tři čísla `[DOPLNIT]`.
 2. **Reference a recenze:** velký seznam názvů vybraných projektů. U kurzoru se objeví čtvereček s náhledem projektu, na mobilu je náhled přímo u názvu. Mezi projekty jsou recenze s fotkou, jménem a podnikem, některé s tlačítkem na video.
-3. **Obory:** Ubytování 62 900 Kč, Restaurace 36 900 Kč, Služby 52 900 Kč.
+3. **Obory:** Ubytování 47 900 Kč, Restaurace 27 900 Kč, Služby 40 900 Kč.
 4. **Co dostanete:** web a data patří vám, obsah si měníte sami, jeden člověk od návrhu po správu, rychlý web vidět na Googlu, péče po spuštění.
 5. **Proces:** zadání, návrh, vývoj, spuštění, péče. U každého kroku co udělá Bob, co dodá klient a jak dlouho to trvá.
 6. **Případová studie:** problém, řešení, výsledek a citát. Obsah `[DOPLNIT]`.
-7. **Ceník:** START 9 900 Kč, BYZNYS 29 900 Kč, web se systémem od 52 700 Kč, roční správa od 6 000 Kč.
+7. **Ceník:** START 7 900 Kč, BYZNYS 22 900 Kč, web se systémem od 40 700 Kč, roční správa od 6 000 Kč.
 8. **Kalkulačka:** viz níže.
 9. **Časté otázky.**
 10. **O mně:** velká fotka, krátký text, ocenění, vlastní a soutěžní projekty.

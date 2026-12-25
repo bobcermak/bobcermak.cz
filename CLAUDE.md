@@ -1,11 +1,11 @@
 # bobcermak.cz
 
-Prodejní web služeb Boba Čermáka: weby, rezervační systémy a mobilní aplikace. Nepatří do něj administrace klientských webů ani interní agenda (fakturace, leady, kontakty).
+Prodejní web služeb Boba Čermáka: weby, systémy na míru, AI, mobilní aplikace a grafika. Nepatří do něj administrace klientských webů ani interní agenda (fakturace, leady, kontakty).
 
 Architektura projektu: viz @docs/ARCHITECTURE.md
 
 ## Produkt
-Pro malé podniky z Libereckého kraje, které potřebují web, rezervace nebo prodej voucherů. Hlavní akce návštěvníka je spočítat si cenu a poslat poptávku.
+Pro firmy z celého Česka, které potřebují web, systém, prodej online, aplikaci nebo grafiku. Hlavní akce návštěvníka je spočítat si cenu a poslat poptávku.
 
 ## Principy
 - Texty vykají, jsou krátké a konkrétní, jen s krátkými pomlčkami. Nic se nevymýšlí (čísla, slevy, reference, tým). Chybějící údaj je označený `[DOPLNIT]`. Ukázková data smí být jen ve vývoji, musí být označená jako ukázková a nesmí se dostat na živý web.

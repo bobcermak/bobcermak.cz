@@ -28,7 +28,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-002: Růstový balíček se v kalkulačce uplatní sám
 - **Datum:** 2026-12-25
 - **Stav:** Platí
-- **Rozhodnutí:** Lokální SEO a automat na recenze stojí při společném výběru 9 900 Kč místo 11 800 Kč. Úspora se nesčítá s oborovým balíčkem Služby, který recenze už obsahuje.
+- **Rozhodnutí:** Lokální SEO a automat na recenze stojí při společném výběru 7 400 Kč místo 8 800 Kč (ceny podle D-022). Úspora se nesčítá s oborovým balíčkem Služby, který recenze už obsahuje.
 - **Důvod:** Kalkulačka musí dát stejnou cenu jako ceník.
 - **Zamítnuto:** Růstový balíček jen na stránce ceníku, protože by se ceny rozcházely.
 
@@ -41,7 +41,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 
 ## D-004: Světlý podklad, tmavé bloky a jedna zelená
 - **Datum:** 2026-12-25
-- **Stav:** Platí
+- **Stav:** Nahrazeno D-010
 - **Rozhodnutí:** Web má světlý podklad, černé bloky pro kontrast a zelenou jako jedinou výraznou barvu. Z inspirací se berou bloky s výřezy, obří typografie s pohybem, fotka přes barevnou plochu a zeleně podbarvené nadpisy. Konkrétní podobu určí Claude Design.
 - **Důvod:** Dobře se čte, působí důvěryhodně na malé podniky a kreslení zelené na něm vynikne.
 - **Zamítnuto:** Tmavý web (pro malé podniky méně důvěryhodný), velké zelené plochy přes celé sekce.
@@ -80,3 +80,94 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 - **Rozhodnutí:** U poptávky se ukládá, jestli Bobovi odešel e-mail. Pravidelná kontrola neodeslané pošle znovu. Podrobnosti určí návrh kalkulačky v2.
 - **Důvod:** Dnes se o takové poptávce nikdo nedozví a zákazník přitom vidí úspěch.
 - **Zamítnuto:** Denní souhrn, ruční kontrola databáze.
+
+## D-010: Limetkové hero, logo bc a písma Unbounded a Onest
+- **Datum:** 2026-12-25
+- **Stav:** Platí
+- **Rozhodnutí:** Hero je celé limetkové a obsahuje jen logo, velký nadpis, nakreslené okno, jednu větu a dvě tlačítka, další sekce přes něj přejede. Logo je symbol bc jedním tahem s dodatkem Studio, v hero bílý na černém bloku. Nadpisy jsou v Unbounded, text v Onest. Bloky a tlačítka mají tři rohy oblé a levý dolní ostrý, hlavní tlačítko má ikonu ve vlastním bloku. Místo kurzoru je v hero lupa, jinde rohové závorky.
+- **Důvod:** Bob vybral tuhle verzi z předvedených návrhů. Barvy, které se samy kreslí, na ní vyniknou nejvíc.
+- **Zamítnuto:** Bílé hero s barevnými kaňkami, úzká písma, oblá tlačítka, 3D tah v hero, fotka v hero, seznam služeb v hero (byl přeplácaný a opakuje se hned pod ním).
+
+## D-011: Nabídka je pro všechny firmy a bez placené reklamy
+- **Datum:** 2026-12-25
+- **Stav:** Platí
+- **Rozhodnutí:** Texty mluví o celé nabídce (weby, systémy, prodej, aplikace, grafika, vylepšení webu) a k firmám z celého Česka. Rezervace, ubytování ani Liberecký kraj web nezdůrazňuje. Správa reklamy se nenabízí, místo ní je grafika a kontrola webu. Část s cenami se jmenuje „Co to bude stát“ a je rozdělená podle toho, co zákazník potřebuje.
+- **Důvod:** Bob pracuje pro všechny obory a reklamu přímo nedělá.
+- **Zamítnuto:** Nadpis jen o webech a rezervačních systémech, reklama jako služba.
+
+## D-012: Hlavní ukázkou práce je CarElectronic
+- **Datum:** 2026-12-25
+- **Stav:** Platí
+- **Rozhodnutí:** Případová studie na homepage je CarElectronic. Ukazuje ostrý snímek webu, který odkryje tah štětcem, bez rámečku počítače a telefonu.
+- **Důvod:** Je to Bobův nejsilnější projekt. Makety zařízení působily lacině.
+- **Zamítnuto:** Chata Alexandra jako hlavní projekt, velká fotka projektu hned v druhé sekci.
+
+## D-013: Nový vzhled se ukáže až s novým webem
+- **Datum:** 2026-12-25
+- **Stav:** Platí
+- **Rozhodnutí:** Banner, příspěvky, story a podpis e-mailu jsou připravené, ale zveřejní se až po spuštění nového webu.
+- **Důvod:** Odkaz z příspěvku by jinak vedl na starý vzhled.
+- **Zamítnuto:** Zveřejnit nový vzhled dřív než web.
+
+## D-014: Hero se seznamem služeb a černé logo bez podkladu
+- **Datum:** 2026-12-25
+- **Stav:** Platí
+- **Rozhodnutí:** Logo v hlavičce je černé, bez černého bloku. Zůstává fixní a mění barvu podle podkladu jako menu, po odscrollování z něj zbude jen značka. Pod první obrazovkou hero je seznam dvanácti služeb s ikonami. Lupa před ním uhne na stranu a najetí kreslí tužka. U okna je samolepka „Hledejte lupou, něco tu je“ a pod lupou je schovaná sleva. Mění část D-010 o logu a seznamu služeb.
+- **Důvod:** Bob chtěl vidět celou nabídku hned a logo bez krabičky.
+- **Zamítnuto:** Bílé logo na černém bloku, hero bez seznamu služeb.
+
+## D-015: Makety zařízení a stránka v barvách projektu
+- **Datum:** 2026-12-25
+- **Stav:** Platí
+- **Rozhodnutí:** Projekty se ukazují v maketách počítače a telefonu a každý má stránku ve svých barvách a písmu. Vlastní a soutěžní projekty jsou oddělené od klientských. Mění část D-012 o maketách, hlavním projektem zůstává CarElectronic.
+- **Důvod:** Bob chce, aby každá reference působila jako samostatný příběh.
+- **Zamítnuto:** Stejná šablona pro všechny projekty.
+
+## D-016: Kalkulace se posílá z kalkulačky, formulář je jen na dotazy
+- **Datum:** 2026-12-25
+- **Stav:** Platí
+- **Rozhodnutí:** Poptávka s cenou odchází přímo z kalkulačky nebo konfigurátoru. Kontaktní formulář slouží jen dotazům. Odeslání potvrdí přemalování celé obrazovky.
+- **Důvod:** Návštěvník nevyplňuje totéž dvakrát.
+- **Zamítnuto:** Přenášet kalkulaci do kontaktního formuláře.
+
+## D-017: AI je samostatná služba
+- **Datum:** 2026-12-25
+- **Stav:** Platí
+- **Rozhodnutí:** Mezi služby patří AI a systémy. Část s cenami se jmenuje „Kolik to stojí“. Mění název z D-011.
+- **Důvod:** Bob AI nabízí a původní název zněl neohrabaně.
+- **Zamítnuto:** „Co to bude stát“.
+
+## D-018: Malá patička a mobil bez spodní lišty
+- **Datum:** 2026-12-25
+- **Stav:** Platí
+- **Rozhodnutí:** Patička má jen velké bc, LinkedIn, GitHub, Instagram, autorská práva, IČO, právní stránky, odkaz na otevřený kód, „powered by“ a tlačítko Nahoru. Na mobilu není spodní lišta s tlačítky, vpravo nahoře zůstává hamburger.
+- **Důvod:** Bob chce jednoduchou patičku jako na dnešním webu a na mobilu volnou obrazovku.
+- **Zamítnuto:** Patička s přehledem služeb a kontaktů, lišta „Spočítat cenu“ a „Zavolat“.
+
+## D-019: Grafika se ukládá do Supabase
+- **Datum:** 2026-12-25
+- **Stav:** Platí
+- **Rozhodnutí:** Makety, náhledy projektů a další nová grafika se od teď ukládají do Supabase Storage. Podobu určí návrh v T-014.
+- **Důvod:** Grafika je na jednom místě a jde měnit bez nasazení.
+- **Zamítnuto:** Obrázky jen v repu.
+
+## D-020: Bez konfigurátoru webu a bez promo videa
+- **Datum:** 2026-12-25
+- **Stav:** Platí
+- **Rozhodnutí:** Stránka „Navrhnout web“ a služba promo video se nedělají. Cenu webu spočítá kalkulačka, konfigurátor zůstává jen pro vouchery.
+- **Důvod:** Bob je na webu nechce.
+- **Zamítnuto:** Konfigurátor s živou maketou webu a administrace.
+
+## D-021: Hover jako tah štětcem
+- **Datum:** 2026-12-25
+- **Stav:** Platí
+- **Rozhodnutí:** Na odkazech a řádcích ceníku přejede při najetí štětec jako u filtrů v Projektech. Volby a kroky v kalkulačce a konfigurátoru mají jen obyčejnou výplň. Kurzor tužky zůstává. Okna se zavírají pěti různými animacemi.
+- **Důvod:** Bob chce výrazný hover, v kalkulačce klidný.
+- **Zamítnuto:** Šrafování a podtržení tužkou.
+
+## D-022: Nižší ceny a cena kontroly
+- **Datum:** 2026-12-25
+- **Stav:** Platí
+- **Rozhodnutí:** Ceny webů, modulů, doplňků, grafiky a péče klesly, například START na 7 900 Kč a BYZNYS na 22 900 Kč. Kontrola webu stojí 3 900 Kč, kontrola systému od 6 900 Kč a odečte se z ceny opravy. Zdroj pravdy je dál ceník v Notionu. Oborové balíčky stojí 47 900 Kč (Ubytování), 27 900 Kč (Restaurace) a 40 900 Kč (Služby). Reklama a plán RŮST nové ceny zatím nemají (T-012H).
+- **Důvod:** Bob chce nižší ceny.
+- **Zamítnuto:** Kontrola o 2 000 Kč levnější.

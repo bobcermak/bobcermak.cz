@@ -43,31 +43,35 @@ Co projekt musí umět.
 ## Předpoklady
 
 - Vzhled webu, voucheru a obou konfigurátorů i nové logo vznikne v Artifacts a schválí ho Bob. Práce na UI na ně čeká.
+- Podoba, kterou popisují FR-004, FR-005, FR-007, FR-010, FR-013, FR-017 až FR-019 a FR-022 až FR-024, je v prototypu v Artifacts a čeká na schválení (T-009H).
+- Ceník v Notionu a FR-006 zatím obsahují oborové balíčky a stránky pro jednotlivé obory, ceník i reklamu. Jestli po D-011 zůstanou, rozhodne Bob (T-012H). Do té doby platí AC-001.1 beze změny.
 - Do spuštění se pracuje s ukázkovými daty (recenze, video, fotky, čísla). Před spuštěním je nahradí skutečná data (T-001H, T-002).
-- Výběr nejlepších projektů určí Bob `[DOPLNIT]`.
+- Hlavní projekt je CarElectronic (D-012). Zbytek výběru určí Bob `[DOPLNIT]`.
 - Služba pro rezervaci hovoru se vybere v návrhu FR-016.
 - Případová studie CarElectronic potřebuje skutečná čísla a souhlas majitele s citátem, fotkou a videem `[DOPLNIT]`.
-- Systémové jádro stojí 7 900 Kč podle ceníku. Údaj 4 900 Kč v zadání kalkulačky je překlep.
+- Systémové jádro stojí 5 900 Kč podle ceníku (D-022). Údaj 4 900 Kč v zadání kalkulačky je překlep.
 
 ## Záznamy
 
 ## FR-001
 
 - Název: Kalkulačka podle ceníku.
-- Popis: Návštěvník zvolí obor, typ webu, rozsah, moduly, doplňky, grafiku a reklamu, péči, platbu a spěch. Uvidí cenu jednorázově, ročně, měsíčně a za první rok. Žádné vymyšlené slevy ani cenové rozmezí.
-- Původ: Bob, D-001, D-002.
+- Popis: Návštěvník zvolí, co potřebuje, základ, rozsah, funkce, doplňky, grafiku, péči, platbu a spěch. Uvidí cenu jednorázově, ročně, měsíčně a za první rok. Žádné vymyšlené slevy ani cenové rozmezí.
+- Původ: Bob, D-001, D-002, D-011.
 - Stav: schváleno
 - Schváleno: 2026-12-25, Bob.
 - AC:
-  - AC-001.1: Podmínky: šest kontrolních příkladů ze zadání kalkulačky v2. Výsledek (jednorázově / ročně / měsíčně / první rok): START 9 900 / 6 000 / 0 / 15 900; Služby s PÉČE 52 900 / 12 000 / 2 490 / 94 780; Ubytování se 2 jazyky 68 800 / 12 000 / 0 / 80 800; BYZNYS předplatné, Launch kit a OBSAH 3 990 / 0 / 6 480 / 81 750; BYZNYS s vouchery a spěchem 69 200 / 12 000 / 0 / 81 200; Restaurace 36 900 / 6 000 / 0 / 42 900. Ověření: jednotkové testy.
-  - AC-001.2: Podmínky: předplatné BYZNYS a AI chatbot. Výsledek: jednorázově 12 900 Kč, měsíčně 1 990 Kč. Ověření: jednotkový test.
-  - AC-001.3: Podmínky: BYZNYS, lokální SEO a automat na recenze. Výsledek: za obě položky 9 900 Kč; v oborovém balíčku Služby se úspora 1 900 Kč nepřičte. Ověření: jednotkové testy.
+  - AC-001.1: Podmínky: šest kontrolních příkladů ze zadání kalkulačky v2 v cenách podle D-022. Výsledek (jednorázově / ročně / měsíčně / první rok): START 7 900 / 6 000 / 0 / 13 900; Služby s PÉČE 40 900 / 12 000 / 1 990 / 76 780; Ubytování se 2 jazyky 52 400 / 12 000 / 0 / 64 400; Restaurace 27 900 / 6 000 / 0 / 33 900; BYZNYS předplatné, Launch kit a OBSAH 3 100 / 0 / 5 480 / 68 860; BYZNYS s vouchery a spěchem 52 400 / 12 000 / 0 / 64 400. Ověření: jednotkové testy.
+  - AC-001.2: Podmínky: předplatné BYZNYS a AI chatbot. Výsledek: jednorázově 8 900 Kč, měsíčně 1 990 Kč. Ověření: jednotkový test.
+  - AC-001.3: Podmínky: BYZNYS, lokální SEO a automat na recenze. Výsledek: za obě položky 7 400 Kč; v oborovém balíčku Služby se úspora 1 400 Kč nepřičte. Ověření: jednotkové testy.
   - AC-001.4: Podmínky: vouchery nebo e-shop a platební brána. Výsledek: brána se neúčtuje. Ověření: jednotkový test.
+  - AC-001.5: Podmínky: vybraný základ a „Pokračovat na funkce“. Výsledek: otevře se výběr funkcí pro daný základ, cena i rozpad položek se mění hned a jde se vrátit bez ztráty základu. Ověření: průchod všech základů.
+  - AC-001.6: Podmínky: „Poslat s touto cenou“. Výsledek: kalkulačka se zeptá jen na e-mail a poptávku odešle s výběrem i cenou (D-016). Ověření: ruční kontrola na mobilu a desktopu.
 
 ## FR-002
 
 - Název: Spolehlivé odeslání poptávky.
-- Popis: Poptávka z kalkulačky i formuláře se uloží s cenou spočítanou na serveru a verzí ceníku.
+- Popis: Poptávka z kalkulačky a konfigurátorů se uloží s cenou spočítanou na serveru a verzí ceníku. Dotaz z formuláře se uloží bez ceny.
 - Původ: Bob, D-003.
 - Stav: schváleno
 - Schváleno: 2026-12-25, Bob.
@@ -90,13 +94,16 @@ Co projekt musí umět.
 ## FR-004
 
 - Název: Prodejní homepage.
-- Popis: Sekce v pořadí hero, reference, obory, přínosy, proces, případová studie, ceník, kalkulačka, FAQ, o mně, závěrečné CTA s formulářem, patička.
-- Původ: Bob.
+- Popis: Hero se seznamem služeb, co postavím, čísla, projekty včetně vlastních a soutěžních, přínosy, jak to půjde, případová studie s recenzí, kolik to stojí, kalkulačka, časté otázky, o mně, kontakt s formulářem na dotazy, patička. Pořadí určuje schválený prototyp.
+- Původ: Bob, D-010 až D-012, D-014 až D-018.
 - Stav: schváleno
 - Schváleno: 2026-12-25, Bob.
 - AC:
   - AC-004.1: Podmínky: mobil a desktop. Výsledek: sekce jsou v daném pořadí a z hero vede CTA na kalkulačku. Ověření: ruční kontrola.
   - AC-004.2: Podmínky: chybí skutečná čísla nebo souhlas k případové studii. Výsledek: sekce se nezobrazí. Ověření: ruční kontrola.
+  - AC-004.3: Podmínky: patička. Výsledek: obsahuje jen položky z D-018, tlačítko Nahoru vrátí stránku na začátek. Sídlo, zápis v rejstříku a informace o DPH jsou v obchodních podmínkách. Ověření: ruční kontrola.
+  - AC-004.4: Podmínky: každé tlačítko a odkaz na stránce. Výsledek: něco udělá, nikde není tlačítko bez akce. Ověření: průchod všech prvků myší a klávesnicí.
+  - AC-004.5: Podmínky: šířka 390 až 2560 px, výška od 640 px. Výsledek: okno v hero sahá na desktopu k pravému kraji, nic se nepřekrývá ani neposouvá do strany. Ověření: snímky v šesti rozměrech.
 
 ## FR-005
 
@@ -153,21 +160,21 @@ Co projekt musí umět.
 ## FR-010
 
 - Název: Konfigurátor voucheru pro podniky.
-- Popis: Majitel podniku si navrhne dárkový voucher se živým náhledem (šablona, logo, barvy, texty, hodnota nebo služba, platnost), vyzkouší ukázku nákupu a ověření kódu a poptá design nebo prodej voucherů online. Vzniká po homepage a ceníku.
+- Popis: Majitel podniku ukáže svou představu o dárkovém voucheru v náčrtu se živým náhledem (šablona, logo, barvy, texty, hodnota nebo služba, platnost), vyzkouší ukázku nákupu a ověření kódu a pošle zadání na design nebo prodej voucherů online. Hotový voucher navrhuje Bob a stránka to říká hned nahoře i u náhledu. Vzniká po homepage a ceníku.
 - Původ: Bob.
 - Stav: schváleno
 - Schváleno: 2026-12-25, Bob.
 - AC:
   - AC-010.1: Podmínky: změna libovolného údaje. Výsledek: náhled obou stran se hned změní. Ověření: ruční kontrola na mobilu a desktopu.
-  - AC-010.2: Podmínky: stažené PDF a ukázkový kód. Výsledek: jsou zřetelně označené jako vzor a nejdou uplatnit. Ověření: kontrola PDF a ukázky ověření.
-  - AC-010.3: Podmínky: odeslaná poptávka. Výsledek: Bob dostane návrh voucheru a cenu podle ceníku. Ověření: zkušební poptávka.
+  - AC-010.2: Podmínky: náhled a ukázkový kód. Výsledek: jsou zřetelně označené jako náčrt a vzor, kód nejde uplatnit a náčrt nejde stáhnout. Ověření: kontrola stránky a ukázky ověření.
+  - AC-010.3: Podmínky: odeslaná poptávka. Výsledek: Bob dostane zadání voucheru a cenu podle ceníku. Ověření: zkušební poptávka.
 
 ## FR-011
 
 - Název: Konfigurátor softwaru.
 - Popis: Samostatná stránka, kde návštěvník začne od cíle, zapíná funkce v živé maketě webu a administrace a vidí cenu i orientační termín. Návrh jde uložit, sdílet odkazem, porovnat ve dvou variantách, stáhnout jako PDF a poptat. Vzniká po homepage a ceníku.
 - Původ: Bob.
-- Stav: schváleno
+- Stav: zrušeno, Bob konfigurátor webu nechce (D-020)
 - Schváleno: 2026-12-25, Bob.
 - AC:
   - AC-011.1: Podmínky: stejný výběr v kalkulačce a konfigurátoru. Výsledek: stejná cena, výběr se mezi nimi přenese. Ověření: test nad společným výpočtem a průchod.
@@ -186,12 +193,12 @@ Co projekt musí umět.
 ## FR-013
 
 - Název: Náhled projektu u kurzoru.
-- Popis: Projekty jsou velký seznam názvů. Po najetí myší se u kurzoru ukáže čtvereček s náhledem daného projektu. Bez myši je náhled přímo u projektu.
+- Popis: Projekty jsou velký seznam názvů. Po najetí myší limetkový štětec u kurzoru vybarví náhled daného projektu. Bez myši je náhled přímo u projektu.
 - Původ: Bob.
 - Stav: schváleno
 - Schváleno: 2026-12-25, Bob.
 - AC:
-  - AC-013.1: Podmínky: přejíždění myší mezi projekty. Výsledek: čtvereček sleduje kurzor, ukazuje správný projekt a nebrání kliknutí. Ověření: ruční kontrola na desktopu.
+  - AC-013.1: Podmínky: přejíždění myší mezi projekty. Výsledek: náhled sleduje kurzor, ukazuje správný projekt a nebrání kliknutí. Ověření: ruční kontrola na desktopu.
   - AC-013.2: Podmínky: dotykové zařízení nebo ovládání klávesnicí. Výsledek: náhled i odkaz jsou dostupné bez myši. Ověření: ruční kontrola na telefonu a klávesnicí.
 
 ## FR-014
@@ -208,8 +215,8 @@ Co projekt musí umět.
 ## FR-015
 
 - Název: Vizuální identita.
-- Popis: Logo jako symbol z písmen B a C nakreslitelný jedním tahem, limetkově zelená, písma a krátký manuál. K tomu vizitky, podpis e-mailu, šablony na sítě, šablona nabídky a dokumentů, vlastní voucher, leták a QR stojánek. Podoba vzniká v Artifacts.
-- Původ: Bob, D-005.
+- Popis: Logo jako symbol z písmen B a C nakreslitelný jedním tahem, limetkově zelená, písma a krátký manuál. K tomu vizitky, podpis e-mailu, banner a příspěvky na LinkedIn a Instagram, šablony na sítě, šablona nabídky a dokumentů, vlastní voucher, leták a QR stojánek. Podoba vzniká v Artifacts.
+- Původ: Bob, D-005, D-010, D-013.
 - Stav: schváleno
 - Schváleno: 2026-12-25, Bob.
 - AC:
@@ -220,7 +227,7 @@ Co projekt musí umět.
 ## FR-016
 
 - Název: Kontakt telefonem, hovorem a e-mailem.
-- Popis: Telefon je v hlavičce a na mobilu jde vytočit klepnutím. Tlačítko na 20min hovor otevře výběr termínu. E-mail zůstává jako dnes: viditelná adresa a formulář, který pošle zprávu Bobovi a potvrzení odesílateli.
+- Popis: Telefon je v menu a v kontaktu, jde vytočit klepnutím. Tlačítko na 20min hovor otevře výběr termínu. E-mail zůstává jako dnes: viditelná adresa a formulář na dotazy, který pošle zprávu Bobovi a potvrzení odesílateli.
 - Původ: Bob.
 - Stav: schváleno
 - Schváleno: 2026-12-25, Bob.
@@ -233,16 +240,83 @@ Co projekt musí umět.
 ## FR-017
 
 - Název: Panel, který vyroste z tlačítka.
-- Popis: Mobilní menu se otevře kruhem z hamburgeru. Na desktopu jsou odkazy stále vidět a stejným pohybem se z tlačítka „Spočítat cenu“ otevře boční panel s rychlou kalkulačkou. Napřed běží limetková vlna, za ní černý panel, potom postupně vyplave obsah. Vzor: I-009.
+- Popis: Hlavička má jen logo a hamburger, obojí je fixní a mění barvu podle podkladu. Menu se z něj otevře kruhem přes celou obrazovku, na mobilu i desktopu. Stejným pohybem se z tlačítka „Spočítat cenu“ otevře panel s rychlou kalkulačkou. Hamburger tvoří rovné čáry, nakreslí se z nich křížek a zpátky. Napřed běží bílá, černá a limetková vlna, za nimi černý panel, potom postupně vyplave obsah. Menu se vejde na výšku obrazovky a neposouvá se. Vzor: I-009.
 - Původ: Bob.
 - Stav: schváleno
 - Schváleno: 2026-12-25, Bob.
 - AC:
-  - AC-017.1: Podmínky: klepnutí na hamburger na mobilu a na „Spočítat cenu“ na desktopu. Výsledek: kruh vychází ze středu stisknutého tlačítka a zavření běží zpět do něj. Ověření: ruční kontrola.
+  - AC-017.1: Podmínky: klepnutí na hamburger a na „Spočítat cenu“ na mobilu i desktopu. Výsledek: kruh vychází ze středu stisknutého tlačítka a zavření běží zpět do něj. Ověření: ruční kontrola.
   - AC-017.2: Podmínky: otevřený panel. Výsledek: fokus zůstane v panelu, stránka pod ním se neposouvá, Escape a klepnutí mimo ho zavřou a fokus se vrátí na tlačítko. Ověření: ovládání klávesnicí a na telefonu.
   - AC-017.3: Podmínky: animace otevírání právě běží. Výsledek: na odkazy a kalkulačku jde hned kliknout a panel jde zavřít. Ověření: ruční kontrola na mobilu.
   - AC-017.4: Podmínky: zapnuté `prefers-reduced-motion`. Výsledek: panel se objeví bez pohybu. Ověření: ruční kontrola.
   - AC-017.5: Podmínky: výběr v bočním panelu. Výsledek: stejná cena jako v kalkulačce na homepage a výběr se do ní přenese. Ověření: test nad společným výpočtem a průchod.
+
+## FR-018
+
+- Název: Lupa v hero.
+- Popis: V hero je místo kurzoru lupa, která pod sklem ukazuje kostru webu. Před položkou seznamu služeb a tlačítkem uhne na stranu. Bez myši se nezobrazí nebo stojí na místě.
+- Původ: Bob, D-010.
+- Stav: schváleno
+- Schváleno: 2026-12-25, Bob.
+- AC:
+  - AC-018.1: Podmínky: pohyb myší po celém hero včetně krajů. Výsledek: lupa jde plynule za myší a písmo pod sklem je čisté, bez překrytých obrysů. Ověření: ruční kontrola na desktopu.
+  - AC-018.2: Podmínky: lupa v klidu. Výsledek: nepřekrývá tlačítka ani text, najetá položka seznamu služeb zůstane čitelná. Ověření: snímky v rozměrech z AC-004.5.
+
+## FR-019
+
+- Název: Kurzor a kreslené najetí.
+- Popis: Na celém webu je vlastní kurzor s rohovými závorkami, které se roztáhnou kolem tlačítka. Tužka přes text kreslí jen tam, kam jde kliknout.
+- Původ: Bob, D-010.
+- Stav: schváleno
+- Schváleno: 2026-12-25, Bob.
+- AC:
+  - AC-019.1: Podmínky: najetí na tlačítko na světlém i tmavém podkladu. Výsledek: závorky obejmou celé tlačítko a jsou vidět. Ověření: ruční kontrola na desktopu.
+  - AC-019.2: Podmínky: najetí na text, který není odkaz ani tlačítko. Výsledek: tužka nic nekreslí. Ověření: ruční kontrola na desktopu.
+
+## FR-020
+
+- Název: Projekty jako kniha.
+- Popis: Návštěvník listuje vybranými projekty jako knihou. Podobu určí návrh podle Bobových vzorů.
+- Původ: Bob.
+- Stav: návrh
+- AC:
+  - AC-020.1: Podmínky: mobil, myš a klávesnice. Výsledek: jde listovat dopředu i zpátky a každý projekt má odkaz na detail. Ověření: ruční kontrola.
+
+## FR-021
+
+- Název: Kontrola webu a systému.
+- Popis: Služba pro firmy, které už web nebo systém mají. Bob ho projde a sepíše, co opravit a v jakém pořadí. Kontrola webu stojí 3 900 Kč, kontrola systému od 6 900 Kč. Když opravu udělá Bob, cena kontroly se odečte. Přesný obsah `[DOPLNIT]`.
+- Původ: Bob, D-011, D-022.
+- Stav: návrh
+- AC:
+  - AC-021.1: Podmínky: cena je v ceníku. Výsledek: služba má vlastní stránku a volbu „Chci zkontrolovat web“ v části „Kolik to stojí“ i v kalkulačce, bez ceny se na živém webu neukáže. Ověření: ruční kontrola.
+
+## FR-022
+
+- Název: Přechod mezi stránkami.
+- Popis: Limetkový tah štětcem se klikatí přes obrazovku jako v hero, pod ním se vymění stránka a tah pokračuje pryč. Je to jeden pohyb, ne dva.
+- Původ: Bob, prototyp v Artifacts.
+- Stav: návrh
+- AC:
+  - AC-022.1: Podmínky: klepnutí na odkaz na jinou stránku, i když se animace nespustí. Výsledek: nová stránka se vždy otevře a starý obsah mezi tahy neproblikne. Ověření: průchod odkazů na desktopu a na telefonu.
+
+## FR-023
+
+- Název: Potvrzení odeslání.
+- Popis: Po odeslání kalkulace, voucheru nebo dotazu se obrazovka přemaluje, nakreslí se fajfka a text řekne, co bude dál.
+- Původ: Bob, prototyp v Artifacts.
+- Stav: návrh
+- AC:
+  - AC-023.1: Podmínky: úspěšné odeslání a chyba. Výsledek: potvrzení se ukáže až po úspěchu, při chybě zůstane formulář s údaji. Ověření: zkušební odeslání a simulovaný výpadek.
+
+## FR-024
+
+- Název: Skrytá sleva pod lupou.
+- Popis: Pod lupou v hero je schovaná sleva 5 % s kódem. Podmínky slevy `[DOPLNIT]`.
+- Původ: Bob, prototyp v Artifacts.
+- Stav: návrh
+- AC:
+  - AC-024.1: Podmínky: Bob určil podmínky slevy. Výsledek: slevu ověří server a jde použít jednou. Bez podmínek se na živém webu neukáže. Ověření: test serverové akce.
 
 ## NFR-001
 
