@@ -1,0 +1,52 @@
+# bobcermak.cz
+
+Prodejní web služeb Boba Čermáka: weby, rezervační systémy a mobilní aplikace. Nepatří do něj administrace klientských webů ani interní agenda (fakturace, leady, kontakty).
+
+Architektura projektu: viz @docs/ARCHITECTURE.md
+
+## Produkt
+Pro malé podniky z Libereckého kraje, které potřebují web, rezervace nebo prodej voucherů. Hlavní akce návštěvníka je spočítat si cenu a poslat poptávku.
+
+## Principy
+- Texty vykají, jsou krátké a konkrétní, jen s krátkými pomlčkami. Nic se nevymýšlí (čísla, slevy, reference, tým). Chybějící údaj je označený `[DOPLNIT]`. Ukázková data smí být jen ve vývoji, musí být označená jako ukázková a nesmí se dostat na živý web.
+- Animace nesmí zdržet čtení ani CTA. Respektují `prefers-reduced-motion` a na mobilu mají odlehčenou verzi.
+- Repo je veřejné. Interní údaje z Notionu (fakturace, leady, kontakty, hodinové odhady a sazby) do gitu nepatří.
+
+## Klíčová rozhodnutí (neměnit bez domluvy)
+- Redesign vzniká ve větvi `redesign`. `main` je živý web.
+- Vzhled navrhuje agent v Artifacts podle `docs/design-brief.md` a `docs/inspiration/`. Dokud ho Bob neschválí, neimplementuje se. Hlavní barva je zářivá limetkově zelená, hlavní motiv jsou barvy, které se při scrollu a přechodech mezi stránkami samy nakreslí.
+- Animace jsou v GSAP a Lenis.
+- Zdroj pravdy pro ceny je ceník v Notionu. V kódu jsou ceny na jednom místě a cena poptávky se vždy počítá na serveru.
+
+## Názvosloví
+- **START, BYZNYS**: balíčky webu (`start`, `byznys`). **Aplikace**: `app`.
+- **Modul**: funkce systému (`module`). První modul přidá **systémové jádro** (`core`).
+- **Oborový balíček**: zvýhodněná kombinace položek pro obor (`bundles`).
+- **Roční správa**: povinný provoz webu (`YEARLY`). **Péče**: volitelný měsíční plán (`care`).
+- **Poptávka**: odeslaná kalkulace nebo formulář (`lead`).
+
+## Rizika
+- Cena v kalkulačce, na stránce ceníku nebo v e-mailu se rozejde s ceníkem v Notionu.
+- Poptávka se neuloží nebo neodejde a návštěvník ani Bob se to nedozví.
+- Animace nebo 3D zpomalí web na mobilu nebo oddálí obsah a CTA.
+- Změna databáze rozbije živý web, protože ho i redesign obsluhuje stejný Supabase projekt.
+- Interní údaje z Notionu uniknou do veřejného repa.
+
+## Stack
+- Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, GSAP, Lenis, Three.js.
+- Supabase (poptávky, zprávy, nastavení webu), Resend a React Email.
+- npm, nasazení na Netlify.
+
+## Příkazy
+- Vývoj: `npm run dev`
+- Testy: zatím nejsou
+- Typy: `npx tsc --noEmit`
+- Lint: `npm run lint`
+- Build: `npm run build`
+
+## Styl kódu
+- Výchozí styl dodávají pravidla workflow. Bez odchylek, kontroluje ESLint.
+
+## Jazyk
+- Kód a komentáře: angličtina.
+- Dokumentace a texty webu: čeština.

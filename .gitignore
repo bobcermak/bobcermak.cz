@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# inspirations: third-party designs stay local, only the catalog is versioned
+/docs/inspiration/*
+!/docs/inspiration/INDEX.md

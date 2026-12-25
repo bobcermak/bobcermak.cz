@@ -1,0 +1,42 @@
+# Architektura projektu
+
+Přehled toho, jak projekt funguje uvnitř. Soubor se načítá v každém sezení, proto je krátký. Podrobnosti popisují specy v `specs/`.
+
+## Přehled
+
+Jedna Next.js aplikace (App Router) na Netlify. Stránky se generují předem a obsah je v TypeScript souborech v `types/`. Server řeší odeslání kalkulace a zprávy (server actions), čtení nastavení webu a aktivity z GitHubu. Plánovaná funkce `netlify/functions/supabase-keepalive.mts` v pondělí a ve čtvrtek čte tabulku `keepalive`, aby se databáze neuspala.
+
+```mermaid
+flowchart LR
+  V[Návštěvník] --> S[Stránky a sekce]
+  O[Obsah v types/] --> S
+  S --> K[Kalkulačka]
+  C[Ceny a výpočet] --> K
+  K --> A[Server actions]
+  S --> F[Kontaktní formulář] --> A
+  C --> A
+  A --> DB[(Supabase)]
+  A --> R[Resend: zákazník a Bob]
+  DB --> N[Nastavení webu] --> S
+  G[GitHub] --> S
+```
+
+## Specy
+
+Co který spec pokrývá a kde je jeho kód.
+
+| Spec | Co pokrývá | Kód |
+|---|---|---|
+| [Kalkulačka a ceny](specs/pricing.md) | ceny, výpočet a výběr v kalkulačce | `lib/calculator.ts`, `types/calculator.ts`, `components/layout/calculator/` |
+| [Poptávky a zprávy](specs/inquiries.md) | odeslání, ochrana proti spamu, uložení a e-maily | `lib/actions/`, `lib/services/`, `components/emails/` |
+| [Obsah a SEO](specs/content-seo.md) | stránky, odkud berou obsah, metadata, výstupy pro vyhledávače a místa se značkou | `app/`, `types/`, `lib/seo/` |
+| [Pohyb a scroll](specs/motion.md) | plynulý scroll, animace, loader a omezený pohyb | `components/animations/`, `components/layout/wrappers/`, `lib/lenis.ts` |
+| [Nastavení webu a souhlas](specs/site-settings.md) | texty měněné bez nasazení, akce, cookies a analytika | `contexts/`, `components/overlays/`, `components/analytics/` |
+
+## Otevřené otázky
+
+- Vývoj a náhledy větve `redesign` používají stejnou databázi a e-maily jako živý web. Jak oddělit zkušební poptávky a nové texty akce?
+- Kam povede `/projekty`, až projekty dostanou stránky `/reference/[slug]`, a vznikne i přehled `/reference`? Na `/projekty` vedou i odeslané e-maily a repo zatím nemá žádná přesměrování.
+- Která služba zajistí rezervaci hovoru (FR-016)?
+- Kde budou uložené návrhy z konfigurátorů (FR-010, FR-011) a jak dlouho?
+- Kdo a jak maže poptávky po 3 letech, které web slibuje?
