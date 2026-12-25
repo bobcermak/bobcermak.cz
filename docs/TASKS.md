@@ -125,7 +125,7 @@
 - Cíl: Živý web netvrdí, že roční správa je v jednorázové ceně.
 - Rodič: žádný.
 - Vazby: žádné.
-- Rozsah: Větev `fix/podminky-rocni-sprava` (commit 118e0c3) mění jednu větu v podmínkách a jednu u kalkulačky. Vzhled je mimo úkol.
+- Rozsah: Commit 26656df ve větvi `redesign` mění jednu větu v podmínkách a jednu u kalkulačky. Vzhled je mimo úkol.
 - Závislosti: žádné.
 - Riziko: Do nasazení si web v podmínkách a v kalkulačce odporuje.
 - Hotovo když: Oprava je v `main` a na živém webu.
@@ -133,7 +133,7 @@
   - Plán: Otevřít živé obchodní podmínky a kalkulačku.
   - Výsledek:
 - Stav: blokovano
-- Poznámky: Oprava je připravená jen lokálně. Odblokuje ji Bobův souhlas s nasazením.
+- Poznámky: Oprava je jen lokálně ve větvi `redesign`, do `main` se přenese jako samostatný commit. Odblokuje ji Bobův souhlas s nasazením.
 
 ### T-005
 
@@ -359,7 +359,7 @@
 - Rodič: žádný.
 - Vazby: AC-002.1 až AC-002.4, AC-003.1, AC-004.4, AC-004.5, AC-009.1 až AC-009.3, NFR-001.
 - Rozsah: Formuláře a e-maily, ceny proti ceníku, telefony a prohlížeče, klávesnice, omezený pohyb, rychlost.
-- Závislosti: T-002, T-016, T-017, T-018.
+- Závislosti: T-002, T-016, T-017, T-018, T-021.
 - Riziko: Chyba se ukáže až zákazníkovi.
 - Hotovo když: Kritéria z `Vazby` jsou ověřená.
 - Ověření:
@@ -381,3 +381,19 @@
   - Plán: Kontrola živého webu hned a po dni.
   - Výsledek:
 - Stav: nezahajeno
+
+### T-021
+
+- Název: Zkontrolovat, že web všude vyká.
+- Cíl: Žádný text na webu ani v e-mailech návštěvníkovi netyká.
+- Rodič: žádný.
+- Vazby: žádné.
+- Rozsah: Texty stránek, tlačítka, nápovědy v polích, chybová a potvrzovací hlášení, okna, cookies, e-maily zákazníkovi, popisky pro čtečku, metadata a texty z nastavení webu v Supabase. Dnešní web tyká třeba v kalkulačce, kontaktním formuláři, potvrzení po odeslání, chybách ze serveru a v textu akce. Mimo úkol jsou citace klientů.
+- Závislosti: T-002.
+- Riziko: Tykání zůstane v hlášení, které se ukáže jen při chybě.
+- Hotovo když: Kontrola nenajde žádné tykání a opravené texty jsou na webu vidět.
+- Ověření:
+  - Plán: Hledání tvarů tykání v kódu a v nastavení webu, potom ruční průchod stránek, formulářů, chybových stavů a zkušebního e-mailu.
+  - Výsledek:
+- Stav: nezahajeno
+- Poznámky: Dělá se s novými texty, nejpozději před T-019.
