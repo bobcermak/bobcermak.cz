@@ -69,7 +69,7 @@ const TermsPage = () => (
     <p>
       Roční správa je součástí každé zakázky, není to volitelný doplněk. Stojí{" "}
       {formatCzk(YEARLY_PRICE)} Kč/rok, běží od předání a obsahuje hosting, e-mailovou doménu,
-      opravy a aktualizace. Cena z kalkulačky ji už započítanou má. Fakturuje se rok dopředu.
+      opravy a aktualizace. V jednorázové ceně z kalkulačky není, kalkulačka ji ukazuje zvlášť. Fakturuje se rok dopředu.
     </p>
     <p>
       Když platba za další rok nedorazí, ozvu se vám a upozorním na to. Od té výzvy máte 14 dnů na

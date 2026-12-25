@@ -34,7 +34,7 @@ const CalculatorSection = () => {
           </p>
         </header>
         <CalculatorPanel
-          note={`* Statický web zdarma a cena mobilní aplikace se odvíjí od rozsahu. Ozvi se a probereme to. ${YEARLY_LABEL} ${formatCzk(YEARLY_PRICE)} Kč/rok (${YEARLY_NOTE}) běží ke každé zakázce a je v ceně už započítaná.`}
+          note={`* Statický web zdarma a cena mobilní aplikace se odvíjí od rozsahu. Ozvi se a probereme to. ${YEARLY_LABEL} ${formatCzk(YEARLY_PRICE)} Kč/rok (${YEARLY_NOTE}) běží ke každé zakázce a platí se zvlášť k jednorázové ceně.`}
         />
       </div>
     </RevealSection>
