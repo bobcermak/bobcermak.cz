@@ -43,13 +43,13 @@ Co projekt musí umět.
 ## Předpoklady
 
 - Vzhled webu, voucheru a obou konfigurátorů i nové logo vznikne v Artifacts a schválí ho Bob. Práce na UI na ně čeká.
-- Podoba, kterou popisují FR-004, FR-005, FR-007, FR-010, FR-013, FR-017 až FR-019 a FR-022 až FR-024, je v prototypu v Artifacts a čeká na schválení (T-009H).
+- Podoba, kterou popisují FR-004, FR-005, FR-007, FR-010, FR-013, FR-012, FR-017 až FR-019 a FR-022 až FR-027, je v prototypu v Artifacts a čeká na schválení (T-009H).
 - Ceník v Notionu a FR-006 zatím obsahují oborové balíčky a stránky pro jednotlivé obory, ceník i reklamu. Jestli po D-011 zůstanou, rozhodne Bob (T-012H). Do té doby platí AC-001.1 beze změny.
 - Do spuštění se pracuje s ukázkovými daty (recenze, video, fotky, čísla). Před spuštěním je nahradí skutečná data (T-001H, T-002).
 - Hlavní projekt je CarElectronic (D-012). Zbytek výběru určí Bob `[DOPLNIT]`.
 - Služba pro rezervaci hovoru se vybere v návrhu FR-016.
 - Případová studie CarElectronic potřebuje skutečná čísla a souhlas majitele s citátem, fotkou a videem `[DOPLNIT]`.
-- Systémové jádro stojí 5 900 Kč podle ceníku (D-022). Údaj 4 900 Kč v zadání kalkulačky je překlep.
+- Systémové jádro stojí 7 900 Kč podle ceníku (D-033). Údaj 4 900 Kč v zadání kalkulačky je překlep.
 
 ## Záznamy
 
@@ -61,9 +61,9 @@ Co projekt musí umět.
 - Stav: schváleno
 - Schváleno: 2026-12-25, Bob.
 - AC:
-  - AC-001.1: Podmínky: šest kontrolních příkladů ze zadání kalkulačky v2 v cenách podle D-022. Výsledek (jednorázově / ročně / měsíčně / první rok): START 7 900 / 6 000 / 0 / 13 900; Služby s PÉČE 40 900 / 12 000 / 1 990 / 76 780; Ubytování se 2 jazyky 52 400 / 12 000 / 0 / 64 400; Restaurace 27 900 / 6 000 / 0 / 33 900; BYZNYS předplatné, Launch kit a OBSAH 3 100 / 0 / 5 480 / 68 860; BYZNYS s vouchery a spěchem 52 400 / 12 000 / 0 / 64 400. Ověření: jednotkové testy.
-  - AC-001.2: Podmínky: předplatné BYZNYS a AI chatbot. Výsledek: jednorázově 8 900 Kč, měsíčně 1 990 Kč. Ověření: jednotkový test.
-  - AC-001.3: Podmínky: BYZNYS, lokální SEO a automat na recenze. Výsledek: za obě položky 7 400 Kč; v oborovém balíčku Služby se úspora 1 400 Kč nepřičte. Ověření: jednotkové testy.
+  - AC-001.1: Podmínky: šest kontrolních příkladů ze zadání kalkulačky v2 v cenách podle D-033. Výsledek (jednorázově / ročně / měsíčně / první rok): START 9 900 / 6 000 / 0 / 15 900; Služby s PÉČE 52 900 / 12 000 / 2 490 / 94 780; Ubytování se 2 jazyky 68 800 / 12 000 / 0 / 80 800; Restaurace 36 900 / 6 000 / 0 / 42 900; BYZNYS předplatné, Launch kit a OBSAH 3 990 / 0 / 6 480 / 81 750; BYZNYS s vouchery a spěchem 69 200 / 12 000 / 0 / 81 200. Ověření: jednotkové testy.
+  - AC-001.2: Podmínky: předplatné BYZNYS a AI chatbot. Výsledek: jednorázově 12 900 Kč, měsíčně 1 990 Kč. Ověření: jednotkový test.
+  - AC-001.3: Podmínky: BYZNYS, lokální SEO a automat na recenze. Výsledek: za obě položky 9 900 Kč; v oborovém balíčku Služby se úspora 1 900 Kč nepřičte. Ověření: jednotkové testy.
   - AC-001.4: Podmínky: vouchery nebo e-shop a platební brána. Výsledek: brána se neúčtuje. Ověření: jednotkový test.
   - AC-001.5: Podmínky: vybraný základ a „Pokračovat na funkce“. Výsledek: otevře se výběr funkcí pro daný základ, cena i rozpad položek se mění hned a jde se vrátit bez ztráty základu. Ověření: průchod všech základů.
   - AC-001.6: Podmínky: „Poslat s touto cenou“. Výsledek: kalkulačka se zeptá jen na e-mail a poptávku odešle s výběrem i cenou (D-016). Ověření: ruční kontrola na mobilu a desktopu.
@@ -184,7 +184,7 @@ Co projekt musí umět.
 ## FR-012
 
 - Název: Prodej voucherů na Bobovy služby.
-- Popis: Návštěvník koupí voucher na Bobovy služby jako dárek. Platební brána, evidence kódů, platnost a obchodní podmínky se určí v návrhu. Vzniká až po FR-010.
+- Popis: Návštěvník koupí voucher na Bobovy služby jako dárek. Ve třech krocích vybere hodnotu nebo službu, vzhled a věnování, a nakonec vidí, co bude dál. Platební brána, evidence kódů, platnost a obchodní podmínky se určí v návrhu. Vzniká až po FR-010.
 - Původ: Bob.
 - Stav: návrh
 - AC:
@@ -317,6 +317,73 @@ Co projekt musí umět.
 - Stav: návrh
 - AC:
   - AC-024.1: Podmínky: Bob určil podmínky slevy. Výsledek: slevu ověří server a jde použít jednou. Bez podmínek se na živém webu neukáže. Ověření: test serverové akce.
+
+## FR-025
+
+- Název: Lupa na web, kontrola zdarma.
+- Popis: Návštěvník zadá adresu svého webu a hned uvidí výsledek 8 kontrol: rychlost na telefonu, zobrazení na telefonu, zabezpečené spojení, název a popis pro Google, obrázky, náhled při sdílení, telefon a e-mail na klepnutí. U každé chyby je vysvětlení a co s ní. Stránka řekne, co automat nepozná, a nabídne placenou kontrolu (FR-021). Registrace není potřeba.
+- Původ: Bob, prototyp v Artifacts.
+- Stav: schváleno
+- Schváleno: 2026-12-26, Bob.
+- AC:
+  - AC-025.1: Podmínky: adresa veřejného webu. Výsledek: všech 8 kontrol skončí výsledkem, nebo přiznáním, že se je nepodařilo provést. Nic se neodhaduje. Ověření: test na webu se známými chybami.
+  - AC-025.2: Podmínky: neplatná adresa, nedostupný web, příliš dlouhé čekání. Výsledek: srozumitelná chyba, zadaná adresa zůstane v poli. Ověření: ruční kontrola a simulovaný výpadek.
+  - AC-025.3: Podmínky: adresa vnitřní sítě nebo opakované dotazy. Výsledek: server na vnitřní adresy nesahá, a to ani po přesměrování nebo když doména mezi ověřením a spojením změní IP, a počet dotazů omezí na 5 za 10 minut a 20 za den. Ověření: testy s podvrženým překladem domény a s opakovanými dotazy.
+  - AC-025.4: Podmínky: Google PageSpeed neodpoví nebo odpovídá příliš dlouho. Výsledek: 6 vlastních kontrol se ukáže, u rychlosti a zobrazení na telefonu je „Nepodařilo se změřit“ a možnost zkusit to znovu, skóre počítá jen změřené kontroly. Ověření: test s nedostupným PageSpeed.
+  - AC-025.5: Podmínky: návštěvník nechá e-mail. Výsledek: přijde mu výsledek, uloží se zpráva se zdrojem `lupa` a Bob dostane upozornění. Obsah e-mailu skládá server a návštěvník do něj nedostane vlastní text. Ověření: zkušební odeslání a test s podvrženým výsledkem.
+  - AC-025.6: Podmínky: selže e-mail návštěvníkovi, nebo se výsledek nedostane k Bobovi ani uložením, ani kopií. Výsledek: návštěvník se to dozví, výsledek i vyplněný e-mail zůstanou a nové odeslání nevytvoří druhou zprávu. Ověření: simulovaný výpadek.
+  - AC-025.7: Podmínky: kontrola bez zadaného e-mailu. Výsledek: v databázi nezůstane adresa webu ani výsledek. Ověření: kontrola databáze.
+  - AC-025.8: Podmínky: `prefers-reduced-motion` nebo čtečka obrazovky. Výsledek: průběh je čitelný jako text a výsledek funguje bez animace. Ověření: ruční kontrola.
+  - AC-025.9: Podmínky: čtvrté odeslání výsledku na e-mail za den ze stejné IP, nebo stejný výsledek stejnému příjemci podruhé. Výsledek: e-mail neodejde a návštěvník vidí důvod a přímý kontakt. Ověření: test limitu.
+
+## FR-026
+
+- Název: Na telefonu stejný zážitek jako na počítači.
+- Popis: Kreslené najetí se na telefonu spustí dotykem a u položky uprostřed obrazovky. Projekty se vybarví při posouvání, logo a hero se animují stejně jako na počítači.
+- Původ: Bob, prototyp v Artifacts.
+- Stav: návrh
+- AC:
+  - AC-026.1: Podmínky: dotykové zařízení. Výsledek: každý kreslený efekt z počítače má dotykovou podobu a nezdrží klepnutí ani posouvání. Ověření: ruční kontrola na telefonu.
+
+## FR-027
+
+- Název: Vlastní animace v hero každé stránky.
+- Popis: Každá stránka, služba i projekt má v hero vlastní animaci textu a kresby. Homepage má jen lehkou animaci textu. Barva nikdy nezakryje text a stránka se posouvá plynule.
+- Původ: Bob, prototyp v Artifacts.
+- Stav: návrh
+- AC:
+  - AC-027.1: Podmínky: načtení každé stránky. Výsledek: text je po celou dobu nad barvou, tlačítka jdou hned stisknout. Ověření: snímky průběhu na mobilu a desktopu.
+  - AC-027.2: Podmínky: zapnuté `prefers-reduced-motion`. Výsledek: hotový obsah hned, bez animace a bez plynulého posouvání. Ověření: ruční kontrola.
+
+## FR-028
+
+- Název: Formulářová pole.
+- Popis: Pole, do kterého návštěvník klikne, obtáhne pastelka, po odchodu čára zmizí. Chyba zmizí hned, jak je údaj v pořádku. Prázdná pole ukazují příklad, co napsat.
+- Původ: Bob, prototyp v Artifacts.
+- Stav: návrh
+- AC:
+  - AC-028.1: Podmínky: odeslání bez e-mailu a pak jeho doplnění. Výsledek: chyba zmizí při psaní, bez dalšího odeslání. Ověření: průchod všech formulářů.
+  - AC-028.2: Podmínky: zapnuté `prefers-reduced-motion`. Výsledek: aktivní pole má výrazný okraj bez pohybu. Ověření: ruční kontrola.
+  - AC-028.3: Podmínky: návštěvník přijde z tlačítka „Zeptat se“ u služby. Výsledek: dotaz začíná názvem služby a jde přepsat. Ověření: průchod všech služeb.
+  - AC-028.4: Podmínky: jméno nebo e-mail vyplněný v jednom formuláři. Výsledek: v ostatních je do zavření karty předvyplněný. Ověření: průchod formulářů.
+
+## FR-029
+
+- Název: Kreslená čára místo posuvníku.
+- Popis: Vpravo se při posouvání kreslí čára, která ukazuje polohu na stránce a názvy sekcí a dá se za ni posouvat.
+- Původ: Bob, prototyp v Artifacts.
+- Stav: návrh
+- AC:
+  - AC-029.1: Podmínky: posouvání kolečkem, klávesnicí, dotykem a tažením čáry. Výsledek: stránka se posune a čára odpovídá poloze. Ověření: ruční kontrola na počítači a telefonu.
+
+## FR-030
+
+- Název: Stránka pro každou službu z hero.
+- Popis: Každá z 12 služeb vede na vlastní stránku s obsahem, cenou, projekty a předvyplněnou kalkulačkou.
+- Původ: Bob, prototyp v Artifacts.
+- Stav: návrh
+- AC:
+  - AC-030.1: Podmínky: klepnutí na každou službu. Výsledek: 12 různých stránek, cena odpovídá ceníku a stejná cena se otevře v kalkulačce. Ověření: průchod odkazů.
 
 ## NFR-001
 

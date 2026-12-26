@@ -70,7 +70,117 @@
 
 ## Sprint 1 (2026-12-28 až 2027-01-10)
 
-- Cíl: Nový ceník v kódu, výpočet kalkulačky v2 s testy, uložení poptávky a přepočet ceny na serveru. Bez vzhledu, ten čeká na schválený návrh v Artifacts.
+- Cíl: Nový ceník v kódu, výpočet kalkulačky v2 s testy, uložení poptávky a přepočet ceny na serveru. Bez nového vzhledu, ten se nejdřív zapíše do specu (T-013).
+
+## Sprint 2 (2027-01-11 až 2027-01-24)
+
+- Cíl: Lupa na web zkontroluje skutečnou stránku a pošle výsledek na e-mail. Měření od Googlu se připojí jako poslední.
+
+### T-028
+
+- Název: Lupa na web, kontrola zdarma.
+- Typ: funkce
+- Požadavky: FR-025.
+- Rozhraní: žádná.
+- Rizika: Poptávka se neuloží nebo neodejde → AC-025.5, AC-025.6. Animace zpomalí web nebo oddálí obsah → AC-025.8. Změna databáze rozbije živý web → netýká se stávajících tabulek, vzniká jen nová `web_check_hits` (D-034), ověří T-029. Rozdílná cena → netýká se, cenu placené kontroly popisuje FR-021. Únik interních údajů → netýká se, Lupa žádné nečte.
+- Stav: nezahajeno
+- Poznámky: Návrh schválil Bob 2026-12-26.
+
+### T-029
+
+- Název: Přijmout adresu a hlídat limity.
+- Cíl: Server přijme jen veřejnou adresu, vydá povolení a po vyčerpání limitu odmítne.
+- Rodič: T-028.
+- Vazby: AC-025.3, D-034.
+- Rozsah: `web-check.md#ochrana`, `web-check.md#konfigurace`: SQL pro `web_check_hits`, ověření adresy a IP, podepsané povolení. Stahování stránky je mimo úkol.
+- Závislosti: žádné.
+- Riziko: Změna databáze zasáhne živý web, nebo limit při výpadku pustí všechny.
+- Hotovo když: Kritérium je ověřené pro adresy a limity a Bob schválil SQL před spuštěním.
+- Ověření:
+  - Plán: Testy zakázaných adres, změny IP mezi překladem a spojením, souběžných pokusů a nedostupného počítadla.
+  - Výsledek:
+- Stav: nezahajeno
+- Poznámky: Návrh schválil Bob 2026-12-26.
+
+### T-030
+
+- Název: Přečíst stránku a vrátit 6 kontrol.
+- Cíl: Po zadání adresy vrátí server 6 pravdivých výsledků s vysvětlením.
+- Rodič: T-028.
+- Vazby: AC-025.1, AC-025.2, AC-025.3, AC-025.7.
+- Rozsah: `web-check.md#kontroly`: stažení stránky, přesměrování, obrázky a 6 vlastních kontrol. Google je v T-034.
+- Závislosti: T-029.
+- Riziko: Lupa označí za chybu něco, co jen nepřečetla.
+- Hotovo když: Kritéria z `Vazby` jsou ověřená pro vlastní čtení.
+- Ověření:
+  - Plán: Testy na uložených ukázkách stránek (chyby, JavaScript, ochrana proti robotům, neplatný certifikát) a ruční zkouška na několika webech.
+  - Výsledek:
+- Stav: nezahajeno
+- Poznámky: Návrh schválil Bob 2026-12-26.
+
+### T-031
+
+- Název: Postavit stránku Lupy s výsledkem.
+- Cíl: Návštěvník zadá adresu na `/lupa` a vidí skutečný průběh a výsledek.
+- Rodič: T-028.
+- Vazby: AC-025.2, AC-025.4, AC-025.8.
+- Rozsah: `web-check.md#jak-funguje`, `web-check.md#stavy`: stránka podle prototypu, stavy, pozvánka na ostatních stránkách a skrytí polí před Clarity. Než bude hotové T-034, stránka ukazuje jen 6 kontrol.
+- Závislosti: T-013, T-030.
+- Riziko: Animace zdrží výsledek nebo ho nepřečte čtečka.
+- Hotovo když: Kritéria z `Vazby` jsou ověřená, u AC-025.4 s nedostupným Googlem.
+- Ověření:
+  - Plán: Průchod stavů na 390 a 1440 px, klávesnicí, čtečkou a s omezeným pohybem.
+  - Výsledek:
+- Stav: nezahajeno
+- Poznámky: Návrh schválil Bob 2026-12-26.
+
+### T-032
+
+- Název: Poslat výsledek na e-mail.
+- Cíl: Návštěvník dostane výsledek a Bob o něm ví.
+- Rodič: T-028.
+- Vazby: AC-025.5, AC-025.6, AC-025.7, AC-025.9.
+- Rozsah: `web-check.md#data`, `web-check.md#chyby-a-výpadky`: e-mail, uložení zprávy, kopie Bobovi, limit 3 za den a doplnění zásad soukromí.
+- Závislosti: T-031.
+- Riziko: Přes Lupu půjde posílat spam, nebo se výsledek ztratí.
+- Hotovo když: Kritéria z `Vazby` jsou ověřená.
+- Ověření:
+  - Plán: Nejdřív ověřit, že `messages` přijme zdroj `lupa`. Zkušební odeslání Bobovi, test podvrženého výsledku, limitu a výpadku uložení i e-mailu.
+  - Výsledek:
+- Stav: nezahajeno
+- Poznámky: Návrh schválil Bob 2026-12-26.
+
+### T-033H
+
+- Název: Založit klíč pro Google PageSpeed.
+- Cíl: Lupa má vlastní klíč a je známý jeho denní limit.
+- Rodič: T-028.
+- Vazby: D-032.
+- Rozsah: Bob v Google Cloud založí klíč omezený na PageSpeed Insights API, uloží ho na Netlify a zapíše denní limit.
+- Závislosti: žádné.
+- Riziko: Klíč se dostane do veřejného repa.
+- Hotovo když: Klíč je na Netlify, zkušební dotaz projde a hodnota `WEB_CHECK_DAILY_MAX` je určená.
+- Ověření:
+  - Plán: Zkušební dotaz s klíčem.
+  - Výsledek:
+- Stav: nezahajeno
+- Poznámky: Bob chce klíč zakládat až na konci. Postup dostane v chatu.
+
+### T-034
+
+- Název: Připojit rychlost a zobrazení na telefonu od Googlu.
+- Cíl: Lupa ukazuje všech 8 kontrol.
+- Rodič: T-028.
+- Vazby: AC-025.1, AC-025.4, D-032.
+- Rozsah: Dvě kontroly od Googlu ve `web-check.md#kontroly`, denní strop volání a nový pokus po výpadku.
+- Závislosti: T-031, T-033H.
+- Riziko: Měření trvá déle než strop funkce na Netlify.
+- Hotovo když: Kritéria z `Vazby` jsou ověřená a ve specu nezůstal návrh.
+- Ověření:
+  - Plán: Test s nedostupným Googlem, měření doby na několika webech a kontrola, které audity Lighthouse vrací pro telefon.
+  - Výsledek:
+- Stav: nezahajeno
+- Poznámky: Návrh schválil Bob 2026-12-26.
 
 ## Backlog
 
@@ -163,8 +273,8 @@
 - Ověření:
   - Plán: Snímky v šesti rozměrech od 390 do 2560 px, průchod tlačítek a výpočtů.
   - Výsledek: 2026-12-25 v Chrome: hero sahá do kraje ve všech pěti desktopových rozměrech, nic nepřetéká do strany, ceny kalkulačky odpovídají ceníku u devíti zkušebních výběrů, kalkulace se odesílá přímo z kalkulačky, menu se vejde na výšku v šesti rozměrech. Neproběhla kontrola na skutečném telefonu.
-- Stav: blokovano
-- Poznámky: Čeká na schválení v T-009H.
+- Stav: dokonceno
+- Poznámky: Schválil Bob 2026-12-26 (T-009H).
 
 ### T-007
 
@@ -194,8 +304,8 @@
 - Ověření:
   - Plán: Snímky mobilu a desktopu, průchod stavů kalkulačky.
   - Výsledek: snímky 390 a 1440 px a průchod v Chrome 2026-12-25: nic nepřetéká do strany, žádný odkaz nevede do prázdna, 12 projektů jde otevřít. Neproběhla kontrola na skutečném telefonu.
-- Stav: blokovano
-- Poznámky: Navrženo, čeká na schválení v T-009H.
+- Stav: dokonceno
+- Poznámky: Schválil Bob 2026-12-26 (T-009H).
 
 ### T-009H
 
@@ -209,8 +319,8 @@
 - Hotovo když: Bob výslovně schválí vzhled.
 - Ověření:
   - Plán: Zpráva od Boba.
-  - Výsledek:
-- Stav: nezahajeno
+  - Výsledek: Bob 2026-12-26 potvrdil „Ano, schvaluji vzhled“ pro celý prototyp.
+- Stav: dokonceno
 
 ### T-010
 
@@ -225,8 +335,8 @@
 - Ověření:
   - Plán: Snímky mobilu a desktopu, průchod kroků.
   - Výsledek: 2026-12-25 v Chrome: cena BYZNYS s poptávkami a vouchery vyšla 65 600 Kč podle ceníku, kód voucheru jde uplatnit jen jednou, snímky 390 a 1440 px bez přetečení. Tisk PDF není ověřený.
-- Stav: blokovano
-- Poznámky: Navrženo, čeká na schválení v T-009H.
+- Stav: dokonceno
+- Poznámky: Schválil Bob 2026-12-26 (T-009H).
 
 ### T-011
 
@@ -397,3 +507,99 @@
   - Výsledek:
 - Stav: nezahajeno
 - Poznámky: Dělá se s novými texty, nejpozději před T-019.
+
+### T-022
+
+- Název: Dotáhnout prototyp podle připomínek z 26. 12.
+- Cíl: Prototyp má animace hero, telefon na úrovni počítače, darování voucheru, Lupu na web a ilustrace.
+- Rodič: žádný.
+- Vazby: D-023, D-025 až D-028, D-030, D-031.
+- Rozsah: Jen návrh v Artifacts.
+- Závislosti: T-008, T-010.
+- Riziko: Příliš mnoho pohybu zdrží čtení.
+- Hotovo když: Bob návrh schválí.
+- Ověření:
+  - Plán: Snímky průběhu na 390 a 1440 px, průchod formulářů.
+  - Výsledek: snímky v Chrome 2026-12-26: 15 hero sekcí na mobilu i desktopu, 17 stránek projektů, všech 5 zavření oken, obě volby cookies, kalkulačka nemaže údaje, nic nepřetéká do strany. Omezený pohyb ověřen na 6 stránkách. Druhé kolo tentýž den: 12 služeb vede na 12 stránek, chyby ve formuláři mizí při psaní, zavření menu a obtahování polí ověřené na snímcích. Třetí kolo: okno hovoru od výběru času po potvrzení, animace O mně i po návratu na sekci, předvyplnění a košík. Čtvrté kolo: původní ceny, čáry u projektů a O mně se nakreslí jednou, hover na detailu projektu, otáčení voucheru, postup u voucheru a okénko s Lupou. Neproběhla kontrola na skutečném telefonu.
+- Stav: dokonceno
+- Poznámky: Schválil Bob 2026-12-26 (T-009H).
+
+### T-023
+
+- Název: Navrhnout Instagram studia, osobní Instagram a LinkedIn.
+- Cíl: Profily, příspěvky, story, výběry a texty jsou připravené ke zkopírování.
+- Rodič: žádný.
+- Vazby: D-013, D-024, D-029.
+- Rozsah: Jen podklady v Artifacts. Zveřejnění dělá Bob.
+- Závislosti: T-007.
+- Riziko: Příspěvky vyjdou dřív než nový web.
+- Hotovo když: Bob podklady schválí.
+- Ověření:
+  - Plán: Kontrola rozměrů, cen a textů.
+  - Výsledek: podklady hotové 2026-12-26 včetně 4 reels v MP4 (1080 × 1920), ceny podle ceníku. Volnost jména profilu není ověřená.
+- Stav: blokovano
+- Poznámky: Vzhled webu je schválený, podklady na sítě Bob potvrdí zvlášť.
+
+### T-024H
+
+- Název: Založit pracovní Instagram a uklidit osobní.
+- Cíl: Studio má profil a na osobním zůstal jen odkaz.
+- Rodič: žádný.
+- Vazby: D-013, D-024.
+- Rozsah: Založení profilu, nahrání podkladů z T-023, archivace pracovních příspěvků na osobním profilu, úprava LinkedInu.
+- Závislosti: T-020, T-023.
+- Riziko: Jméno profilu bude obsazené.
+- Hotovo když: Profily odpovídají podkladům a odkaz je na webu.
+- Ověření:
+  - Plán: Kontrola profilů a odkazu v patičce.
+  - Výsledek:
+- Stav: nezahajeno
+- Poznámky: Zveřejnit až po spuštění nového webu.
+
+### T-025
+
+- Název: Navrhnout, jak Lupa na web zkontroluje cizí stránku.
+- Cíl: Je schválené, čím se 8 kontrol měří, kolik to stojí a jak je služba chráněná.
+- Rodič: žádný.
+- Vazby: AC-025.1, AC-025.2, AC-025.3.
+- Rozsah: Návrh přes `/design`: zdroj měření rychlosti, limity, ochrana před zneužitím, co se ukládá. Programování je mimo úkol.
+- Závislosti: T-009H.
+- Riziko: Cizí server přes Lupu zaútočí na vnitřní síť, nebo měření trvá příliš dlouho.
+- Hotovo když: Návrh je schválený a zapsaný ve specu.
+- Ověření:
+  - Plán: Kritika návrhu a zkouška měření na několika webech.
+  - Výsledek: kritika návrhu 2026-12-26 zapracovaná. Zkouška měření neproběhla, Google volání bez klíče odmítl, proto je v T-034.
+- Stav: dokonceno
+- Poznámky: Schválil Bob 2026-12-26. Programování je v T-028.
+
+### T-026
+
+- Název: Odstranit pozadí z mockupů.
+- Cíl: Mockupy projektů leží přímo na barvě stránky, bez vlastního obdélníku.
+- Rodič: žádný.
+- Vazby: žádné.
+- Rozsah: Obrázky projektů v prototypu i na webu, na světlé i tmavé stránce. Fotky, kde je pozadí součástí scény (například notebook na gauči), rozhodne Bob.
+- Závislosti: žádné.
+- Riziko: Kolem zařízení zůstane viditelný okraj nebo zmizí stín.
+- Hotovo když: Žádný mockup nemá viditelné pozadí.
+- Ověření:
+  - Plán: Snímky seznamu projektů, detailu a náhledů na 390 a 1440 px.
+  - Výsledek:
+- Stav: nezahajeno
+- Poznámky: Zadal Bob 2026-12-26.
+
+### T-027H
+
+- Název: Doplnit chybějící ukázky prací.
+- Cíl: Položky ceníku mají ukázku skutečné práce, když existuje.
+- Rodič: žádný.
+- Vazby: žádné.
+- Rozsah: Bob dodá ukázky k položkám, které v ceníku žádnou nemají. Grafika: celá značka, vizitky, tištěný ceník, QR stojánek. Weby a funkce: rezervace termínů, další jazyk, denní menu, newsletter, lokální SEO, automat na recenze.
+- Závislosti: žádné.
+- Riziko: Vznikne vymyšlená reference. Položka bez skutečné ukázky zůstane bez náhledu.
+- Hotovo když: U každé položky je ukázka, nebo je potvrzené, že žádná není.
+- Ověření:
+  - Plán: Průchod ceníku na mobilu a desktopu.
+  - Výsledek:
+- Stav: nezahajeno
+- Poznámky: Zadal Bob 2026-12-26.

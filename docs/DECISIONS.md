@@ -28,7 +28,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-002: Růstový balíček se v kalkulačce uplatní sám
 - **Datum:** 2026-12-25
 - **Stav:** Platí
-- **Rozhodnutí:** Lokální SEO a automat na recenze stojí při společném výběru 7 400 Kč místo 8 800 Kč (ceny podle D-022). Úspora se nesčítá s oborovým balíčkem Služby, který recenze už obsahuje.
+- **Rozhodnutí:** Lokální SEO a automat na recenze stojí při společném výběru 9 900 Kč místo 11 800 Kč (ceny podle D-033). Úspora se nesčítá s oborovým balíčkem Služby, který recenze už obsahuje.
 - **Důvod:** Kalkulačka musí dát stejnou cenu jako ceník.
 - **Zamítnuto:** Růstový balíček jen na stránce ceníku, protože by se ceny rozcházely.
 
@@ -167,7 +167,91 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 
 ## D-022: Nižší ceny a cena kontroly
 - **Datum:** 2026-12-25
-- **Stav:** Platí
+- **Stav:** Nahrazeno D-033, platí jen ceny kontroly
 - **Rozhodnutí:** Ceny webů, modulů, doplňků, grafiky a péče klesly, například START na 7 900 Kč a BYZNYS na 22 900 Kč. Kontrola webu stojí 3 900 Kč, kontrola systému od 6 900 Kč a odečte se z ceny opravy. Zdroj pravdy je dál ceník v Notionu. Oborové balíčky stojí 47 900 Kč (Ubytování), 27 900 Kč (Restaurace) a 40 900 Kč (Služby). Reklama a plán RŮST nové ceny zatím nemají (T-012H).
 - **Důvod:** Bob chce nižší ceny.
 - **Zamítnuto:** Kontrola o 2 000 Kč levnější.
+
+## D-023: Slogan
+- **Datum:** 2026-12-26
+- **Stav:** Platí
+- **Rozhodnutí:** Slogan je „Postavím, co vaší firmě online chybí.“ na třech řádcích. Místo počtu webů se uvádí „15+ spuštěných projektů“.
+- **Důvod:** Bob ho tak chce, je přímější.
+- **Zamítnuto:** „Co vaší firmě online chybí, to postavím“.
+
+## D-024: Pracovní Instagram
+- **Datum:** 2026-12-26
+- **Stav:** Platí
+- **Rozhodnutí:** Studio bude mít vlastní profil na Instagramu ve stejném vzhledu jako web. Na osobním profilu zůstane jen odkaz.
+- **Důvod:** Pracovní a osobní obsah se nemají míchat.
+- **Zamítnuto:** Jeden společný profil.
+
+## D-025: Animace hero, telefon a posouvání
+- **Datum:** 2026-12-26
+- **Stav:** Platí
+- **Rozhodnutí:** Každá stránka má v hero vlastní animaci, homepage jen lehkou. Všechny efekty z počítače mají i dotykovou podobu. Posouvání vyhlazuje Lenis. Okna se už nezavírají rozseknutím, ale srolováním nebo tahem. Upřesňuje D-021.
+- **Důvod:** Hero sekce byly statické, telefon působil ochuzeně a rozseknutí se nehodilo.
+- **Zamítnuto:** Statické heros, na telefonu jen zjednodušená verze.
+
+## D-026: Právní stránky bez bočního panelu
+- **Datum:** 2026-12-26
+- **Stav:** Platí
+- **Rozhodnutí:** Obsah právních stránek je řada odkazů nahoře.
+- **Důvod:** Boční panel se Bobovi nelíbí.
+- **Zamítnuto:** Obsah v postranním panelu.
+
+## D-027: Kreslená čára místo posuvníku
+- **Datum:** 2026-12-26
+- **Stav:** Platí
+- **Rozhodnutí:** Posuvník prohlížeče je skrytý. Vpravo se při posouvání kreslí od horního okraje čára s hrotem pastelky, je limetková, na limetkovém pozadí černá, jde za ni chytit a na telefonu je vidět jen při posouvání.
+- **Důvod:** Bob chce místo posuvníku něco originálního.
+- **Zamítnuto:** Výchozí posuvník.
+
+## D-028: Každá služba má svou stránku
+- **Datum:** 2026-12-26
+- **Stav:** Platí
+- **Rozhodnutí:** Všech 12 služeb v hero vede na vlastní stránku. Přibyly E-shopy, AI chatboti, Zákaznické účty, Dárkové vouchery, Loga a značky a Správa a péče.
+- **Důvod:** Dvě různé služby nesmějí vést na stejnou stránku.
+- **Zamítnuto:** Společná stránka pro příbuzné služby.
+
+## D-029: Reels na Instagramu studia
+- **Datum:** 2026-12-26
+- **Stav:** Platí
+- **Rozhodnutí:** Obsah studia tvoří příspěvky i reels. Kreslená videa vznikají z vlastního kódu ve stejném stylu jako web, hudba se přidává až v Instagramu.
+- **Důvod:** Bob chce na Instagramu i reels.
+- **Zamítnuto:** Jen statické příspěvky.
+
+## D-030: Tlačítko menu je žížala s pastelkou
+- **Datum:** 2026-12-26
+- **Stav:** Platí
+- **Rozhodnutí:** Místo dvou čar je v tlačítku menu vlnící se žížala s hrotem pastelky. Natahuje se ke kurzoru a po kliknutí se zauzluje do křížku. Menu samotné se nemění.
+- **Důvod:** Bob chce výraznější tlačítko, žížala navazuje na čáry na webu a na posuvník.
+- **Zamítnuto:** Obličej, kapka, ukazatel místa na stránce, logo bc.
+
+## D-031: Hovor má vlastní okno
+- **Datum:** 2026-12-26
+- **Stav:** Návrh
+- **Rozhodnutí:** Tlačítko „Domluvit hovor“ otevře okno, kde návštěvník vybere jeden z 5 nejbližších pracovních dnů, posune slunce po obloze na hodinu a nechá telefon. Čas je přání zájemce, Bob ho potvrdí. Hodiny 8:00 až 20:00 Bob ještě neschválil.
+- **Důvod:** Hovor nemá končit ve formuláři na dotazy.
+- **Zamítnuto:** Předvyplněný formulář na dotazy.
+
+## D-032: Lupa měří přes Google PageSpeed a vlastní čtení stránky
+- **Datum:** 2026-12-26
+- **Stav:** Platí
+- **Rozhodnutí:** Rychlost a zobrazení na telefonu měří Google PageSpeed Insights s vlastním klíčem. Ostatních 6 kontrol čte náš server z kódu zadané stránky. Když jedna část selže, druhá svůj výsledek ukáže.
+- **Důvod:** Rychlost jde poznat jen v prohlížeči, ostatní kontroly ne. Volání bez klíče Google 2026-12-26 odmítl kvůli vyčerpanému sdílenému limitu.
+- **Zamítnuto:** Jen PageSpeed (neměří náhled při sdílení ani odkazy na telefon a e-mail). Vlastní prohlížeč na serveru (paměť, cena, údržba).
+
+## D-033: Návrat k původním cenám
+- **Datum:** 2026-12-26
+- **Stav:** Platí
+- **Rozhodnutí:** Ceny webů, modulů, doplňků, grafiky, péče i oborových balíčků se vrací na hodnoty před D-022, například START 9 900 Kč a BYZNYS 29 900 Kč. Oborové balíčky stojí 62 900 Kč (Ubytování), 36 900 Kč (Restaurace) a 52 900 Kč (Služby). Kontrola webu zůstává za 3 900 Kč a kontrola systému od 6 900 Kč. Zdroj pravdy je dál ceník v Notionu.
+- **Důvod:** Bob chce původní ceny a nechat jen kontrolu.
+- **Zamítnuto:** Nižší ceny z D-022.
+
+## D-034: Lupa má vlastní počítadla v nové tabulce
+- **Datum:** 2026-12-26
+- **Stav:** Platí
+- **Rozhodnutí:** Pokusy Lupy počítá nová tabulka `web_check_hits` s jednou databázovou funkcí. Limity jsou 5 kontrol za 10 minut, 20 za den a 3 výsledky na e-mail za den na jednu IP (limit e-mailů schválil Bob 2026-12-26). Ukládá se jen otisk IP na 24 hodin.
+- **Důvod:** Lupa volá placený nebo omezený zdroj a posílá e-maily na cizí adresy, takže potřebuje denní limit, který při výpadku raději odmítne.
+- **Zamítnuto:** Stávající `rate_limit_check` a `rate_limit_record` (počítají dohromady s formuláři, jejich schéma není v repu a není jisté, že drží pokusy celý den). Limit jen v paměti serveru (na Netlify nevydrží mezi spuštěními).

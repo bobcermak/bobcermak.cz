@@ -35,13 +35,13 @@ Všechny pohyby mají společnou křivku a podobné časy. Text jde číst a na 
 ## 2. Homepage, mobil i desktop
 Hlavička: logo, Služby, Reference, Ceník, O mně, Kontakt, telefon a tlačítko „Spočítat cenu“. Na mobilu je dole stálá lišta „Spočítat cenu“ a „Zavolat“.
 
-1. **Hero:** nadpis „Co vaší firmě chybí online, to postavím“. Text „Weby, systémy na míru, aplikace a grafika. Od prvního návrhu až po péči po spuštění.“ Tlačítka „Spočítat cenu“ a „Nezávazný 20min hovor“. Místo pro tři čísla `[DOPLNIT]`.
+1. **Hero:** nadpis „Postavím, co vaší firmě online chybí.“ na třech řádcích. Text „Weby, systémy na míru, aplikace a grafika. Od prvního návrhu až po péči po spuštění.“ Tlačítka „Spočítat cenu“ a „Nezávazný 20min hovor“. Místo pro tři čísla `[DOPLNIT]`.
 2. **Reference a recenze:** velký seznam názvů vybraných projektů. U kurzoru se objeví čtvereček s náhledem projektu, na mobilu je náhled přímo u názvu. Mezi projekty jsou recenze s fotkou, jménem a podnikem, některé s tlačítkem na video.
-3. **Obory:** Ubytování 47 900 Kč, Restaurace 27 900 Kč, Služby 40 900 Kč.
+3. **Obory:** Ubytování 62 900 Kč, Restaurace 36 900 Kč, Služby 52 900 Kč.
 4. **Co dostanete:** web a data patří vám, obsah si měníte sami, jeden člověk od návrhu po správu, rychlý web vidět na Googlu, péče po spuštění.
 5. **Proces:** zadání, návrh, vývoj, spuštění, péče. U každého kroku co udělá Bob, co dodá klient a jak dlouho to trvá.
 6. **Případová studie:** problém, řešení, výsledek a citát. Obsah `[DOPLNIT]`.
-7. **Ceník:** START 7 900 Kč, BYZNYS 22 900 Kč, web se systémem od 40 700 Kč, roční správa od 6 000 Kč.
+7. **Ceník:** START 9 900 Kč, BYZNYS 29 900 Kč, web se systémem od 52 700 Kč, roční správa od 6 000 Kč.
 8. **Kalkulačka:** viz níže.
 9. **Časté otázky.**
 10. **O mně:** velká fotka, krátký text, ocenění, vlastní a soutěžní projekty.
@@ -58,6 +58,7 @@ Navrhni i stavy: nic nevybráno, vybraný balíček, nedostupná volba s vysvět
 - **Detail projektu:** velký náhled, zadání, řešení, výsledek, recenze a další projekt.
 - **Landing stránka služby:** jeden vzor pro penzion.
 - Stránka 404 a vyskakovací okno se skutečnou nabídkou.
+- Okénko „Co brzdí váš web?“ vpravo dole pozve k Lupě na web. Vyjede po 10 sekundách a po zavření nebo použití se v téže návštěvě nevrátí. Neukáže se na stránce Lupy, přes jiné okno ani během psaní, na mobilu počká na volbu cookies.
 
 ## 5. Konfigurátor voucheru
 Majitel podniku si navrhne dárkový voucher: šablona podle oboru, logo, barvy, texty, hodnota nebo služba a platnost. Vedle vidí živý náhled obou stran, tiskovou i mobilní verzi. Pak si vyzkouší, jak zákazník voucher koupí a obsluha ověří QR kód v telefonu. Vše nese označení VZOR. Končí poptávkou.

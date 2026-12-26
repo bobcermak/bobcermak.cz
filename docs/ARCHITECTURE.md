@@ -32,6 +32,7 @@ Co který spec pokrývá a kde je jeho kód.
 | [Obsah a SEO](specs/content-seo.md) | stránky, odkud berou obsah, metadata, výstupy pro vyhledávače a místa se značkou | `app/`, `types/`, `lib/seo/` |
 | [Pohyb a scroll](specs/motion.md) | plynulý scroll, animace, loader a omezený pohyb | `components/animations/`, `components/layout/wrappers/`, `lib/lenis.ts` |
 | [Nastavení webu a souhlas](specs/site-settings.md) | texty měněné bez nasazení, akce, cookies a analytika | `contexts/`, `components/overlays/`, `components/analytics/` |
+| [Lupa na web](specs/web-check.md) (schválený návrh) | kontrola cizí stránky zdarma, limity, ochrana serveru a výsledek e-mailem | zatím není |
 
 ## Otevřené otázky
 
