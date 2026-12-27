@@ -2,7 +2,7 @@
 
 Pokrývá kontrolu cizí stránky zdarma na `/lupa`: měření, limity, ochranu serveru, výsledek a jeho odeslání e-mailem. Placenou kontrolu a její cenu popisuje [pricing.md](pricing.md), obecnou ochranu formulářů [inquiries.md](inquiries.md).
 
-Stav: schváleno. Vazby: T-010, D-032, D-034.
+Stav: schváleno. Vazby: T-013, D-032, D-034.
 Kód: `lib/webCheck/`, `app/api/lupa/`, `lib/actions/webCheck.ts`. Požadavky: FR-025.
 
 ## Jak funguje

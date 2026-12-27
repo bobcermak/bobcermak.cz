@@ -2,60 +2,60 @@
 
 ## Pořadí práce
 
-Pracuje se odshora podle čísla. Úkoly na kód, které vzniknou z návrhů, dostanou další volné číslo a do tabulky se zapíšou hned pod svůj návrh.
+Pracuje se odshora podle čísla. Nový úkol dostane číslo podle svého místa v pořadí a nedokončené úkoly za ním se posunou.
 
 | Úkol | Co | Kdo | Kdy |
 |---|---|---|---|
 | T-001H | Rozhodnout otevřené otázky nabídky | Bob | hotovo |
 | T-002 | Zapsat schválený vzhled do specu | agent | hotovo |
 | T-003 | Navrhnout testování a zkušební prostředí | agent | hotovo |
-| T-052 | Zkoušky oddělené od ostrého webu, zastřešuje T-004, T-053H a T-054 | agent | Sprint 1 |
-| T-004 | Založit automatické testy | agent | Sprint 1 |
-| T-053H | Vytáhnout strukturu databáze ze Supabase | Bob | Sprint 1 |
-| T-054 | Zkušební prostředí: databáze, e-maily, značka na stránkách | agent | Sprint 1 |
-| T-005 | Navrhnout ceník v kódu a kalkulačku v2, z návrhu vzniknou úkoly na kód | agent | Sprint 1 |
-| T-006H | Založit pracovní Instagram, uklidit osobní | Bob | Sprint 1 |
-| T-007H | Upravit LinkedIn | Bob | Sprint 1 |
-| T-008H | Připojit Instagram k Bufferu | Bob | Sprint 1 |
-| T-009 | Připravit příspěvky a reels v Bufferu | agent | Sprint 1 |
-| T-010 | Lupa na web, zastřešuje dalších 6 úkolů | agent | Sprint 2 |
-| T-011 | Lupa: přijmout adresu a hlídat limity | agent | Sprint 2 |
-| T-012 | Lupa: přečíst stránku a vrátit 6 kontrol | agent | Sprint 2 |
-| T-013 | Lupa: stránka s výsledkem | agent | Sprint 2 |
-| T-014 | Lupa: výsledek na e-mail | agent | Sprint 2 |
-| T-015H | Lupa: založit klíč Google | Bob | Sprint 2 |
-| T-016 | Lupa: rychlost a telefon od Googlu | agent | Sprint 2 |
-| T-017 | Navrhnout stránky a formuláře nového webu, z návrhu vzniknou úkoly na kód | agent | potom |
-| T-018 | Odstranit pozadí z mockupů | agent | potom |
-| T-019 | Navrhnout ukládání grafiky v Supabase | agent | potom |
-| T-020H | Dodat skutečná data | Bob | potom |
-| T-021H | Dodat chybějící ukázky prací | Bob | potom |
-| T-022 | Nahradit ukázková data | agent | potom |
-| T-023 | Zkontrolovat, že web všude vyká | agent | potom |
-| T-024H | Zkontrolovat právní texty | Bob | před spuštěním |
-| T-025 | Doména a přesměrování | agent | před spuštěním |
-| T-026 | SEO a indexace | agent | před spuštěním |
-| T-027 | Měření a hlídání dostupnosti | agent | před spuštěním |
-| T-028 | Test: projít celý web automaticky (e2e) | agent | před spuštěním |
-| T-029 | Test: kritika vzhledu a ovládání | agent | před spuštěním |
-| T-030 | Test: přístupnost | agent | před spuštěním |
-| T-031 | Test: rychlost a plynulost | agent | před spuštěním |
-| T-032 | Test: bezpečnost | agent | před spuštěním |
-| T-033H | Test: skutečné telefony a prohlížeče | Bob | před spuštěním |
-| T-034 | Opravit nálezy a dát zelenou ke spuštění | agent | před spuštěním |
-| T-035 | Spustit web | oba | spuštění |
-| T-036H | Nahrát výběry a story | Bob | po spuštění |
-| T-037 | Spustit první příspěvky | oba | po spuštění |
-| T-038 | Vyhodnotit první měsíc | agent | po spuštění |
-| T-051 | Navrhnout stránky pro obory a služby, z návrhu vzniknou úkoly na kód | agent | po spuštění |
-| T-039H | Čeká: souhlas s opravou roční správy na živém webu | Bob | čeká |
-| T-040 | Čeká: projekty jako kniha, chybí vzory | agent | čeká |
+| T-004 | Zkoušky oddělené od ostrého webu, zastřešuje T-005, T-006H a T-007 | agent | Sprint 1 |
+| T-005 | Založit automatické testy | agent | hotovo |
+| T-006H | Vytáhnout strukturu databáze ze Supabase | Bob | Sprint 1 |
+| T-007 | Zkušební prostředí: databáze, e-maily, značka na stránkách | agent | Sprint 1 |
+| T-008 | Navrhnout ceník v kódu a kalkulačku v2, z návrhu vzniknou úkoly na kód | agent | Sprint 1 |
+| T-009H | Založit pracovní Instagram, uklidit osobní | Bob | Sprint 1 |
+| T-010H | Upravit LinkedIn | Bob | Sprint 1 |
+| T-011H | Připojit Instagram k Bufferu | Bob | Sprint 1 |
+| T-012 | Připravit příspěvky a reels v Bufferu | agent | Sprint 1 |
+| T-013 | Lupa na web, zastřešuje dalších 6 úkolů | agent | Sprint 2 |
+| T-014 | Lupa: přijmout adresu a hlídat limity | agent | Sprint 2 |
+| T-015 | Lupa: přečíst stránku a vrátit 6 kontrol | agent | Sprint 2 |
+| T-016 | Lupa: stránka s výsledkem | agent | Sprint 2 |
+| T-017 | Lupa: výsledek na e-mail | agent | Sprint 2 |
+| T-018H | Lupa: založit klíč Google | Bob | Sprint 2 |
+| T-019 | Lupa: rychlost a telefon od Googlu | agent | Sprint 2 |
+| T-020 | Navrhnout stránky a formuláře nového webu, z návrhu vzniknou úkoly na kód | agent | potom |
+| T-021 | Odstranit pozadí z mockupů | agent | potom |
+| T-022 | Navrhnout ukládání grafiky v Supabase | agent | potom |
+| T-023H | Dodat skutečná data | Bob | potom |
+| T-024H | Dodat chybějící ukázky prací | Bob | potom |
+| T-025 | Nahradit ukázková data | agent | potom |
+| T-026 | Zkontrolovat, že web všude vyká | agent | potom |
+| T-027H | Zkontrolovat právní texty | Bob | před spuštěním |
+| T-028 | Doména a přesměrování | agent | před spuštěním |
+| T-029 | SEO a indexace | agent | před spuštěním |
+| T-030 | Měření a hlídání dostupnosti | agent | před spuštěním |
+| T-031 | Test: projít celý web automaticky (e2e) | agent | před spuštěním |
+| T-032 | Test: kritika vzhledu a ovládání | agent | před spuštěním |
+| T-033 | Test: přístupnost | agent | před spuštěním |
+| T-034 | Test: rychlost a plynulost | agent | před spuštěním |
+| T-035 | Test: bezpečnost | agent | před spuštěním |
+| T-036H | Test: skutečné telefony a prohlížeče | Bob | před spuštěním |
+| T-037 | Opravit nálezy a dát zelenou ke spuštění | agent | před spuštěním |
+| T-038 | Spustit web | oba | spuštění |
+| T-039H | Nahrát výběry a story | Bob | po spuštění |
+| T-040 | Spustit první příspěvky | oba | po spuštění |
+| T-041 | Vyhodnotit první měsíc | agent | po spuštění |
+| T-042 | Navrhnout stránky pro obory a služby, z návrhu vzniknou úkoly na kód | agent | po spuštění |
+| T-043H | Čeká: souhlas s opravou roční správy na živém webu | Bob | čeká |
+| T-044 | Čeká: projekty jako kniha, chybí vzory | agent | čeká |
 
 ## Číslování
 - Nadpis záznamu je pouze ID (`### T-001`); název je v poli `Název`.
-- ID jdou postupně bez mezer: nové ID = nejvyšší existující ID v celém souboru + 1. Žádné číslo se nevynechává ani nerezervuje dopředu.
+- ID jdou postupně bez mezer a v pořadí práce. Nový úkol dostane číslo podle svého místa, nedokončené za ním se posunou a opraví se všechny odkazy v `docs/` a `CLAUDE.md`. Žádné číslo se nevynechává ani nerezervuje dopředu. Toto pravidlo má přednost před „nejvyšší ID + 1“.
 - Úkol, který závisí čistě na práci člověka, má za číslem písmeno H (`T-007H`). Číslo sdílí stejnou řadu jako ostatní úkoly, H řadu nepřerušuje.
-- ID se nepřečíslovává, nepoužívá znovu a záznam se nemaže (zrušený úkol zůstává se stavem `zrušeno`), takže řada nikdy nemá díru. Jedinou výjimkou je 2026-12-27, kdy se na Bobovu žádost přečíslovalo podle pořadí práce. Původní číslo je v `Poznámky`.
+- Dokončené úkoly se nepřečíslovávají a záznam se nemaže (zrušený úkol zůstává se stavem `zrušeno`), takže řada nikdy nemá díru. 2026-12-27 se na Bobovu žádost dvakrát přečíslovalo i mimo toto pravidlo. Číslo z doby před prvním přečíslováním je v `Poznámky`. Druhé změnilo: T-052 → T-004, T-004 → T-005, T-053H → T-006H, T-054 → T-007, T-005 až T-038 o 3 výš, T-051 → T-042, T-039H → T-043H, T-040 → T-044, T-041 až T-050 o 4 výš.
 
 ## Sprinty
 - Úkoly jsou rozdělené do sprintů. Každý sprint má sekci `## Sprint N (RRRR-MM-DD až RRRR-MM-DD)` s polem `Cíl` a pod ní své úkoly. Sprinty jdou za sebou bez mezer v číslech i v datech, délku určuje `sprintDays` v `.claude/workflow.json`.
@@ -152,7 +152,7 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Hotovo když: Každý bod má rozhodnutí v ceníku, `docs/DECISIONS.md` nebo `docs/REQUIREMENTS.md`.
 - Ověření:
   - Plán: Porovnání ceníku, požadavků a obchodních podmínek.
-  - Výsledek: Bob odpověděl na všechny body 2026-12-27. Zapsáno v D-031, D-036 až D-039, v požadavcích FR-006, FR-016, FR-021 a FR-024 a v ceníku v Notionu. Obchodní podmínky jsou srovnané v prototypu, na živém webu se změní s redesignem (T-024H).
+  - Výsledek: Bob odpověděl na všechny body 2026-12-27. Zapsáno v D-031, D-036 až D-039, v požadavcích FR-006, FR-016, FR-021 a FR-024 a v ceníku v Notionu. Obchodní podmínky jsou srovnané v prototypu, na živém webu se změní s redesignem (T-027H).
 - Stav: dokonceno
 - Poznámky: Původně T-012H.
 
@@ -163,7 +163,7 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Rodič: žádný.
 - Vazby: D-010.
 - Rozsah: Nový spec, řádek v `docs/ARCHITECTURE.md` a sladění `docs/design-brief.md`. Kód je mimo úkol.
-- Závislosti: T-046H.
+- Závislosti: T-050H.
 - Riziko: Implementace se od schváleného návrhu odchýlí.
 - Hotovo když: Hodnoty ve specu odpovídají schválenému prototypu.
 - Ověření:
@@ -184,41 +184,41 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Hotovo když: Bob schválí návrh a nástroje jsou zapsané v `docs/DECISIONS.md`.
 - Ověření:
   - Plán: Kritika agentem `design-critic`, kontrola proti dnešnímu nastavení Supabase, Resend a Netlify.
-  - Výsledek: 2026-12-27, `docs/specs/testing.md`, FR-031, D-040 a D-041. Kritika `design-critic` měla 12 nálezů, všechny jsou zapracované ve specu, kritériích nebo v rozsahu T-005 a T-054. Chování Supabase, Resendu a Netlify ověřené v dokumentaci a v kódu, nastavení v jejich administraci ne, zkontroluje ho T-053H a T-054.
+  - Výsledek: 2026-12-27, `docs/specs/testing.md`, FR-031, D-040 a D-041. Kritika `design-critic` měla 12 nálezů, všechny jsou zapracované ve specu, kritériích nebo v rozsahu T-008 a T-007. Chování Supabase, Resendu a Netlify ověřené v dokumentaci a v kódu, nastavení v jejich administraci ne, zkontroluje ho T-006H a T-007.
 - Stav: dokonceno
 - Poznámky: Zadal Bob 2026-12-27, návrh schválil 2026-12-27.
 
 ### T-004
 
-- Název: Založit automatické testy.
-- Cíl: Jedním příkazem jde ověřit výpočty i hlavní cesty webem.
-- Rodič: T-052.
-- Vazby: AC-031.4, AC-031.5, AC-031.7, D-040.
-- Rozsah: `testing.md#automatické-testy`, `testing.md#github`: Vitest, Playwright, místní server místo Supabase a Resendu, testy dnešního webu na 390 a 1440 px, GitHub Actions, příkazy v `CLAUDE.md`. Zkušební schéma a značka prostředí jsou mimo úkol.
-- Závislosti: T-003.
-- Riziko: Testy budou nespolehlivé a nikdo jim nebude věřit.
-- Hotovo když: Kritéria jsou ověřená, testy projdou třikrát po sobě a schválně rozbitý výpočet je shodí.
-- Ověření:
-  - Plán: Tři běhy za sebou, jeden běh se záměrnou chybou, kontrola záznamu místního serveru, běh na GitHubu.
-  - Výsledek:
-- Stav: nezahajeno
-- Poznámky: Zadal Bob 2026-12-27.
-
-### T-052
-
 - Název: Zkoušky oddělené od ostrého webu.
 - Typ: funkce
 - Požadavky: FR-031.
 - Rozhraní: žádná.
-- Rizika: Poptávka se neuloží nebo neodejde → AC-031.3, AC-031.7. Změna databáze rozbije živý web → AC-031.1, AC-031.6. Únik interních údajů do veřejného repa → migrace a GitHub Actions nemají data ani klíče, před commitem je projde `supabase-expert` (T-054). Rozdílná cena → AC-031.5. Animace zpomalí web → netýká se, vzhled se nemění.
+- Rizika: Poptávka se neuloží nebo neodejde → AC-031.3, AC-031.7. Změna databáze rozbije živý web → AC-031.1, AC-031.6. Únik interních údajů do veřejného repa → migrace nemají data ani klíče, před commitem je projde `supabase-expert` (T-007). Rozdílná cena → AC-031.5. Animace zpomalí web → netýká se, vzhled se nemění.
 - Stav: nezahajeno
-- Poznámky: Návrh schválil Bob 2026-12-27. Podúkoly: T-004, T-053H, T-054.
+- Poznámky: Návrh schválil Bob 2026-12-27. Podúkoly: T-005, T-006H, T-007.
 
-### T-053H
+### T-005
+
+- Název: Založit automatické testy.
+- Cíl: Jedním příkazem jde ověřit výpočty i hlavní cesty webem.
+- Rodič: T-004.
+- Vazby: AC-031.4, AC-031.5, AC-031.7, D-040.
+- Rozsah: `testing.md#automatické-testy`: Vitest, Playwright, místní server místo Supabase a Resendu, testy dnešního webu na 390 a 1440 px, příkazy v `CLAUDE.md`. Zkušební schéma a značka prostředí jsou mimo úkol.
+- Závislosti: T-003.
+- Riziko: Testy budou nespolehlivé a nikdo jim nebude věřit.
+- Hotovo když: Kritéria jsou ověřená, testy projdou třikrát po sobě a schválně rozbitý výpočet je shodí.
+- Ověření:
+  - Plán: Tři běhy za sebou, jeden běh se záměrnou chybou, kontrola záznamu místního serveru.
+  - Výsledek: Ověřeno 2026-12-27 na počítači. `npm test` 28/28 a `npm run test:e2e` 28/28 třikrát po sobě. S cenou blogu 4 500 místo 4 000 Kč spadly 2 testy. Testy odmítnou jinou adresu než `127.0.0.1` a záznam místního serveru obsahuje zápisy i e-maily se zkušebními klíči. Typy a build prošly, lint má jedno starší varování v `netlify/functions/`. Kontrola `/code-review`, opraveny 2 nálezy k testům. Vzhled se neměnil.
+- Stav: dokonceno
+- Poznámky: Zadal Bob 2026-12-27.
+
+### T-006H
 
 - Název: Vytáhnout strukturu databáze ze Supabase.
 - Cíl: Je známé, jaké tabulky, funkce a pravidla přístupu dnes databáze má.
-- Rodič: T-052.
+- Rodič: T-004.
 - Vazby: D-041.
 - Rozsah: Bob v Supabase spustí připravený dotaz, který jen čte strukturu, a pošle výsledek do chatu. Dotaz připraví agent a vrátí tabulky, omezení, indexy, triggery, těla a nastavení funkcí, práva a RLS. Data tabulek ani klíče nečte.
 - Závislosti: žádné.
@@ -230,14 +230,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: nezahajeno
 - Poznámky: Schválil Bob 2026-12-27.
 
-### T-054
+### T-007
 
 - Název: Zkušební prostředí.
 - Cíl: Poptávka z náhledu nebo z počítače skončí ve schématu `test` a e-maily dojdou jen Bobovi.
-- Rodič: T-052.
+- Rodič: T-004.
 - Vazby: AC-031.1, AC-031.2, AC-031.3, AC-031.6, AC-031.8, D-041.
 - Rozsah: `testing.md#prostředí`, `testing.md#zkušební-databáze`, `testing.md#zkušební-e-maily`, `testing.md#testy-prostředí`, `testing.md#chyby-a-výpadky`, `testing.md#konfigurace`. Úprava `inquiries.md`, kde se píše, že schéma databáze není v repu.
-- Závislosti: T-004, T-053H.
+- Závislosti: T-005, T-006H.
 - Riziko: Živý web začne číst nebo zapisovat zkušební schéma.
 - Hotovo když: Kritéria jsou ověřená a Bob schválil SQL před spuštěním.
 - Ověření:
@@ -246,7 +246,7 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: nezahajeno
 - Poznámky: Schválil Bob 2026-12-27. Do dokončení neodesílat formuláře z vývoje ani z náhledů, zapisují do ostrých tabulek.
 
-### T-005
+### T-008
 
 - Název: Navrhnout ceník v kódu a kalkulačku v2.
 - Cíl: Je schválené, jak se počítá cena, jak se ukládá poptávka a jak se to otestuje.
@@ -262,14 +262,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: nezahajeno
 - Poznámky: Zadal Bob 2026-12-27.
 
-### T-006H
+### T-009H
 
 - Název: Založit pracovní Instagram a uklidit osobní.
 - Cíl: Studio má profil a na osobním zůstal jen odkaz.
 - Rodič: žádný.
 - Vazby: D-013, D-024.
-- Rozsah: Založení profilu, nahrání podkladů z T-049, přepnutí na profesionální účet, archivace pracovních příspěvků na osobním profilu. První příspěvky ven nejdou (T-037), LinkedIn řeší T-007H.
-- Závislosti: T-049.
+- Rozsah: Založení profilu, nahrání podkladů z T-053, přepnutí na profesionální účet, archivace pracovních příspěvků na osobním profilu. První příspěvky ven nejdou (T-040), LinkedIn řeší T-010H.
+- Závislosti: T-053.
 - Riziko: Jméno profilu bude obsazené.
 - Hotovo když: Profily odpovídají podkladům.
 - Ověření:
@@ -278,30 +278,30 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: nezahajeno
 - Poznámky: Od 2026-12-27 nečeká na spuštění webu, aby šlo jméno profilu obsadit dřív. Příspěvky jdou ven až po spuštění nového webu. Původně T-024H.
 
-### T-007H
+### T-010H
 
 - Název: Upravit LinkedIn.
 - Cíl: Profil odpovídá novému webu.
 - Rodič: žádný.
 - Vazby: D-013.
-- Rozsah: Fotka, banner, titulek, popis a odkaz podle podkladů z T-049. Příspěvek o rebrandu ven nejde (T-037).
-- Závislosti: T-049.
+- Rozsah: Fotka, banner, titulek, popis a odkaz podle podkladů z T-053. Příspěvek o rebrandu ven nejde (T-040).
+- Závislosti: T-053.
 - Riziko: Profil bude slibovat něco, co na živém webu ještě není.
 - Hotovo když: Profil odpovídá podkladům.
 - Ověření:
   - Plán: Kontrola profilu na počítači a na telefonu.
   - Výsledek:
 - Stav: nezahajeno
-- Poznámky: Zadal Bob 2026-12-27. Může běžet spolu s T-006H. Původně T-035H.
+- Poznámky: Zadal Bob 2026-12-27. Může běžet spolu s T-009H. Původně T-035H.
 
-### T-008H
+### T-011H
 
 - Název: Připojit Instagram studia k Bufferu.
 - Cíl: Buffer umí plánovat na LinkedIn i na Instagram studia.
 - Rodič: žádný.
 - Vazby: D-035.
 - Rozsah: Připojení profesionálního účtu v nastavení Bufferu. Osobní Instagram se nepřipojuje.
-- Závislosti: T-006H.
+- Závislosti: T-009H.
 - Riziko: Instagram bude vedený jako osobní účet a Buffer na něj nepůjde publikovat.
 - Hotovo když: V Bufferu jsou vidět oba kanály.
 - Ověření:
@@ -310,14 +310,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: nezahajeno
 - Poznámky: Zadal Bob 2026-12-27. LinkedIn je připojený od 2026-12-27. Původně T-036H.
 
-### T-009
+### T-012
 
 - Název: Připravit plán a příspěvky v Bufferu.
 - Cíl: První měsíc obsahu je v Bufferu jako koncepty.
 - Rodič: žádný.
 - Vazby: D-029, D-035.
 - Rozsah: Pořadí a termíny příspěvků a 4 reels, nahrání obrázků a videí, texty, popisy obrázků a návrh hudby. Nic se nezveřejní ani nenaplánuje.
-- Závislosti: T-049, T-007H, T-008H.
+- Závislosti: T-053, T-010H, T-011H.
 - Riziko: Koncept odejde dřív, než ho Bob schválí, nebo bude mít starou cenu.
 - Hotovo když: Bob vidí všechny koncepty v Bufferu a schválí je.
 - Ověření:
@@ -330,24 +330,24 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 
 - Cíl: Lupa na web zkontroluje skutečnou stránku a pošle výsledek na e-mail. Měření od Googlu se připojí jako poslední.
 
-### T-010
+### T-013
 
 - Název: Lupa na web, kontrola zdarma.
 - Typ: funkce
 - Požadavky: FR-025.
 - Rozhraní: žádná.
-- Rizika: Poptávka se neuloží nebo neodejde → AC-025.5, AC-025.6. Animace zpomalí web nebo oddálí obsah → AC-025.8. Změna databáze rozbije živý web → netýká se stávajících tabulek, vzniká jen nová `web_check_hits` (D-034), ověří T-011. Rozdílná cena → netýká se, cenu placené kontroly popisuje FR-021. Únik interních údajů → netýká se, Lupa žádné nečte.
+- Rizika: Poptávka se neuloží nebo neodejde → AC-025.5, AC-025.6. Animace zpomalí web nebo oddálí obsah → AC-025.8. Změna databáze rozbije živý web → netýká se stávajících tabulek, vzniká jen nová `web_check_hits` (D-034), ověří T-014. Rozdílná cena → netýká se, cenu placené kontroly popisuje FR-021. Únik interních údajů → netýká se, Lupa žádné nečte.
 - Stav: nezahajeno
 - Poznámky: Návrh schválil Bob 2026-12-26. Původně T-028.
 
-### T-011
+### T-014
 
 - Název: Přijmout adresu a hlídat limity.
 - Cíl: Server přijme jen veřejnou adresu, vydá povolení a po vyčerpání limitu odmítne.
-- Rodič: T-010.
+- Rodič: T-013.
 - Vazby: AC-025.3, D-034.
 - Rozsah: `web-check.md#ochrana`, `web-check.md#konfigurace`: SQL pro `web_check_hits`, ověření adresy a IP, podepsané povolení. Stahování stránky je mimo úkol.
-- Závislosti: T-004, T-054.
+- Závislosti: T-005, T-007.
 - Riziko: Změna databáze zasáhne živý web, nebo limit při výpadku pustí všechny.
 - Hotovo když: Kritérium je ověřené pro adresy a limity a Bob schválil SQL před spuštěním.
 - Ověření:
@@ -356,14 +356,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: nezahajeno
 - Poznámky: Návrh schválil Bob 2026-12-26. Původně T-029.
 
-### T-012
+### T-015
 
 - Název: Přečíst stránku a vrátit 6 kontrol.
 - Cíl: Po zadání adresy vrátí server 6 pravdivých výsledků s vysvětlením.
-- Rodič: T-010.
+- Rodič: T-013.
 - Vazby: AC-025.1, AC-025.2, AC-025.3, AC-025.7.
-- Rozsah: `web-check.md#kontroly`: stažení stránky, přesměrování, obrázky a 6 vlastních kontrol. Google je v T-016.
-- Závislosti: T-011.
+- Rozsah: `web-check.md#kontroly`: stažení stránky, přesměrování, obrázky a 6 vlastních kontrol. Google je v T-019.
+- Závislosti: T-014.
 - Riziko: Lupa označí za chybu něco, co jen nepřečetla.
 - Hotovo když: Kritéria z `Vazby` jsou ověřená pro vlastní čtení.
 - Ověření:
@@ -372,14 +372,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: nezahajeno
 - Poznámky: Návrh schválil Bob 2026-12-26. Původně T-030.
 
-### T-013
+### T-016
 
 - Název: Postavit stránku Lupy s výsledkem.
 - Cíl: Návštěvník zadá adresu na `/lupa` a vidí skutečný průběh a výsledek.
-- Rodič: T-010.
+- Rodič: T-013.
 - Vazby: AC-025.2, AC-025.4, AC-025.8.
-- Rozsah: `web-check.md#jak-funguje`, `web-check.md#stavy`: stránka podle prototypu, stavy, pozvánka na ostatních stránkách a skrytí polí před Clarity. Než bude hotové T-016, stránka ukazuje jen 6 kontrol.
-- Závislosti: T-002, T-012.
+- Rozsah: `web-check.md#jak-funguje`, `web-check.md#stavy`: stránka podle prototypu, stavy, pozvánka na ostatních stránkách a skrytí polí před Clarity. Než bude hotové T-019, stránka ukazuje jen 6 kontrol.
+- Závislosti: T-002, T-015.
 - Riziko: Animace zdrží výsledek nebo ho nepřečte čtečka.
 - Hotovo když: Kritéria z `Vazby` jsou ověřená, u AC-025.4 s nedostupným Googlem.
 - Ověření:
@@ -388,14 +388,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: nezahajeno
 - Poznámky: Návrh schválil Bob 2026-12-26. Původně T-031.
 
-### T-014
+### T-017
 
 - Název: Poslat výsledek na e-mail.
 - Cíl: Návštěvník dostane výsledek a Bob o něm ví.
-- Rodič: T-010.
+- Rodič: T-013.
 - Vazby: AC-025.5, AC-025.6, AC-025.7, AC-025.9.
 - Rozsah: `web-check.md#data`, `web-check.md#chyby-a-výpadky`: e-mail, uložení zprávy, kopie Bobovi, limit 3 za den a doplnění zásad soukromí.
-- Závislosti: T-013.
+- Závislosti: T-016.
 - Riziko: Přes Lupu půjde posílat spam, nebo se výsledek ztratí.
 - Hotovo když: Kritéria z `Vazby` jsou ověřená.
 - Ověření:
@@ -404,11 +404,11 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: nezahajeno
 - Poznámky: Návrh schválil Bob 2026-12-26. Původně T-032.
 
-### T-015H
+### T-018H
 
 - Název: Založit klíč pro Google PageSpeed.
 - Cíl: Lupa má vlastní klíč a je známý jeho denní limit.
-- Rodič: T-010.
+- Rodič: T-013.
 - Vazby: D-032.
 - Rozsah: Bob v Google Cloud založí klíč omezený na PageSpeed Insights API, uloží ho na Netlify a zapíše denní limit.
 - Závislosti: žádné.
@@ -420,14 +420,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: nezahajeno
 - Poznámky: Bob chce klíč zakládat až na konci. Postup dostane v chatu. Původně T-033H.
 
-### T-016
+### T-019
 
 - Název: Připojit rychlost a zobrazení na telefonu od Googlu.
 - Cíl: Lupa ukazuje všech 8 kontrol.
-- Rodič: T-010.
+- Rodič: T-013.
 - Vazby: AC-025.1, AC-025.4, D-032.
 - Rozsah: Dvě kontroly od Googlu ve `web-check.md#kontroly`, denní strop volání a nový pokus po výpadku.
-- Závislosti: T-013, T-015H.
+- Závislosti: T-016, T-018H.
 - Riziko: Měření trvá déle než strop funkce na Netlify.
 - Hotovo když: Kritéria z `Vazby` jsou ověřená a ve specu nezůstal návrh.
 - Ověření:
@@ -438,14 +438,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 
 ## Backlog
 
-### T-017
+### T-020
 
 - Název: Navrhnout stránky a formuláře nového webu.
 - Cíl: Je schválené, jak se prototyp převede na stránky a po jakých částech.
 - Rodič: žádný.
 - Vazby: D-010.
 - Rozsah: Návrh přes `/design`: homepage, projekty, služby, ceník, vouchery, právní stránky, menu, okna, cookies a formuláře. Z návrhu vzniknou úkoly na kód.
-- Závislosti: T-002, T-004, T-005.
+- Závislosti: T-002, T-005, T-008.
 - Riziko: Web se bude stavět naráz a chyby se ukážou až na konci.
 - Hotovo když: Bob schválí návrh a rozdělení na úkoly.
 - Ověření:
@@ -454,7 +454,7 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: nezahajeno
 - Poznámky: Zadal Bob 2026-12-27.
 
-### T-018
+### T-021
 
 - Název: Odstranit pozadí z mockupů.
 - Cíl: Mockupy projektů leží přímo na barvě stránky, bez vlastního obdélníku.
@@ -470,7 +470,7 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: nezahajeno
 - Poznámky: Zadal Bob 2026-12-26. Původně T-026.
 
-### T-019
+### T-022
 
 - Název: Navrhnout ukládání grafiky v Supabase.
 - Cíl: Makety, náhledy projektů a další grafika mají jedno místo mimo repo.
@@ -486,7 +486,7 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: nezahajeno
 - Poznámky: Původně T-014.
 
-### T-020H
+### T-023H
 
 - Název: Dodat skutečná data místo ukázkových.
 - Cíl: Bob dodá recenze (text, jméno, podnik, fotka, případně video a souhlas), počet webů, roky praxe a hodnocení, ocenění, délky kroků spolupráce, odkaz na Instagram, období k číslu +2 000 %, výběr nejlepších projektů a u CarElectronic problém, výsledek a vyjádření klienta.
@@ -502,7 +502,7 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: nezahajeno
 - Poznámky: Původně T-001H.
 
-### T-021H
+### T-024H
 
 - Název: Doplnit chybějící ukázky prací.
 - Cíl: Položky ceníku mají ukázku skutečné práce, když existuje.
@@ -518,14 +518,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: nezahajeno
 - Poznámky: Zadal Bob 2026-12-26. Původně T-027H.
 
-### T-022
+### T-025
 
 - Název: Nahradit ukázková data před spuštěním.
 - Cíl: Na živém webu není žádný ukázkový údaj.
 - Rodič: žádný.
 - Vazby: AC-004.2, AC-014.2.
 - Rozsah: Nahrazení recenzí, videí, fotek a čísel, skrytí sekcí bez skutečných dat. Poslední krok před sloučením do `main`.
-- Závislosti: T-020H.
+- Závislosti: T-023H.
 - Riziko: Vymyšlená recenze nebo číslo na živém webu klame zákazníky.
 - Hotovo když: Kritéria z `Vazby` jsou ověřená a hledání označení ukázkových dat a `[DOPLNIT]` v kódu nic nenajde.
 - Ověření:
@@ -534,23 +534,23 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: nezahajeno
 - Poznámky: Původně T-002.
 
-### T-023
+### T-026
 
 - Název: Zkontrolovat, že web všude vyká.
 - Cíl: Žádný text na webu ani v e-mailech návštěvníkovi netyká.
 - Rodič: žádný.
 - Vazby: žádné.
 - Rozsah: Texty stránek, tlačítka, nápovědy v polích, chybová a potvrzovací hlášení, okna, cookies, e-maily zákazníkovi, popisky pro čtečku, metadata a texty z nastavení webu v Supabase. Dnešní web tyká třeba v kalkulačce, kontaktním formuláři, potvrzení po odeslání, chybách ze serveru a v textu akce. Mimo úkol jsou citace klientů.
-- Závislosti: T-022.
+- Závislosti: T-025.
 - Riziko: Tykání zůstane v hlášení, které se ukáže jen při chybě.
 - Hotovo když: Kontrola nenajde žádné tykání a opravené texty jsou na webu vidět.
 - Ověření:
   - Plán: Hledání tvarů tykání v kódu a v nastavení webu, potom ruční průchod stránek, formulářů, chybových stavů a zkušebního e-mailu.
   - Výsledek:
 - Stav: nezahajeno
-- Poznámky: Dělá se s novými texty, nejpozději před T-034. Původně T-021.
+- Poznámky: Dělá se s novými texty, nejpozději před T-037. Původně T-021.
 
-### T-024H
+### T-027H
 
 - Název: Zkontrolovat právní texty.
 - Cíl: Obchodní podmínky, ochrana osobních údajů a cookies odpovídají tomu, co web dělá.
@@ -566,14 +566,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: nezahajeno
 - Poznámky: Původně T-015H.
 
-### T-025
+### T-028
 
 - Název: Připravit doménu a přesměrování.
 - Cíl: Všechny dnešní adresy po spuštění fungují.
 - Rodič: žádný.
 - Vazby: žádné.
 - Rozsah: Doména, HTTPS, varianta s www, přesměrování `/projekty` a dalších starých adres, stránka 404.
-- Závislosti: T-046H.
+- Závislosti: T-050H.
 - Riziko: Odkazy z e-mailů a vyhledávačů povedou na chybu.
 - Hotovo když: Každá adresa z dnešní sitemapy vrátí stránku nebo přesměrování.
 - Ověření:
@@ -582,14 +582,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: blokovano
 - Poznámky: Čeká na nový web. Původně T-016.
 
-### T-026
+### T-029
 
 - Název: Připravit SEO, lokální SEO a indexaci.
 - Cíl: Vyhledávače najdou nové stránky a firmu.
 - Rodič: žádný.
 - Vazby: AC-005.1.
 - Rozsah: Titulky, popisky, strukturovaná data, sitemap, robots, obrázek pro sdílení, Search Console a firemní profily se shodnými údaji.
-- Závislosti: T-046H.
+- Závislosti: T-050H.
 - Riziko: Web po spuštění spadne ve vyhledávání.
 - Hotovo když: Kritéria z `Vazby` jsou ověřená a sitemapa je odeslaná.
 - Ověření:
@@ -598,14 +598,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: blokovano
 - Poznámky: Čeká na nový web. Titulek úvodní stránky vybral Bob 2026-12-27: „Bob Čermák Studio | weby, systémy, aplikace a grafika“. Původně T-017.
 
-### T-027
+### T-030
 
 - Název: Připravit měření a hlídání dostupnosti.
 - Cíl: Bob vidí návštěvnost a do pár minut ví o výpadku.
 - Rodič: žádný.
 - Vazby: žádné.
 - Rozsah: Analytika až po souhlasu, měření odeslaných poptávek, hlídání dostupnosti s upozorněním.
-- Závislosti: T-046H.
+- Závislosti: T-050H.
 - Riziko: Web nebo formulář přestane fungovat a nikdo to nezjistí.
 - Hotovo když: Bez souhlasu se nic neměří a zkušební výpadek pošle upozornění.
 - Ověření:
@@ -614,14 +614,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: blokovano
 - Poznámky: Čeká na nový web. Původně T-018.
 
-### T-028
+### T-031
 
 - Název: Projít celý web automaticky (e2e).
 - Cíl: Hlavní cesty návštěvníka fungují od začátku do konce.
 - Rodič: žádný.
 - Vazby: AC-002.1 až AC-002.4, AC-003.1.
 - Rozsah: Kalkulačka až po odeslání, dotaz, domluvení hovoru, voucher, Lupa, cookies, menu, přechody mezi stránkami, stránka 404. Každá cesta i s chybou, výpadkem serveru, dvojím kliknutím a návratem zpět.
-- Závislosti: T-022, T-025, T-027, T-023, T-016, T-054.
+- Závislosti: T-025, T-028, T-030, T-026, T-019, T-007.
 - Riziko: Poptávka se neuloží a návštěvník se to nedozví.
 - Hotovo když: Všechny cesty projdou na 390 a 1440 px v Chromu, Safari a Firefoxu.
 - Ověření:
@@ -630,14 +630,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: nezahajeno
 - Poznámky: Zadal Bob 2026-12-27.
 
-### T-029
+### T-032
 
 - Název: Nechat zkritizovat vzhled a ovládání.
 - Cíl: Web nepůsobí šablonovitě a každý prvek odpoví na dotyk.
 - Rodič: žádný.
 - Vazby: D-010.
 - Rozsah: Snímky všech stránek, oken a stavů na 390, 768 a 1440 px. Slepý posudek agenta `ui-critic`, audit tlačítek skillem `interactions`, kontrola skillem `web-design-guidelines` a porovnání s prototypem.
-- Závislosti: T-022, T-023, T-018.
+- Závislosti: T-025, T-026, T-021.
 - Riziko: Kritik navrhne změnu, která odporuje schválenému vzhledu. O takové rozhodne Bob.
 - Hotovo když: Nálezy jsou opravené, nebo je Bob vědomě nechal být.
 - Ověření:
@@ -646,14 +646,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: nezahajeno
 - Poznámky: Zadal Bob 2026-12-27.
 
-### T-030
+### T-033
 
 - Název: Zkontrolovat přístupnost.
 - Cíl: Web jde ovládat klávesnicí a čtečkou.
 - Rodič: žádný.
 - Vazby: AC-009.1 až AC-009.3.
 - Rozsah: Klávesnice, viditelné zaměření, popisky, kontrasty, zvětšení na 200 %, omezený pohyb, okna a formuláře s chybami.
-- Závislosti: T-028.
+- Závislosti: T-031.
 - Riziko: Animace nebo vlastní kurzor znemožní ovládání.
 - Hotovo když: Žádná závažná chyba a celá kalkulačka jde odeslat jen klávesnicí.
 - Ověření:
@@ -662,14 +662,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: nezahajeno
 - Poznámky: Zadal Bob 2026-12-27.
 
-### T-031
+### T-034
 
 - Název: Změřit rychlost a plynulost.
 - Cíl: Web je rychlý i na slabším telefonu.
 - Rodič: žádný.
 - Vazby: NFR-001, AC-004.4, AC-004.5.
 - Rozsah: Načtení, posun stránky, animace, velikost obrázků a skriptů, chování na pomalé síti.
-- Závislosti: T-028.
+- Závislosti: T-031.
 - Riziko: Animace oddálí obsah a CTA.
 - Hotovo když: Limity z `Vazby` jsou splněné na každém typu stránky.
 - Ověření:
@@ -678,14 +678,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: nezahajeno
 - Poznámky: Zadal Bob 2026-12-27.
 
-### T-032
+### T-035
 
 - Název: Zkontrolovat bezpečnost.
 - Cíl: Přes web nejde nic ukrást, zahltit ani podvrhnout.
 - Rodič: žádný.
 - Vazby: žádné.
 - Rozsah: Formuláře, limity, Lupa a adresy uvnitř sítě, přístupová práva v databázi, klíče, hlavičky, závislosti a historie veřejného repa.
-- Závislosti: T-028, T-016.
+- Závislosti: T-031, T-019.
 - Riziko: Útočník čte poptávky nebo zneužije server k útoku na jiný web.
 - Hotovo když: Žádný závažný nález nezůstal otevřený.
 - Ověření:
@@ -694,14 +694,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: nezahajeno
 - Poznámky: Zadal Bob 2026-12-27.
 
-### T-033H
+### T-036H
 
 - Název: Vyzkoušet web na skutečných zařízeních.
 - Cíl: Web funguje v ruce, ne jen v simulaci.
 - Rodič: žádný.
 - Vazby: žádné.
 - Rozsah: Bob a dva lidé, kteří web neznají: iPhone, Android a počítač. Úkol pro ně: zjistit cenu a poslat dotaz. Seznam kroků dostane Bob v chatu.
-- Závislosti: T-028, T-029.
+- Závislosti: T-031, T-032.
 - Riziko: Testovat bude jen Bob, který web zná.
 - Hotovo když: Všichni tři úkol zvládli a nálezy jsou sepsané.
 - Ověření:
@@ -710,14 +710,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: nezahajeno
 - Poznámky: Zadal Bob 2026-12-27.
 
-### T-034
+### T-037
 
 - Název: Opravit nálezy a dát zelenou ke spuštění.
 - Cíl: Všechny testy prošly na stejné verzi, která půjde ven.
 - Rodič: žádný.
 - Vazby: AC-002.1 až AC-002.4, AC-003.1, AC-004.4, AC-004.5, AC-009.1 až AC-009.3, NFR-001.
 - Rozsah: Opravy nálezů z testů, e-maily v běžných schránkách, ceny proti ceníku v Notionu a zopakování celé sady.
-- Závislosti: T-026, T-028, T-029, T-030, T-031, T-032, T-033H.
+- Závislosti: T-029, T-031, T-032, T-033, T-034, T-035, T-036H.
 - Riziko: Oprava jedné chyby rozbije něco, co už prošlo.
 - Hotovo když: Kritéria z `Vazby` jsou ověřená.
 - Ověření:
@@ -726,14 +726,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: nezahajeno
 - Poznámky: Původně T-019.
 
-### T-035
+### T-038
 
 - Název: Spustit web a předat provoz.
 - Cíl: Nový web je živý a Bob ví, jak ho spravovat.
 - Rodič: žádný.
 - Vazby: D-003, D-013.
-- Rozsah: Sloučení do `main` a `production` po Bobově souhlasu, kontrola po nasazení, cesta zpět na starou verzi, zálohy, seznam přístupů bez hesel. Příspěvky na sítě řeší T-037.
-- Závislosti: T-024H, T-034.
+- Rozsah: Sloučení do `main` a `production` po Bobově souhlasu, kontrola po nasazení, cesta zpět na starou verzi, zálohy, seznam přístupů bez hesel. Příspěvky na sítě řeší T-040.
+- Závislosti: T-027H, T-037.
 - Riziko: Spuštění rozbije příjem poptávek.
 - Hotovo když: Zkušební poptávka na živém webu dorazí a Bob má postup správy.
 - Ověření:
@@ -742,14 +742,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: nezahajeno
 - Poznámky: Živý web se nasazuje z větve `production` (zjištěno 2026-12-27). Je na ní dočasná stránka o rekonstrukci, před sloučením nového webu se její commit vrátí (`git revert`). Původně T-020.
 
-### T-036H
+### T-039H
 
 - Název: Nahrát výběry a story.
 - Cíl: Profil studia vypadá hotově, než na něj přijdou první lidé.
 - Rodič: žádný.
 - Vazby: D-013.
-- Rozsah: Story a obálky výběrů z T-049 ručně v aplikaci Instagram.
-- Závislosti: T-035, T-006H.
+- Rozsah: Story a obálky výběrů z T-053 ručně v aplikaci Instagram.
+- Závislosti: T-038, T-009H.
 - Riziko: Story odkáže na web, který ještě není spuštěný.
 - Hotovo když: Výběry jsou na profilu, odkazy vedou na nový web a patička webu vede na profil studia.
 - Ověření:
@@ -758,14 +758,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: nezahajeno
 - Poznámky: Zadal Bob 2026-12-27. Původně T-038H.
 
-### T-037
+### T-040
 
 - Název: Spustit první příspěvky.
 - Cíl: Rebrand je venku na Instagramu i na LinkedInu.
 - Rodič: žádný.
 - Vazby: D-013, D-035.
-- Rozsah: Naplánování schválených konceptů z T-009 po výslovném souhlasu Boba, začíná se rebrandem.
-- Závislosti: T-035, T-009, T-036H.
+- Rozsah: Naplánování schválených konceptů z T-012 po výslovném souhlasu Boba, začíná se rebrandem.
+- Závislosti: T-038, T-012, T-039H.
 - Riziko: Příspěvek vyjde bez souhlasu nebo s chybou.
 - Hotovo když: První příspěvek je zveřejněný na obou sítích a ostatní mají termín.
 - Ověření:
@@ -774,14 +774,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: nezahajeno
 - Poznámky: Zadal Bob 2026-12-27. Původně T-039.
 
-### T-038
+### T-041
 
 - Název: Vyhodnotit první měsíc a připravit další.
 - Cíl: Další obsah vychází z toho, co lidi zaujalo.
 - Rodič: žádný.
 - Vazby: D-029, D-035.
 - Rozsah: Čísla z Bufferu, shrnutí v chatu, návrh dalších příspěvků a reels. Čísla se do repa nezapisují.
-- Závislosti: T-037.
+- Závislosti: T-040.
 - Riziko: Z malého počtu lidí se vyvodí falešný závěr.
 - Hotovo když: Bob má shrnutí a schválené koncepty na další měsíc.
 - Ověření:
@@ -790,7 +790,23 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: nezahajeno
 - Poznámky: Zadal Bob 2026-12-27. Původně T-040.
 
-### T-039H
+### T-042
+
+- Název: Navrhnout stránky pro obory a služby.
+- Cíl: Je schválené, co bude na stránkách z FR-006 a jak se předvyplní kalkulačka.
+- Rodič: žádný.
+- Vazby: AC-006.1, D-036.
+- Rozsah: Návrh přes `/design`: šest adres z FR-006, texty, FAQ, metadata a předvolba v kalkulačce. Z návrhu vzniknou úkoly na kód.
+- Závislosti: T-038.
+- Riziko: Stránky se budou lišit jen názvem oboru a Google je nebude ukazovat.
+- Hotovo když: Bob schválí návrh a rozdělení na úkoly.
+- Ověření:
+  - Plán: Kritika agentem `design-critic`, porovnání textů mezi stránkami.
+  - Výsledek:
+- Stav: nezahajeno
+- Poznámky: Bob rozhodl 2026-12-27, že vzniknou až po spuštění.
+
+### T-043H
 
 - Název: Nasadit opravu roční správy v obchodních podmínkách.
 - Cíl: Živý web netvrdí, že roční správa je v jednorázové ceně.
@@ -806,7 +822,7 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: blokovano
 - Poznámky: Oprava je jen lokálně ve větvi `redesign`, do `main` se přenese jako samostatný commit. Odblokuje ji Bobův souhlas s nasazením. Původně T-004H.
 
-### T-040
+### T-044
 
 - Název: Navrhnout projekty jako knihu.
 - Cíl: Klikací návrh knihy projektů, na počítači i telefonu.
@@ -822,25 +838,9 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: blokovano
 - Poznámky: Čeká na Bobovy vzory, nebo na pokyn navrhnout ji bez nich. Původně T-011.
 
-### T-051
-
-- Název: Navrhnout stránky pro obory a služby.
-- Cíl: Je schválené, co bude na stránkách z FR-006 a jak se předvyplní kalkulačka.
-- Rodič: žádný.
-- Vazby: AC-006.1, D-036.
-- Rozsah: Návrh přes `/design`: šest adres z FR-006, texty, FAQ, metadata a předvolba v kalkulačce. Z návrhu vzniknou úkoly na kód.
-- Závislosti: T-035.
-- Riziko: Stránky se budou lišit jen názvem oboru a Google je nebude ukazovat.
-- Hotovo když: Bob schválí návrh a rozdělení na úkoly.
-- Ověření:
-  - Plán: Kritika agentem `design-critic`, porovnání textů mezi stránkami.
-  - Výsledek:
-- Stav: nezahajeno
-- Poznámky: Bob rozhodl 2026-12-27, že vzniknou až po spuštění.
-
 ## Hotovo
 
-### T-041
+### T-045
 
 - Název: Nastavit workflow a zadání redesignu.
 - Cíl: Repo má workflow, architekturu, požadavky, rozhodnutí a zadání vzhledu.
@@ -856,14 +856,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: dokonceno
 - Poznámky: Původně T-003.
 
-### T-042
+### T-046
 
 - Název: Navrhnout logo a identitu.
 - Cíl: Hotové logo bc, barvy, písma, tlačítka a ukázky použití v Artifacts.
 - Rodič: žádný.
 - Vazby: D-005, D-010.
 - Rozsah: Části Logo, Barvy a písma, Tlačítka, V praxi, Pohyb v https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf. Výměna loga v kódu je mimo úkol.
-- Závislosti: T-041.
+- Závislosti: T-045.
 - Riziko: Logo nebude čitelné v malé velikosti.
 - Hotovo když: Bob vybral směr loga a vizuálu.
 - Ověření:
@@ -872,30 +872,30 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: dokonceno
 - Poznámky: Původně T-005.
 
-### T-043
+### T-047
 
 - Název: Navrhnout homepage jako klikací prototyp.
 - Cíl: Celá homepage pro mobil a desktop v Artifacts, se všemi animacemi a kalkulačkou s výběrem funkcí.
 - Rodič: žádný.
 - Vazby: D-010 až D-012, D-014 až D-018.
 - Rozsah: Část Web v https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf. Je to samostatné HTML, do kódu webu se nepřenáší.
-- Závislosti: T-042.
+- Závislosti: T-046.
 - Riziko: Prototyp se rozejde s požadavky.
-- Hotovo když: Bob schválí vzhled (T-046H).
+- Hotovo když: Bob schválí vzhled (T-050H).
 - Ověření:
   - Plán: Snímky v šesti rozměrech od 390 do 2560 px, průchod tlačítek a výpočtů.
   - Výsledek: 2026-12-25 v Chrome: hero sahá do kraje ve všech pěti desktopových rozměrech, nic nepřetéká do strany, ceny kalkulačky odpovídají ceníku u devíti zkušebních výběrů, kalkulace se odesílá přímo z kalkulačky, menu se vejde na výšku v šesti rozměrech. Neproběhla kontrola na skutečném telefonu.
 - Stav: dokonceno
-- Poznámky: Schválil Bob 2026-12-26 (T-046H). Původně T-006.
+- Poznámky: Schválil Bob 2026-12-26 (T-050H). Původně T-006.
 
-### T-044
+### T-048
 
 - Název: Připravit materiály na sítě a podpis e-mailu.
 - Cíl: LinkedIn banner a příspěvek, tři připnuté příspěvky, story a obaly výběrů na Instagram, podpis e-mailu.
 - Rodič: žádný.
 - Vazby: D-013.
 - Rozsah: Části Sociální sítě a Podpis e-mailu v https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf, soubory má Bob u sebe. Zveřejnění je mimo úkol.
-- Závislosti: T-042.
+- Závislosti: T-046.
 - Riziko: Materiály se zveřejní dřív než nový web.
 - Hotovo když: Bob má soubory a texty ke zkopírování.
 - Ověření:
@@ -904,29 +904,29 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: dokonceno
 - Poznámky: Původně T-007.
 
-### T-045
+### T-049
 
 - Název: Navrhnout zbylé stránky.
 - Cíl: Návrh ceníku, přehledu a detailu projektů, stránek služeb, právních stránek, 404, cookies, vyskakovacího okna a přechodu mezi stránkami.
 - Rodič: žádný.
 - Vazby: D-015, D-017, D-018.
-- Rozsah: Jen návrh v Artifacts. Konfigurátory a vouchery řeší T-047.
-- Závislosti: T-043.
+- Rozsah: Jen návrh v Artifacts. Konfigurátory a vouchery řeší T-051.
+- Závislosti: T-047.
 - Riziko: Stránky budou působit jako jiný web než homepage.
 - Hotovo když: Bob schválí každou stránku.
 - Ověření:
   - Plán: Snímky mobilu a desktopu, průchod stavů kalkulačky.
   - Výsledek: snímky 390 a 1440 px a průchod v Chrome 2026-12-25: nic nepřetéká do strany, žádný odkaz nevede do prázdna, 12 projektů jde otevřít. Neproběhla kontrola na skutečném telefonu.
 - Stav: dokonceno
-- Poznámky: Schválil Bob 2026-12-26 (T-046H). Původně T-008.
+- Poznámky: Schválil Bob 2026-12-26 (T-050H). Původně T-008.
 
-### T-046H
+### T-050H
 
 - Název: Schválit vzhled webu.
 - Cíl: Je jasné, co se bude programovat.
 - Rodič: žádný.
 - Vazby: D-007.
-- Rozsah: Bob projde prototyp z T-043, T-045 a T-047 na počítači i telefonu a napíše připomínky, nebo „schvaluju vzhled“.
+- Rozsah: Bob projde prototyp z T-047, T-049 a T-051 na počítači i telefonu a napíše připomínky, nebo „schvaluju vzhled“.
 - Závislosti: žádné.
 - Riziko: Bez schválení stojí celé programování vzhledu.
 - Hotovo když: Bob výslovně schválí vzhled.
@@ -936,46 +936,46 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: dokonceno
 - Poznámky: Původně T-009H.
 
-### T-047
+### T-051
 
 - Název: Navrhnout konfigurátor voucheru a vouchery.
 - Cíl: Schválený návrh konfigurátoru a šablon voucherů.
 - Rodič: žádný.
 - Vazby: D-011.
 - Rozsah: Jen návrh v Artifacts. Šablony nejsou zaměřené na jeden obor.
-- Závislosti: T-045.
+- Závislosti: T-049.
 - Riziko: Velký rozsah zdrží první spuštění.
 - Hotovo když: Bob schválí návrhy.
 - Ověření:
   - Plán: Snímky mobilu a desktopu, průchod kroků.
   - Výsledek: 2026-12-25 v Chrome: cena BYZNYS s poptávkami a vouchery vyšla 65 600 Kč podle ceníku, kód voucheru jde uplatnit jen jednou, snímky 390 a 1440 px bez přetečení. Tisk PDF není ověřený.
 - Stav: dokonceno
-- Poznámky: Schválil Bob 2026-12-26 (T-046H). Původně T-010.
+- Poznámky: Schválil Bob 2026-12-26 (T-050H). Původně T-010.
 
-### T-048
+### T-052
 
 - Název: Dotáhnout prototyp podle připomínek z 26. 12.
 - Cíl: Prototyp má animace hero, telefon na úrovni počítače, darování voucheru, Lupu na web a ilustrace.
 - Rodič: žádný.
 - Vazby: D-023, D-025 až D-028, D-030, D-031.
 - Rozsah: Jen návrh v Artifacts.
-- Závislosti: T-045, T-047.
+- Závislosti: T-049, T-051.
 - Riziko: Příliš mnoho pohybu zdrží čtení.
 - Hotovo když: Bob návrh schválí.
 - Ověření:
   - Plán: Snímky průběhu na 390 a 1440 px, průchod formulářů.
   - Výsledek: snímky v Chrome 2026-12-26: 15 hero sekcí na mobilu i desktopu, 17 stránek projektů, všech 5 zavření oken, obě volby cookies, kalkulačka nemaže údaje, nic nepřetéká do strany. Omezený pohyb ověřen na 6 stránkách. Druhé kolo tentýž den: 12 služeb vede na 12 stránek, chyby ve formuláři mizí při psaní, zavření menu a obtahování polí ověřené na snímcích. Třetí kolo: okno hovoru od výběru času po potvrzení, animace O mně i po návratu na sekci, předvyplnění a košík. Čtvrté kolo: původní ceny, čáry u projektů a O mně se nakreslí jednou, hover na detailu projektu, otáčení voucheru, postup u voucheru a okénko s Lupou. Neproběhla kontrola na skutečném telefonu.
 - Stav: dokonceno
-- Poznámky: Schválil Bob 2026-12-26 (T-046H). Původně T-022.
+- Poznámky: Schválil Bob 2026-12-26 (T-050H). Původně T-022.
 
-### T-049
+### T-053
 
 - Název: Navrhnout Instagram studia, osobní Instagram a LinkedIn.
 - Cíl: Profily, příspěvky, story, výběry a texty jsou připravené ke zkopírování.
 - Rodič: žádný.
 - Vazby: D-013, D-024, D-029.
 - Rozsah: Jen podklady v Artifacts. Zveřejnění dělá Bob.
-- Závislosti: T-044.
+- Závislosti: T-048.
 - Riziko: Příspěvky vyjdou dřív než nový web.
 - Hotovo když: Bob podklady schválí.
 - Ověření:
@@ -984,18 +984,18 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Stav: dokonceno
 - Poznámky: Bob podklady schválil 2026-12-27. Původně T-023.
 
-### T-050
+### T-054
 
 - Název: Navrhnout, jak Lupa na web zkontroluje cizí stránku.
 - Cíl: Je schválené, čím se 8 kontrol měří, kolik to stojí a jak je služba chráněná.
 - Rodič: žádný.
 - Vazby: AC-025.1, AC-025.2, AC-025.3.
 - Rozsah: Návrh přes `/design`: zdroj měření rychlosti, limity, ochrana před zneužitím, co se ukládá. Programování je mimo úkol.
-- Závislosti: T-046H.
+- Závislosti: T-050H.
 - Riziko: Cizí server přes Lupu zaútočí na vnitřní síť, nebo měření trvá příliš dlouho.
 - Hotovo když: Návrh je schválený a zapsaný ve specu.
 - Ověření:
   - Plán: Kritika návrhu a zkouška měření na několika webech.
-  - Výsledek: kritika návrhu 2026-12-26 zapracovaná. Zkouška měření neproběhla, Google volání bez klíče odmítl, proto je v T-016.
+  - Výsledek: kritika návrhu 2026-12-26 zapracovaná. Zkouška měření neproběhla, Google volání bez klíče odmítl, proto je v T-019.
 - Stav: dokonceno
-- Poznámky: Schválil Bob 2026-12-26. Programování je v T-010. Původně T-025.
+- Poznámky: Schválil Bob 2026-12-26. Programování je v T-013. Původně T-025.

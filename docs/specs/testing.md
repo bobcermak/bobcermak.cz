@@ -2,8 +2,8 @@
 
 Pokrývá, jak se pozná ostrý web od zkoušek, kam zkoušky zapisují a posílají e-maily a čím se web testuje. Samotné odeslání poptávky popisuje [inquiries.md](inquiries.md), kontroly podle druhu změny `docs/TASKS.md`.
 
-Stav: schváleno. Vazby: T-052, D-040, D-041.
-Kód: zatím není. Požadavky: FR-031.
+Stav: schváleno. Vazby: T-004, D-040, D-041.
+Kód: `tests/`, `vitest.config.mts`, `playwright.config.ts` (zatím jen automatické testy). Požadavky: FR-031.
 
 ## Prostředí
 
@@ -61,22 +61,20 @@ Hlavní cesty: odeslání kalkulace, odeslání dotazu, chybně vyplněné pole,
 - Testy samy nastaví všechny proměnné, které web čte. Klíče z `.env.local` se nepoužijí, ty nepotřebné se nastaví na prázdné.
 - Před spuštěním se ověří, že obě adresy vedou na `127.0.0.1`. Jinak testy skončí chybou dřív, než se web spustí.
 - Pořadí: místní server, kontrola adres, smazání uložených odpovědí z minula (`.next/cache/fetch-cache`), build, start webu, testy. Stránky čtou nastavení už při buildu, proto musí server běžet před ním.
-- Chování, když Supabase nebo Resend neodpoví vůbec, dnes web neřeší. Časový limit a hlášku určí návrh T-005 a test vznikne s ním.
-- Safari a Firefox se přidávají až v kontrole před spuštěním (T-028).
+- Chování, když Supabase nebo Resend neodpoví vůbec, dnes web neřeší. Časový limit a hlášku určí návrh T-008 a test vznikne s ním.
+- Safari a Firefox se přidávají až v kontrole před spuštěním (T-031).
 - Snímky obrazovek se ukládají jen k prohlédnutí, neporovnávají se automaticky.
 - Testy se neopakují samy. Test, který projde jen někdy, je chyba k opravě.
 
-Příkazy: `npm test` (výpočty a akce), `npm run test:e2e` (průchod webem).
+Příkazy: `npm test` (výpočty a akce), `npm run test:e2e` (průchod webem). Testy se pouštějí jen na počítači, po změně kódu na konci úkolu.
+
+`test:e2e` přepíše `.next` buildem proti místnímu serveru, proto je před `npm start` potřeba `npm run build`.
 
 ## Testy prostředí
 
 - Vitest ověří volbu schématu a příjemce e-mailů v obou prostředích.
 - Kontrola ostrého buildu: jedno odeslání z buildu s `CONTEXT=production` proti místnímu serveru. Ověří schéma `public`, původního příjemce a předmět bez `[ZKOUŠKA]`.
 - Proti náhledu na Netlify jde pustit malá samostatná sada: stránky se načtou a z každého formuláře odejde nejvýš jedno odeslání. Uložení v databázi zkontroluje Bob. Sada se spustí jen na webu, jehož `app-env` je `test`, jinak skončí chybou před prvním odesláním.
-
-## GitHub
-
-Po každém pushi a pull requestu spustí GitHub Actions typy, lint, `npm test` a `npm run test:e2e`. Nemá žádné klíče a jen čte repo. Výsledek je u commitu, nasazení neblokuje. E-mail o chybě chodí, když ho má Bob zapnutý v nastavení oznámení GitHubu.
 
 ## Chyby a výpadky
 

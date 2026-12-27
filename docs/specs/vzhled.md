@@ -93,7 +93,7 @@ Výška 58 px (v liště cookies 50 px), text Onest 700 17 px. Ikona je ve vlast
 
 - Společná křivka `cubic-bezier(.45, 0, .15, 1)`, pružné dosedy `cubic-bezier(.3, 1.6, .5, 1)`.
 - Text a tlačítka jdou použít hned, animace je nezdržují.
-- **Úvod:** logo se nakreslí za 1 s (mobil 0,7 s). Každá stránka má v hero vlastní animaci, homepage jen lehkou. Barva nikdy nepřekryje text.
+- **Úvod:** logo se nakreslí za 1 s (mobil 0,7 s). Během kreslení vyskočí po písmenech „Bob Čermák“ a za ním se od značky přisune „Studio“. Každá stránka má v hero vlastní animaci, homepage jen lehkou. Barva nikdy nepřekryje text.
 - **Scroll:** čáry, zvýraznění a tužka v postupu se kreslí podle rolování. Kresby u projektů a část „Jsem Bob“ se přehrají jednou a zůstanou.
 - **Změna stránky:** limetkové tahy štětce zakryjí starou stránku (asi 0,8 s) a na nové se smažou (asi 0,75 s).
 - **Posouvání:** Lenis s `lerp: .085`, prstem zůstává nativní.

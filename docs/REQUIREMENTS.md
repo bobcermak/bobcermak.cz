@@ -43,9 +43,9 @@ Co projekt musí umět.
 ## Předpoklady
 
 - Vzhled webu, voucheru a obou konfigurátorů i nové logo vznikne v Artifacts a schválí ho Bob. Práce na UI na ně čeká.
-- Podoba, kterou popisují FR-004, FR-005, FR-007, FR-010, FR-013, FR-012, FR-017 až FR-019 a FR-022 až FR-027, je v prototypu v Artifacts, který Bob schválil 2026-12-26 (T-046H).
+- Podoba, kterou popisují FR-004, FR-005, FR-007, FR-010, FR-013, FR-012, FR-017 až FR-019 a FR-022 až FR-027, je v prototypu v Artifacts, který Bob schválil 2026-12-26 (T-050H).
 - Oborové balíčky zůstávají, reklama a plán RŮST se nenabízí a stránky z FR-006 vzniknou až po spuštění (D-036).
-- Do spuštění se pracuje s ukázkovými daty (recenze, video, fotky, čísla). Před spuštěním je nahradí skutečná data (T-020H, T-022).
+- Do spuštění se pracuje s ukázkovými daty (recenze, video, fotky, čísla). Před spuštěním je nahradí skutečná data (T-023H, T-025).
 - Hlavní projekt je CarElectronic (D-012). Zbytek výběru určí Bob `[DOPLNIT]`.
 - Případová studie CarElectronic potřebuje skutečná čísla a souhlas majitele s citátem, fotkou a videem `[DOPLNIT]`.
 - Systémové jádro stojí 7 900 Kč podle ceníku (D-033). Údaj 4 900 Kč v zadání kalkulačky je překlep.
@@ -396,9 +396,9 @@ Co projekt musí umět.
   - AC-031.2: Podmínky: poptávka z náhledu s cizí adresou. Výsledek: oba e-maily dojdou jen Bobovi s `[ZKOUŠKA]` a původní adresou v předmětu. Ověření: test odesílání a zkušební odeslání.
   - AC-031.3: Podmínky: build pro živý web. Výsledek: poptávka se uloží do ostrých tabulek a potvrzení dostane zákazník bez `[ZKOUŠKA]`. Ověření: test buildu s `CONTEXT=production` proti místnímu serveru a zkušební poptávka po spuštění.
   - AC-031.4: Podmínky: automatické testy na počítači s vyplněným `.env.local`. Výsledek: žádný požadavek neodejde na skutečnou Supabase ani Resend. Ověření: test odmítne jinou adresu než `127.0.0.1`, kontrola záznamu místního serveru.
-  - AC-031.5: Podmínky: záměrně rozbitý výpočet ceny. Výsledek: `npm test` i kontrola na GitHubu selžou. Ověření: pokusná změna.
+  - AC-031.5: Podmínky: záměrně rozbitý výpočet ceny. Výsledek: `npm test` selže. Ověření: pokusná změna.
   - AC-031.6: Podmínky: volání každé databázové funkce ve schématu `test`. Výsledek: v `public` se nic nezmění. Ověření: porovnání počtu řádků před voláním a po něm.
-  - AC-031.7: Podmínky: `npm run test:e2e`. Výsledek: projde kalkulace, dotaz, chybné pole, odmítnutý zápis, odmítnutý e-mail a dvojí kliknutí na 390 i 1440 px. Ověření: výpis testů na počítači i na GitHubu.
+  - AC-031.7: Podmínky: `npm run test:e2e`. Výsledek: projde kalkulace, dotaz, chybné pole, odmítnutý zápis, odmítnutý e-mail a dvojí kliknutí na 390 i 1440 px. Ověření: výpis testů na počítači.
   - AC-031.8: Podmínky: testy spuštěné proti webu, který není označený jako `test`. Výsledek: skončí chybou a nic neodešlou. Ověření: automatický test s napodobenou stránkou.
 
 ## NFR-001

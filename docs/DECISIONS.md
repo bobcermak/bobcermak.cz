@@ -147,7 +147,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-019: Grafika se ukládá do Supabase
 - **Datum:** 2026-12-25
 - **Stav:** Platí
-- **Rozhodnutí:** Makety, náhledy projektů a další nová grafika se od teď ukládají do Supabase Storage. Podobu určí návrh v T-019.
+- **Rozhodnutí:** Makety, náhledy projektů a další nová grafika se od teď ukládají do Supabase Storage. Podobu určí návrh v T-022.
 - **Důvod:** Grafika je na jednom místě a jde měnit bez nasazení.
 - **Zamítnuto:** Obrázky jen v repu.
 
@@ -259,14 +259,14 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-035: Příspěvky na sítě se plánují přes Buffer
 - **Datum:** 2026-12-27
 - **Stav:** Platí
-- **Rozhodnutí:** Instagram studia a LinkedIn se plánují přes Buffer a jeho MCP. Agent připravuje koncepty, zveřejnění vždy schvaluje Bob. Story a výběry nahrává Bob ručně. Vazba T-008H, T-009, T-037.
+- **Rozhodnutí:** Instagram studia a LinkedIn se plánují přes Buffer a jeho MCP. Agent připravuje koncepty, zveřejnění vždy schvaluje Bob. Story a výběry nahrává Bob ručně. Vazba T-011H, T-012, T-040.
 - **Důvod:** Obě sítě jsou na jednom místě a koncepty se dají připravit z chatu.
 - **Zamítnuto:** Typefully (neumí Instagram). Ruční nahrávání všeho.
 
 ## D-036: Nabídka bez reklamy a plánu RŮST, oborové balíčky zůstávají
 - **Datum:** 2026-12-27
 - **Stav:** Platí
-- **Vazby:** T-001H, T-051
+- **Vazby:** T-001H, T-042
 - **Rozhodnutí:** Nastavení a správa Meta a Google Ads a plán RŮST se nenabízí a v kalkulačce nejsou. Měsíční plány jsou PÉČE (2 490 Kč) a OBSAH (4 490 Kč). Oborové balíčky zůstávají v cenách podle D-033. Stránky pro obory (FR-006) vzniknou až po spuštění.
 - **Důvod:** Ceník má odpovídat D-011. RŮST stál na správě reklam.
 - **Zamítnuto:** Reklama a RŮST za staré ceny. Stránky pro obory už ke spuštění (zdržely by ho).
@@ -274,7 +274,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-037: Záloha se řídí cenou zakázky
 - **Datum:** 2026-12-27
 - **Stav:** Platí
-- **Vazby:** T-001H, T-024H
+- **Vazby:** T-001H, T-027H
 - **Rozhodnutí:** Do 20 000 Kč včetně se platí 50 % předem a 50 % před spuštěním. Nad 20 000 Kč se platí 40 % předem, 40 % po schválení návrhu a 20 % při spuštění. Stejné znění je v ceníku i v obchodních podmínkách nového webu.
 - **Důvod:** Podmínky na webu tvrdily, že se záloha domlouvá zvlášť, a ceník měl pevná pravidla.
 - **Zamítnuto:** Záloha domlouvaná u každé zakázky zvlášť.
@@ -290,7 +290,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-039: Orientační termíny dodání
 - **Datum:** 2026-12-27
 - **Stav:** Platí
-- **Vazby:** T-001H, T-005
+- **Vazby:** T-001H, T-008
 - **Rozhodnutí:** START 2 týdny, BYZNYS 4 týdny, web se systémem od 8 týdnů. Web je uvádí jako orientační.
 - **Důvod:** Návštěvník chce vedle ceny znát i čas.
 - **Zamítnuto:** Web bez termínů.
@@ -298,7 +298,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-040: Testy ve Vitestu a Playwrightu proti místní napodobenině
 - **Datum:** 2026-12-27
 - **Stav:** Platí
-- **Vazby:** T-052, T-004
+- **Vazby:** T-004, T-005
 - **Rozhodnutí:** Výpočty a serverové akce testuje Vitest, průchod webem Playwright. Supabase a Resend při testech nahrazuje místní server. Testy pouští agent na konci úkolu a GitHub Actions po každém pushi, bez klíčů.
 - **Důvod:** Testy nemohou zapsat do databáze ani poslat e-mail a jdou zkoušet i výpadky. Veřejné repo má GitHub Actions zdarma.
 - **Zamítnuto:** Testy proti skutečné databázi (nespolehlivé, výpadek nejde vyvolat). Supabase spuštěná na počítači (potřebuje Docker). Automatické porovnávání snímků (Windows a GitHub kreslí písma jinak). Testy jen na počítači (push bez nich by nikdo nezachytil).
@@ -306,7 +306,15 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-041: Zkoušky mají vlastní schéma a e-maily chodí jen Bobovi
 - **Datum:** 2026-12-27
 - **Stav:** Platí
-- **Vazby:** T-052, T-054
+- **Vazby:** T-004, T-007
 - **Rozhodnutí:** Náhledy a vývoj zapisují do schématu `test` ve stejném projektu Supabase a jejich e-maily chodí jen na `LEAD_TO_EMAIL` s označením `[ZKOUŠKA]`. Prostředí se určí samo z `CONTEXT` od Netlify, mimo Netlify platí `test`. Struktura databáze se verzuje v `supabase/migrations/`, stejný soubor se pouští pro `test` i `public`.
 - **Důvod:** Bob chce jeden projekt Supabase. Zkoušky se nesmíchají se skutečnými poptávkami, změny tabulek se zkusí dřív než na ostrých a nic se nepřepíná ručně.
 - **Zamítnuto:** Druhý projekt Supabase (další správa a uspávání). Značka u řádku ve stejných tabulkách (změny tabulek by se zkoušely na ostrých datech). Ručně nastavená proměnná (dá se zapomenout).
+
+## D-042: Testy běží jen na počítači
+- **Datum:** 2026-12-27
+- **Stav:** Platí
+- **Vazby:** T-004, T-005
+- **Rozhodnutí:** Testy pouští agent na konci úkolu na počítači. GitHub Actions se nepoužívají. Zbytek D-040 (Vitest, Playwright, místní server) platí dál.
+- **Důvod:** Bob kontrolu na GitHubu nepotřebuje.
+- **Zamítnuto:** GitHub Actions po každém pushi a pull requestu.

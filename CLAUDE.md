@@ -14,9 +14,10 @@ Pro firmy z celého Česka, které potřebují web, systém, prodej online, apli
 
 ## Klíčová rozhodnutí (neměnit bez domluvy)
 - Redesign vzniká ve větvi `redesign`. Živý web se nasazuje z větve `production`, každý push do ní je hned vidět. Do spuštění nového webu na ní běží stránka o rekonstrukci.
-- Vzhled navrhuje agent v Artifacts podle `docs/design-brief.md` a `docs/inspiration/`. Bob ho schválil 2026-12-26 (T-046H), další změny vzhledu schvaluje zvlášť. Hlavní barva je zářivá limetkově zelená, hlavní motiv jsou barvy, které se při scrollu a přechodech mezi stránkami samy nakreslí.
+- Vzhled navrhuje agent v Artifacts podle `docs/design-brief.md` a `docs/inspiration/`. Bob ho schválil 2026-12-26 (T-050H), další změny vzhledu schvaluje zvlášť. Hlavní barva je zářivá limetkově zelená, hlavní motiv jsou barvy, které se při scrollu a přechodech mezi stránkami samy nakreslí.
 - Animace jsou v GSAP a Lenis.
 - Zdroj pravdy pro ceny je ceník v Notionu. V kódu jsou ceny na jednom místě a cena poptávky se vždy počítá na serveru.
+- Čísla úkolů jdou v pořadí práce: nový úkol posune nedokončené za sebou (pravidla v hlavičce `docs/TASKS.md`).
 
 ## Názvosloví
 - **START, BYZNYS**: balíčky webu (`start`, `byznys`). **Aplikace**: `app`.
@@ -39,7 +40,7 @@ Pro firmy z celého Česka, které potřebují web, systém, prodej online, apli
 
 ## Příkazy
 - Vývoj: `npm run dev`
-- Testy: zatím nejsou
+- Testy: `npm test` (výpočty a akce), `npm run test:e2e` (průchod webem, potřebuje Chrome)
 - Typy: `npx tsc --noEmit`
 - Lint: `npm run lint`
 - Build: `npm run build`
