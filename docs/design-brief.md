@@ -49,7 +49,7 @@ Hlavička: logo, Služby, Reference, Ceník, O mně, Kontakt, telefon a tlačít
 12. **Patička.**
 
 ## 3. Kalkulačka
-Kroky: obor, typ webu a rozsah, funkce systému, doplňky, grafika a reklama, péče a způsob platby. Výsledek ukazuje cenu jednorázově, ročně, měsíčně a za první rok, úsporu balíčku a rozpad položek. Na mobilu je cena stále vidět dole.
+Kroky: obor, typ webu a rozsah, funkce systému, doplňky, grafika, péče a způsob platby. Výsledek ukazuje cenu jednorázově, ročně, měsíčně a za první rok, úsporu balíčku a rozpad položek. Na mobilu je cena stále vidět dole.
 
 Navrhni i stavy: nic nevybráno, vybraný balíček, nedostupná volba s vysvětlením, odesílání, odesláno, chyba s jiným kontaktem. K tomu zmenšenou verzi do bočního panelu.
 

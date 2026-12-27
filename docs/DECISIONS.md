@@ -147,7 +147,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-019: Grafika se ukládá do Supabase
 - **Datum:** 2026-12-25
 - **Stav:** Platí
-- **Rozhodnutí:** Makety, náhledy projektů a další nová grafika se od teď ukládají do Supabase Storage. Podobu určí návrh v T-014.
+- **Rozhodnutí:** Makety, náhledy projektů a další nová grafika se od teď ukládají do Supabase Storage. Podobu určí návrh v T-019.
 - **Důvod:** Grafika je na jednom místě a jde měnit bez nasazení.
 - **Zamítnuto:** Obrázky jen v repu.
 
@@ -168,7 +168,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-022: Nižší ceny a cena kontroly
 - **Datum:** 2026-12-25
 - **Stav:** Nahrazeno D-033, platí jen ceny kontroly
-- **Rozhodnutí:** Ceny webů, modulů, doplňků, grafiky a péče klesly, například START na 7 900 Kč a BYZNYS na 22 900 Kč. Kontrola webu stojí 3 900 Kč, kontrola systému od 6 900 Kč a odečte se z ceny opravy. Zdroj pravdy je dál ceník v Notionu. Oborové balíčky stojí 47 900 Kč (Ubytování), 27 900 Kč (Restaurace) a 40 900 Kč (Služby). Reklama a plán RŮST nové ceny zatím nemají (T-012H).
+- **Rozhodnutí:** Ceny webů, modulů, doplňků, grafiky a péče klesly, například START na 7 900 Kč a BYZNYS na 22 900 Kč. Kontrola webu stojí 3 900 Kč, kontrola systému od 6 900 Kč a odečte se z ceny opravy. Zdroj pravdy je dál ceník v Notionu. Oborové balíčky stojí 47 900 Kč (Ubytování), 27 900 Kč (Restaurace) a 40 900 Kč (Služby). Reklama a plán RŮST nové ceny zatím nemají (T-001H).
 - **Důvod:** Bob chce nižší ceny.
 - **Zamítnuto:** Kontrola o 2 000 Kč levnější.
 
@@ -230,10 +230,10 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 
 ## D-031: Hovor má vlastní okno
 - **Datum:** 2026-12-26
-- **Stav:** Návrh
-- **Rozhodnutí:** Tlačítko „Domluvit hovor“ otevře okno, kde návštěvník vybere jeden z 5 nejbližších pracovních dnů, posune slunce po obloze na hodinu a nechá telefon. Čas je přání zájemce, Bob ho potvrdí. Hodiny 8:00 až 20:00 Bob ještě neschválil.
+- **Stav:** Platí
+- **Rozhodnutí:** Tlačítko „Domluvit hovor“ otevře okno, kde návštěvník vybere jeden z 5 nejbližších pracovních dnů, posune slunce po obloze na hodinu a nechá telefon. Čas je přání zájemce, Bob ho potvrdí. Hovory jsou od pondělí do pátku mezi 15:00 a 20:00. Schválil Bob 2026-12-27.
 - **Důvod:** Hovor nemá končit ve formuláři na dotazy.
-- **Zamítnuto:** Předvyplněný formulář na dotazy.
+- **Zamítnuto:** Předvyplněný formulář na dotazy. Rezervační služba třetí strany (další závislost a cookies, čas stejně potvrzuje Bob).
 
 ## D-032: Lupa měří přes Google PageSpeed a vlastní čtení stránky
 - **Datum:** 2026-12-26
@@ -255,3 +255,42 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 - **Rozhodnutí:** Pokusy Lupy počítá nová tabulka `web_check_hits` s jednou databázovou funkcí. Limity jsou 5 kontrol za 10 minut, 20 za den a 3 výsledky na e-mail za den na jednu IP (limit e-mailů schválil Bob 2026-12-26). Ukládá se jen otisk IP na 24 hodin.
 - **Důvod:** Lupa volá placený nebo omezený zdroj a posílá e-maily na cizí adresy, takže potřebuje denní limit, který při výpadku raději odmítne.
 - **Zamítnuto:** Stávající `rate_limit_check` a `rate_limit_record` (počítají dohromady s formuláři, jejich schéma není v repu a není jisté, že drží pokusy celý den). Limit jen v paměti serveru (na Netlify nevydrží mezi spuštěními).
+
+## D-035: Příspěvky na sítě se plánují přes Buffer
+- **Datum:** 2026-12-27
+- **Stav:** Platí
+- **Rozhodnutí:** Instagram studia a LinkedIn se plánují přes Buffer a jeho MCP. Agent připravuje koncepty, zveřejnění vždy schvaluje Bob. Story a výběry nahrává Bob ručně. Vazba T-008H, T-009, T-037.
+- **Důvod:** Obě sítě jsou na jednom místě a koncepty se dají připravit z chatu.
+- **Zamítnuto:** Typefully (neumí Instagram). Ruční nahrávání všeho.
+
+## D-036: Nabídka bez reklamy a plánu RŮST, oborové balíčky zůstávají
+- **Datum:** 2026-12-27
+- **Stav:** Platí
+- **Vazby:** T-001H, T-051
+- **Rozhodnutí:** Nastavení a správa Meta a Google Ads a plán RŮST se nenabízí a v kalkulačce nejsou. Měsíční plány jsou PÉČE (2 490 Kč) a OBSAH (4 490 Kč). Oborové balíčky zůstávají v cenách podle D-033. Stránky pro obory (FR-006) vzniknou až po spuštění.
+- **Důvod:** Ceník má odpovídat D-011. RŮST stál na správě reklam.
+- **Zamítnuto:** Reklama a RŮST za staré ceny. Stránky pro obory už ke spuštění (zdržely by ho).
+
+## D-037: Záloha se řídí cenou zakázky
+- **Datum:** 2026-12-27
+- **Stav:** Platí
+- **Vazby:** T-001H, T-024H
+- **Rozhodnutí:** Do 20 000 Kč včetně se platí 50 % předem a 50 % před spuštěním. Nad 20 000 Kč se platí 40 % předem, 40 % po schválení návrhu a 20 % při spuštění. Stejné znění je v ceníku i v obchodních podmínkách nového webu.
+- **Důvod:** Podmínky na webu tvrdily, že se záloha domlouvá zvlášť, a ceník měl pevná pravidla.
+- **Zamítnuto:** Záloha domlouvaná u každé zakázky zvlášť.
+
+## D-038: Podmínky slevy 5 % pod lupou
+- **Datum:** 2026-12-27
+- **Stav:** Platí
+- **Vazby:** T-001H, FR-024
+- **Rozhodnutí:** Sleva platí jen z jednorázové ceny, jednou na zákazníka a 30 dní od nalezení. Nesčítá se s oborovým balíčkem. Platnost ověřuje server.
+- **Důvod:** Roční správa a měsíční plány mají zůstat za plnou cenu a balíček už zvýhodněný je.
+- **Zamítnuto:** Sleva i z ročních a měsíčních plateb. Sleva bez konce platnosti.
+
+## D-039: Orientační termíny dodání
+- **Datum:** 2026-12-27
+- **Stav:** Platí
+- **Vazby:** T-001H, T-005
+- **Rozhodnutí:** START 2 týdny, BYZNYS 4 týdny, web se systémem od 8 týdnů. Web je uvádí jako orientační.
+- **Důvod:** Návštěvník chce vedle ceny znát i čas.
+- **Zamítnuto:** Web bez termínů.

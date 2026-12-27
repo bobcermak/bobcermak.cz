@@ -43,11 +43,10 @@ Co projekt musí umět.
 ## Předpoklady
 
 - Vzhled webu, voucheru a obou konfigurátorů i nové logo vznikne v Artifacts a schválí ho Bob. Práce na UI na ně čeká.
-- Podoba, kterou popisují FR-004, FR-005, FR-007, FR-010, FR-013, FR-012, FR-017 až FR-019 a FR-022 až FR-027, je v prototypu v Artifacts a čeká na schválení (T-009H).
-- Ceník v Notionu a FR-006 zatím obsahují oborové balíčky a stránky pro jednotlivé obory, ceník i reklamu. Jestli po D-011 zůstanou, rozhodne Bob (T-012H). Do té doby platí AC-001.1 beze změny.
-- Do spuštění se pracuje s ukázkovými daty (recenze, video, fotky, čísla). Před spuštěním je nahradí skutečná data (T-001H, T-002).
+- Podoba, kterou popisují FR-004, FR-005, FR-007, FR-010, FR-013, FR-012, FR-017 až FR-019 a FR-022 až FR-027, je v prototypu v Artifacts, který Bob schválil 2026-12-26 (T-046H).
+- Oborové balíčky zůstávají, reklama a plán RŮST se nenabízí a stránky z FR-006 vzniknou až po spuštění (D-036).
+- Do spuštění se pracuje s ukázkovými daty (recenze, video, fotky, čísla). Před spuštěním je nahradí skutečná data (T-020H, T-022).
 - Hlavní projekt je CarElectronic (D-012). Zbytek výběru určí Bob `[DOPLNIT]`.
-- Služba pro rezervaci hovoru se vybere v návrhu FR-016.
 - Případová studie CarElectronic potřebuje skutečná čísla a souhlas majitele s citátem, fotkou a videem `[DOPLNIT]`.
 - Systémové jádro stojí 7 900 Kč podle ceníku (D-033). Údaj 4 900 Kč v zadání kalkulačky je překlep.
 
@@ -118,7 +117,7 @@ Co projekt musí umět.
 ## FR-006
 
 - Název: Landing stránky služeb.
-- Popis: `/tvorba-webu-liberec`, `/web-pro-penzion`, `/web-pro-restauraci`, `/web-pro-salon-a-autoservis`, `/darkove-poukazy-online` a `/mobilni-aplikace` mají vlastní texty, FAQ a předvyplněnou kalkulačku.
+- Popis: `/tvorba-webu-liberec`, `/web-pro-penzion`, `/web-pro-restauraci`, `/web-pro-salon-a-autoservis`, `/darkove-poukazy-online` a `/mobilni-aplikace` mají vlastní texty, FAQ a předvyplněnou kalkulačku. Vzniknou až po spuštění nového webu (D-036).
 - Původ: Bob.
 - Stav: schváleno
 - Schváleno: 2026-12-25, Bob.
@@ -227,14 +226,14 @@ Co projekt musí umět.
 ## FR-016
 
 - Název: Kontakt telefonem, hovorem a e-mailem.
-- Popis: Telefon je v menu a v kontaktu, jde vytočit klepnutím. Tlačítko na 20min hovor otevře výběr termínu. E-mail zůstává jako dnes: viditelná adresa a formulář na dotazy, který pošle zprávu Bobovi a potvrzení odesílateli.
+- Popis: Telefon je v menu a v kontaktu, jde vytočit klepnutím. Tlačítko na 20min hovor otevře vlastní okno, kde zájemce vybere den a čas od pondělí do pátku mezi 15:00 a 20:00 a nechá telefon. Čas je přání, Bob ho potvrdí (D-031). E-mail zůstává jako dnes: viditelná adresa a formulář na dotazy, který pošle zprávu Bobovi a potvrzení odesílateli.
 - Původ: Bob.
 - Stav: schváleno
 - Schváleno: 2026-12-25, Bob.
 - AC:
   - AC-016.1: Podmínky: mobil. Výsledek: klepnutí na telefon nabídne hovor. Ověření: ruční kontrola.
-  - AC-016.2: Podmínky: vybraný volný termín. Výsledek: Bob i zájemce dostanou potvrzení. Ověření: zkušební rezervace.
-  - AC-016.3: Podmínky: rezervační služba nejde načíst. Výsledek: zůstane telefon, e-mail a formulář. Ověření: zablokování služby v prohlížeči.
+  - AC-016.2: Podmínky: vybraný den, čas a vyplněný telefon. Výsledek: Bob dostane žádost e-mailem a zájemce vidí, že čas Bob ještě potvrdí. Server odmítne víkend a čas mimo 15:00 až 20:00. Ověření: zkušební žádost a test serverové akce.
+  - AC-016.3: Podmínky: žádost o hovor se nepodaří odeslat. Výsledek: okno řekne, co se stalo, údaje zůstanou a nabídne telefon a e-mail. Ověření: simulovaný výpadek.
   - AC-016.4: Podmínky: odeslaný kontaktní formulář. Výsledek: zpráva se uloží, Bob ji dostane e-mailem a odesílateli přijde potvrzení. Ověření: zkušební zpráva.
 
 ## FR-017
@@ -285,7 +284,7 @@ Co projekt musí umět.
 ## FR-021
 
 - Název: Kontrola webu a systému.
-- Popis: Služba pro firmy, které už web nebo systém mají. Bob ho projde a sepíše, co opravit a v jakém pořadí. Kontrola webu stojí 3 900 Kč, kontrola systému od 6 900 Kč. Když opravu udělá Bob, cena kontroly se odečte. Přesný obsah `[DOPLNIT]`.
+- Popis: Služba pro firmy, které už web nebo systém mají. Bob ho projde a sepíše, co opravit a v jakém pořadí. Kontrola webu stojí 3 900 Kč, kontrola systému od 6 900 Kč. Když opravu udělá Bob, cena kontroly se odečte. Kontrola webu zahrnuje rychlost, zobrazení na telefonu, texty, formuláře a Google. Kontrola systému zahrnuje, co zdržuje, co se dělá ručně, co propojit, zabezpečení a zálohy. Výstupem je seznam oprav podle důležitosti.
 - Původ: Bob, D-011, D-022.
 - Stav: návrh
 - AC:
@@ -312,11 +311,11 @@ Co projekt musí umět.
 ## FR-024
 
 - Název: Skrytá sleva pod lupou.
-- Popis: Pod lupou v hero je schovaná sleva 5 % s kódem. Podmínky slevy `[DOPLNIT]`.
+- Popis: Pod lupou v hero je schovaná sleva 5 % s kódem. Platí jen z jednorázové ceny, jednou na zákazníka, 30 dní od nalezení a nesčítá se s oborovým balíčkem (D-038).
 - Původ: Bob, prototyp v Artifacts.
 - Stav: návrh
 - AC:
-  - AC-024.1: Podmínky: Bob určil podmínky slevy. Výsledek: slevu ověří server a jde použít jednou. Bez podmínek se na živém webu neukáže. Ověření: test serverové akce.
+  - AC-024.1: Podmínky: platná, prošlá a už použitá sleva a výběr oborového balíčku. Výsledek: server započítá jen platnou slevu, jen z jednorázové ceny a ne u oborového balíčku. Ověření: test serverové akce.
 
 ## FR-025
 
