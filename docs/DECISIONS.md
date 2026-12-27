@@ -294,3 +294,19 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 - **Rozhodnutí:** START 2 týdny, BYZNYS 4 týdny, web se systémem od 8 týdnů. Web je uvádí jako orientační.
 - **Důvod:** Návštěvník chce vedle ceny znát i čas.
 - **Zamítnuto:** Web bez termínů.
+
+## D-040: Testy ve Vitestu a Playwrightu proti místní napodobenině
+- **Datum:** 2026-12-27
+- **Stav:** Platí
+- **Vazby:** T-052, T-004
+- **Rozhodnutí:** Výpočty a serverové akce testuje Vitest, průchod webem Playwright. Supabase a Resend při testech nahrazuje místní server. Testy pouští agent na konci úkolu a GitHub Actions po každém pushi, bez klíčů.
+- **Důvod:** Testy nemohou zapsat do databáze ani poslat e-mail a jdou zkoušet i výpadky. Veřejné repo má GitHub Actions zdarma.
+- **Zamítnuto:** Testy proti skutečné databázi (nespolehlivé, výpadek nejde vyvolat). Supabase spuštěná na počítači (potřebuje Docker). Automatické porovnávání snímků (Windows a GitHub kreslí písma jinak). Testy jen na počítači (push bez nich by nikdo nezachytil).
+
+## D-041: Zkoušky mají vlastní schéma a e-maily chodí jen Bobovi
+- **Datum:** 2026-12-27
+- **Stav:** Platí
+- **Vazby:** T-052, T-054
+- **Rozhodnutí:** Náhledy a vývoj zapisují do schématu `test` ve stejném projektu Supabase a jejich e-maily chodí jen na `LEAD_TO_EMAIL` s označením `[ZKOUŠKA]`. Prostředí se určí samo z `CONTEXT` od Netlify, mimo Netlify platí `test`. Struktura databáze se verzuje v `supabase/migrations/`, stejný soubor se pouští pro `test` i `public`.
+- **Důvod:** Bob chce jeden projekt Supabase. Zkoušky se nesmíchají se skutečnými poptávkami, změny tabulek se zkusí dřív než na ostrých a nic se nepřepíná ručně.
+- **Zamítnuto:** Druhý projekt Supabase (další správa a uspávání). Značka u řádku ve stejných tabulkách (změny tabulek by se zkoušely na ostrých datech). Ručně nastavená proměnná (dá se zapomenout).

@@ -33,11 +33,11 @@ Co který spec pokrývá a kde je jeho kód.
 | [Pohyb a scroll](specs/motion.md) | plynulý scroll, animace, loader a omezený pohyb | `components/animations/`, `components/layout/wrappers/`, `lib/lenis.ts` |
 | [Vzhled](specs/vzhled.md) (schválený návrh) | barvy, písma, rozměry, tlačítka, okna a pohyb nového vzhledu | zatím jen prototyp |
 | [Nastavení webu a souhlas](specs/site-settings.md) | texty měněné bez nasazení, akce, cookies a analytika | `contexts/`, `components/overlays/`, `components/analytics/` |
+| [Testování a zkušební prostředí](specs/testing.md) (schválený návrh) | ostrý web a zkoušky, zkušební databáze a e-maily, automatické testy | zatím není |
 | [Lupa na web](specs/web-check.md) (schválený návrh) | kontrola cizí stránky zdarma, limity, ochrana serveru a výsledek e-mailem | zatím není |
 
 ## Otevřené otázky
 
-- Vývoj a náhledy větve `redesign` používají stejnou databázi a e-maily jako živý web. Jak oddělit zkušební poptávky a nové texty akce?
 - Kam povede `/projekty`, až projekty dostanou stránky `/reference/[slug]`, a vznikne i přehled `/reference`? Na `/projekty` vedou i odeslané e-maily a repo zatím nemá žádná přesměrování.
 - Kde budou uložené návrhy z konfigurátoru voucheru (FR-010) a jak dlouho?
 - Kdo a jak maže poptávky po 3 letech, které web slibuje?

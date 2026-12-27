@@ -8,8 +8,11 @@ Pracuje se odshora podle čísla. Úkoly na kód, které vzniknou z návrhů, do
 |---|---|---|---|
 | T-001H | Rozhodnout otevřené otázky nabídky | Bob | hotovo |
 | T-002 | Zapsat schválený vzhled do specu | agent | hotovo |
-| T-003 | Navrhnout testování a zkušební prostředí | agent | Sprint 1 |
+| T-003 | Navrhnout testování a zkušební prostředí | agent | hotovo |
+| T-052 | Zkoušky oddělené od ostrého webu, zastřešuje T-004, T-053H a T-054 | agent | Sprint 1 |
 | T-004 | Založit automatické testy | agent | Sprint 1 |
+| T-053H | Vytáhnout strukturu databáze ze Supabase | Bob | Sprint 1 |
+| T-054 | Zkušební prostředí: databáze, e-maily, značka na stránkách | agent | Sprint 1 |
 | T-005 | Navrhnout ceník v kódu a kalkulačku v2, z návrhu vzniknou úkoly na kód | agent | Sprint 1 |
 | T-006H | Založit pracovní Instagram, uklidit osobní | Bob | Sprint 1 |
 | T-007H | Upravit LinkedIn | Bob | Sprint 1 |
@@ -181,25 +184,67 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Hotovo když: Bob schválí návrh a nástroje jsou zapsané v `docs/DECISIONS.md`.
 - Ověření:
   - Plán: Kritika agentem `design-critic`, kontrola proti dnešnímu nastavení Supabase, Resend a Netlify.
-  - Výsledek:
-- Stav: nezahajeno
-- Poznámky: Zadal Bob 2026-12-27.
+  - Výsledek: 2026-12-27, `docs/specs/testing.md`, FR-031, D-040 a D-041. Kritika `design-critic` měla 12 nálezů, všechny jsou zapracované ve specu, kritériích nebo v rozsahu T-005 a T-054. Chování Supabase, Resendu a Netlify ověřené v dokumentaci a v kódu, nastavení v jejich administraci ne, zkontroluje ho T-053H a T-054.
+- Stav: dokonceno
+- Poznámky: Zadal Bob 2026-12-27, návrh schválil 2026-12-27.
 
 ### T-004
 
 - Název: Založit automatické testy.
 - Cíl: Jedním příkazem jde ověřit výpočty i hlavní cesty webem.
-- Rodič: žádný.
-- Vazby: žádné.
-- Rozsah: Nástroje z návrhu T-003, první test výpočtu ceny a první e2e průchod dnešního webu na mobilu a na počítači, příkazy v `CLAUDE.md`.
+- Rodič: T-052.
+- Vazby: AC-031.4, AC-031.5, AC-031.7, D-040.
+- Rozsah: `testing.md#automatické-testy`, `testing.md#github`: Vitest, Playwright, místní server místo Supabase a Resendu, testy dnešního webu na 390 a 1440 px, GitHub Actions, příkazy v `CLAUDE.md`. Zkušební schéma a značka prostředí jsou mimo úkol.
 - Závislosti: T-003.
 - Riziko: Testy budou nespolehlivé a nikdo jim nebude věřit.
-- Hotovo když: Testy projdou třikrát po sobě a schválně rozbitý výpočet je shodí.
+- Hotovo když: Kritéria jsou ověřená, testy projdou třikrát po sobě a schválně rozbitý výpočet je shodí.
 - Ověření:
-  - Plán: Tři běhy za sebou, jeden běh se záměrnou chybou, kontrola, že v živé databázi nic nepřibylo.
+  - Plán: Tři běhy za sebou, jeden běh se záměrnou chybou, kontrola záznamu místního serveru, běh na GitHubu.
   - Výsledek:
 - Stav: nezahajeno
 - Poznámky: Zadal Bob 2026-12-27.
+
+### T-052
+
+- Název: Zkoušky oddělené od ostrého webu.
+- Typ: funkce
+- Požadavky: FR-031.
+- Rozhraní: žádná.
+- Rizika: Poptávka se neuloží nebo neodejde → AC-031.3, AC-031.7. Změna databáze rozbije živý web → AC-031.1, AC-031.6. Únik interních údajů do veřejného repa → migrace a GitHub Actions nemají data ani klíče, před commitem je projde `supabase-expert` (T-054). Rozdílná cena → AC-031.5. Animace zpomalí web → netýká se, vzhled se nemění.
+- Stav: nezahajeno
+- Poznámky: Návrh schválil Bob 2026-12-27. Podúkoly: T-004, T-053H, T-054.
+
+### T-053H
+
+- Název: Vytáhnout strukturu databáze ze Supabase.
+- Cíl: Je známé, jaké tabulky, funkce a pravidla přístupu dnes databáze má.
+- Rodič: T-052.
+- Vazby: D-041.
+- Rozsah: Bob v Supabase spustí připravený dotaz, který jen čte strukturu, a pošle výsledek do chatu. Dotaz připraví agent a vrátí tabulky, omezení, indexy, triggery, těla a nastavení funkcí, práva a RLS. Data tabulek ani klíče nečte.
+- Závislosti: žádné.
+- Riziko: Ve výsledku chybí část práv nebo triggerů a kopie v `test` se bude chovat jinak.
+- Hotovo když: Výsledek obsahuje všechny tabulky a funkce vyjmenované v `testing.md#zkušební-databáze`.
+- Ověření:
+  - Plán: Kontrola seznamu proti specu a kódu agentem `supabase-expert`.
+  - Výsledek:
+- Stav: nezahajeno
+- Poznámky: Schválil Bob 2026-12-27.
+
+### T-054
+
+- Název: Zkušební prostředí.
+- Cíl: Poptávka z náhledu nebo z počítače skončí ve schématu `test` a e-maily dojdou jen Bobovi.
+- Rodič: T-052.
+- Vazby: AC-031.1, AC-031.2, AC-031.3, AC-031.6, AC-031.8, D-041.
+- Rozsah: `testing.md#prostředí`, `testing.md#zkušební-databáze`, `testing.md#zkušební-e-maily`, `testing.md#testy-prostředí`, `testing.md#chyby-a-výpadky`, `testing.md#konfigurace`. Úprava `inquiries.md`, kde se píše, že schéma databáze není v repu.
+- Závislosti: T-004, T-053H.
+- Riziko: Živý web začne číst nebo zapisovat zkušební schéma.
+- Hotovo když: Kritéria jsou ověřená a Bob schválil SQL před spuštěním.
+- Ověření:
+  - Plán: Kontrola SQL agentem `supabase-expert`, testy obou prostředí, zkušební odeslání z náhledu, kontrola obou schémat a textů živého webu po změně nastavení.
+  - Výsledek:
+- Stav: nezahajeno
+- Poznámky: Schválil Bob 2026-12-27. Do dokončení neodesílat formuláře z vývoje ani z náhledů, zapisují do ostrých tabulek.
 
 ### T-005
 
@@ -207,7 +252,7 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Cíl: Je schválené, jak se počítá cena, jak se ukládá poptávka a jak se to otestuje.
 - Rodič: žádný.
 - Vazby: žádné.
-- Rozsah: Návrh přes `/design`: ceny na jednom místě, výpočet, kroky kalkulačky, přepočet na serveru, uložení poptávky. Z návrhu vzniknou úkoly na kód do Sprintu 1.
+- Rozsah: Návrh přes `/design`: ceny na jednom místě, výpočet, kroky kalkulačky, přepočet na serveru, uložení poptávky, časový limit a hláška, když Supabase nebo Resend neodpoví. Z návrhu vzniknou úkoly na kód do Sprintu 1.
 - Závislosti: T-001H.
 - Riziko: Cena v kalkulačce se rozejde s ceníkem v Notionu.
 - Hotovo když: Bob schválí návrh a úkoly na kód jsou v tomto souboru.
@@ -302,7 +347,7 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Rodič: T-010.
 - Vazby: AC-025.3, D-034.
 - Rozsah: `web-check.md#ochrana`, `web-check.md#konfigurace`: SQL pro `web_check_hits`, ověření adresy a IP, podepsané povolení. Stahování stránky je mimo úkol.
-- Závislosti: T-004.
+- Závislosti: T-004, T-054.
 - Riziko: Změna databáze zasáhne živý web, nebo limit při výpadku pustí všechny.
 - Hotovo když: Kritérium je ověřené pro adresy a limity a Bob schválil SQL před spuštěním.
 - Ověření:
@@ -551,7 +596,7 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
   - Plán: Kontrola strukturovaných dat a Search Console.
   - Výsledek:
 - Stav: blokovano
-- Poznámky: Čeká na nový web. Původně T-017.
+- Poznámky: Čeká na nový web. Titulek úvodní stránky vybral Bob 2026-12-27: „Bob Čermák Studio | weby, systémy, aplikace a grafika“. Původně T-017.
 
 ### T-027
 
@@ -576,7 +621,7 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Rodič: žádný.
 - Vazby: AC-002.1 až AC-002.4, AC-003.1.
 - Rozsah: Kalkulačka až po odeslání, dotaz, domluvení hovoru, voucher, Lupa, cookies, menu, přechody mezi stránkami, stránka 404. Každá cesta i s chybou, výpadkem serveru, dvojím kliknutím a návratem zpět.
-- Závislosti: T-022, T-025, T-027, T-023, T-016.
+- Závislosti: T-022, T-025, T-027, T-023, T-016, T-054.
 - Riziko: Poptávka se neuloží a návštěvník se to nedozví.
 - Hotovo když: Všechny cesty projdou na 390 a 1440 px v Chromu, Safari a Firefoxu.
 - Ověření:
@@ -687,7 +732,7 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Cíl: Nový web je živý a Bob ví, jak ho spravovat.
 - Rodič: žádný.
 - Vazby: D-003, D-013.
-- Rozsah: Sloučení do `main` po Bobově souhlasu, kontrola po nasazení, cesta zpět na starou verzi, zálohy, seznam přístupů bez hesel. Příspěvky na sítě řeší T-037.
+- Rozsah: Sloučení do `main` a `production` po Bobově souhlasu, kontrola po nasazení, cesta zpět na starou verzi, zálohy, seznam přístupů bez hesel. Příspěvky na sítě řeší T-037.
 - Závislosti: T-024H, T-034.
 - Riziko: Spuštění rozbije příjem poptávek.
 - Hotovo když: Zkušební poptávka na živém webu dorazí a Bob má postup správy.
@@ -695,7 +740,7 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
   - Plán: Kontrola živého webu hned a po dni.
   - Výsledek:
 - Stav: nezahajeno
-- Poznámky: Původně T-020.
+- Poznámky: Živý web se nasazuje z větve `production` (zjištěno 2026-12-27). Je na ní dočasná stránka o rekonstrukci, před sloučením nového webu se její commit vrátí (`git revert`). Původně T-020.
 
 ### T-036H
 

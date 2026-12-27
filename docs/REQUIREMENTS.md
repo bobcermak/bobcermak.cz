@@ -384,6 +384,23 @@ Co projekt musí umět.
 - AC:
   - AC-030.1: Podmínky: klepnutí na každou službu. Výsledek: 12 různých stránek, cena odpovídá ceníku a stejná cena se otevře v kalkulačce. Ověření: průchod odkazů.
 
+## FR-031
+
+- Název: Zkoušky oddělené od ostrého webu.
+- Popis: Náhledy, vývoj a automatické testy nezapisují do ostrých tabulek a neposílají e-maily nikomu jinému než Bobovi. Hlavní cesty webu ověřují automatické testy.
+- Původ: Bob, T-003.
+- Stav: schváleno
+- Schváleno: 2026-12-27, Bob.
+- AC:
+  - AC-031.1: Podmínky: poptávka a dotaz odeslané z náhledu větve. Výsledek: řádky jsou jen ve schématu `test`, v ostrých tabulkách nic nepřibylo. Ověření: zkušební odeslání a kontrola obou schémat.
+  - AC-031.2: Podmínky: poptávka z náhledu s cizí adresou. Výsledek: oba e-maily dojdou jen Bobovi s `[ZKOUŠKA]` a původní adresou v předmětu. Ověření: test odesílání a zkušební odeslání.
+  - AC-031.3: Podmínky: build pro živý web. Výsledek: poptávka se uloží do ostrých tabulek a potvrzení dostane zákazník bez `[ZKOUŠKA]`. Ověření: test buildu s `CONTEXT=production` proti místnímu serveru a zkušební poptávka po spuštění.
+  - AC-031.4: Podmínky: automatické testy na počítači s vyplněným `.env.local`. Výsledek: žádný požadavek neodejde na skutečnou Supabase ani Resend. Ověření: test odmítne jinou adresu než `127.0.0.1`, kontrola záznamu místního serveru.
+  - AC-031.5: Podmínky: záměrně rozbitý výpočet ceny. Výsledek: `npm test` i kontrola na GitHubu selžou. Ověření: pokusná změna.
+  - AC-031.6: Podmínky: volání každé databázové funkce ve schématu `test`. Výsledek: v `public` se nic nezmění. Ověření: porovnání počtu řádků před voláním a po něm.
+  - AC-031.7: Podmínky: `npm run test:e2e`. Výsledek: projde kalkulace, dotaz, chybné pole, odmítnutý zápis, odmítnutý e-mail a dvojí kliknutí na 390 i 1440 px. Ověření: výpis testů na počítači i na GitHubu.
+  - AC-031.8: Podmínky: testy spuštěné proti webu, který není označený jako `test`. Výsledek: skončí chybou a nic neodešlou. Ověření: automatický test s napodobenou stránkou.
+
 ## NFR-001
 
 - Název: Rychlost a kvalita na mobilu.

@@ -50,7 +50,7 @@ Výška 58 px (v liště cookies 50 px), text Onest 700 17 px. Ikona je ve vlast
 | `lime` | limetkové, černý text | černá výplň, limetkový text. Na tmavé bílá |
 | `line` | obrys 2 px | černá výplň, na tmavé bílá |
 
-- Najetí: výplň vyjede zleva za 320 ms, ostrý roh se přesune doprava dole (400 ms) a ikona odletí šikmo a přiletí znovu (380 ms).
+- Najetí: výplň vyjede zdola za 320 ms, ostrý roh se přesune doprava dole (400 ms) a ikona odletí šikmo a přiletí znovu (380 ms).
 - Stisk: všechny rohy 20 px. Na počítači se tlačítko přitahuje ke kurzoru do 46 px od okraje.
 - Čekání: blokované, v bloku ikony spinner. Úspěch: ikona fajfky a „Odesláno“. Zablokované tlačítko má text s důvodem.
 - Tlačítko u projektu má stejný tvar a chování v barvách projektu.
@@ -74,6 +74,7 @@ Výška 58 px (v liště cookies 50 px), text Onest 700 17 px. Ikona je ve vlast
 
 - **Kurzor** (jen myš): rohové závorky, nad klikatelným tužka, nad tím, co klik zavře, křížek. V hero lupa.
 - **Logo:** symbol bc jedním tahem s „Studio“ pod jménem. V hlavičce černé bez podkladu, zůstává fixní a mění barvu podle podkladu. Po odscrollování zůstane jen značka. Ochranná zóna má šířku kruhu písmene b.
+- **Favicona:** limetkový symbol bc s černým obrysem, bez podkladového bloku, SVG. Tvar je v prototypu ve složce Logo a favicona, varianta 4 (vybral Bob 2026-12-27).
 - **Tlačítko menu:** vlnící se žížala s hrotem pastelky, 58 px (mobil 52 px), po kliknutí se zauzlí do křížku (D-030).
 - **Menu a panel:** přes celou výšku bez posouvání. Z tlačítka se kruhem rozlijí vrstvy bílá, černá, limetková a černý panel, každá 1 s s odstupem 115 ms. Zavření 520 ms s odstupem 70 ms. Položky nemají animaci při načtení, hover štětcem ano.
 - **Místo posuvníku:** čára s hrotem pastelky vpravo, jde za ni chytit, na telefonu je vidět jen při posouvání (D-027).
