@@ -11,7 +11,7 @@ Pracuje se odshora podle čísla. Nový úkol dostane číslo podle svého míst
 | T-003 | Navrhnout testování a zkušební prostředí | agent | hotovo |
 | T-004 | Zkoušky oddělené od ostrého webu, zastřešuje T-005, T-006H a T-007 | agent | Sprint 1 |
 | T-005 | Založit automatické testy | agent | hotovo |
-| T-006H | Vytáhnout strukturu databáze ze Supabase | Bob | Sprint 1 |
+| T-006H | Vytáhnout strukturu databáze ze Supabase | Bob | hotovo |
 | T-007 | Zkušební prostředí: databáze, e-maily, značka na stránkách | agent | Sprint 1 |
 | T-008 | Navrhnout ceník v kódu a kalkulačku v2, z návrhu vzniknou úkoly na kód | agent | Sprint 1 |
 | T-009H | Založit pracovní Instagram, uklidit osobní | Bob | Sprint 1 |
@@ -25,7 +25,7 @@ Pracuje se odshora podle čísla. Nový úkol dostane číslo podle svého míst
 | T-017 | Lupa: výsledek na e-mail | agent | Sprint 2 |
 | T-018H | Lupa: založit klíč Google | Bob | Sprint 2 |
 | T-019 | Lupa: rychlost a telefon od Googlu | agent | Sprint 2 |
-| T-020 | Navrhnout stránky a formuláře nového webu, z návrhu vzniknou úkoly na kód | agent | potom |
+| T-020 | Navrhnout stránky, formuláře a blog nového webu, z návrhu vzniknou úkoly na kód | agent | potom |
 | T-021 | Odstranit pozadí z mockupů | agent | potom |
 | T-022 | Navrhnout ukládání grafiky v Supabase | agent | potom |
 | T-023H | Dodat skutečná data | Bob | potom |
@@ -55,7 +55,7 @@ Pracuje se odshora podle čísla. Nový úkol dostane číslo podle svého míst
 - Nadpis záznamu je pouze ID (`### T-001`); název je v poli `Název`.
 - ID jdou postupně bez mezer a v pořadí práce. Nový úkol dostane číslo podle svého místa, nedokončené za ním se posunou a opraví se všechny odkazy v `docs/` a `CLAUDE.md`. Žádné číslo se nevynechává ani nerezervuje dopředu. Toto pravidlo má přednost před „nejvyšší ID + 1“.
 - Úkol, který závisí čistě na práci člověka, má za číslem písmeno H (`T-007H`). Číslo sdílí stejnou řadu jako ostatní úkoly, H řadu nepřerušuje.
-- Dokončené úkoly se nepřečíslovávají a záznam se nemaže (zrušený úkol zůstává se stavem `zrušeno`), takže řada nikdy nemá díru. 2026-12-27 se na Bobovu žádost dvakrát přečíslovalo i mimo toto pravidlo. Číslo z doby před prvním přečíslováním je v `Poznámky`. Druhé změnilo: T-052 → T-004, T-004 → T-005, T-053H → T-006H, T-054 → T-007, T-005 až T-038 o 3 výš, T-051 → T-042, T-039H → T-043H, T-040 → T-044, T-041 až T-050 o 4 výš.
+- Dokončené úkoly ve sprintech se nepřečíslovávají. Dokončené v sekci `## Hotovo` mají čísla na konci řady, proto se při posunu posunou taky. Záznam se nemaže (zrušený úkol zůstává se stavem `zrušeno`), takže řada nikdy nemá díru. 2026-12-27 se na Bobovu žádost dvakrát přečíslovalo i mimo toto pravidlo. Číslo z doby před prvním přečíslováním je v `Poznámky`. Druhé změnilo: T-052 → T-004, T-004 → T-005, T-053H → T-006H, T-054 → T-007, T-005 až T-038 o 3 výš, T-051 → T-042, T-039H → T-043H, T-040 → T-044, T-041 až T-050 o 4 výš.
 
 ## Sprinty
 - Úkoly jsou rozdělené do sprintů. Každý sprint má sekci `## Sprint N (RRRR-MM-DD až RRRR-MM-DD)` s polem `Cíl` a pod ní své úkoly. Sprinty jdou za sebou bez mezer v číslech i v datech, délku určuje `sprintDays` v `.claude/workflow.json`.
@@ -226,9 +226,9 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Hotovo když: Výsledek obsahuje všechny tabulky a funkce vyjmenované v `testing.md#zkušební-databáze`.
 - Ověření:
   - Plán: Kontrola seznamu proti specu a kódu agentem `supabase-expert`.
-  - Výsledek:
-- Stav: nezahajeno
-- Poznámky: Schválil Bob 2026-12-27.
+  - Výsledek: Struktura přečtená 2026-12-27 dotazem jen pro čtení, řádky z tabulek se nečetly. Obsahuje všechny tabulky a funkce ze specu, zkontroloval `supabase-expert`. Sloupce, typy i hodnoty z formulářů sedí s kódem.
+- Stav: dokonceno
+- Poznámky: Schválil Bob 2026-12-27. Dotaz nakonec pustil agent přes Bobovo přihlášení v Supabase CLI.
 
 ### T-007
 
@@ -244,7 +244,7 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
   - Plán: Kontrola SQL agentem `supabase-expert`, testy obou prostředí, zkušební odeslání z náhledu, kontrola obou schémat a textů živého webu po změně nastavení.
   - Výsledek:
 - Stav: nezahajeno
-- Poznámky: Schválil Bob 2026-12-27. Do dokončení neodesílat formuláře z vývoje ani z náhledů, zapisují do ostrých tabulek.
+- Poznámky: Schválil Bob 2026-12-27. Do dokončení neodesílat formuláře z vývoje ani z náhledů, zapisují do ostrých tabulek. Podle T-006H: první migrace je věrná kopie jen pro `test`, úpravy pravidel a práv přijdou v druhé pro obě schémata. Práva v `test` se nastaví výslovně, `site_settings` dostane vlastní texty a založení schématu je mimo soubor migrace.
 
 ### T-008
 
@@ -440,11 +440,11 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 
 ### T-020
 
-- Název: Navrhnout stránky a formuláře nového webu.
+- Název: Navrhnout stránky, formuláře a blog nového webu.
 - Cíl: Je schválené, jak se prototyp převede na stránky a po jakých částech.
 - Rodič: žádný.
 - Vazby: D-010.
-- Rozsah: Návrh přes `/design`: homepage, projekty, služby, ceník, vouchery, právní stránky, menu, okna, cookies a formuláře. Z návrhu vzniknou úkoly na kód.
+- Rozsah: Návrh přes `/design`: homepage, projekty, služby, ceník, vouchery, právní stránky, menu, okna, cookies, formuláře a blog. Blog ukazuje Bobovy reels a příspěvky z Instagramu a má odkazy na jeho Instagram a LinkedIn. Je v hamburger menu. Z návrhu vzniknou úkoly na kód.
 - Závislosti: T-002, T-005, T-008.
 - Riziko: Web se bude stavět naráz a chyby se ukážou až na konci.
 - Hotovo když: Bob schválí návrh a rozdělení na úkoly.
@@ -452,7 +452,7 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
   - Plán: Kritika agentem `design-critic`, porovnání se specem vzhledu a s prototypem.
   - Výsledek:
 - Stav: nezahajeno
-- Poznámky: Zadal Bob 2026-12-27.
+- Poznámky: Zadal Bob 2026-12-27. Blog doplnil Bob 2026-12-27. V návrhu rozhodnout: jestli je to vlastní stránka, sekce na homepage, nebo obojí, jestli se příspěvky načítají samy, nebo se přidávají ručně, a jak je ukázat bez cookies třetích stran a bez zpomalení webu.
 
 ### T-021
 
@@ -596,7 +596,7 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
   - Plán: Kontrola strukturovaných dat a Search Console.
   - Výsledek:
 - Stav: blokovano
-- Poznámky: Čeká na nový web. Titulek úvodní stránky vybral Bob 2026-12-27: „Bob Čermák Studio | weby, systémy, aplikace a grafika“. Původně T-017.
+- Poznámky: Čeká na nový web. Titulek úvodní stránky vybral Bob 2026-12-27: „Bob Čermák Studio | weby, systémy, aplikace a grafika“. Podstránky končí „| Bob Čermák Studio“ (schválil Bob 2026-12-27), například „Ceník webů a aplikací“, „Tvorba webů na míru“, „Lupa na web: kontrola webu zdarma“, „Dárkové vouchery na web“. Původně T-017.
 
 ### T-030
 
