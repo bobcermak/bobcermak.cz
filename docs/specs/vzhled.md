@@ -1,0 +1,104 @@
+# Vzhled
+
+Pokrývá barvy, písma, rozměry, tlačítka, pole, okna a pohyb nového vzhledu. Nepatří sem obsah stránek, ceny, odesílání formulářů ani plynulý scroll současného webu (`motion.md`).
+
+Stav: schváleno.
+Kód: zatím jen v prototypu. Požadavky: FR-009, FR-013, FR-017.
+
+Vzorem je prototyp „Bob Čermák, homepage a identita“ v Artifacts (https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf), který Bob schválil 2026-12-26 a 2026-12-27 doplnil. Rozhodnutí jsou v D-010 až D-031. Tvary ilustrací, tahů štětcem a animací se přebírají z kódu prototypu, spec je popisem nenahrazuje.
+
+## Barvy
+
+| Token | Hodnota | Použití |
+|---|---|---|
+| `--lime` | `#c6ff1a` | plochy, čáry, zvýraznění |
+| `--ink` | `#0b0c0a` | text, tmavé pásy a tlačítka |
+| `--paper` | `#ffffff` | podklad |
+| `--fog` | `#eceee8` | světlá plocha |
+| `--mute` | `#555a4f` | tlumený text na světlé |
+| na tmavé | `#d6dacd`, `#a3a99a` | text a patička |
+| tmavé plochy | `#1d201a`, `#24271f`, `#262923` | volby, ikony sítí, zavírací tlačítko |
+| linka na tmavé | `#32362d` | oddělovače |
+| chyba | `#b32508` text, `#c42a0b` okraj | pole a hlášky |
+
+- Limetková nikdy není barva písma na bílé. Na limetkové je text černý.
+- Animovaná čára a tlačítko při najetí nikdy nemají barvu svého podkladu.
+- Jen světlé schéma (`color-scheme: light`). Stránka projektu má vlastní barvy a písmo (D-015).
+
+## Písma a velikosti
+
+- Nadpisy, ceny a jméno v logu: **Unbounded** 600, prostrkání `-.045em`, řádkování 1.
+- Texty: **Onest** 400 až 800, základ 18 px, řádkování 1,5. Menší text než 14 px se nepoužívá.
+- H1 v hero: `min(6.5vw, 15vh, 170px)`, na mobilu `min(10.4vw, 92px)`. H1 podstránky: `clamp(44px, 10vw, 170px)`.
+- H2: `clamp(30px, 4.6vw, 72px)`. Perex: `clamp(20px, 1.8vw, 26px)`, nejvýš 30em.
+- Zvýraznění nadpisu je limetkový pás za slovy, na tmavé se text v něm mění na černý.
+
+## Rozměry
+
+- Boční okraj `clamp(18px, 3.4vw, 52px)`. Mezery 10, 18, 26, 40 a 60 px, mezi částmi 80 až 190 px.
+- Hlavní zlom je 900 px (`max-width: 900px` je mobil).
+- **Rohy:** tři oblé, levý dolní ostrý. Tlačítka 20 px, pole 16 px, menší volby 15 až 18 px, okna 30 px, velké karty 44 až 64 px. Platí i pro zavírací tlačítka, kolečko se nepoužívá.
+- Cíl dotyku aspoň 44 px.
+
+## Tlačítka
+
+Výška 58 px (v liště cookies 50 px), text Onest 700 17 px. Ikona je ve vlastním čtvercovém bloku vpravo, mezi bloky 4 px.
+
+| Varianta | Klid | Najetí |
+|---|---|---|
+| `ink` | černé, bílý text | limetková výplň, černý text. Na limetkovém hero bílá |
+| `lime` | limetkové, černý text | černá výplň, limetkový text. Na tmavé bílá |
+| `line` | obrys 2 px | černá výplň, na tmavé bílá |
+
+- Najetí: výplň vyjede zleva za 320 ms, ostrý roh se přesune doprava dole (400 ms) a ikona odletí šikmo a přiletí znovu (380 ms).
+- Stisk: všechny rohy 20 px. Na počítači se tlačítko přitahuje ke kurzoru do 46 px od okraje.
+- Čekání: blokované, v bloku ikony spinner. Úspěch: ikona fajfky a „Odesláno“. Zablokované tlačítko má text s důvodem.
+- Tlačítko u projektu má stejný tvar a chování v barvách projektu.
+- Fokus: obrys 3 px s odsazením 3 px a limetkový prstenec, na tmavé bílý obrys.
+
+## Pole formuláře
+
+- Text 18 až 19 px, výška aspoň 56 px, okraj 2 px černý, rohy 16 px.
+- Fokus obtáhne pole limetkovou čárou (na tmavé bílou), bez animace zůstane prstenec 4 px.
+- Chyba je pod polem tučně, pole se zatřese (320 ms) a chyba mizí při psaní.
+- Výběr barvy je vlastní, nikdy systémový.
+
+## Odkazy a hover
+
+- Na klikatelných textech a řádcích přejede limetkový tah štětcem, text se lehce natočí a zvětší. Volby v kalkulačce a konfigurátoru mají jen limetkovou výplň.
+- Odkaz uvnitř věty je podtržený ručně kreslenou čárou.
+- Každá klikatelná karta má zřetelný hover. Návrat z hoveru má taky plynulý přechod.
+- **Dotyk:** stav hoveru přijde s prstem a zůstane viditelný. Řádky se rozsvítí, když procházejí středem obrazovky.
+
+## Kurzor, logo a navigace
+
+- **Kurzor** (jen myš): rohové závorky, nad klikatelným tužka, nad tím, co klik zavře, křížek. V hero lupa.
+- **Logo:** symbol bc jedním tahem s „Studio“ pod jménem. V hlavičce černé bez podkladu, zůstává fixní a mění barvu podle podkladu. Po odscrollování zůstane jen značka. Ochranná zóna má šířku kruhu písmene b.
+- **Tlačítko menu:** vlnící se žížala s hrotem pastelky, 58 px (mobil 52 px), po kliknutí se zauzlí do křížku (D-030).
+- **Menu a panel:** přes celou výšku bez posouvání. Z tlačítka se kruhem rozlijí vrstvy bílá, černá, limetková a černý panel, každá 1 s s odstupem 115 ms. Zavření 520 ms s odstupem 70 ms. Položky nemají animaci při načtení, hover štětcem ano.
+- **Místo posuvníku:** čára s hrotem pastelky vpravo, jde za ni chytit, na telefonu je vidět jen při posouvání (D-027).
+
+## Okna, lišty a potvrzení
+
+- Každé vyskakovací okno má vlastní otevření: srolovaný plakát, papírová koule, papírová vlaštovka, zvonící telefon nebo cedulka na šňůře. Po otevření ho obtáhne limetková linka (1,1 s).
+- Zavření střídá pět animací: zmuchlaná koule, srolování, pád za roh, přetření štětcem a smyčka jedním tahem. Okno se nikdy nerozsekne.
+- Co se rozbaluje, otevírá se plynule, nikdy skokem.
+- **Cookies:** lišta vlevo dole se sušenkou, tlačítka „Ano“ limetkové a „Ne“ černé.
+- **Toast:** černý dole uprostřed s limetkovým okrajem, zmizí po 2,6 s.
+- **Pozvánka k Lupě:** vyjede zprava po 10 s, pravidla jsou v FR-027.
+- **Potvrzení odeslání:** obrazovku přemaluje černá, bílá a limetková (1,15 s), nakreslí se bc a změní se na fajfku.
+
+## Pohyb
+
+- Společná křivka `cubic-bezier(.45, 0, .15, 1)`, pružné dosedy `cubic-bezier(.3, 1.6, .5, 1)`.
+- Text a tlačítka jdou použít hned, animace je nezdržují.
+- **Úvod:** logo se nakreslí za 1 s (mobil 0,7 s). Každá stránka má v hero vlastní animaci, homepage jen lehkou. Barva nikdy nepřekryje text.
+- **Scroll:** čáry, zvýraznění a tužka v postupu se kreslí podle rolování. Kresby u projektů a část „Jsem Bob“ se přehrají jednou a zůstanou.
+- **Změna stránky:** limetkové tahy štětce zakryjí starou stránku (asi 0,8 s) a na nové se smažou (asi 0,75 s).
+- **Posouvání:** Lenis s `lerp: .085`, prstem zůstává nativní.
+- **Telefon:** všechno animované na počítači má na telefonu rovnocennou podobu, ne zjednodušenou nebo statickou (D-025).
+- **Omezený pohyb:** vše je rovnou dokreslené, lupa stojí, kurzor je běžný, přechody a okna bez pohybu. Stav se mění dál.
+
+## Ilustrace
+
+Jeden silný tah (14 bodů na plátně 240 × 240, kulaté konce) a pod ním volně položená barva. Jen limetková, bílá, černá a dvě šedé, bez stínů a přechodů. Jeden obrázek říká jednu věc, nejmenší velikost 64 px.

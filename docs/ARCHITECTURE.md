@@ -31,6 +31,7 @@ Co který spec pokrývá a kde je jeho kód.
 | [Poptávky a zprávy](specs/inquiries.md) | odeslání, ochrana proti spamu, uložení a e-maily | `lib/actions/`, `lib/services/`, `components/emails/` |
 | [Obsah a SEO](specs/content-seo.md) | stránky, odkud berou obsah, metadata, výstupy pro vyhledávače a místa se značkou | `app/`, `types/`, `lib/seo/` |
 | [Pohyb a scroll](specs/motion.md) | plynulý scroll, animace, loader a omezený pohyb | `components/animations/`, `components/layout/wrappers/`, `lib/lenis.ts` |
+| [Vzhled](specs/vzhled.md) (schválený návrh) | barvy, písma, rozměry, tlačítka, okna a pohyb nového vzhledu | zatím jen prototyp |
 | [Nastavení webu a souhlas](specs/site-settings.md) | texty měněné bez nasazení, akce, cookies a analytika | `contexts/`, `components/overlays/`, `components/analytics/` |
 | [Lupa na web](specs/web-check.md) (schválený návrh) | kontrola cizí stránky zdarma, limity, ochrana serveru a výsledek e-mailem | zatím není |
 

@@ -7,7 +7,7 @@ Pracuje se odshora podle čísla. Úkoly na kód, které vzniknou z návrhů, do
 | Úkol | Co | Kdo | Kdy |
 |---|---|---|---|
 | T-001H | Rozhodnout otevřené otázky nabídky | Bob | hotovo |
-| T-002 | Zapsat schválený vzhled do specu | agent | Sprint 1 |
+| T-002 | Zapsat schválený vzhled do specu | agent | hotovo |
 | T-003 | Navrhnout testování a zkušební prostředí | agent | Sprint 1 |
 | T-004 | Založit automatické testy | agent | Sprint 1 |
 | T-005 | Navrhnout ceník v kódu a kalkulačku v2, z návrhu vzniknou úkoly na kód | agent | Sprint 1 |
@@ -165,8 +165,8 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Hotovo když: Hodnoty ve specu odpovídají schválenému prototypu.
 - Ověření:
   - Plán: Porovnání hodnot s prototypem.
-  - Výsledek:
-- Stav: nezahajeno
+  - Výsledek: 2026-12-27, `docs/specs/vzhled.md`. Barvy, křivky a velikosti ze specu a 25 dalších hodnot porovnány skriptem se zdrojem prototypu, všechny sedí. Typy, lint (1 starší varování) a build prošly, testy zatím nejsou. Spec je ve stavu `schváleno`, protože vzhled ještě není v kódu.
+- Stav: dokonceno
 - Poznámky: Původně T-013.
 
 ### T-003
