@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 import { render } from "@react-email/components";
 import type { Resend } from "resend";
+import { isProduction } from "@/lib/env";
 
 export type SendPayload = {
   from: string;
@@ -10,15 +11,28 @@ export type SendPayload = {
   bcc?: string;
 };
 export let lastSendError = "";
+// Outside production every e-mail goes to the owner only, so a trial can never reach a customer
+const addressed = (payload: SendPayload): SendPayload | null => {
+  if (isProduction()) return payload;
+  const owner = process.env.LEAD_TO_EMAIL;
+  if (!owner) return null;
+  return { from: payload.from, to: owner, subject: `[ZKOUŠKA] ${payload.subject} (pro ${payload.to})` };
+};
 export const sendEmail = async (
   resend: Resend,
   label: string,
   payload: SendPayload,
   element: ReactElement
 ): Promise<boolean> => {
+  const message = addressed(payload);
+  if (!message) {
+    lastSendError = `${label}: chybí LEAD_TO_EMAIL`;
+    console.warn(`[resend] Neodesláno (${label}): chybí LEAD_TO_EMAIL`);
+    return false;
+  }
   try {
     const [html, text] = await Promise.all([render(element), render(element, { plainText: true })]);
-    const { data, error } = await resend.emails.send({ ...payload, html, text });
+    const { data, error } = await resend.emails.send({ ...message, html, text });
     if (error) {
       lastSendError = `${label}: ${error.name} — ${error.message}`;
       console.error(`[resend] Odmítnuto (${label}): ${error.name} — ${error.message}`);

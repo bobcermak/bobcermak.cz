@@ -33,7 +33,7 @@ Co který spec pokrývá a kde je jeho kód.
 | [Pohyb a scroll](specs/motion.md) | plynulý scroll, animace, loader a omezený pohyb | `components/animations/`, `components/layout/wrappers/`, `lib/lenis.ts` |
 | [Vzhled](specs/vzhled.md) (schválený návrh) | barvy, písma, rozměry, tlačítka, okna a pohyb nového vzhledu | zatím jen prototyp |
 | [Nastavení webu a souhlas](specs/site-settings.md) | texty měněné bez nasazení, akce, cookies a analytika | `contexts/`, `components/overlays/`, `components/analytics/` |
-| [Testování a zkušební prostředí](specs/testing.md) (schválený návrh) | ostrý web a zkoušky, zkušební databáze a e-maily, automatické testy | `tests/` (prostředí zatím není) |
+| [Testování a zkušební prostředí](specs/testing.md) | ostrý web a zkoušky, zkušební databáze a její změny, zkušební e-maily, automatické testy | `lib/env.ts`, `supabase/`, `scripts/`, `tests/` |
 | [Lupa na web](specs/web-check.md) (schválený návrh) | kontrola cizí stránky zdarma, limity, ochrana serveru a výsledek e-mailem | zatím není |
 
 ## Otevřené otázky

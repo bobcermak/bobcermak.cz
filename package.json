@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "node tests/support/run.mjs vitest run",
-    "test:e2e": "node tests/support/run.mjs playwright test"
+    "test:e2e": "node tests/support/run.mjs playwright test -c playwright.production.config.ts && node tests/support/run.mjs playwright test",
+    "test:preview": "node tests/support/run.mjs playwright test -c playwright.preview.config.ts"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -32,6 +33,7 @@
     "three": "^0.185.1"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
     "@netlify/functions": "^6.0.2",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4",

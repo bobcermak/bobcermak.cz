@@ -2,8 +2,8 @@
 
 Pokrývá, jak se pozná ostrý web od zkoušek, kam zkoušky zapisují a posílají e-maily a čím se web testuje. Samotné odeslání poptávky popisuje [inquiries.md](inquiries.md), kontroly podle druhu změny `docs/TASKS.md`.
 
-Stav: schváleno. Vazby: T-004, D-040, D-041.
-Kód: `tests/`, `vitest.config.mts`, `playwright.config.ts` (zatím jen automatické testy). Požadavky: FR-031.
+Stav: platí. Vazby: T-004, T-007, D-040, D-041.
+Kód: `lib/env.ts`, `next.config.ts`, `supabase/`, `scripts/migration-sql.mjs`, `tests/`, `vitest.config.mts`, `playwright*.config.ts`. Požadavky: FR-031.
 
 ## Prostředí
 
@@ -21,6 +21,8 @@ Web běží vždy v jednom ze dvou prostředí. Rozhodne se při buildu v `next.
 
 ## Zkušební databáze
 
+> **návrh:** Schéma `test` v Supabase je od 2026-12-27, ale zatím není zpřístupněné (T-007). Do té doby zápis z náhledu i z počítače selže a odejde jen zkušební e-mail.
+
 Oba druhy prostředí používají stejný projekt Supabase, ale jiné schéma: `production` čte a zapisuje `public`, `test` schéma `test`.
 
 - `test` má stejné tabulky, funkce, práva a pravidla přístupu, jaké používá web: `leads`, `messages`, `site_settings`, `github_snapshot`, `rate_limit_check`, `rate_limit_record`, `github_snapshot_save` a tabulky pod nimi. Funkce ve schématu `test` pracují jen s tabulkami v `test`. Triggery a webhooky, které posílají data ven, se do `test` nepřenášejí.
@@ -33,9 +35,13 @@ Oba druhy prostředí používají stejný projekt Supabase, ale jiné schéma: 
 
 Každá změna je jeden soubor v `supabase/migrations/`. Stejný soubor se pustí nejdřív pro `test` a po ověření na náhledu pro `public`. Každé spuštění schvaluje Bob a pouští ho v Supabase sám.
 
-- V souboru nejsou názvy schémat. Schéma se nastaví na začátku spuštění (`set local search_path`), celé spuštění je jedna transakce. Funkce mají `set search_path from current`, takže si schéma zapamatují.
+- SQL ke spuštění skládá `node scripts/migration-sql.mjs <test|public> <soubor>`. Vypíše jednu transakci, která nastaví schéma (`set local search_path`), pustí soubor a zapíše ho jako provedený. Skončí chybou, když soubor už proběhl, chybí předchozí nebo se cestou poškodila čeština.
+- Schéma `test` i jeho výchozí práva zakládá tento skript, v souborech migrací nejsou. Nová tabulka má proto v `test` stejná výchozí práva jako v `public`.
+- V souboru nejsou názvy schémat. Funkce mají `set search_path from current`, takže si schéma zapamatují.
 - Každé schéma má tabulku `schema_migrations` se seznamem provedených souborů. Veřejný klíč ji nepřečte.
-- Výchozí struktura je první soubor. Vzniká z dnešního `public` včetně práv, RLS, omezení, indexů a těl funkcí a pouští se jen pro `test`. V `public` se jen zapíše jako provedená.
+- Výchozí struktura je první soubor. Vzniká z dnešního `public` včetně práv, RLS, omezení, indexů a těl funkcí a pouští se jen pro `test`. V `public` se jen zapíše jako provedená (`--record`). Tabulka `keepalive` v ní není, používá ji jen udržovací funkce.
+- Texty pro `test` jsou v `supabase/seed/test_site_settings.sql`.
+- `supabase db push` se nepoužívá, neumí pustit stejný soubor pro dvě schémata.
 - Soubory neobsahují data ani klíče. Repo je veřejné, proto je před commitem projde `supabase-expert`, hlavně práva a pravidla přístupu.
 
 ## Zkušební e-maily
@@ -53,7 +59,10 @@ Bob tak dostane verzi pro zákazníka i pro sebe a nikomu cizímu nic neodejde. 
 | Druh | Nástroj | Co ověřuje |
 |---|---|---|
 | výpočty a serverové akce | Vitest | cenu, limity, uložení a odeslání e-mailů |
+| migrace | Vitest a PGlite (Postgres v paměti) | stejnou strukturu a práva obou schémat, funkce jen ve svém schématu |
 | průchod webem | Playwright | hlavní cesty na 390 a 1440 px v Chromu |
+| ostrý build | Playwright | jedno odeslání z buildu s `CONTEXT=production` |
+| náhled na Netlify | Playwright | načtení stránek a jedno odeslání z každého formuláře |
 
 Hlavní cesty: odeslání kalkulace, odeslání dotazu, chybně vyplněné pole, odmítnutý zápis, odmítnutý e-mail, dvojí kliknutí na odeslání.
 
@@ -66,15 +75,16 @@ Hlavní cesty: odeslání kalkulace, odeslání dotazu, chybně vyplněné pole,
 - Snímky obrazovek se ukládají jen k prohlédnutí, neporovnávají se automaticky.
 - Testy se neopakují samy. Test, který projde jen někdy, je chyba k opravě.
 
-Příkazy: `npm test` (výpočty a akce), `npm run test:e2e` (průchod webem). Testy se pouštějí jen na počítači, po změně kódu na konci úkolu.
+Příkazy: `npm test` (výpočty, akce a migrace), `npm run test:e2e` (ostrý build a průchod webem), `npm run test:preview` (náhled, adresa v `PREVIEW_URL`). Testy se pouštějí jen na počítači, po změně kódu na konci úkolu.
 
-`test:e2e` přepíše `.next` buildem proti místnímu serveru, proto je před `npm start` potřeba `npm run build`.
+`test:e2e` přepíše `.next` buildem proti místnímu serveru, proto je před `npm start` potřeba `npm run build`. Ostrý build se zkouší jako první a po zkoušce se zneplatní, aby ho nešlo omylem spustit proti ostrým datům.
 
 ## Testy prostředí
 
 - Vitest ověří volbu schématu a příjemce e-mailů v obou prostředích.
+- Migrace se zkoušejí nad kopií struktury ostrého schématu v `tests/support/publicSchema.sql`. Skutečnou databázi testy nevolají.
 - Kontrola ostrého buildu: jedno odeslání z buildu s `CONTEXT=production` proti místnímu serveru. Ověří schéma `public`, původního příjemce a předmět bez `[ZKOUŠKA]`.
-- Proti náhledu na Netlify jde pustit malá samostatná sada: stránky se načtou a z každého formuláře odejde nejvýš jedno odeslání. Uložení v databázi zkontroluje Bob. Sada se spustí jen na webu, jehož `app-env` je `test`, jinak skončí chybou před prvním odesláním.
+- Proti náhledu na Netlify jde pustit malá samostatná sada: stránky se načtou a z každého formuláře odejde nejvýš jedno odeslání. Okno akce se při vyplňování skrývá. Uložení v databázi zkontroluje Bob. Sada se spustí jen na webu, jehož `app-env` je `test`, jinak skončí chybou před prvním odesláním.
 
 ## Chyby a výpadky
 
@@ -86,5 +96,7 @@ Příkazy: `npm test` (výpočty a akce), `npm run test:e2e` (průchod webem). T
 | testy nenajdou volný port | skončí chybou, nepoužijí cizí běžící web |
 
 ## Konfigurace
+
+> **návrh:** Obě nastavení níž zatím nejsou zapnutá, udělá je Bob (T-007).
 
 Na Netlify musí být zapnuté nasazování větve `redesign` (Branch deploys), 2026-12-27 její náhled neexistoval. V Supabase musí být `test` mezi zpřístupněnými schématy až za `public` (Data API → Exposed schemas). Po změně se zkontroluje, že živý web dál ukazuje své texty. Proměnné popisuje [inquiries.md](inquiries.md#konfigurace).

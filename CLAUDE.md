@@ -40,7 +40,7 @@ Pro firmy z celého Česka, které potřebují web, systém, prodej online, apli
 
 ## Příkazy
 - Vývoj: `npm run dev`
-- Testy: `npm test` (výpočty a akce), `npm run test:e2e` (průchod webem, potřebuje Chrome)
+- Testy: `npm test` (výpočty a akce), `npm run test:e2e` (průchod webem, potřebuje Chrome), `npm run test:preview` (náhled na Netlify, adresa v `PREVIEW_URL`)
 - Typy: `npx tsc --noEmit`
 - Lint: `npm run lint`
 - Build: `npm run build`

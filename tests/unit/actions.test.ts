@@ -25,7 +25,7 @@ beforeAll(async () => {
   fake = await startFakeServer();
   const env = testEnv(fake.url);
   assertLocal(env);
-  Object.entries(env).forEach(([name, value]) => vi.stubEnv(name, value));
+  Object.entries({ ...env, APP_ENV: "production" }).forEach(([name, value]) => vi.stubEnv(name, value));
   ({ submitLead } = await import("@/lib/actions/lead"));
   ({ submitContact } = await import("@/lib/actions/contact"));
 });

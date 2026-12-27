@@ -1,3 +1,4 @@
+import { dbSchema } from "@/lib/env";
 import { DEFAULT_SITE_SETTINGS, type SiteSettings } from "@/types/siteSettings";
 
 export const SITE_SETTINGS_TAG = "site-settings";
@@ -53,7 +54,7 @@ export const getSiteSettings = async (): Promise<SiteSettings> => {
     const response = await fetch(
       `${url}/rest/v1/site_settings?id=eq.1&select=*&limit=1`,
       {
-        headers: { apikey: key, Authorization: `Bearer ${key}`, Accept: "application/json" },
+        headers: { apikey: key, Authorization: `Bearer ${key}`, Accept: "application/json", "Accept-Profile": dbSchema() },
         next: { revalidate: REVALIDATE_SECONDS, tags: [SITE_SETTINGS_TAG] },
       }
     );

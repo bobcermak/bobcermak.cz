@@ -242,9 +242,9 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Hotovo když: Kritéria jsou ověřená a Bob schválil SQL před spuštěním.
 - Ověření:
   - Plán: Kontrola SQL agentem `supabase-expert`, testy obou prostředí, zkušební odeslání z náhledu, kontrola obou schémat a textů živého webu po změně nastavení.
-  - Výsledek:
+  - Výsledek: 2026-12-27, zatím částečný. `npm test` 99/99, `npm run test:e2e` 1/1 ostrý build a 28/28 průchod, typy, lint a build bez chyby. AC-031.3 ověřil test ostrého buildu, AC-031.8 test s napodobenou stránkou, AC-031.2 test odesílání. Bob 2026-12-27 schválil SQL a v Supabase vzniklo schéma `test` (obě migrace a texty), v `public` se jen zapsala první migrace. Data, pravidla a práva v `public` jsou stejná jako předtím. AC-031.6 ověřené na skutečné databázi, volání funkcí v `test` v `public` nic nezměnilo. SQL prošlo přes `supabase-expert`, opravily se tři nálezy z review. Zbývá: Bob zpřístupní schéma `test` a zapne náhled větve, pak zkušební odeslání z náhledu, kontrola obou schémat a textů živého webu (AC-031.1, AC-031.2) a druhá migrace v `public`. Vzhled se neměnil, kontrola vzhledu se nedělala.
 - Stav: nezahajeno
-- Poznámky: Schválil Bob 2026-12-27. Do dokončení neodesílat formuláře z vývoje ani z náhledů, zapisují do ostrých tabulek. Podle T-006H: první migrace je věrná kopie jen pro `test`, úpravy pravidel a práv přijdou v druhé pro obě schémata. Práva v `test` se nastaví výslovně, `site_settings` dostane vlastní texty a založení schématu je mimo soubor migrace.
+- Poznámky: Schválil Bob 2026-12-27. Kód je hotový, do zpřístupnění schématu `test` zápis z vývoje i náhledu selže a do ostrých tabulek se nedostane. Jednou z osmi spuštění ostré zkoušky nenastartoval build, příčina se nezjistila a nepodařilo se to zopakovat. Podle T-006H: první migrace je věrná kopie jen pro `test`, úpravy pravidel a práv přijdou v druhé pro obě schémata. Práva v `test` se nastaví výslovně, `site_settings` dostane vlastní texty a založení schématu je mimo soubor migrace.
 
 ### T-008
 

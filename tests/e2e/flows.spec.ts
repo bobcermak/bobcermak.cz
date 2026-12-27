@@ -1,5 +1,6 @@
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { FAKE_URL } from "../support/ports.mjs";
+import { fillCalculator, fillQuestion, sendCalculation, sendQuestion } from "../support/forms";
 
 type Recorded = { path: string; headers: Record<string, string>; body: Record<string, unknown> };
 
@@ -11,35 +12,6 @@ const sent = async (path: string) => {
 };
 const recipients = async () => (await sent("/emails")).map((item) => item.body.to);
 
-// Opens the home page with analytics already refused and waits past the bot time limit
-const open = async (page: Page, region: string) => {
-  await page.addInitScript(() => localStorage.setItem("bc-consent-v1", JSON.stringify({ analytics: "denied" })));
-  await page.goto("/");
-  const section = page.getByRole("region", { name: region });
-  await section.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(1000);
-  return section;
-};
-const fillCalculator = async (page: Page, email = "zakaznik@example.com") => {
-  const section = await open(page, "Kalkulačka ceny");
-  await section.getByRole("button", { name: /Blog/ }).click();
-  await section.getByRole("textbox", { name: "Jméno" }).fill("Test");
-  await section.getByRole("textbox", { name: "E-mail" }).fill(email);
-  await section.getByText("Souhlasím se zpracováním").click();
-  return section;
-};
-const fillQuestion = async (page: Page, email = "zakaznik@example.com") => {
-  const section = await open(page, "Spolupráce a dotazy");
-  await section.getByRole("textbox", { name: "Jméno" }).fill("Test");
-  await section.getByRole("textbox", { name: "E-mail" }).fill(email);
-  await section.getByRole("textbox", { name: "Zpráva" }).fill("Potřebuju web.");
-  await section.getByText("Souhlasím se zpracováním").click();
-  return section;
-};
-const sendCalculation = (section: Locator) =>
-  section.getByRole("button", { name: "Odeslat poptávku a zobrazit rozpad ceny" });
-const sendQuestion = (section: Locator) => section.getByRole("button", { name: "Odeslat zprávu" });
-
 const forms = [
   { name: "calculation", fill: fillCalculator, button: sendCalculation, table: "/rest/v1/leads" },
   { name: "question", fill: fillQuestion, button: sendQuestion, table: "/rest/v1/messages" },
@@ -50,6 +22,7 @@ test.beforeEach(() => setMode());
 test("builds the page from the local server, not the real database", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByText("Test", { exact: true }).first()).toBeAttached();
+  await expect(page.locator('meta[name="app-env"]')).toHaveAttribute("content", "test");
 });
 
 for (const form of forms) {
@@ -64,7 +37,9 @@ for (const form of forms) {
       expect(others).toHaveLength(0);
       expect(row.body.email).toBe("zakaznik@example.com");
       expect(row.headers.apikey).toBe("test-anon-key");
-      expect(await recipients()).toEqual(["zakaznik@example.com", "majitel@example.com"]);
+      expect(row.headers["content-profile"]).toBe("test");
+      expect(await recipients()).toEqual(["majitel@example.com", "majitel@example.com"]);
+      expect((await sent("/emails"))[0].body.subject).toMatch(/^\[ZKOUŠKA\] .+ \(pro zakaznik@example\.com\)$/);
       expect((await sent("/emails"))[0].headers.authorization).toBe("Bearer re_test_key");
     });
 

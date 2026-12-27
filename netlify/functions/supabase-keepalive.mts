@@ -10,7 +10,7 @@ export default async () => {
   }
 
   const res = await fetch(`${url}/rest/v1/keepalive?select=id&limit=1`, {
-    headers: { apikey: key, Authorization: `Bearer ${key}` },
+    headers: { apikey: key, Authorization: `Bearer ${key}`, "Accept-Profile": "public" },
   });
 
   console.log("Supabase ping:", res.status, await res.text());

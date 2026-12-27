@@ -7,6 +7,7 @@ import CookieBanner from "@/components/overlays/CookieBanner";
 import Analytics from "@/components/analytics/Analytics";
 import JsonLd from "@/components/seo/JsonLd";
 import { STAGE_PIN_SCRIPT } from "@/lib/stagePin";
+import { appEnv } from "@/lib/env";
 import { personSchema, websiteSchema } from "@/lib/seo/structuredData";
 import { SITE_DESCRIPTION, SITE_LANG, SITE_LOCALE, SITE_NAME, SITE_NAME_LEGAL, SITE_TAGLINE, SITE_URL } from "@/types/site";
 import "./globals.css";
@@ -97,6 +98,7 @@ export default function RootLayout({
     <SiteSettingsProvider>
       <html lang={SITE_LANG} suppressHydrationWarning className={`${montserrat.variable} ${orbitron.variable} ${outfit.variable}`}>
         <head>
+          <meta name="app-env" content={appEnv()}/>
           <script dangerouslySetInnerHTML={{ __html: STAGE_PIN_SCRIPT }}/>
           <JsonLd data={personSchema()}/>
           <JsonLd data={websiteSchema()}/>

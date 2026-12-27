@@ -5,7 +5,7 @@ import { startFakeServer } from "../support/fakeServer.mjs";
 import { FAKE_URL, WEB_URL } from "../support/ports.mjs";
 
 const fake = await startFakeServer(Number(new URL(FAKE_URL).port));
-const env = { ...process.env, ...testEnv(fake.url) };
+const env = { ...process.env, ...testEnv(fake.url), CONTEXT: process.env.E2E_CONTEXT ?? "" };
 assertLocal(env);
 rmSync(".next/cache/fetch-cache", { recursive: true, force: true });
 

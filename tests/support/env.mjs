@@ -10,6 +10,9 @@ export const testEnv = (fakeUrl) => ({
   LEAD_TO_EMAIL: "majitel@example.com",
   GITHUB_TOKEN: "",
   NEXT_PUBLIC_CLARITY_ID: "",
+  APP_ENV: "",
+  CONTEXT: "",
+  NETLIFY: "",
 });
 
 // Stops the tests when the database or e-mail address is not this computer

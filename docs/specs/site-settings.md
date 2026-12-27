@@ -7,7 +7,7 @@ Kód: `contexts/`, `components/overlays/`, `components/analytics/`, `lib/service
 
 ## Jak funguje
 
-- **Nastavení:** layout načte řádek `id = 1` z tabulky `site_settings` (štítek v hero a texty akce) a uloží ho do paměti na 5 minut.
+- **Nastavení:** layout načte řádek `id = 1` z tabulky `site_settings` ve schématu podle prostředí ([testing.md](testing.md#prostředí)) (štítek v hero a texty akce) a uloží ho do paměti na 5 minut.
 - **Akce:** okno se ukáže až po rozhodnutí o cookies a po nastavené prodlevě. Zavření platí do zavření karty, nebo dokud se nastavení nezmění. Odkaz z okna přidá do adresy `?sleva=5` a formuláře pak pošlou nárok na akci.
 - **Souhlas:** volba je v `localStorage` pod `bc-consent-v1`. Dokud návštěvník nerozhodne, nic se neměří.
 - **Analytika:** Microsoft Clarity se načte jen se souhlasem a po první interakci. Po odvolání dostane Clarity pokyn k ukončení souhlasu, skript ale zůstane načtený do obnovení stránky.
