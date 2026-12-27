@@ -34,7 +34,7 @@ const STRUCTURE: Record<string, string> = {
 
 export const openDatabase = async () => {
   const db = await PGlite.create();
-  await db.exec(readFileSync("tests/support/publicSchema.sql", "utf8"));
+  await db.exec(readFileSync("tests/support/publicSchema.sql", "utf8").replaceAll("\r\n", "\n"));
   return db;
 };
 export const runScript = async (db: PGlite, sql: string) => {

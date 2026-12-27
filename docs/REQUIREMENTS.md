@@ -43,9 +43,9 @@ Co projekt musí umět.
 ## Předpoklady
 
 - Vzhled webu, voucheru a obou konfigurátorů i nové logo vznikne v Artifacts a schválí ho Bob. Práce na UI na ně čeká.
-- Podoba, kterou popisují FR-004, FR-005, FR-007, FR-010, FR-013, FR-012, FR-017 až FR-019 a FR-022 až FR-027, je v prototypu v Artifacts, který Bob schválil 2026-12-26 (T-050H).
+- Podoba, kterou popisují FR-004, FR-005, FR-007, FR-010, FR-013, FR-012, FR-017 až FR-019 a FR-022 až FR-027, je v prototypu v Artifacts, který Bob schválil 2026-12-26 (T-052H).
 - Oborové balíčky zůstávají, reklama a plán RŮST se nenabízí a stránky z FR-006 vzniknou až po spuštění (D-036).
-- Do spuštění se pracuje s ukázkovými daty (recenze, video, fotky, čísla). Před spuštěním je nahradí skutečná data (T-023H, T-025).
+- Do spuštění se pracuje s ukázkovými daty (recenze, video, fotky, čísla). Před spuštěním je nahradí skutečná data (T-025H, T-027).
 - Hlavní projekt je CarElectronic (D-012). Zbytek výběru určí Bob `[DOPLNIT]`.
 - Případová studie CarElectronic potřebuje skutečná čísla a souhlas majitele s citátem, fotkou a videem `[DOPLNIT]`.
 - Systémové jádro stojí 7 900 Kč podle ceníku (D-033). Údaj 4 900 Kč v zadání kalkulačky je překlep.
@@ -389,7 +389,7 @@ Co projekt musí umět.
 - Název: Zkoušky oddělené od ostrého webu.
 - Popis: Náhledy, vývoj a automatické testy nezapisují do ostrých tabulek a neposílají e-maily nikomu jinému než Bobovi. Hlavní cesty webu ověřují automatické testy.
 - Původ: Bob, T-003.
-- Stav: schváleno
+- Stav: platí
 - Schváleno: 2026-12-27, Bob.
 - AC:
   - AC-031.1: Podmínky: poptávka a dotaz odeslané z náhledu větve. Výsledek: řádky jsou jen ve schématu `test`, v ostrých tabulkách nic nepřibylo. Ověření: zkušební odeslání a kontrola obou schémat.

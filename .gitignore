@@ -42,6 +42,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# supabase
+/supabase/.temp/
+
 # inspirations: third-party designs stay local, only the catalog is versioned
 /docs/inspiration/*
 !/docs/inspiration/INDEX.md

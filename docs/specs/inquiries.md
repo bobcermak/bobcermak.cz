@@ -2,7 +2,7 @@
 
 Pokrývá odeslání kalkulace a kontaktního formuláře, ochranu proti spamu, uložení a e-maily. Výpočet ceny popisuje [pricing.md](pricing.md).
 
-Stav: platí. Vazby: T-007.
+Stav: platí.
 Kód: `lib/actions/`, `lib/antiSpam.ts`, `lib/services/supabase/`, `lib/services/resend/`, `components/emails/`. Požadavky: FR-002, FR-003, FR-016 (zatím nesplněné).
 
 ## Jak funguje
@@ -29,7 +29,7 @@ Kalkulace jde přes `submitLead`, zpráva přes `submitContact`. Obě postupují
 
 Web přistupuje do databáze s veřejným klíčem (`SUPABASE_ANON_KEY`) jen ze serveru. Do `leads` zapisuje, čtení databáze odmítá (ověřeno dotazem 2026-12-25). Limit pokusů drží funkce `rate_limit_check` a `rate_limit_record`. Schéma databáze a pravidla přístupu jsou v `supabase/migrations/`, postup změn popisuje [testing.md](testing.md#změny-databáze).
 
-> **návrh:** Zápis pokusu smaže IP adresy starší než 1 den. Platí po spuštění druhé migrace v `public` (T-007).
+Zápis pokusu zároveň smaže IP adresy starší než 1 den.
 
 Web slibuje smazání poptávek nejdéle do 3 let, v repu ale žádné mazání není. E-maily a IP adresy se zapisují i do logů. Souhlas a zásady zmiňují jen e-mail, jméno a parametry, takže telefon a název podniku vyžadují jejich úpravu.
 

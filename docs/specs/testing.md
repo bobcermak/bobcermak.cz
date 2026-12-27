@@ -2,7 +2,7 @@
 
 Pokrývá, jak se pozná ostrý web od zkoušek, kam zkoušky zapisují a posílají e-maily a čím se web testuje. Samotné odeslání poptávky popisuje [inquiries.md](inquiries.md), kontroly podle druhu změny `docs/TASKS.md`.
 
-Stav: platí. Vazby: T-004, T-007, D-040, D-041.
+Stav: platí. Vazby: D-040, D-041.
 Kód: `lib/env.ts`, `next.config.ts`, `supabase/`, `scripts/migration-sql.mjs`, `tests/`, `vitest.config.mts`, `playwright*.config.ts`. Požadavky: FR-031.
 
 ## Prostředí
@@ -20,8 +20,6 @@ Web běží vždy v jednom ze dvou prostředí. Rozhodne se při buildu v `next.
 - Každá stránka nese značku `<meta name="app-env">` s hodnotou `production` nebo `test`. Po každém nasazení živého webu se podle ní ověří, že běží jako `production`.
 
 ## Zkušební databáze
-
-> **návrh:** Schéma `test` v Supabase je od 2026-12-27, ale zatím není zpřístupněné (T-007). Do té doby zápis z náhledu i z počítače selže a odejde jen zkušební e-mail.
 
 Oba druhy prostředí používají stejný projekt Supabase, ale jiné schéma: `production` čte a zapisuje `public`, `test` schéma `test`.
 
@@ -71,8 +69,9 @@ Hlavní cesty: odeslání kalkulace, odeslání dotazu, chybně vyplněné pole,
 - Před spuštěním se ověří, že obě adresy vedou na `127.0.0.1`. Jinak testy skončí chybou dřív, než se web spustí.
 - Pořadí: místní server, kontrola adres, smazání uložených odpovědí z minula (`.next/cache/fetch-cache`), build, start webu, testy. Stránky čtou nastavení už při buildu, proto musí server běžet před ním.
 - Chování, když Supabase nebo Resend neodpoví vůbec, dnes web neřeší. Časový limit a hlášku určí návrh T-008 a test vznikne s ním.
-- Safari a Firefox se přidávají až v kontrole před spuštěním (T-031).
+- Safari a Firefox se přidávají až v kontrole před spuštěním (T-033).
 - Snímky obrazovek se ukládají jen k prohlédnutí, neporovnávají se automaticky.
+- Build stahuje písma od Googlu a při výpadku spojení spadne. Pak stačí pustit testy znovu.
 - Testy se neopakují samy. Test, který projde jen někdy, je chyba k opravě.
 
 Příkazy: `npm test` (výpočty, akce a migrace), `npm run test:e2e` (ostrý build a průchod webem), `npm run test:preview` (náhled, adresa v `PREVIEW_URL`). Testy se pouštějí jen na počítači, po změně kódu na konci úkolu.
@@ -97,6 +96,4 @@ Příkazy: `npm test` (výpočty, akce a migrace), `npm run test:e2e` (ostrý bu
 
 ## Konfigurace
 
-> **návrh:** Obě nastavení níž zatím nejsou zapnutá, udělá je Bob (T-007).
-
-Na Netlify musí být zapnuté nasazování větve `redesign` (Branch deploys), 2026-12-27 její náhled neexistoval. V Supabase musí být `test` mezi zpřístupněnými schématy až za `public` (Data API → Exposed schemas). Po změně se zkontroluje, že živý web dál ukazuje své texty. Proměnné popisuje [inquiries.md](inquiries.md#konfigurace).
+Náhled větve `redesign` vyžaduje zapnuté Branch deploys na Netlify. Bob ho zatím nechce, zapne a ověří se v T-039. Do té doby se zkouší z počítače: `npm run build`, `npm start` a `npm run test:preview` s `PREVIEW_URL` na místní adresu. Tahle zkouška zapisuje do skutečného schématu `test` a posílá e-maily Bobovi. V Supabase musí být `test` mezi zpřístupněnými schématy až za `public` (Data API → Exposed schemas). Po změně se zkontroluje, že živý web dál ukazuje své texty. Proměnné popisuje [inquiries.md](inquiries.md#konfigurace).
