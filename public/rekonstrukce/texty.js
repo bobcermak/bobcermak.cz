@@ -46,6 +46,11 @@ const jump = (letter) => {
 };
 
 if (textMotion) {
+  // The name arrives while the mark is being drawn, kurzor.js has already split it into letters
+  document.querySelectorAll(".pismena i").forEach((letter, n) =>
+    enter(letter, `translateY(.8em) rotate(${around(30)}deg) scale(.4)`, 620, 220 + n * 55, spring)
+  );
+  document.querySelectorAll(".mala i").forEach((letter, n) => enter(letter, "translateX(-.9em) scale(.7)", 520, 820 + n * 55, spring));
   heading.setAttribute("aria-label", heading.innerText.replace(/\s+/g, " ").trim());
   const letters = splitText(heading, /(\s|)/, "pismeno");
   letters.forEach((letter, n) => {
