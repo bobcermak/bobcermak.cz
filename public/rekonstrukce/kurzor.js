@@ -114,7 +114,7 @@ if (!calm) {
   splitLetters(logo.querySelector("small"), "mala");
   logo.addEventListener("pointerenter", (event) => event.pointerType !== "touch" && playLogo());
   logo.addEventListener("pointerdown", (event) => event.pointerType === "touch" && playLogo());
-  if (!mouse) setTimeout(playLogo, 2600);
+  if (!mouse) whenSeen(() => setTimeout(playLogo, 2600));
 }
 
 // Dot with four brackets that lock onto buttons, buttons lean towards the pointer and spring back

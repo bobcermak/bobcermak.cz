@@ -61,3 +61,10 @@ if (textMotion) {
   document.querySelectorAll("#kopirovat,.akce .tl").forEach((item, n) => enter(item, "translateY(34px) rotate(3deg)", 560, 320 + n * 90, spring));
   document.querySelectorAll("footer p").forEach((item, n) => enter(item, "translateY(16px)", 460, 620 + n * 90, "cubic-bezier(.2,.8,.3,1)"));
 }
+
+// All intro animations of the three scripts wait in their first frame until the page is on screen
+if (textMotion) {
+  const intro = document.getAnimations();
+  intro.forEach((animation) => animation.pause());
+  whenSeen(() => intro.forEach((animation) => animation.play()));
+}

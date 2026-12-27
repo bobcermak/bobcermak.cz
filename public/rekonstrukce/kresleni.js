@@ -2,6 +2,23 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (selector) => document.querySelector(selector);
 const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 
+// Runs once the page is really on screen: a new, preloaded or background tab would play the intro unseen
+const whenSeen = (run) => {
+  let done = false;
+  const go = () => {
+    if (done) return;
+    done = true;
+    requestAnimationFrame(run);
+  };
+  const wait = () => {
+    if (!PerformanceObserver.supportedEntryTypes?.includes("paint")) return requestAnimationFrame(go);
+    new PerformanceObserver(go).observe({ type: "paint", buffered: true });
+    if (document.visibilityState === "visible") setTimeout(go, 1500);
+  };
+  if (document.prerendering) document.addEventListener("prerenderingchange", wait, { once: true });
+  else wait();
+};
+
 // Draws the window line by line, the crayon leads every stroke and stops half way
 const drawWindow = () => {
   const crayon = $("#pastelka");
@@ -13,8 +30,9 @@ const drawWindow = () => {
   });
   document.body.classList.add("kresli");
   let index = 0;
-  let begin = performance.now() + 250;
+  let begin;
   const frame = (now) => {
+    begin ??= now + 250;
     const { path, length } = lines[index];
     const time = Math.min(620, 150 + length * 0.32);
     const progress = ease(Math.min(1, Math.max(0, (now - begin) / time)));
@@ -30,7 +48,7 @@ const drawWindow = () => {
     if (index < lines.length) requestAnimationFrame(frame);
     else document.body.classList.remove("kresli");
   };
-  requestAnimationFrame(frame);
+  whenSeen(() => requestAnimationFrame(frame));
 };
 
 if (!still) {
