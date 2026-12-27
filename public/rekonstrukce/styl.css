@@ -1,0 +1,113 @@
+/* Change the colours here, the rest of the page follows */
+:root{
+  --barva:#c6ff1a;
+  --tmava:#0b0c0a;
+  --papir:#fff;
+  --krivka:cubic-bezier(.45,0,.15,1);
+  --okraj:clamp(18px,3.4vw,52px);
+}
+@font-face{font-family:Unbounded;font-weight:600;font-display:swap;src:url(pisma/unbounded-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB}
+@font-face{font-family:Unbounded;font-weight:600;font-display:swap;src:url(pisma/unbounded.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Onest;font-weight:400 700;font-display:swap;src:url(pisma/onest-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB}
+@font-face{font-family:Onest;font-weight:400 700;font-display:swap;src:url(pisma/onest.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip;background:var(--barva);color:var(--tmava);-webkit-text-size-adjust:100%}
+body{font:500 18px/1.42 Onest,Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+body{position:relative}
+#kresba{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+main{position:relative;overflow-x:clip;min-height:100vh;min-height:100svh;padding:18px var(--okraj) 22px;display:grid;grid-template:auto minmax(0,1fr) auto auto/max-content minmax(0,1fr);column-gap:clamp(20px,3vw,60px);-webkit-user-select:none;user-select:none}
+main>*{position:relative;z-index:2}
+main>.okno{z-index:0}
+header,.dole,footer{grid-column:1/-1}
+header{display:flex;align-items:center;min-height:58px}
+.logo{position:relative;isolation:isolate;display:flex;align-items:center;gap:14px}
+.jmeno i{display:inline-block;font-style:normal}
+.barva-loga{position:absolute;z-index:-1;left:0;top:50%;width:50px;height:50px;margin-top:-25px;pointer-events:none}
+.barva-loga svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.barva-loga path{stroke:var(--papir)}
+.barva-loga i{position:absolute;left:50%;top:50%;border-radius:50% 50% 50% 0;background:var(--papir)}
+.vlastni-kurzor,.vlastni-kurzor *{cursor:none!important}
+.kurzor{position:fixed;left:0;top:0;z-index:90;pointer-events:none;opacity:0;transition:opacity .15s}
+.kurzor>*{position:absolute;left:0;top:0}
+.kurzor i{position:absolute;width:11px;height:11px;border:0 solid var(--tmava)}
+.kurzor i:nth-child(1){left:0;top:0;border-width:3px 0 0 3px}
+.kurzor i:nth-child(2){right:0;top:0;border-width:3px 3px 0 0}
+.kurzor i:nth-child(3){right:0;bottom:0;border-width:0 3px 3px 0}
+.kurzor i:nth-child(4){left:0;bottom:0;border-width:0 0 3px 3px}
+.kurzor b{width:8px;height:8px;background:var(--tmava)}
+.kurzor.drzi b{opacity:0}
+.znacka{width:50px;height:50px;overflow:visible}
+.jmeno{font:600 22px/1.02 Unbounded,Arial,sans-serif;letter-spacing:-.03em}
+.jmeno small{display:block;font:500 .74em/1.1 Onest,Arial,sans-serif;letter-spacing:0;margin-top:.22em}
+h1{align-self:center;font:600 min(7vw,15vh,150px)/1.13 Unbounded,Arial,sans-serif;letter-spacing:-.045em;white-space:nowrap}
+.pismeno,.slovo{display:inline-block}
+.pismeno{will-change:transform}
+.tah{position:relative;display:inline-block;isolation:isolate}
+.nater{position:absolute;z-index:-1;inset:-.12em -.55em;overflow:hidden;border-radius:.62em .69em .69em .62em/.62em 50% 50% .62em}
+.nater i{position:absolute;inset:0}
+.nater svg{position:absolute;left:.35em;top:.12em;width:calc(100% - .7em);height:calc(100% - .24em);overflow:visible}
+.tah path{stroke:var(--papir);stroke-width:1em;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.okno{align-self:center;height:clamp(260px,100vh - 350px,46vw);width:auto;min-width:calc(100% + var(--okraj));max-width:none;aspect-ratio:900/560;justify-self:start}
+.okno path{stroke:var(--tmava);stroke-width:8}
+.okno .papir{fill:var(--papir);stroke:none}
+.okno .t{stroke-width:15}
+.okno .barva{stroke:var(--barva);stroke-width:46}
+.okno .plan{stroke-width:4;stroke-dasharray:3 15;opacity:.55}
+.okno .telo{fill:var(--barva)}
+.okno .drevo,.okno .kon{fill:var(--papir)}
+.okno .hrot{fill:var(--tmava)}
+.kyv{animation:kyv 2.6s ease-in-out infinite alternate}
+.kresli .kyv{animation:none}
+@keyframes kyv{from{transform:rotate(-3deg)}to{transform:rotate(7deg)}}
+.dole{display:flex;justify-content:space-between;align-items:end;gap:24px 60px;padding:26px 0}
+.text{font-size:clamp(20px,1.6vw,25px);max-width:27em}
+#kopirovat{display:inline-flex;align-items:center;gap:14px;min-height:44px;margin-top:12px;padding:0;border:0;background:none;color:inherit;font:700 19px/1.1 Onest,Arial,sans-serif;cursor:pointer}
+.adresa{-webkit-user-select:text;user-select:text}
+.stav{flex:none;display:grid;overflow:hidden;height:36px;padding:0 14px;border-radius:13px 13px 13px 0;background:var(--papir);font-size:15px;text-align:center;transition:background .25s,color .25s,border-radius .4s var(--krivka)}
+.stav b{grid-area:1/1;line-height:36px;transition:transform .32s var(--krivka)}
+.hotovo .stav b{transform:translateY(-100%)}
+.stav b+b{transform:translateY(100%)}
+.hotovo .stav b+b{transform:none}
+.hotovo .stav{background:var(--tmava);color:var(--barva)}
+.hlas{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(hover:hover){#kopirovat:hover .stav{background:var(--tmava);color:var(--barva);border-radius:13px 13px 0 13px}}
+.akce{display:flex;gap:14px;flex:none}
+.tl{display:inline-flex;gap:4px;min-height:58px;font:700 17px/1.1 Onest,Arial,sans-serif;white-space:nowrap;border-radius:20px 20px 20px 0}
+.tl :is(span,i){display:flex;align-items:center;justify-content:center;border-radius:20px 20px 20px 0;background:linear-gradient(var(--h),var(--h)) 0 100%/100% 0 no-repeat var(--z,transparent);transition:background-size .32s var(--krivka),border-radius .4s var(--krivka),color .2s}
+.tl span{padding:0 26px}
+.tl i{width:58px}
+.tl svg{width:23px;height:23px;transition:transform .38s var(--krivka)}
+.plne{--z:var(--tmava);--h:var(--papir);color:var(--papir)}
+.obrys{--h:var(--tmava)}
+.obrys span{box-shadow:inset 0 0 0 2px var(--tmava)}
+@media(hover:hover){.tl:hover :is(span,i){background-size:100% 100%;border-radius:20px 20px 0 20px}.plne:hover{color:var(--tmava)}.obrys:hover{color:var(--barva)}.tl:hover svg{transform:rotate(-16deg) scale(1.16)}}
+.tl:active :is(span,i){border-radius:20px}
+:focus-visible{outline:3px solid var(--tmava);outline-offset:3px;box-shadow:0 0 0 3px var(--papir)}
+footer{display:flex;align-items:center;gap:8px 28px;min-height:62px;padding-top:12px;border-top:3px solid var(--tmava);font-size:16px}
+.tip{margin-left:auto}
+#smazat{margin-left:auto;min-height:44px;padding:0 18px;border:0;border-radius:15px 15px 15px 0;background:var(--tmava);color:var(--papir);font:700 16px Onest,Arial,sans-serif;cursor:pointer;transition:border-radius .4s var(--krivka),background .2s,color .2s}
+@media(hover:hover){#smazat:hover{background:var(--papir);color:var(--tmava);border-radius:15px 15px 0 15px}}
+.vejde,.okno{touch-action:none}
+@media(max-width:900px){
+main{padding-top:14px;grid-template:auto auto minmax(230px,1fr) auto auto/minmax(0,1fr)}
+.znacka,.barva-loga{width:44px;height:44px}
+.barva-loga{margin-top:-22px}
+h1{font-size:min(13.2vw,92px);padding:clamp(14px,2.6vh,40px) 0 clamp(16px,2.6vh,34px)}
+.okno{height:auto;width:max(calc(100% + var(--okraj) + 6px),430px);align-self:start}
+.dole{flex-direction:column;align-items:stretch;gap:16px;padding:20px 0 18px}
+.text{font-size:19px}
+#kopirovat{width:100%;justify-content:space-between;gap:8px;margin-top:8px;font-size:min(18px,4.2vw)}
+.stav{padding:0 11px}
+.akce .tl span{padding:0 16px}
+.akce .plne{flex:1}
+.akce .plne span{flex:1}
+footer{flex-wrap:wrap;font-size:15px}
+.tip{margin-left:0}
+}
+@media(max-width:900px) and (max-height:760px),(max-width:420px) and (max-height:940px){main{grid-template-rows:repeat(5,auto)}.dole{order:1}.okno{order:2}footer{order:3;margin-top:22px}}
+@media(max-width:420px){.akce{flex-direction:column;gap:10px}.akce .plne{flex:none}.obrys span{flex:1}}
+@media(max-width:345px){#kopirovat{flex-direction:column;align-items:start;font-size:18px}}
+@media(max-height:560px) and (min-width:901px){h1{font-size:min(7vw,17vh)}}
+@media(prefers-reduced-motion:reduce){.kyv{animation:none}.tl :is(span,i),.tl svg,#smazat,.stav,.stav b{transition:none}}
