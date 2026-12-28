@@ -2,13 +2,16 @@ import { readdirSync, readFileSync } from "node:fs";
 import type { PGlite } from "@electric-sql/pglite";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { buildMigrationSql } from "../../scripts/migration-sql.mjs";
+import { calculate, type Selection } from "@/lib/pricing";
+import { calculationRow } from "@/lib/services/supabase/queries/leads";
 import { calculatorExtras, PAGES_MAX, PAGES_MIN, projectTypes } from "@/types/calculator";
 import { CONTACT_TOPICS, MESSAGE_MAX } from "@/types/contact";
+import { PRICE_ITEMS } from "@/types/pricing";
 import { DEFAULT_SITE_SETTINGS } from "@/types/siteSettings";
 import { asRole, insertAs, openDatabase, readContent, readStructure, runScript, type Role, type Schema } from "../support/migrationDb";
 
 const DIR = "supabase/migrations";
-const [BASE, SECOND] = readdirSync(DIR).sort();
+const [BASE, SECOND, THIRD] = readdirSync(DIR).sort();
 const SEED = readFileSync("supabase/seed/test_site_settings.sql", "utf8");
 const SCHEMAS: Schema[] = ["test", "public"];
 const TIMEOUT = 60_000;
@@ -27,6 +30,12 @@ const lead = {
   status: "new",
 };
 const message = { source: "dotazy", name: null, email: "a@b.cz", topic: CONTACT_TOPICS[0], message: "x", status: "new" };
+const choice: Selection = { base: "byznys", pages: 12, items: [], langs: 0, care: "obsah", payment: "once", rush: true };
+const calculation = (part: Partial<Selection> = {}) => {
+  const selection = { ...choice, ...part };
+  return calculationRow({ id: crypto.randomUUID(), email: "a@b.cz", selection, price: calculate(selection) });
+};
+const plain = { pages: 1, care: "none", rush: false } as const;
 const CALLS: Record<string, { role: Role; sql: string }> = {
   github_snapshot_save: { role: "anon", sql: `select test.github_snapshot_save('{"a": 1}')` },
   rate_limit_check: { role: "anon", sql: "select test.rate_limit_check('203.0.113.1', 600000, 10)" },
@@ -275,6 +284,82 @@ describe("both schemas after the second migration", () => {
       }
       const { rows } = await db.query("select relrowsecurity as rls from pg_class where oid = $1::regclass", [`${schema}.schema_migrations`]);
       expect(rows).toEqual([{ rls: true }]);
+    });
+  });
+});
+
+describe("both schemas after the third migration", () => {
+  let db: PGlite;
+  beforeAll(async () => {
+    db = await openDatabase();
+    await fillPublic(db);
+    await runScript(db, buildMigrationSql("test", BASE));
+    await runScript(db, buildMigrationSql("public", BASE, { record: true }));
+    for (const schema of SCHEMAS) await runScript(db, buildMigrationSql(schema, SECOND));
+    await runScript(db, buildMigrationSql("test", THIRD));
+  }, TIMEOUT);
+  afterAll(() => db.close());
+
+  it("changes test first and leaves public alone", async () => {
+    await insertAs(db, "anon", "test.leads", calculation());
+    await expect(insertAs(db, "anon", "public.leads", calculation())).rejects.toThrow("does not exist");
+  });
+
+  it("keeps the rows in public and leaves their new columns empty", async () => {
+    const old = "select id, email, project_type, pages, extras, price_label, price_low, yearly from public.leads";
+    const before = (await db.query(old)).rows;
+    await runScript(db, buildMigrationSql("public", THIRD));
+    expect((await db.query(old)).rows).toEqual(before);
+    const { rows } = await db.query("select pricing_version, one_time, owner_notified_at from public.leads");
+    expect(rows).toEqual([{ pricing_version: null, one_time: null, owner_notified_at: null }]);
+  });
+
+  it("ends with the same structure in both schemas", async () => {
+    expect(await readStructure(db, "test")).toEqual(await readStructure(db, "public"));
+  });
+
+  describe.each(SCHEMAS)("in %s", (schema) => {
+    const table = `${schema}.leads`;
+
+    it("AC-002.3 and AC-002.9 still accepts everything the old web sends", async () => {
+      for (const { id } of projectTypes) await insertAs(db, "anon", table, { ...lead, project_type: id });
+      await insertAs(db, "anon", table, { ...lead, name: "a".repeat(100), pages: PAGES_MAX, extras: calculatorExtras.map(({ id }) => id), rush: true });
+    });
+
+    it.each<[string, Partial<Selection>]>([
+      ["START", { ...plain, base: "start" }],
+      ["START on subscription", { ...plain, base: "start", payment: "subscription" }],
+      ["BYZNYS", {}],
+      ["app", { ...plain, base: "app" }],
+      ["design only", { ...plain, base: "none", items: ["logo"] }],
+      ["BYZNYS with every item", { items: PRICE_ITEMS.filter(({ group, quote, id }) => group !== "service" && !quote && id !== "brand").map(({ id }) => id), langs: 5 }],
+    ])("AC-002.9 accepts %s", async (_name, part) => {
+      await insertAs(db, "anon", table, calculation(part));
+    });
+
+    it("accepts the date of a found discount and up to 40 items", async () => {
+      await insertAs(db, "anon", table, { ...calculation(), discount_found_at: new Date().toISOString(), extras: Array(40).fill("x") });
+    });
+
+    it.each([
+      { project_type: "x" }, { extras: Array(41).fill("x") }, { extras: [Array(41).fill("x")] }, { langs: 6 }, { langs: -1 }, { care: "x" }, { payment: "x" },
+      { one_time: -1 }, { one_time: 100_000_001 }, { yearly_price: -1 }, { yearly_price: 100_000_001 }, { monthly: -1 }, { monthly: 100_000_001 },
+      { savings: {} }, { savings: [{ id: "x".repeat(2000), amount: 1 }] }, { pricing_version: "" }, { pricing_version: "x".repeat(21) },
+      { discount_found_at: "2100-01-01T00:00:00Z" },
+      { owner_notified_at: "2027-01-01T00:00:00Z" }, { owner_retry_at: "2027-01-01T00:00:00Z" },
+    ])("rejects %o", async (part) => {
+      await expect(insertAs(db, "anon", table, { ...calculation(), ...part })).rejects.toThrow("row-level security");
+    });
+
+    it("AC-002.5 refuses a second row with the same id", async () => {
+      const row = calculation();
+      await insertAs(db, "anon", table, row);
+      await expect(insertAs(db, "anon", table, row)).rejects.toMatchObject({ code: "23505" });
+    });
+
+    it("still hides the rows from the public key", async () => {
+      await expect(asRole(db, "anon", `select id from ${table}`)).rejects.toThrow("permission denied");
+      await expect(asRole(db, "anon", `update ${table} set owner_notified_at = now()`)).rejects.toThrow("permission denied");
     });
   });
 });

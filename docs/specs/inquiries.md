@@ -2,8 +2,8 @@
 
 Pokrývá odeslání kalkulace a kontaktního formuláře, ochranu proti spamu, uložení a e-maily. Výpočet ceny popisuje [pricing.md](pricing.md).
 
-Stav: platí. Vazby: T-011, T-012.
-Kód: `lib/actions/`, `lib/antiSpam.ts`, `lib/services/supabase/`, `lib/services/resend/`, `components/emails/`. Požadavky: FR-002, FR-003, FR-016 (zatím nesplněné).
+Stav: platí. Vazby: T-012, T-014, T-030.
+Kód: `lib/actions/`, `lib/calculationInput.ts`, `lib/calculationSummary.ts`, `lib/deadline.ts`, `lib/antiSpam.ts`, `lib/services/supabase/`, `lib/services/resend/`, `components/emails/`. Požadavky: FR-002, FR-003, FR-016 (zatím nesplněné).
 
 ## Jak funguje
 
@@ -51,17 +51,18 @@ Případy, kdy se poptávka ztratí nebo o ní Bob neví, vyřeší návrh kalku
 
 `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `RESEND_API_KEY`, `CALCULATOR_FROM_EMAIL`, `CONTACT_FROM_EMAIL`, `LEAD_TO_EMAIL`. Bez `RESEND_API_KEY` nebo `LEAD_TO_EMAIL` se neposílá žádný e-mail. Bez adres odesílatele se posílá z testovací adresy Resendu.
 
-## Odeslání kalkulace (návrh)
+## Odeslání kalkulace
 
-Týká se jen kalkulace. Dotaz a hovor řeší T-029.
+Serverová akce `submitCalculation` pro nový výběr. Stránka ji zatím nevolá, nahradí s ní `submitLead` v T-030, a to včetně části pro prohlížeč. Dotaz a hovor řeší T-029.
 
-Prohlížeč pošle e-mail, souhlas, výběr, cenu, kterou návštěvník viděl, případný kód slevy a `id` odeslání (UUID). Stejné `id` použije i při opakování a drží ho v kartě spolu s výběrem a e-mailem, takže přežije i obnovení stránky. Nové vznikne po úspěchu nebo po změně výběru či e-mailu. Server:
+Prohlížeč pošle e-mail, souhlas, výběr, cenu, kterou návštěvník viděl, a `id` odeslání (UUID). Stejné `id` použije i při opakování a drží ho v kartě spolu s výběrem a e-mailem, takže přežije i obnovení stránky. Nové vznikne po úspěchu, po změně výběru či e-mailu a po potvrzení nové ceny ze serveru. Když první pokus prošel a jen se ztratila odpověď, vznikne tak druhý řádek a další e-maily s novou cenou, platí ten poslední. Server:
 
 1. Vyřadí roboty a hlídá limit pokusů jako dnes. Robotovi už netvrdí úspěch, ukáže chybu s telefonem a e-mailem.
 2. Ověří e-mail, souhlas a výběr a spočítá cenu ([pricing.md](pricing.md#ceník-v-kódu-a-výpočet)). Poslaná cena slouží jen k porovnání. Když se liší, nic neuloží ani neodešle a vrátí novou cenu i s rozpadem k potvrzení. Po potvrzení posílá prohlížeč k porovnání cenu ze serveru, ne svůj výpočet.
 3. Uloží řádek do `leads` pod `id` odeslání obyčejným `insert`. Chyba 23505 znamená, že už uložený je.
 4. Pošle e-mail Bobovi a zákazníkovi. Když se řádek neuložil, pošle nejdřív Bobovi a zákazníkovi jen po jeho úspěchu.
-5. Zapíše čas odeslání Bobovi.
+
+Čas odeslání Bobovi (`owner_notified_at`) zatím nezapisuje, přidá ho T-012 s tajným klíčem. Kód slevy přidá T-014.
 
 Úspěch vidí návštěvník, když se poptávka uložila nebo e-mail Bobovi odešel. Potvrzení na obrazovce řekne, jestli mu odešel e-mail.
 
@@ -71,15 +72,15 @@ Každý e-mail nese klíč opakování (`lead-<id>-owner`, `lead-<id>-customer`)
 
 | Situace | Co se stane |
 |---|---|
-| selže zápis, e-mail Bobovi odejde | úspěch, Bob má celou poptávku v e-mailu s poznámkou, že v databázi není |
-| zápis projde, e-mail Bobovi ne | úspěch, e-mail pošle znovu pravidelná kontrola |
+| selže zápis, e-mail Bobovi odejde | úspěch, Bob má celou poptávku v e-mailu s poznámkou, že v databázi možná není (zápis mohl projít až po limitu) |
+| zápis projde, e-mail Bobovi ne | úspěch, Bob se to dozví až z databáze, dokud T-012 nepřidá opakované odeslání |
 | selže zápis i e-mail Bobovi | chyba s telefonem a e-mailem, výběr i e-mail zůstanou, tlačítko nabídne nový pokus |
 | selže jen e-mail zákazníkovi | úspěch, obrazovka řekne, že potvrzení neodešlo |
 | volání spadne nebo vyprší | stejná chyba jako výše, opakování nic nezdvojí. Po druhém pádu nabídne obnovit stránku, po novém nasazení je totiž stará verze nefunkční |
 
-## Uložení kalkulace (návrh)
+## Uložení kalkulace
 
-Migrace jen přidává a jde nasadit před kódem, starý kód zapisuje dál.
+Migrace `0003_calculation_leads.sql` jen přidává a musí proběhnout před nasazením kódu, starý kód zapisuje dál.
 
 | Sloupec | Obsah |
 |---|---|

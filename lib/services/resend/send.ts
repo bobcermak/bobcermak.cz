@@ -10,6 +10,7 @@ export type SendPayload = {
   replyTo?: string;
   bcc?: string;
 };
+export type SendOptions = { idempotencyKey: string; signal: () => AbortSignal };
 export let lastSendError = "";
 // Outside production every e-mail goes to the owner only, so a trial can never reach a customer
 const addressed = (payload: SendPayload): SendPayload | null => {
@@ -22,7 +23,8 @@ export const sendEmail = async (
   resend: Resend,
   label: string,
   payload: SendPayload,
-  element: ReactElement
+  element: ReactElement,
+  options?: SendOptions
 ): Promise<boolean> => {
   const message = addressed(payload);
   if (!message) {
@@ -32,7 +34,12 @@ export const sendEmail = async (
   }
   try {
     const [html, text] = await Promise.all([render(element), render(element, { plainText: true })]);
-    const { data, error } = await resend.emails.send({ ...message, html, text });
+    const request = options && { idempotencyKey: options.idempotencyKey, signal: options.signal() };
+    const { data, error } = await resend.emails.send({ ...message, html, text }, request);
+    if (options && error?.name === "invalid_idempotent_request") {
+      console.info(`[resend] Odesláno už dřív (${label})`);
+      return true;
+    }
     if (error) {
       lastSendError = `${label}: ${error.name} — ${error.message}`;
       console.error(`[resend] Odmítnuto (${label}): ${error.name} — ${error.message}`);

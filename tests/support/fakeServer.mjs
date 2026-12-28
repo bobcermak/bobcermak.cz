@@ -9,17 +9,49 @@ const readBody = async (request) => {
   return raw ? JSON.parse(raw) : null;
 };
 
-// Local stand-in for Supabase and Resend: records every request and rejects writes or e-mails on demand
+// Local stand-in for Supabase and Resend: records every request, keeps row and idempotency keys unique, rejects, delays or never answers on demand
 export const startFakeServer = async (port = 0) => {
-  const defaults = { rejectDb: false, rejectEmail: false, flooding: false };
+  const defaults = { rejectDb: false, rejectEmail: false, flooding: false, hangDb: false, hangEmail: false, loseReplies: false, emailDelay: 0 };
   let mode = { ...defaults };
   let log = [];
+  let rowIds = new Set();
+  let mails = new Map();
 
-  const reply = (path, method) => {
+  const storeRow = (entry) => {
+    const { id } = entry.body;
+    if (id && rowIds.has(id)) return [409, { code: "23505", message: "duplicate key value" }];
+    if (id) rowIds.add(id);
+    entry.created = true;
+    return [201, null];
+  };
+  const acceptEmail = async (entry) => {
+    const key = entry.headers["idempotency-key"];
+    const content = JSON.stringify(entry.body);
+    const earlier = key && mails.get(key);
+    if (earlier?.running) return [409, { name: "concurrent_idempotent_requests", message: "still running" }];
+    if (earlier) return earlier.content === content ? [200, { id: "test-email" }] : [409, { name: "invalid_idempotent_request", message: "different content" }];
+    const mail = { content, running: true };
+    if (key) mails.set(key, mail);
+    if (mode.emailDelay) await new Promise((resolve) => setTimeout(resolve, mode.emailDelay));
+    mail.running = false;
+    entry.created = true;
+    return [200, { id: "test-email" }];
+  };
+
+  const reply = async (entry) => {
+    const { path, method } = entry;
     if (path === "/emails") {
-      return mode.rejectEmail ? [422, { name: "validation_error", message: "rejected by test" }] : [200, { id: "test-email" }];
+      if (mode.hangEmail) return null;
+      if (mode.rejectEmail) return [422, { name: "validation_error", message: "rejected by test" }];
+      const answer = await acceptEmail(entry);
+      return mode.loseReplies ? null : answer;
     }
-    if (DB_PATHS.includes(path) && method === "POST") return mode.rejectDb ? [500, { message: "rejected by test" }] : [201, null];
+    if (mode.hangDb && path.startsWith("/rest/v1/")) return null;
+    if (DB_PATHS.includes(path) && method === "POST") {
+      if (mode.rejectDb) return [500, { message: "rejected by test" }];
+      const answer = storeRow(entry);
+      return mode.loseReplies ? null : answer;
+    }
     if (path === "/rest/v1/site_settings") return [200, [SETTINGS]];
     if (path === "/rest/v1/github_snapshot") return [200, []];
     if (path === "/rest/v1/rpc/rate_limit_check") return [200, mode.flooding];
@@ -33,13 +65,16 @@ export const startFakeServer = async (port = 0) => {
     let answer;
     if (pathname === "/__log") answer = [200, log];
     else if (pathname === "/__mode") {
-      mode = { ...defaults, ...body };
-      log = [];
+      const { keepData, ...next } = body ?? {};
+      mode = { ...defaults, ...next };
+      if (!keepData) [log, rowIds, mails] = [[], new Set(), new Map()];
       answer = [204, null];
     } else {
-      log.push({ method: request.method, path: pathname, headers: request.headers, body });
-      answer = reply(pathname, request.method);
+      const entry = { method: request.method, path: pathname, headers: request.headers, body };
+      log.push(entry);
+      answer = await reply(entry);
     }
+    if (!answer) return;
     const [status, data] = answer;
     response.writeHead(status, { "Content-Type": "application/json" });
     response.end(data === null ? undefined : JSON.stringify(data));
@@ -49,6 +84,10 @@ export const startFakeServer = async (port = 0) => {
   const url = `http://127.0.0.1:${server.address().port}`;
   const setMode = (next = {}) => fetch(`${url}/__mode`, { method: "POST", body: JSON.stringify(next) });
   const requests = async () => (await fetch(`${url}/__log`)).json();
-  const close = () => new Promise((resolve) => server.close(resolve));
+  const close = () =>
+    new Promise((resolve) => {
+      server.close(resolve);
+      server.closeAllConnections();
+    });
   return { url, setMode, requests, close };
 };

@@ -16,7 +16,7 @@ Pracuje se odshora podle čísla. Nový úkol dostane číslo podle svého míst
 | T-008 | Navrhnout ceník v kódu a kalkulačku v2, z návrhu vzniknou úkoly na kód | agent | hotovo |
 | T-009 | Kalkulačka v2, zastřešuje T-010 až T-015 a T-030 | agent | Sprint 1 |
 | T-010 | Kalkulačka: ceník v kódu a výpočet | agent | hotovo |
-| T-011 | Kalkulačka: uložení a odeslání poptávky | agent | Sprint 1 |
+| T-011 | Kalkulačka: uložení a odeslání poptávky | agent | hotovo |
 | T-012 | Kalkulačka: opakované odeslání a kontrolní adresa | agent | Sprint 1 |
 | T-013H | Kalkulačka: pustit SQL pro `test` a uložit klíče | Bob | Sprint 1 |
 | T-014 | Kalkulačka: sleva 5 % s podepsaným kódem | agent | Sprint 1 |
@@ -306,14 +306,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Cíl: Server přijme nový výběr, uloží ho s vlastní cenou a pošle e-maily bez ztráty a zdvojení.
 - Rodič: T-009
 - Vazby: AC-002.1, AC-002.2, AC-002.3, AC-002.5, AC-002.6, AC-002.8, AC-002.9, AC-003.1, D-003, D-016.
-- Rozsah: `inquiries.md#odeslání-kalkulace-návrh` a `inquiries.md#uložení-kalkulace-návrh`. Migrace, serverová akce, časové limity, klíče opakování a obsah obou e-mailů s novými cenami v dnešním vzhledu. Vzhled e-mailů řeší T-017, obrazovku T-030.
+- Rozsah: `inquiries.md#odeslání-kalkulace` a `inquiries.md#uložení-kalkulace`. Migrace, serverová akce, časové limity, klíče opakování a obsah obou e-mailů s novými cenami v dnešním vzhledu. Vzhled e-mailů řeší T-017, obrazovku T-030.
 - Závislosti: T-010.
 - Riziko: Migrace rozbije živý web, nebo se poptávka ztratí.
 - Hotovo když: Kritéria z `Vazby` jsou ověřená, u AC-002.5 a AC-002.6 serverová část.
 - Ověření:
   - Plán: Testy serverové akce proti místnímu serveru včetně neodpovídajícího, testy migrací se starými i novými hodnotami, kontrola SQL agentem `supabase-expert`.
-  - Výsledek:
-- Stav: nezahajeno
+  - Výsledek: 2026-12-28. Jednotkové testy 256 z 256 včetně serverové akce proti místnímu serveru (i neodpovídajícímu) a migrace se starými i novými hodnotami, typy a lint bez chyb. `supabase-expert` bez blokujících nálezů, zpřesněný limit položek. `/code-review` 5 nálezů v novém kódu: 3 opravené (dlouhý e-mail, měsíční cena v nadpisu e-mailu, poznámka o neuložené poptávce), souběžné odeslání při výpadku databáze odpovídá specu, nové `id` po potvrzení nové ceny schválil Bob 2026-12-28, prohlížečovou část udělá T-030. E2e 29 z 29 včetně obou buildů. AC-002.3 a AC-003.1 ověřily testy, ne skutečná databáze a doručené e-maily: ty se zkusí po spuštění SQL v T-013H a při nasazení.
+- Stav: dokonceno
 - Poznámky: Návrh schválil Bob 2026-12-28.
 
 ### T-012

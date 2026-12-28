@@ -122,3 +122,4 @@ export const calculate = (selection: Selection, { discount = false } = {}) => {
     from: lines.some((line) => line.from),
   };
 };
+export type Price = ReturnType<typeof calculate>;
