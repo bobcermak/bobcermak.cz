@@ -18,7 +18,7 @@ Pracuje se odshora podle čísla. Nový úkol dostane číslo podle svého míst
 | T-010 | Kalkulačka: ceník v kódu a výpočet | agent | hotovo |
 | T-011 | Kalkulačka: uložení a odeslání poptávky | agent | hotovo |
 | T-012 | Kalkulačka: opakované odeslání a kontrolní adresa | agent | hotovo |
-| T-013H | Kalkulačka: pustit SQL pro `test` a uložit klíče | Bob | Sprint 1 |
+| T-013H | Kalkulačka: pustit SQL pro `test` a uložit klíče | Bob | hotovo |
 | T-014 | Kalkulačka: sleva 5 % s podepsaným kódem | agent | Sprint 1 |
 | T-015 | Kalkulačka: dokreslit třetí krok do prototypu | agent | Sprint 1 |
 | T-016 | Projít s Bobem všechny grafiky a sepsat, co chybí | oba | Sprint 1 |
@@ -338,14 +338,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Cíl: Zkušební databáze umí nové poptávky a web má klíče pro opakování a slevu.
 - Rodič: T-009
 - Vazby: D-003, D-047, D-048.
-- Rozsah: Bob schválí a pustí SQL z T-011 a T-012 v Supabase jen pro `test`, vloží otisk klíče a uloží `LEAD_RETRY_KEY` a `DISCOUNT_SECRET` do `.env.local` a na Netlify. Ostré schéma řeší T-049.
+- Rozsah: Bob schválí a pustí SQL z T-011 a T-012 v Supabase jen pro `test`, vloží otisk klíče a uloží `LEAD_RETRY_KEY` a `DISCOUNT_SECRET` do `.env.local`. Zkušební klíče na Netlify přidá T-048, ostré schéma řeší T-049.
 - Závislosti: T-011, T-012.
 - Riziko: SQL se pustí do ostrého schématu, nebo klíč skončí v repu.
 - Hotovo když: Zkušební kalkulace z počítače je ve schématu `test` a e-mail dorazí Bobovi.
 - Ověření:
   - Plán: Zkušební odeslání z počítače a kontrola tabulky.
-  - Výsledek:
-- Stav: nezahajeno
+  - Výsledek: 2026-12-29. SQL 0003 a 0004 a otisk klíče spustil na Bobovu žádost agent, jen v `test`, struktura `public` se nezměnila. Zkušební kalkulace z počítače je v `test.leads` i s časem odeslání Bobovi, klíč tedy platí. Resend potvrdil doručení obou zkušebních e-mailů, Bob jeden našel ve schránce hned.
+- Stav: dokonceno
 - Poznámky: Návrh schválil Bob 2026-12-28. Postup dostane Bob v chatu.
 
 ### T-014
@@ -898,7 +898,7 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Cíl: Všechny testy prošly na stejné verzi, která půjde ven.
 - Rodič: žádný.
 - Vazby: AC-002.1 až AC-002.4, AC-003.1, AC-004.4, AC-004.5, AC-009.1 až AC-009.3, AC-031.1, NFR-001.
-- Rozsah: Opravy nálezů z testů, e-maily v běžných schránkách, ceny proti ceníku v Notionu a zopakování celé sady. Zapnutí Branch deploys na Netlify a zkušební odeslání z náhledu (`npm run test:preview`).
+- Rozsah: Opravy nálezů z testů, e-maily v běžných schránkách, ceny proti ceníku v Notionu a zopakování celé sady. Zapnutí Branch deploys na Netlify, zkušební `LEAD_RETRY_KEY` a `DISCOUNT_SECRET` jen pro náhledy a zkušební odeslání z náhledu (`npm run test:preview`).
 - Závislosti: T-040, T-042, T-043, T-044, T-045, T-046, T-047H.
 - Riziko: Oprava jedné chyby rozbije něco, co už prošlo.
 - Hotovo když: Kritéria z `Vazby` jsou ověřená.
@@ -914,7 +914,7 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Cíl: Nový web je živý a Bob ví, jak ho spravovat.
 - Rodič: žádný.
 - Vazby: D-003, D-013.
-- Rozsah: Sloučení do `main` a `production` po Bobově souhlasu, před tím SQL kalkulačky pro ostré schéma, které pouští Bob, a otisk klíče, kontrola po nasazení, cesta zpět na starou verzi, zálohy, seznam přístupů bez hesel. Příspěvky na sítě řeší T-051.
+- Rozsah: Sloučení do `main` a `production` po Bobově souhlasu, před tím SQL kalkulačky pro ostré schéma, které pouští Bob, vlastní ostré `LEAD_RETRY_KEY` a `DISCOUNT_SECRET` na Netlify a otisk klíče, kontrola po nasazení, cesta zpět na starou verzi, zálohy, seznam přístupů bez hesel. Příspěvky na sítě řeší T-051.
 - Závislosti: T-038H, T-048.
 - Riziko: Spuštění rozbije příjem poptávek.
 - Hotovo když: Zkušební poptávka na živém webu dorazí a Bob má postup správy.
