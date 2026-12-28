@@ -43,9 +43,9 @@ Co projekt musí umět.
 ## Předpoklady
 
 - Vzhled webu, voucheru a obou konfigurátorů i nové logo vznikne v Artifacts a schválí ho Bob. Práce na UI na ně čeká.
-- Podoba, kterou popisují FR-004, FR-005, FR-007, FR-010, FR-013, FR-012, FR-017 až FR-019 a FR-022 až FR-027, je v prototypu v Artifacts, který Bob schválil 2026-12-26 (T-053H).
+- Podoba, kterou popisují FR-004, FR-005, FR-007, FR-010, FR-013, FR-012, FR-017 až FR-019 a FR-022 až FR-027, je v prototypu v Artifacts, který Bob schválil 2026-12-26 (T-054H).
 - Oborové balíčky zůstávají, reklama a plán RŮST se nenabízí a stránky z FR-006 vzniknou až po spuštění (D-036).
-- Do spuštění se pracuje s ukázkovými daty (recenze, video, fotky, čísla). Před spuštěním je nahradí skutečná data (T-025H, T-027).
+- Do spuštění se pracuje s ukázkovými daty (recenze, video, fotky, čísla). Před spuštěním je nahradí skutečná data (T-026H, T-028).
 - Hlavní projekt je CarElectronic (D-012). Zbytek výběru určí Bob `[DOPLNIT]`.
 - Případová studie CarElectronic potřebuje skutečná čísla a souhlas majitele s citátem, fotkou a videem `[DOPLNIT]`.
 - Systémové jádro stojí 7 900 Kč podle ceníku (D-033). Údaj 4 900 Kč v zadání kalkulačky je překlep.
@@ -226,7 +226,7 @@ Co projekt musí umět.
 ## FR-016
 
 - Název: Kontakt telefonem, hovorem a e-mailem.
-- Popis: Telefon je v menu a v kontaktu, jde vytočit klepnutím. Tlačítko na 20min hovor otevře vlastní okno, kde zájemce vybere den a čas od pondělí do pátku mezi 15:00 a 20:00 a nechá telefon. Čas je přání, Bob ho potvrdí (D-031). E-mail zůstává jako dnes: viditelná adresa a formulář na dotazy, který pošle zprávu Bobovi a potvrzení odesílateli.
+- Popis: Telefon je v menu a v kontaktu, jde vytočit klepnutím. Tlačítko na 20min hovor otevře vlastní okno, kde zájemce vybere den a čas od pondělí do pátku mezi 15:00 a 20:00 a nechá telefon s předvolbou země (výchozí +420). Čas je přání, Bob ho potvrdí (D-031). E-mail zůstává jako dnes: viditelná adresa a formulář na dotazy, který pošle zprávu Bobovi a potvrzení odesílateli. Kontakt ve formuláři je jedno pole na e-mail nebo telefon, u telefonu s předvolbou. Kdo nechá telefon, dostane potvrzení jen na obrazovce a vybere, kdy se mu ve všední den hodí zavolat: 15 až 17 h, 17 až 20 h nebo kdykoliv. Rozepsaný dotaz zůstane v prohlížeči 7 dní.
 - Původ: Bob.
 - Stav: schváleno
 - Schváleno: 2026-12-25, Bob.
@@ -234,7 +234,8 @@ Co projekt musí umět.
   - AC-016.1: Podmínky: mobil. Výsledek: klepnutí na telefon nabídne hovor. Ověření: ruční kontrola.
   - AC-016.2: Podmínky: vybraný den, čas a vyplněný telefon. Výsledek: Bob dostane žádost e-mailem a zájemce vidí, že čas Bob ještě potvrdí. Server odmítne víkend a čas mimo 15:00 až 20:00. Ověření: zkušební žádost a test serverové akce.
   - AC-016.3: Podmínky: žádost o hovor se nepodaří odeslat. Výsledek: okno řekne, co se stalo, údaje zůstanou a nabídne telefon a e-mail. Ověření: simulovaný výpadek.
-  - AC-016.4: Podmínky: odeslaný kontaktní formulář. Výsledek: zpráva se uloží, Bob ji dostane e-mailem a odesílateli přijde potvrzení. Ověření: zkušební zpráva.
+  - AC-016.4: Podmínky: odeslaný kontaktní formulář. Výsledek: zpráva se uloží, Bob ji dostane e-mailem a odesílateli přijde potvrzení, pokud nechal e-mail. Ověření: zkušební zpráva.
+  - AC-016.5: Podmínky: návštěvník rozepíše dotaz, zavře web a do 7 dní se vrátí. Výsledek: text je ve formuláři, jde smazat i vrátit a po odeslání nebo po 7 dnech zmizí. Ověření: průchod formuláře.
 
 ## FR-017
 
@@ -311,7 +312,7 @@ Co projekt musí umět.
 ## FR-024
 
 - Název: Skrytá sleva pod lupou.
-- Popis: Pod lupou v hero je schovaná sleva 5 % s kódem. Platí jen z jednorázové ceny, jednou na zákazníka, 30 dní od nalezení a nesčítá se s oborovým balíčkem (D-038).
+- Popis: Pod lupou v hero je schovaná sleva 5 % s kódem. Platí jen z jednorázové ceny, jednou na zákazníka, 30 dní od nalezení a nesčítá se s oborovým balíčkem. Cena po slevě se zaokrouhluje dolů na desetikoruny, 6 900 Kč tedy vyjde na 6 550 Kč (D-038).
 - Původ: Bob, prototyp v Artifacts.
 - Stav: návrh
 - AC:
@@ -357,7 +358,7 @@ Co projekt musí umět.
 ## FR-028
 
 - Název: Formulářová pole.
-- Popis: Pole, do kterého návštěvník klikne, obtáhne pastelka, po odchodu čára zmizí. Chyba zmizí hned, jak je údaj v pořádku. Prázdná pole ukazují příklad, co napsat.
+- Popis: Pole, do kterého návštěvník klikne, obtáhne pastelka, po odchodu čára zmizí. Chyba zmizí hned, jak je údaj v pořádku. Překlep v doméně e-mailu web nabídne opravit jedním klepnutím. Prázdná pole ukazují příklad, co napsat.
 - Původ: Bob, prototyp v Artifacts.
 - Stav: návrh
 - AC:

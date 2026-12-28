@@ -67,7 +67,7 @@ Výška 58 px (v liště cookies 50 px), text Onest 700 17 px. Ikona je ve vlast
 
 - Na klikatelných textech a řádcích přejede limetkový tah štětcem, text se lehce natočí a zvětší. Volby v kalkulačce a konfigurátoru mají jen limetkovou výplň.
 - Odkaz uvnitř věty je podtržený ručně kreslenou čárou.
-- Každá klikatelná karta má zřetelný hover. Návrat z hoveru má taky plynulý přechod.
+- Hover má jen to, co po kliknutí něco udělá. Obrázky, výčty a řádky bez odkazu na myš nereagují. Každá klikatelná karta má zřetelný hover. Návrat z hoveru má taky plynulý přechod.
 - **Karta Web, Systém, AI, Aplikace** (pod velkými názvy služeb): najetí na název rovnou překreslí obrázek a černý blok k němu přejede a cestou se natáhne. Obrázek pod myší ožije podle obsahu: kurzor klikne na tlačítko, systémem projdou data, AI píše odpověď, telefon zazvoní. Po odjetí myši se pohyb dokončí. Na telefonu se přehraje jednou po každém nakreslení.
 - **Dotyk:** stav hoveru přijde s prstem a zůstane viditelný. Řádky se rozsvítí, když procházejí středem obrazovky.
 
@@ -88,6 +88,12 @@ Výška 58 px (v liště cookies 50 px), text Onest 700 17 px. Ikona je ve vlast
 - Zavření ostatních oken střídá pět animací: zmuchlaná koule, srolování, pád za roh, přetření štětcem a smyčka jedním tahem. Okno se nikdy nerozsekne.
 - Co se rozbaluje, otevírá se plynule, nikdy skokem.
 - **Cookies:** lišta vlevo dole se sušenkou, tlačítka „Ano“ limetkové a „Ne“ černé.
+- **Chyby ve formuláři:** bublina hned pod polem, kterého se chyba týká, naskočí, spadne do ní vykřičník a slova se do ní sesypou. Pole má červený okraj. Po opravě slova odpadnou a zmizí u spodního okraje bubliny, na tlačítka nikdy nelezou. Bublina má od pole i od tlačítek volné místo. Bublina je černá, na tmavých plochách limetková. Při omezeném pohybu se jen ukáže.
+- **Texty tlačítka při odesílání** a slova v hlášce naskakují stejným pohybem.
+- **Předvolba telefonu:** tlačítko s vlajkou vedle čísla otevře vytáčecí ciferník s 9 zeměmi a volbou „jiná“. Vybraná země se dotočí k zarážce. „Jiná“ přidá políčko, kam se předvolba napíše, a tlačítko pak místo vlajky ukáže zkratku země, třeba FR. Vložené číslo s předvolbou zemi vybere samo a počet číslic se hlídá podle země.
+- **E-mail nebo telefon:** formulář „Máte dotaz?“ má na kontakt jedno pole. Po dvou číslicích nebo znaku + se před ním objeví předvolba, po písmenu zase zmizí. U telefonu se rozbalí otázka, kdy se hodí zavolat: odpoledne (15 až 17 h), večer (17 až 20 h) nebo kdykoliv.
+- **Překlep v e-mailu:** pod každým e-mailovým polem se po krátké pauze v psaní objeví „Nemysleli jste jan@seznam.cz?“ a opraví se jedním klepnutím. Nabízí se jen u známých poskytovatelů a odeslání nezdržuje.
+- **Rozepsaný dotaz:** zůstane v prohlížeči 7 dní, po odeslání zmizí. Vedle návodných tlačítek je „Uloženo“ nebo „Z minula“ a tlačítko „Smazat“, po kterém jde dotaz vrátit přes „Zpět“.
 - **Toast:** černý dole uprostřed s limetkovým okrajem, zmizí po 2,6 s.
 - **Pozvánka k Lupě:** vyjede zprava po 10 s, pravidla jsou v FR-027.
 - **Dojezd po hoveru:** sušenka v liště cookies a lupa v pozvánce se po odjetí myši dohoupou asi za 1 s, nikdy neskočí zpět.
@@ -99,8 +105,10 @@ Výška 58 px (v liště cookies 50 px), text Onest 700 17 px. Ikona je ve vlast
 - Text a tlačítka jdou použít hned, animace je nezdržují.
 - **Úvod:** logo se nakreslí za 1 s (mobil 0,7 s). Během kreslení vyskočí po písmenech „Bob Čermák“ a za ním se od značky přisune „Studio“. Každá stránka má v hero vlastní animaci, homepage jen lehkou. Barva nikdy nepřekryje text.
 - **Scroll:** čáry, zvýraznění a tužka v postupu se kreslí podle rolování. Kresby u projektů a část „Jsem Bob“ se přehrají jednou a zůstanou.
-- **Ceník:** v hero tiskárna po řádcích vytiskne účtenku se 4 cenami. Po 4 s nebo po kliknutí se účtenka utrhne a vytiskne se další.
-- **Projekty na telefonu:** karty na celou výšku se skládají přes sebe. Spodní se zmenší, nakloní a ztmavne, karta vyšší než displej se zastaví až svým spodním okrajem.
+- **Ceník:** v hero tiskárna po řádcích vytiskne účtenku se 4 cenami. Po 4 s nebo po kliknutí se účtenka utrhne a vytiskne se další. Položka se šipkou vede celým řádkem na projekt, kde je použitá. Ke správě vede černá karta s kresbami, na hover se zalije limetkovou a kresby se překreslí jedna po druhé.
+- **Správa a péče:** stránka služby má seznam všeho, co je v roční správě, a vedle něj limetkový panel s velkou kresbou a vysvětlením. Na počítači ho přepíná myš a klávesnice, na mobilu posouvání. Pod ním jsou dva volitelné měsíční plány s odškrtávacím seznamem a co se platí zvlášť. Obsah odpovídá ceníku v Notionu, ceník na webu na ni odkazuje.
+- **Projekty:** karty se skládají přes sebe a zastaví se pod hlavičkou (120 až 168 px od horního okraje podle výšky okna, na telefonu 104 až 140 px), takže logo a menu nikdy neleží na kartě. Karta vyplní zbytek výšky.
+- **Balíček karet:** spodní karta se zmenší, nakloní, ztmavne a kousek vykukuje nad přední, na telefonu výrazněji než na počítači. Na telefonu se karta vyšší než displej zastaví až svým spodním okrajem.
 - **Změna stránky:** limetkové tahy štětce zakryjí starou stránku (asi 0,8 s) a na nové se smažou (asi 0,75 s).
 - **Posouvání:** Lenis s `lerp: .085`, prstem zůstává nativní.
 - **Telefon:** všechno animované na počítači má na telefonu rovnocennou podobu, ne zjednodušenou nebo statickou (D-025).
