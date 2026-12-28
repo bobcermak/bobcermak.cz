@@ -78,4 +78,4 @@ Open source under the **MIT** license - feel free to browse the code, learn from
 
 **Author:** Bob Čermák 🛠️ | [bobcermak.cz](https://bobcermak.cz) | [@bobcermak](https://github.com/bobcermak) | bob.cermak.dev@gmail.com
 
-> ⚡ "I build websites and apps that don't pretend to be something they're not." 
+> ⚡ "I build websites and apps that don't pretend to be something they're not."
