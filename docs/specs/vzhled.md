@@ -68,6 +68,7 @@ Výška 58 px (v liště cookies 50 px), text Onest 700 17 px. Ikona je ve vlast
 - Na klikatelných textech a řádcích přejede limetkový tah štětcem, text se lehce natočí a zvětší. Volby v kalkulačce a konfigurátoru mají jen limetkovou výplň.
 - Odkaz uvnitř věty je podtržený ručně kreslenou čárou.
 - Každá klikatelná karta má zřetelný hover. Návrat z hoveru má taky plynulý přechod.
+- **Karta Web, Systém, AI, Aplikace** (pod velkými názvy služeb): najetí na název rovnou překreslí obrázek a černý blok k němu přejede a cestou se natáhne. Obrázek pod myší ožije podle obsahu: kurzor klikne na tlačítko, systémem projdou data, AI píše odpověď, telefon zazvoní. Po odjetí myši se pohyb dokončí. Na telefonu se přehraje jednou po každém nakreslení.
 - **Dotyk:** stav hoveru přijde s prstem a zůstane viditelný. Řádky se rozsvítí, když procházejí středem obrazovky.
 
 ## Kurzor, logo a navigace
@@ -76,17 +77,20 @@ Výška 58 px (v liště cookies 50 px), text Onest 700 17 px. Ikona je ve vlast
 - **Logo:** symbol bc jedním tahem s „Studio“ pod jménem. V hlavičce černé bez podkladu, zůstává fixní a mění barvu podle podkladu. Po odscrollování zůstane jen značka. Ochranná zóna má šířku kruhu písmene b.
 - **Favicona:** limetkový symbol bc s černým obrysem, bez podkladového bloku, SVG. Tvar je v prototypu ve složce Logo a favicona, varianta 4 (vybral Bob 2026-12-27).
 - **Tlačítko menu:** vlnící se žížala s hrotem pastelky, 58 px (mobil 52 px), po kliknutí se zauzlí do křížku (D-030).
+- **Menu na počítači** (od 1101 px): v hlavičce jsou vidět Projekty, Ceník, Lupa na web a Kontakt, aktuální stránka je podtržená čárou. „Spočítat cenu“ se na úvodní stránce objeví až pod úvodní obrazovkou, do té doby stojí odkazy hned vedle hamburgeru a pak se plynule odsunou. Při rolování dolů je žížala jednu po druhé spolkne, při rolování nahoru je vyplivne. Mimo začátek stránky stojí na plném podkladu, černém nebo na tmavých plochách limetkovém. V užším okně a na telefonu je jen hamburger (D-043).
 - **Menu a panel:** přes celou výšku bez posouvání. Z tlačítka se kruhem rozlijí vrstvy bílá, černá, limetková a černý panel, každá 1 s s odstupem 115 ms. Zavření 520 ms s odstupem 70 ms. Položky nemají animaci při načtení, hover štětcem ano.
 - **Místo posuvníku:** čára s hrotem pastelky vpravo, jde za ni chytit, na telefonu je vidět jen při posouvání (D-027).
 
 ## Okna, lišty a potvrzení
 
 - Každé vyskakovací okno má vlastní otevření: srolovaný plakát, papírová koule, papírová vlaštovka, zvonící telefon nebo cedulka na šňůře. Po otevření ho obtáhne limetková linka (1,1 s).
-- Zavření střídá pět animací: zmuchlaná koule, srolování, pád za roh, přetření štětcem a smyčka jedním tahem. Okno se nikdy nerozsekne.
+- Okna se slevou a s akcí odcházejí stejnou cestou, jakou přišla. Slevu znovu chytne šňůra, okno se zhoupne a vyjede nahoru. Plakát s akcí se sroluje a odletí nahoru.
+- Zavření ostatních oken střídá pět animací: zmuchlaná koule, srolování, pád za roh, přetření štětcem a smyčka jedním tahem. Okno se nikdy nerozsekne.
 - Co se rozbaluje, otevírá se plynule, nikdy skokem.
 - **Cookies:** lišta vlevo dole se sušenkou, tlačítka „Ano“ limetkové a „Ne“ černé.
 - **Toast:** černý dole uprostřed s limetkovým okrajem, zmizí po 2,6 s.
 - **Pozvánka k Lupě:** vyjede zprava po 10 s, pravidla jsou v FR-027.
+- **Dojezd po hoveru:** sušenka v liště cookies a lupa v pozvánce se po odjetí myši dohoupou asi za 1 s, nikdy neskočí zpět.
 - **Potvrzení odeslání:** obrazovku přemaluje černá, bílá a limetková (1,15 s), nakreslí se bc a změní se na fajfku.
 
 ## Pohyb
@@ -95,10 +99,16 @@ Výška 58 px (v liště cookies 50 px), text Onest 700 17 px. Ikona je ve vlast
 - Text a tlačítka jdou použít hned, animace je nezdržují.
 - **Úvod:** logo se nakreslí za 1 s (mobil 0,7 s). Během kreslení vyskočí po písmenech „Bob Čermák“ a za ním se od značky přisune „Studio“. Každá stránka má v hero vlastní animaci, homepage jen lehkou. Barva nikdy nepřekryje text.
 - **Scroll:** čáry, zvýraznění a tužka v postupu se kreslí podle rolování. Kresby u projektů a část „Jsem Bob“ se přehrají jednou a zůstanou.
+- **Ceník:** v hero tiskárna po řádcích vytiskne účtenku se 4 cenami. Po 4 s nebo po kliknutí se účtenka utrhne a vytiskne se další.
+- **Projekty na telefonu:** karty na celou výšku se skládají přes sebe. Spodní se zmenší, nakloní a ztmavne, karta vyšší než displej se zastaví až svým spodním okrajem.
 - **Změna stránky:** limetkové tahy štětce zakryjí starou stránku (asi 0,8 s) a na nové se smažou (asi 0,75 s).
 - **Posouvání:** Lenis s `lerp: .085`, prstem zůstává nativní.
 - **Telefon:** všechno animované na počítači má na telefonu rovnocennou podobu, ne zjednodušenou nebo statickou (D-025).
 - **Omezený pohyb:** vše je rovnou dokreslené, lupa stojí, kurzor je běžný, přechody a okna bez pohybu. Stav se mění dál.
+
+## Ikony
+
+Ikony jsou ruční inline SVG tahy s kulatými konci, bez knihovny. Tvary se přebírají z prototypu (ikony tlačítek jsou v `spolecne/fx.js`). Při přepisu do kódu se odstraní balíček `@phosphor-icons/react`, který používá současný web, aby se nemíchaly dva styly.
 
 ## Ilustrace
 

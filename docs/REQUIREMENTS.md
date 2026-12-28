@@ -43,7 +43,7 @@ Co projekt musí umět.
 ## Předpoklady
 
 - Vzhled webu, voucheru a obou konfigurátorů i nové logo vznikne v Artifacts a schválí ho Bob. Práce na UI na ně čeká.
-- Podoba, kterou popisují FR-004, FR-005, FR-007, FR-010, FR-013, FR-012, FR-017 až FR-019 a FR-022 až FR-027, je v prototypu v Artifacts, který Bob schválil 2026-12-26 (T-052H).
+- Podoba, kterou popisují FR-004, FR-005, FR-007, FR-010, FR-013, FR-012, FR-017 až FR-019 a FR-022 až FR-027, je v prototypu v Artifacts, který Bob schválil 2026-12-26 (T-053H).
 - Oborové balíčky zůstávají, reklama a plán RŮST se nenabízí a stránky z FR-006 vzniknou až po spuštění (D-036).
 - Do spuštění se pracuje s ukázkovými daty (recenze, video, fotky, čísla). Před spuštěním je nahradí skutečná data (T-025H, T-027).
 - Hlavní projekt je CarElectronic (D-012). Zbytek výběru určí Bob `[DOPLNIT]`.
@@ -239,7 +239,7 @@ Co projekt musí umět.
 ## FR-017
 
 - Název: Panel, který vyroste z tlačítka.
-- Popis: Hlavička má jen logo a hamburger, obojí je fixní a mění barvu podle podkladu. Menu se z něj otevře kruhem přes celou obrazovku, na mobilu i desktopu. Stejným pohybem se z tlačítka „Spočítat cenu“ otevře panel s rychlou kalkulačkou. Hamburger tvoří rovné čáry, nakreslí se z nich křížek a zpátky. Napřed běží bílá, černá a limetková vlna, za nimi černý panel, potom postupně vyplave obsah. Menu se vejde na výšku obrazovky a neposouvá se. Vzor: I-009.
+- Popis: Hlavička má logo a hamburger, obojí je fixní a mění barvu podle podkladu. Na počítači jsou vidět i Projekty, Ceník, Lupa na web a Kontakt, při rolování dolů se schovají do hamburgeru (D-043). Tlačítko „Spočítat cenu“ se na úvodní stránce objeví až pod úvodní obrazovkou, jinde je vidět hned. Menu se z hamburgeru otevře kruhem přes celou obrazovku, na mobilu i desktopu. Stejným pohybem se z tlačítka „Spočítat cenu“ otevře panel s rychlou kalkulačkou. Hamburger tvoří rovné čáry, nakreslí se z nich křížek a zpátky. Napřed běží bílá, černá a limetková vlna, za nimi černý panel, potom postupně vyplave obsah. Menu se vejde na výšku obrazovky a neposouvá se. Vzor: I-009.
 - Původ: Bob.
 - Stav: schváleno
 - Schváleno: 2026-12-25, Bob.

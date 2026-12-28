@@ -318,3 +318,11 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 - **Rozhodnutí:** Testy pouští agent na konci úkolu na počítači. GitHub Actions se nepoužívají. Zbytek D-040 (Vitest, Playwright, místní server) platí dál.
 - **Důvod:** Bob kontrolu na GitHubu nepotřebuje.
 - **Zamítnuto:** GitHub Actions po každém pushi a pull requestu.
+
+## D-043: Na počítači je hlavní menu vidět
+- **Datum:** 2026-12-28
+- **Stav:** Platí
+- **Vazby:** FR-017, D-030
+- **Rozhodnutí:** Od šířky 1101 px jsou v hlavičce vidět Projekty, Ceník, Lupa na web a Kontakt. „Spočítat cenu“ se na úvodní stránce přidá až pod úvodní obrazovkou, na ostatních stránkách je vidět hned. Při rolování dolů odkazy spolkne žížala v tlačítku menu, při rolování nahoru je vyplivne. Hamburger zůstává a obsahuje všechno. Na telefonu se nic nemění.
+- **Důvod:** Schované menu na počítači nedává najevo, co na webu je.
+- **Zamítnuto:** Odkazy viditelné pořád (překážely by v obsahu). Odkazy jen nahoře v hero (níž na stránce by menu bylo zase schované).
