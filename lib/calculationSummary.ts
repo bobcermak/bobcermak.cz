@@ -21,8 +21,9 @@ const totalRows = (totals: Totals) => {
 };
 const headlineOf = (totals: Totals) =>
   [totals.oneTime && oneTimeLabel(totals), totals.monthly && `${czk(totals.monthly)} měsíčně`].filter(Boolean).join(" a ");
+const foundRow = (time: string) => ({ label: "Sleva nalezená", value: pragueTime(time) });
 // Lists the choice and every price of a calculation for the e-mails, rows with nothing to pay are left out
-export const summarize = (selection: Selection, price: Price) => {
+export const summarize = (selection: Selection, price: Price, discountFoundAt?: string) => {
   const { base, pages, langs, care, payment } = selection;
   const website = base === "start" || base === "byznys";
   const rows: BreakdownRow[] = price.lines.map(({ id, label, price: value, from }) => ({
@@ -31,6 +32,7 @@ export const summarize = (selection: Selection, price: Price) => {
   }));
   if (website) rows.push(pagesRow(pages));
   rows.push(...price.savings.map(savingRow));
+  if (discountFoundAt) rows.push(foundRow(discountFoundAt));
   if (price.rushFee) rows.push({ label: `Dodání do 3 týdnů (+${RUSH_PERCENT} %)`, value: czk(price.rushFee) });
   if (website && payment === "subscription") rows.push({ label: `Předplatné ${BASES[base].label}`, value: `${czk(BASES[base].subscription)} měsíčně` });
   if (care !== "none") rows.push({ label: `Měsíční plán ${CARE[care].label}`, value: `${czk(CARE[care].monthly)} měsíčně` });
@@ -76,7 +78,7 @@ export const summarizeStored = (row: StoredCalculation): CalculationSummary => {
   });
   if (website) rows.push(pagesRow(row.pages));
   rows.push(...(row.savings ?? []).filter(isSaving).map(savingRow));
-  if (row.discount_found_at) rows.push({ label: "Sleva nalezená", value: pragueTime(row.discount_found_at) });
+  if (row.discount_found_at) rows.push(foundRow(row.discount_found_at));
   if (row.rush) rows.push({ label: "Dodání do 3 týdnů", value: "ano" });
   if (row.payment === "subscription") rows.push({ label: "Platba", value: "předplatné" });
   if (row.care && row.care !== "none") rows.push({ label: "Měsíční plán", value: CARE[row.care as CareId]?.label ?? row.care });

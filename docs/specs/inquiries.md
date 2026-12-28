@@ -2,7 +2,7 @@
 
 Pokrývá odeslání kalkulace a kontaktního formuláře, ochranu proti spamu, uložení a e-maily. Výpočet ceny popisuje [pricing.md](pricing.md).
 
-Stav: platí. Vazby: T-014, T-030.
+Stav: platí. Vazby: T-030.
 Kód: `lib/actions/`, `lib/calculationInput.ts`, `lib/calculationSummary.ts`, `lib/deadline.ts`, `lib/antiSpam.ts`, `lib/leadRetry.ts`, `netlify/functions/lead-retry.mts`, `app/api/health/leads/`, `lib/services/supabase/`, `lib/services/resend/`, `components/emails/`. Požadavky: FR-002, FR-003, FR-016 (zatím nesplněné).
 
 ## Jak funguje
@@ -65,7 +65,7 @@ Prohlížeč pošle e-mail, souhlas, výběr, cenu, kterou návštěvník viděl
 4. Pošle e-mail Bobovi a zákazníkovi. Když se řádek neuložil, pošle nejdřív Bobovi a zákazníkovi jen po jeho úspěchu.
 5. Když se řádek uložil a e-mail Bobovi odešel, zapíše čas odeslání (`owner_notified_at`). Když se zápis času nepovede, návštěvníka se to netýká a kalkulaci později vyzvedne [opakované odeslání](#opakované-odeslání-e-mailu-bobovi).
 
-Kód slevy přidá T-014.
+S poptávkou může přijít kód slevy, ověří se podle [pricing.md](pricing.md#sleva-5-). Čas nalezení uplatněné slevy se uloží do `discount_found_at`.
 
 Úspěch vidí návštěvník, když se poptávka uložila nebo e-mail Bobovi odešel. Potvrzení na obrazovce řekne, jestli mu odešel e-mail.
 
@@ -113,4 +113,4 @@ Databázová část je v migraci `0004_lead_retry.sql`, která přidává tabulk
 - Funkce běží jen na živém webu. V ostatních prostředích ji ověřují testy.
 - Bez klíče, `RESEND_API_KEY` nebo `LEAD_TO_EMAIL` funkce nic nepošle a skončí chybou v logu. Odeslání kalkulace na klíči nezávisí, jen se neoznačí odeslaný e-mail. Proto se klíč na živém webu ověří po nasazení zkušební poptávkou.
 
-Proměnnou `DISCOUNT_SECRET` pro slevu přidá T-014 ([pricing.md](pricing.md#sleva-5--návrh)).
+`DISCOUNT_SECRET` je tajný klíč pro [kód slevy](pricing.md#sleva-5-).

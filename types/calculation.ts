@@ -10,8 +10,9 @@ export type CalculationInput = {
   seen: SeenPrice;
   company: string;
   elapsedMs: number;
+  discount?: string;
 };
 export type CalculationState =
   | { status: "sent"; confirmationSent: boolean }
-  | { status: "price"; price: Price }
+  | { status: "price"; price: Price; message?: string }
   | { status: "failed"; kind: FormErrorKind; message: string };

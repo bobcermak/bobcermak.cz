@@ -9,16 +9,16 @@ import { sendEmail } from "./send";
 
 const RESEND_MS = 4_000;
 export const ownerEmailKey = (id: string) => `lead-${id}-owner`;
-type CalculationEmailArgs = Calculation & { stored: boolean; deadline: Deadline };
+type CalculationEmailArgs = Omit<Calculation, "discountRefused"> & { stored: boolean; deadline: Deadline };
 // Mails both sides at once; a calculation that is not stored goes to the customer only after the owner has it
-export const sendCalculationEmails = async ({ id, email, selection, price, stored, deadline }: CalculationEmailArgs) => {
+export const sendCalculationEmails = async ({ id, email, selection, price, discountFoundAt, stored, deadline }: CalculationEmailArgs) => {
   const resend = getResend();
   const owner = ownerEmail();
   if (!resend || !owner) {
     console.error("[resend] Chybí klient nebo LEAD_TO_EMAIL, e-maily se neodešlou.");
     return { ownerSent: false, customerSent: false };
   }
-  const summary = summarize(selection, price);
+  const summary = summarize(selection, price, discountFoundAt);
   const signal = () => deadline(RESEND_MS);
   const toOwner = () =>
     sendEmail(
@@ -33,7 +33,7 @@ export const sendCalculationEmails = async ({ id, email, selection, price, store
       resend,
       "potvrzení kalkulace",
       { from: calculatorFrom(), to: email, replyTo: owner, subject: `Potvrzení ceny, ozvu se do ${REPLY_WITHIN_HOURS} hodin` },
-      <CalculationCustomerEmail summary={summary} replyTo={owner} />,
+      <CalculationCustomerEmail summary={summary} replyTo={owner} discounted={Boolean(discountFoundAt)} />,
       { idempotencyKey: `lead-${id}-customer`, signal }
     );
   if (stored) {

@@ -6,12 +6,14 @@ import ProcessSteps from "./ProcessSteps";
 import { button, divider, EMAIL_COLORS, eyebrow, heading, link, paragraph, small } from "./emailTheme";
 import type { CalculationSummary } from "@/lib/calculationSummary";
 import { REPLY_WITHIN_HOURS } from "@/types/lead";
+import { DISCOUNT_PERCENT } from "@/types/pricing";
 
 type CalculationCustomerEmailProps = {
   summary: CalculationSummary;
   replyTo: string;
+  discounted: boolean;
 };
-const CalculationCustomerEmail: FC<CalculationCustomerEmailProps> = ({ summary, replyTo }) => (
+const CalculationCustomerEmail: FC<CalculationCustomerEmailProps> = ({ summary, replyTo, discounted }) => (
   <EmailShell
     preview={`${summary.headline}. Ozvu se do ${REPLY_WITHIN_HOURS} hodin.`}
     label="Potvrzení ceny"
@@ -23,6 +25,7 @@ const CalculationCustomerEmail: FC<CalculationCustomerEmailProps> = ({ summary, 
       K ničemu vás nezavazuje.
     </Text>
     <CalculationPrice summary={summary} />
+    {discounted && <Text style={{ ...small, margin: "14px 0 0" }}>Sleva {DISCOUNT_PERCENT} % platí jednou na zákazníka.</Text>}
     <Text style={{ ...eyebrow, margin: "22px 0 10px" }}>Jak probíhá spolupráce</Text>
     <ProcessSteps accent={EMAIL_COLORS.blueStrong} />
     <Hr style={divider} />

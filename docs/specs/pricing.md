@@ -2,8 +2,8 @@
 
 Pokrývá ceny, jejich výpočet a výběr v kalkulačce. Odeslání výběru popisuje [inquiries.md](inquiries.md).
 
-Stav: platí. Vazby: T-014, T-030.
-Kód: nový ceník `types/pricing.ts` a výpočet `lib/pricing.ts`, stará kalkulačka `lib/calculator.ts`, `types/calculator.ts`, `components/layout/calculator/`. Požadavky: FR-001, FR-005 (zatím nesplněné, změní je návrh kalkulačky v2).
+Stav: platí. Vazby: T-029, T-030.
+Kód: nový ceník `types/pricing.ts` a výpočet `lib/pricing.ts`, kód slevy `lib/discount.ts` a `lib/actions/discount.ts`, stará kalkulačka `lib/calculator.ts`, `types/calculator.ts`, `components/layout/calculator/`. Požadavky: FR-001, FR-005 (zatím nesplněné, změní je návrh kalkulačky v2).
 
 ## Jak funguje
 
@@ -101,12 +101,16 @@ Výsledek nese značku „od“, když ji má některá položka nebo je vybran�
 
 Vzhled kroků 1 a 2 a panelu odpovídá prototypu ([vzhled.md](vzhled.md)). Krok 3 se nejdřív dokreslí do prototypu a schválí ho Bob.
 
-## Sleva 5 % (návrh)
+## Sleva 5 %
 
-Při nalezení slevy server vydá kód s časem vydání podepsaný klíčem `DISCOUNT_SECRET`. Prohlížeč si ho uloží na 30 dní. Kalkulačka s ním slevu ukáže a odešle ho s poptávkou. Server ověří podpis i 30 dní a slevu započítá sám.
+Akce `findDiscount` vydá kód s časem nalezení podepsaný klíčem `DISCOUNT_SECRET` (`lib/discount.ts`). Kód platí 30 dní. Při odeslání ho server ověří a slevu započítá sám ([výpočet](#ceník-v-kódu-a-výpočet)).
 
-Po 30 dnech jde slevu najít znovu a server vydá nový kód. Potvrzení zákazníkovi proto říká, že sleva platí jednou na zákazníka.
+- Sleva se uvede v obou e-mailech s datem nalezení. Potvrzení zákazníkovi říká, že platí jednou na zákazníka. Jestli ji už měl, posoudí Bob (D-048).
+- Když je levnější oborový balíček nebo jednorázově není co platit, sleva se neuplatní a nikam se nezapíše.
+- Neplatný nebo prošlý kód poptávku nezastaví. Když se cena liší od té, kterou návštěvník viděl, server nic neuloží ani neodešle a vrátí novou cenu k potvrzení. Když by sleva jinak platila, přidá vysvětlení.
+- Po 30 dnech jde slevu najít znovu a server vydá nový kód.
+- Bez `DISCOUNT_SECRET` se kódy nevydávají ani neuplatní.
 
-Neplatný nebo prošlý kód poptávku nezastaví. Když se cena kvůli tomu liší od té, kterou návštěvník viděl, server neodešle nic a kalkulačka ukáže novou cenu s vysvětlením k potvrzení. Stejně se zachová po změně ceníku. Jednou na zákazníka hlídá Bob: e-mail Bobovi říká, že je uplatněná sleva a kdy byla nalezena.
+### V prohlížeči (návrh)
 
-Bez `DISCOUNT_SECRET` se slevy nevydávají ani neuplatní a hero slevu nenabízí.
+Lupa v hero kód vyžádá, prohlížeč si ho uloží na 30 dní, kalkulačka s ním slevu ukáže a odešle ho s poptávkou. Bez `DISCOUNT_SECRET` hero slevu nenabízí. Lupu přidá T-029, kalkulačku T-030.

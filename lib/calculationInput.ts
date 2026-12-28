@@ -1,10 +1,11 @@
+import { readDiscount } from "@/lib/discount";
 import { calculate, checkSelection, type Price, type Selection } from "@/lib/pricing";
 import type { SeenPrice } from "@/types/calculation";
 import { MIN_FILL_MS } from "@/types/lead";
 import { LANGS_MAX, type BaseId, type CareId, type PaymentId } from "@/types/pricing";
 
 type Raw = Record<string, unknown>;
-export type Calculation = { id: string; email: string; selection: Selection; price: Price };
+export type Calculation = { id: string; email: string; selection: Selection; price: Price; discountFoundAt?: string; discountRefused: boolean };
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const EMAIL_MAX = 200;
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
@@ -34,5 +35,8 @@ export const readCalculation = (input: Raw): Calculation | string => {
   const selection = readSelection(input.selection);
   const refused = selection ? checkSelection(selection) : "Výběru nerozumím. Obnovte prosím stránku.";
   if (!selection || refused) return refused ?? "";
-  return { id, email, selection, price: calculate(selection) };
+  const foundAt = readDiscount(input.discount);
+  const price = calculate(selection, { discount: Boolean(foundAt) });
+  const applied = price.savings.some((saving) => saving.id === "discount");
+  return { id, email, selection, price, discountFoundAt: applied ? foundAt! : undefined, discountRefused: Boolean(input.discount) && !foundAt };
 };

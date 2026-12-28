@@ -9,6 +9,7 @@ export const testEnv = (fakeUrl) => ({
   CONTACT_FROM_EMAIL: "dotazy@example.com",
   LEAD_TO_EMAIL: "majitel@example.com",
   LEAD_RETRY_KEY: "test-retry-key",
+  DISCOUNT_SECRET: "test-discount-secret",
   GITHUB_TOKEN: "",
   NEXT_PUBLIC_CLARITY_ID: "",
   APP_ENV: "",

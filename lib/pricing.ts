@@ -86,7 +86,7 @@ const settle = (lines: PriceLine[], deals: Deal[], rush: boolean, discount: bool
   let oneTime = sum(lines.map((line) => line.price)) - sum(savings.map((saving) => saving.amount)) + rushFee;
   if (discount) {
     const reduced = Math.floor((oneTime * (100 - DISCOUNT_PERCENT)) / 1000) * 10;
-    savings.push({ id: "discount", amount: oneTime - reduced });
+    if (reduced < oneTime) savings.push({ id: "discount", amount: oneTime - reduced });
     oneTime = reduced;
   }
   return { savings, rushFee, oneTime, industry: chosen.some(({ deal }) => deal.industry) };

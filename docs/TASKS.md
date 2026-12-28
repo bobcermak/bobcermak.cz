@@ -19,7 +19,7 @@ Pracuje se odshora podle čísla. Nový úkol dostane číslo podle svého míst
 | T-011 | Kalkulačka: uložení a odeslání poptávky | agent | hotovo |
 | T-012 | Kalkulačka: opakované odeslání a kontrolní adresa | agent | hotovo |
 | T-013H | Kalkulačka: pustit SQL pro `test` a uložit klíče | Bob | hotovo |
-| T-014 | Kalkulačka: sleva 5 % s podepsaným kódem | agent | Sprint 1 |
+| T-014 | Kalkulačka: sleva 5 % s podepsaným kódem | agent | hotovo |
 | T-015 | Kalkulačka: dokreslit třetí krok do prototypu | agent | Sprint 1 |
 | T-016 | Projít s Bobem všechny grafiky a sepsat, co chybí | oba | Sprint 1 |
 | T-017 | Navrhnout vzhled všech e-mailů z webu | agent | Sprint 1 |
@@ -354,14 +354,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Cíl: Server vydá, ověří a započítá slevu z lupy.
 - Rodič: T-009
 - Vazby: AC-024.1, D-038, D-048.
-- Rozsah: `pricing.md#sleva-5--návrh`: vydání kódu, ověření při odeslání, výpočet se slevou, údaj v obou e-mailech. Lupu v hero řeší T-029.
+- Rozsah: `pricing.md#sleva-5-`: vydání kódu, ověření při odeslání, výpočet se slevou, údaj v obou e-mailech. Lupu v hero řeší T-029.
 - Závislosti: T-010, T-011.
 - Riziko: Sleva jde podvrhnout, nebo se cena liší od té, kterou zákazník viděl.
 - Hotovo když: Kritéria z `Vazby` jsou ověřená.
 - Ověření:
   - Plán: Testy serverové akce s platným, prošlým a upraveným kódem, s balíčkem a bez klíče.
-  - Výsledek:
-- Stav: nezahajeno
+  - Výsledek: 2026-12-29. Jednotkové testy 328 z 328 včetně serverové akce s platným, prošlým a upraveným kódem, s balíčkem a bez klíče, typy a lint bez chyb, e2e 30 z 30 včetně obou buildů. `/code-review` 4 nálezy: 3 opravené (nulová sleva u předplatného, hláška o slevě jen když by platila, procento z ceníku), čtvrtý řeší nové `id` po potvrzení ceny v T-030. Zobrazení slevy a lupu v prohlížeči přidají T-029 a T-030.
+- Stav: dokonceno
 - Poznámky: Návrh schválil Bob 2026-12-28.
 
 ### T-015

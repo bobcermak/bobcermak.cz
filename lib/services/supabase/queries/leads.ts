@@ -41,7 +41,7 @@ export const insertLead = async (lead: LeadRow): Promise<boolean> => {
   return true;
 };
 const DUPLICATE_KEY = "23505";
-export const calculationRow = ({ id, email, selection, price }: Calculation) => ({
+export const calculationRow = ({ id, email, selection, price, discountFoundAt }: Omit<Calculation, "discountRefused">) => ({
   id,
   source: "kalkulacka",
   status: "new",
@@ -61,6 +61,7 @@ export const calculationRow = ({ id, email, selection, price }: Calculation) => 
   price_from: price.from,
   price_label: oneTimeLabel(price),
   savings: price.savings,
+  discount_found_at: discountFoundAt,
   pricing_version: PRICING_VERSION,
 });
 export const insertCalculation = async (calculation: Calculation, signal: AbortSignal): Promise<boolean> => {
