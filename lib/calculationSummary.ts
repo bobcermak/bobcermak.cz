@@ -1,11 +1,26 @@
 import { formatCzk, type BreakdownRow } from "@/lib/calculator";
-import type { Price, Selection } from "@/lib/pricing";
-import { BASES, CARE, DEALS, DISCOUNT_PERCENT, LANG_ID, PAGES, RUSH_PERCENT } from "@/types/pricing";
+import type { Price, Saving, Selection } from "@/lib/pricing";
+import { BASES, CARE, DEALS, DISCOUNT_PERCENT, LANG_ID, PAGES, PRICE_ITEMS, RUSH_PERCENT, type BaseId, type CareId } from "@/types/pricing";
 
 const czk = (value: number, from = false) => `${from ? "od " : ""}${formatCzk(value)} Kč`;
-export const oneTimeLabel = ({ oneTime, from }: Price) => czk(oneTime, from);
-export const baseLabel = ({ base }: Selection) =>
+type Totals = Pick<Price, "oneTime" | "yearly" | "monthly" | "from">;
+export const oneTimeLabel = ({ oneTime, from }: Totals) => czk(oneTime, from);
+export const baseLabel = ({ base }: Pick<Selection, "base">) =>
   base === "none" ? "Grafika, kontrola nebo vylepšení webu" : BASES[base].label;
+const pagesRow = (pages: number) => ({ label: "Počet stránek", value: pages >= PAGES.max ? `${PAGES.max} a víc` : String(pages) });
+const savingRow = ({ id, amount }: Saving) => {
+  const label = DEALS.find((deal) => deal.id === id)?.label ?? `Sleva ${DISCOUNT_PERCENT} %`;
+  return { label, value: `-${czk(amount)}` };
+};
+const totalRows = (totals: Totals) => {
+  const rows: BreakdownRow[] = [];
+  if (totals.oneTime) rows.push({ label: "Celkem jednorázově", value: oneTimeLabel(totals) });
+  if (totals.yearly !== 0) rows.push({ label: "Celkem ročně", value: totals.yearly ? czk(totals.yearly) : "podle rozsahu" });
+  if (totals.monthly) rows.push({ label: "Celkem měsíčně", value: czk(totals.monthly) });
+  return rows;
+};
+const headlineOf = (totals: Totals) =>
+  [totals.oneTime && oneTimeLabel(totals), totals.monthly && `${czk(totals.monthly)} měsíčně`].filter(Boolean).join(" a ");
 // Lists the choice and every price of a calculation for the e-mails, rows with nothing to pay are left out
 export const summarize = (selection: Selection, price: Price) => {
   const { base, pages, langs, care, payment } = selection;
@@ -14,19 +29,57 @@ export const summarize = (selection: Selection, price: Price) => {
     label: id === LANG_ID ? `${label} (${langs}×)` : label,
     value: value ? czk(value, from) : id === base ? "v předplatném" : "v ceně",
   }));
-  if (website) rows.push({ label: "Počet stránek", value: pages >= PAGES.max ? `${PAGES.max} a víc` : String(pages) });
-  price.savings.forEach(({ id, amount }) => {
-    const label = DEALS.find((deal) => deal.id === id)?.label ?? `Sleva ${DISCOUNT_PERCENT} %`;
-    rows.push({ label, value: `-${czk(amount)}` });
-  });
+  if (website) rows.push(pagesRow(pages));
+  rows.push(...price.savings.map(savingRow));
   if (price.rushFee) rows.push({ label: `Dodání do 3 týdnů (+${RUSH_PERCENT} %)`, value: czk(price.rushFee) });
   if (website && payment === "subscription") rows.push({ label: `Předplatné ${BASES[base].label}`, value: `${czk(BASES[base].subscription)} měsíčně` });
   if (care !== "none") rows.push({ label: `Měsíční plán ${CARE[care].label}`, value: `${czk(CARE[care].monthly)} měsíčně` });
-  if (price.oneTime) rows.push({ label: "Celkem jednorázově", value: oneTimeLabel(price) });
-  if (price.yearly !== 0) rows.push({ label: "Celkem ročně", value: price.yearly ? czk(price.yearly) : "podle rozsahu" });
-  if (price.monthly) rows.push({ label: "Celkem měsíčně", value: czk(price.monthly) });
+  rows.push(...totalRows(price));
   if (price.firstYear !== null) rows.push({ label: "Celkem za první rok", value: czk(price.firstYear, price.from) });
-  const headline = [price.oneTime && oneTimeLabel(price), price.monthly && `${czk(price.monthly)} měsíčně`].filter(Boolean).join(" a ");
-  return { title: baseLabel(selection), headline, rows };
+  return { title: baseLabel(selection), headline: headlineOf(price), rows };
 };
 export type CalculationSummary = ReturnType<typeof summarize>;
+export type StoredCalculation = {
+  project_type: string;
+  pages: number;
+  extras: string[];
+  langs: number | null;
+  care: string | null;
+  payment: string | null;
+  rush: boolean;
+  one_time: number | null;
+  yearly_price: number | null;
+  monthly: number | null;
+  price_from: boolean | null;
+  savings: unknown[] | null;
+  discount_found_at: string | null;
+};
+const isSaving = (value: unknown): value is Saving => {
+  const { id, amount } = (value ?? {}) as Partial<Saving>;
+  return typeof id === "string" && typeof amount === "number";
+};
+export const pragueTime = (time: string) =>
+  new Date(time).toLocaleString("cs-CZ", { timeZone: "Europe/Prague", dateStyle: "medium", timeStyle: "short" });
+// Describes a stored row with its own prices, the price list may have changed since then
+export const summarizeStored = (row: StoredCalculation): CalculationSummary => {
+  const known = row.project_type === "none" || Object.hasOwn(BASES, row.project_type);
+  const website = row.project_type === "start" || row.project_type === "byznys";
+  const totals = {
+    oneTime: row.one_time ?? 0,
+    yearly: row.project_type === "app" ? null : (row.yearly_price ?? 0),
+    monthly: row.monthly ?? 0,
+    from: Boolean(row.price_from),
+  };
+  const rows: BreakdownRow[] = row.extras.map((id) => {
+    const label = PRICE_ITEMS.find((item) => item.id === id)?.label ?? id;
+    return { label: id === LANG_ID ? `${label} (${row.langs ?? 1}×)` : label, value: "vybráno" };
+  });
+  if (website) rows.push(pagesRow(row.pages));
+  rows.push(...(row.savings ?? []).filter(isSaving).map(savingRow));
+  if (row.discount_found_at) rows.push({ label: "Sleva nalezená", value: pragueTime(row.discount_found_at) });
+  if (row.rush) rows.push({ label: "Dodání do 3 týdnů", value: "ano" });
+  if (row.payment === "subscription") rows.push({ label: "Platba", value: "předplatné" });
+  if (row.care && row.care !== "none") rows.push({ label: "Měsíční plán", value: CARE[row.care as CareId]?.label ?? row.care });
+  rows.push(...totalRows(totals));
+  return { title: known ? baseLabel({ base: row.project_type as BaseId }) : row.project_type, headline: headlineOf(totals), rows };
+};

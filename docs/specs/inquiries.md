@@ -2,8 +2,8 @@
 
 Pokrývá odeslání kalkulace a kontaktního formuláře, ochranu proti spamu, uložení a e-maily. Výpočet ceny popisuje [pricing.md](pricing.md).
 
-Stav: platí. Vazby: T-012, T-014, T-030.
-Kód: `lib/actions/`, `lib/calculationInput.ts`, `lib/calculationSummary.ts`, `lib/deadline.ts`, `lib/antiSpam.ts`, `lib/services/supabase/`, `lib/services/resend/`, `components/emails/`. Požadavky: FR-002, FR-003, FR-016 (zatím nesplněné).
+Stav: platí. Vazby: T-014, T-030.
+Kód: `lib/actions/`, `lib/calculationInput.ts`, `lib/calculationSummary.ts`, `lib/deadline.ts`, `lib/antiSpam.ts`, `lib/leadRetry.ts`, `netlify/functions/lead-retry.mts`, `app/api/health/leads/`, `lib/services/supabase/`, `lib/services/resend/`, `components/emails/`. Požadavky: FR-002, FR-003, FR-016 (zatím nesplněné).
 
 ## Jak funguje
 
@@ -51,6 +51,8 @@ Případy, kdy se poptávka ztratí nebo o ní Bob neví, vyřeší návrh kalku
 
 `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `RESEND_API_KEY`, `CALCULATOR_FROM_EMAIL`, `CONTACT_FROM_EMAIL`, `LEAD_TO_EMAIL`. Bez `RESEND_API_KEY` nebo `LEAD_TO_EMAIL` se neposílá žádný e-mail. Bez adres odesílatele se posílá z testovací adresy Resendu.
 
+`LEAD_RETRY_KEY` je tajný klíč pro [opakované odeslání](#opakované-odeslání-e-mailu-bobovi). Klíč i jeho otisk vytváří a ukládá Bob, v repu nejsou.
+
 ## Odeslání kalkulace
 
 Serverová akce `submitCalculation` pro nový výběr. Stránka ji zatím nevolá, nahradí s ní `submitLead` v T-030, a to včetně části pro prohlížeč. Dotaz a hovor řeší T-029.
@@ -61,19 +63,20 @@ Prohlížeč pošle e-mail, souhlas, výběr, cenu, kterou návštěvník viděl
 2. Ověří e-mail, souhlas a výběr a spočítá cenu ([pricing.md](pricing.md#ceník-v-kódu-a-výpočet)). Poslaná cena slouží jen k porovnání. Když se liší, nic neuloží ani neodešle a vrátí novou cenu i s rozpadem k potvrzení. Po potvrzení posílá prohlížeč k porovnání cenu ze serveru, ne svůj výpočet.
 3. Uloží řádek do `leads` pod `id` odeslání obyčejným `insert`. Chyba 23505 znamená, že už uložený je.
 4. Pošle e-mail Bobovi a zákazníkovi. Když se řádek neuložil, pošle nejdřív Bobovi a zákazníkovi jen po jeho úspěchu.
+5. Když se řádek uložil a e-mail Bobovi odešel, zapíše čas odeslání (`owner_notified_at`). Když se zápis času nepovede, návštěvníka se to netýká a kalkulaci později vyzvedne [opakované odeslání](#opakované-odeslání-e-mailu-bobovi).
 
-Čas odeslání Bobovi (`owner_notified_at`) zatím nezapisuje, přidá ho T-012 s tajným klíčem. Kód slevy přidá T-014.
+Kód slevy přidá T-014.
 
 Úspěch vidí návštěvník, když se poptávka uložila nebo e-mail Bobovi odešel. Potvrzení na obrazovce řekne, jestli mu odešel e-mail.
 
 Databáze i Resend mají na odpověď 4 s, limit pokusů a zápis času 2 s. Celé odeslání má na serveru společný termín 14 s, e-mail zákazníkovi a zápis času dostanou jen zbytek. Prohlížeč čeká 20 s. E-maily kalkulace nečtou nastavení webu.
 
-Každý e-mail nese klíč opakování (`lead-<id>-owner`, `lead-<id>-customer`), který Resend drží 24 hodin. Odpověď `invalid_idempotent_request` znamená, že e-mail už odešel. Odpověď `concurrent_idempotent_requests` znamená, že první pokus ještě běží, e-mail se proto za odeslaný nepovažuje.
+Každý e-mail nese klíč opakování (`lead-<id>-owner`, `lead-<id>-customer`), který Resend drží 24 hodin. Odpověď `invalid_idempotent_request` znamená, že e-mail už odešel. Odpověď `concurrent_idempotent_requests` znamená, že první pokus ještě běží, e-mail se proto za odeslaný nepovažuje. Když Resend odmítne e-mail Bobovi kvůli chybnému poli (`validation_error`), odejde znovu bez adresy pro odpověď s klíčem `lead-<id>-owner-plain`. Adresu zákazníka má Bob v textu.
 
 | Situace | Co se stane |
 |---|---|
 | selže zápis, e-mail Bobovi odejde | úspěch, Bob má celou poptávku v e-mailu s poznámkou, že v databázi možná není (zápis mohl projít až po limitu) |
-| zápis projde, e-mail Bobovi ne | úspěch, Bob se to dozví až z databáze, dokud T-012 nepřidá opakované odeslání |
+| zápis projde, e-mail Bobovi ne | úspěch, e-mail Bobovi pošle [opakované odeslání](#opakované-odeslání-e-mailu-bobovi) |
 | selže zápis i e-mail Bobovi | chyba s telefonem a e-mailem, výběr i e-mail zůstanou, tlačítko nabídne nový pokus |
 | selže jen e-mail zákazníkovi | úspěch, obrazovka řekne, že potvrzení neodešlo |
 | volání spadne nebo vyprší | stejná chyba jako výše, opakování nic nezdvojí. Po druhém pádu nabídne obnovit stránku, po novém nasazení je totiž stará verze nefunkční |
@@ -93,19 +96,21 @@ Migrace `0003_calculation_leads.sql` jen přidává a musí proběhnout před na
 
 - Položky jdou do stávajícího `extras`, základ do `project_type`, `price_low` má stejnou hodnotu jako `one_time`, `price_label` je jednorázová cena slovy a `yearly` zůstává `true`.
 - U `app` a `none` se do `pages` zapíše 1, sloupec prázdný být nesmí. Horní mez `extras` se zvedne z 20 na 40.
-- Pravidlo pro zápis přijme staré i nové hodnoty `project_type` a omezí délku a rozsah nových sloupců. Veřejný klíč nesmí vyplnit `owner_notified_at` a `owner_retry_at`.
+- Pravidlo pro zápis přijme staré i nové hodnoty `project_type` a omezí délku a rozsah nových sloupců. Veřejný klíč nesmí vyplnit `owner_notified_at` a `owner_retry_at`. Migrace `0004_lead_retry.sql` pravidlo zpřísnila: čas vzniku (`created_at`) určuje databáze a každá položka `savings` musí být objekt. Omezila i délku textů v `extras` (dohromady 1000 znaků) a v `price_label` (200 znaků).
 - Telefon, název podniku ani obor se v kalkulačce nesbírají (D-016).
 
-## Opakované odeslání e-mailu Bobovi (návrh)
+## Opakované odeslání e-mailu Bobovi
 
-Plánovaná funkce na Netlify každých 15 minut vyzvedne uložené kalkulace, u kterých chybí `owner_notified_at` a jsou starší než 5 minut, nejvýš 10 najednou. Pošle Bobovi krátký e-mail sestavený z řádku a označí ho jako odeslaný. Neúspěšný pokus se opakuje při další kontrole. Nejdřív jdou řádky, které se ještě nezkoušely, potom nejdéle čekající. Celý běh skončí do 20 s, co se nestihne, počká.
+Plánovaná funkce `lead-retry` na Netlify každých 15 minut vyzvedne uložené kalkulace, u kterých chybí `owner_notified_at` a jsou starší než 5 minut, nejvýš 10 najednou. Pošle Bobovi krátký e-mail sestavený z řádku a označí ho jako odeslaný. Neúspěšný pokus se opakuje při další kontrole a řádek, ze kterého nejde e-mail sestavit, nezdrží ostatní. Nejdřív jdou řádky, které se ještě nezkoušely, potom ty s nejstarším posledním pokusem. Celý běh skončí do 20 s: má společný termín 19 s a další e-mail nezačne, když zbývá méně než 6 s. Co se nestihne, počká.
+
+Databázová část je v migraci `0004_lead_retry.sql`, která přidává tabulku, index a funkce, zpřísní pravidlo pro zápis a musí proběhnout před nasazením kódu.
 
 - Do databáze přistupuje jen přes tři funkce: vyzvednutí neodeslaných, označení odeslaného a dotaz, jestli něco čeká déle než hodinu. Všechny chtějí tajný klíč, v databázi je jen jeho otisk (vestavěná `sha256`) v tabulce, kterou veřejný klíč nepřečte ani nezmění. Migrace tabulce zapne RLS a odebere všechna práva, funkcím odebere spouštění od `public` a výslovně ho povolí jen roli `anon`. Otisk vkládá Bob ručně, v migraci není.
 - Vyzvednutí řádek zamkne a na 10 minut zablokuje, takže dva běhy nepošlou totéž.
 - Používá stejný klíč `lead-<id>-owner`. Do 24 hodin tak Resend nepošle nic podruhé. Starší e-mail má v předmětu „možná už dorazilo“.
 - Staré řádky bez `pricing_version` se nikdy neposílají.
-- Adresa `/api/health/leads` vrátí chybu 503, když některá kalkulace čeká na e-mail Bobovi déle než hodinu, když chybí klíč nebo když databáze neodpoví, jinak 200. Neukáže počet ani žádný údaj. Výsledek se drží minutu. Hlídač dostupnosti z T-041 na ni Bobovi upozorní, takže se o výpadku Resendu dozví jinou cestou.
+- Adresa `/api/health/leads` vrátí chybu 503, když některá kalkulace čeká na e-mail Bobovi déle než hodinu, když chybí klíč nebo když databáze neodpoví, jinak 200. Neukáže počet ani žádný údaj. Výsledek se drží minutu v paměti serveru, každá jeho běžící kopie má vlastní. Hlídač dostupnosti z T-041 na ni Bobovi upozorní, takže se o výpadku Resendu dozví jinou cestou.
 - Funkce běží jen na živém webu. V ostatních prostředích ji ověřují testy.
-- Bez klíče funkce nic nepošle a skončí chybou v logu. Odeslání kalkulace na klíči nezávisí, jen se neoznačí odeslaný e-mail. Proto se klíč na živém webu ověří po nasazení zkušební poptávkou.
+- Bez klíče, `RESEND_API_KEY` nebo `LEAD_TO_EMAIL` funkce nic nepošle a skončí chybou v logu. Odeslání kalkulace na klíči nezávisí, jen se neoznačí odeslaný e-mail. Proto se klíč na živém webu ověří po nasazení zkušební poptávkou.
 
-Nové proměnné: `LEAD_RETRY_KEY` a `DISCOUNT_SECRET` ([pricing.md](pricing.md#sleva-5--návrh)).
+Proměnnou `DISCOUNT_SECRET` pro slevu přidá T-014 ([pricing.md](pricing.md#sleva-5--návrh)).

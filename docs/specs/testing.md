@@ -15,7 +15,7 @@ Web běží vždy v jednom ze dvou prostředí. Rozhodne se při buildu v `next.
 | větev, náhled pull requestu | `branch-deploy`, `deploy-preview` | `test` |
 | počítač, GitHub, cokoli jiného | jiná nebo chybí | `test` |
 
-- Ručně se nic nepřepíná. Celý kód čte prostředí z jednoho místa (`lib/env.ts`, přímo `process.env.APP_ENV`), nikdy z `CONTEXT` ani z `NODE_ENV`.
+- Ručně se nic nepřepíná. Celý kód čte prostředí z jednoho místa (`lib/env.ts`, přímo `process.env.APP_ENV`), nikdy z `CONTEXT` ani z `NODE_ENV`. Výjimka je plánovaná funkce `lead-retry`: běží mimo build webu, proto prostředí pozná z `context.deploy.context` a `APP_ENV` si nastaví sama.
 - Když build běží na Netlify a `CONTEXT` chybí nebo má neznámou hodnotu, skončí chybou a zůstane předchozí nasazení.
 - Každá stránka nese značku `<meta name="app-env">` s hodnotou `production` nebo `test`. Po každém nasazení živého webu se podle ní ověří, že běží jako `production`.
 
@@ -56,10 +56,10 @@ Bob tak dostane verzi pro zákazníka i pro sebe a nikomu cizímu nic neodejde. 
 
 | Druh | Nástroj | Co ověřuje |
 |---|---|---|
-| výpočty a serverové akce | Vitest | cenu, limity, uložení a odeslání e-mailů |
+| výpočty, serverové akce a plánovaná funkce | Vitest | cenu, limity, uložení, odeslání a opakované odeslání e-mailů |
 | migrace | Vitest a PGlite (Postgres v paměti) | stejnou strukturu a práva obou schémat, funkce jen ve svém schématu |
 | průchod webem | Playwright | hlavní cesty na 390 a 1440 px v Chromu |
-| ostrý build | Playwright | jedno odeslání z buildu s `CONTEXT=production` |
+| ostrý build | Playwright | jedno odeslání z buildu s `CONTEXT=production` a kontrolní adresu `/api/health/leads` |
 | náhled na Netlify | Playwright | načtení stránek a jedno odeslání z každého formuláře |
 
 Hlavní cesty: odeslání kalkulace, odeslání dotazu, chybně vyplněné pole, odmítnutý zápis, odmítnutý e-mail, dvojí kliknutí na odeslání.

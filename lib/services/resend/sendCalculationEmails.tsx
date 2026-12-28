@@ -8,6 +8,7 @@ import { calculatorFrom, getResend, ownerEmail } from "./client";
 import { sendEmail } from "./send";
 
 const RESEND_MS = 4_000;
+export const ownerEmailKey = (id: string) => `lead-${id}-owner`;
 type CalculationEmailArgs = Calculation & { stored: boolean; deadline: Deadline };
 // Mails both sides at once; a calculation that is not stored goes to the customer only after the owner has it
 export const sendCalculationEmails = async ({ id, email, selection, price, stored, deadline }: CalculationEmailArgs) => {
@@ -25,7 +26,7 @@ export const sendCalculationEmails = async ({ id, email, selection, price, store
       "kalkulace majiteli",
       { from: calculatorFrom(), to: owner, replyTo: email, subject: `Nová kalkulace: ${summary.title}, ${summary.headline}` },
       <CalculationOwnerEmail summary={summary} customer={email} stored={stored} />,
-      { idempotencyKey: `lead-${id}-owner`, signal }
+      { idempotencyKey: ownerEmailKey(id), signal, replyToOptional: true }
     );
   const toCustomer = () =>
     sendEmail(

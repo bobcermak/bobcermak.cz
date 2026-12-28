@@ -17,7 +17,7 @@ Pracuje se odshora podle čísla. Nový úkol dostane číslo podle svého míst
 | T-009 | Kalkulačka v2, zastřešuje T-010 až T-015 a T-030 | agent | Sprint 1 |
 | T-010 | Kalkulačka: ceník v kódu a výpočet | agent | hotovo |
 | T-011 | Kalkulačka: uložení a odeslání poptávky | agent | hotovo |
-| T-012 | Kalkulačka: opakované odeslání a kontrolní adresa | agent | Sprint 1 |
+| T-012 | Kalkulačka: opakované odeslání a kontrolní adresa | agent | hotovo |
 | T-013H | Kalkulačka: pustit SQL pro `test` a uložit klíče | Bob | Sprint 1 |
 | T-014 | Kalkulačka: sleva 5 % s podepsaným kódem | agent | Sprint 1 |
 | T-015 | Kalkulačka: dokreslit třetí krok do prototypu | agent | Sprint 1 |
@@ -322,14 +322,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Cíl: Poptávka, o které Bob nedostal e-mail, dorazí sama a dlouhý výpadek je zvenku poznat.
 - Rodič: T-009
 - Vazby: AC-002.4, AC-002.7, AC-002.10, D-009, D-047.
-- Rozsah: `inquiries.md#opakované-odeslání-e-mailu-bobovi-návrh`. Databázové funkce, plánovaná funkce a `/api/health/leads`. Připojení hlídače řeší T-041.
+- Rozsah: `inquiries.md#opakované-odeslání-e-mailu-bobovi`. Databázové funkce, plánovaná funkce a `/api/health/leads`. Připojení hlídače řeší T-041.
 - Závislosti: T-011.
 - Riziko: Kontrola pošle poptávku dvakrát, nebo dá cizímu přístup k poptávkám.
 - Hotovo když: Kritéria z `Vazby` jsou ověřená.
 - Ověření:
   - Plán: Testy migrací s klíčem, bez klíče a s veřejným klíčem, test plánované funkce proti místnímu serveru, kontrola SQL agentem `supabase-expert`.
-  - Výsledek:
-- Stav: nezahajeno
+  - Výsledek: 2026-12-29. Jednotkové testy 317 z 317 včetně migrací s klíčem, bez klíče a s veřejným klíčem a plánované funkce proti místnímu serveru, typy a lint bez chyb. E2e 30 z 30 včetně obou buildů, `/api/health/leads` ověřená na ostrém buildu. `supabase-expert` 5 nálezů: 4 opravené (vadný řádek nezastaví ostatní, čas vzniku určuje databáze, prázdný otisk neprojde, neplatná adresa pro odpověď), pátý neplatí, protože Postgres dotaz s `for update` do vnějšího příkazu nevkládá. `/code-review` 2 nálezy v nové části, oba opravené (náhradní e-mail bez adresy pro odpověď, délka textů v pravidle pro zápis). Neověřeno: dva skutečně souběžné běhy (testovací databáze má jedno spojení), funkce přímo na Netlify, skutečný Supabase a Resend. Zkusí se v T-013H a při nasazení.
+- Stav: dokonceno
 - Poznámky: Návrh schválil Bob 2026-12-28.
 
 ### T-013H

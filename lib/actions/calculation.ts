@@ -4,6 +4,7 @@ import { clientIp, isFlooding, isTracked, recordAttempt } from "@/lib/antiSpam";
 import { asRecord, isBot, isSamePrice, readCalculation } from "@/lib/calculationInput";
 import { startDeadline } from "@/lib/deadline";
 import { sendCalculationEmails } from "@/lib/services/resend/sendCalculationEmails";
+import { markOwnerNotified } from "@/lib/services/supabase/queries/leadRetry";
 import { insertCalculation } from "@/lib/services/supabase/queries/leads";
 import type { CalculationInput, CalculationState } from "@/types/calculation";
 import { CONTACT_EMAIL, CONTACT_PHONE } from "@/types/contact";
@@ -12,6 +13,7 @@ import type { FormErrorKind } from "@/types/formState";
 const TOTAL_MS = 14_000;
 const DB_MS = 4_000;
 const RATE_LIMIT_MS = 2_000;
+const MARK_MS = 2_000;
 const OTHER_CONTACT = `zavolejte na ${CONTACT_PHONE} nebo napište na ${CONTACT_EMAIL}`;
 const NOT_SENT = `Odeslání se nepovedlo. Zkuste to prosím znovu, nebo mi ${OTHER_CONTACT}.`;
 const failed = (kind: FormErrorKind, message: string): CalculationState => ({ status: "failed", kind, message });
@@ -37,6 +39,7 @@ export const submitCalculation = async (input: CalculationInput): Promise<Calcul
     isTracked(ip) ? recordAttempt(ip, deadline(RATE_LIMIT_MS)) : undefined,
   ]);
   const { ownerSent, customerSent } = await sendCalculationEmails({ ...calculation, stored, deadline });
+  if (stored && ownerSent) await markOwnerNotified(id, deadline(MARK_MS));
   console.info(`[calculation] ${id}: uloženo ${stored}, majitel ${ownerSent}, zákazník ${customerSent}`);
   if (!stored && !ownerSent) return failed("send", NOT_SENT);
   return { status: "sent", confirmationSent: customerSent };

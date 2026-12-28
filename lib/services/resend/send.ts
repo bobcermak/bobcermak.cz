@@ -10,7 +10,7 @@ export type SendPayload = {
   replyTo?: string;
   bcc?: string;
 };
-export type SendOptions = { idempotencyKey: string; signal: () => AbortSignal };
+export type SendOptions = { idempotencyKey: string; signal: () => AbortSignal; replyToOptional?: boolean };
 export let lastSendError = "";
 // Outside production every e-mail goes to the owner only, so a trial can never reach a customer
 const addressed = (payload: SendPayload): SendPayload | null => {
@@ -39,6 +39,11 @@ export const sendEmail = async (
     if (options && error?.name === "invalid_idempotent_request") {
       console.info(`[resend] Odesláno už dřív (${label})`);
       return true;
+    }
+    if (options?.replyToOptional && message.replyTo && error?.name === "validation_error" && error.statusCode !== 403) {
+      console.warn(`[resend] Odmítnuto (${label}), zkouším bez adresy pro odpověď: ${error.message}`);
+      const plain = { ...options, idempotencyKey: `${options.idempotencyKey}-plain` };
+      return sendEmail(resend, label, { ...payload, replyTo: undefined }, element, plain);
     }
     if (error) {
       lastSendError = `${label}: ${error.name} — ${error.message}`;

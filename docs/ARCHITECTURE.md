@@ -4,7 +4,7 @@ Přehled toho, jak projekt funguje uvnitř. Soubor se načítá v každém sezen
 
 ## Přehled
 
-Jedna Next.js aplikace (App Router) na Netlify. Stránky se generují předem a obsah je v TypeScript souborech v `types/`. Server řeší odeslání kalkulace a zprávy (server actions), čtení nastavení webu a aktivity z GitHubu. Plánovaná funkce `netlify/functions/supabase-keepalive.mts` v pondělí a ve čtvrtek čte tabulku `keepalive`, aby se databáze neuspala.
+Jedna Next.js aplikace (App Router) na Netlify. Stránky se generují předem a obsah je v TypeScript souborech v `types/`. Server řeší odeslání kalkulace a zprávy (server actions), čtení nastavení webu a aktivity z GitHubu. Plánovaná funkce `netlify/functions/supabase-keepalive.mts` v pondělí a ve čtvrtek čte tabulku `keepalive`, aby se databáze neuspala. Druhá plánovaná funkce `netlify/functions/lead-retry.mts` každých 15 minut pošle Bobovi kalkulace, u kterých se první e-mail nepovedl.
 
 ```mermaid
 flowchart LR

@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import type { PGlite } from "@electric-sql/pglite";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { buildMigrationSql } from "../../scripts/migration-sql.mjs";
 import { calculate, type Selection } from "@/lib/pricing";
 import { calculationRow } from "@/lib/services/supabase/queries/leads";
@@ -11,7 +11,7 @@ import { DEFAULT_SITE_SETTINGS } from "@/types/siteSettings";
 import { asRole, insertAs, openDatabase, readContent, readStructure, runScript, type Role, type Schema } from "../support/migrationDb";
 
 const DIR = "supabase/migrations";
-const [BASE, SECOND, THIRD] = readdirSync(DIR).sort();
+const [BASE, SECOND, THIRD, FOURTH] = readdirSync(DIR).sort();
 const SEED = readFileSync("supabase/seed/test_site_settings.sql", "utf8");
 const SCHEMAS: Schema[] = ["test", "public"];
 const TIMEOUT = 60_000;
@@ -360,6 +360,177 @@ describe("both schemas after the third migration", () => {
     it("still hides the rows from the public key", async () => {
       await expect(asRole(db, "anon", `select id from ${table}`)).rejects.toThrow("permission denied");
       await expect(asRole(db, "anon", `update ${table} set owner_notified_at = now()`)).rejects.toThrow("permission denied");
+    });
+  });
+});
+
+describe("both schemas after the fourth migration", () => {
+  const KEYS: Record<Schema, string> = { test: "test-only-key", public: "public-only-key" };
+  const FUNCTIONS = ["lead_retry_claim(text)", "lead_retry_mark(text,uuid)", "lead_retry_overdue(text)"];
+  let db: PGlite;
+
+  const addLead = async (schema: Schema, part: Record<string, unknown> = {}) => {
+    const row = { ...calculation(), created_at: ago(30), ...part };
+    const columns = Object.keys(row);
+    const values = Object.values(row).map((value, index) => (columns[index] === "savings" ? JSON.stringify(value) : value));
+    await db.query(`insert into ${schema}.leads (${columns.join(", ")}) values (${columns.map((_, index) => `$${index + 1}`).join(", ")})`, values);
+    return row.id;
+  };
+  const ago = (minutes: number) => new Date(Date.now() - minutes * 60_000).toISOString();
+  const claim = async (schema: Schema, key: unknown = KEYS[schema]) =>
+    (await asRole<{ id: string }>(db, "anon", `select * from ${schema}.lead_retry_claim($1)`, [key])).map(({ id }) => id);
+  const mark = (schema: Schema, id: string, key: unknown = KEYS[schema]) =>
+    asRole(db, "anon", `select ${schema}.lead_retry_mark($1, $2)`, [key, id]);
+  const overdue = async (schema: Schema, key: unknown = KEYS[schema]) =>
+    (await asRole<{ late: boolean }>(db, "anon", `select ${schema}.lead_retry_overdue($1) as late`, [key]))[0].late;
+
+  beforeAll(async () => {
+    db = await openDatabase();
+    await fillPublic(db);
+    await runScript(db, buildMigrationSql("test", BASE));
+    await runScript(db, buildMigrationSql("public", BASE, { record: true }));
+    for (const file of [SECOND, THIRD, FOURTH]) for (const schema of SCHEMAS) await runScript(db, buildMigrationSql(schema, file));
+  }, TIMEOUT);
+  afterAll(() => db.close());
+
+  it("ends with the same structure in both schemas", async () => {
+    expect(await readStructure(db, "test")).toEqual(await readStructure(db, "public"));
+  });
+
+  it("contains no fingerprint of a key", () => {
+    expect(readFileSync(`${DIR}/${FOURTH}`, "utf8")).not.toMatch(/insert\s+into|[0-9a-f]{64}/i);
+  });
+
+  it("AC-002.7 refuses every key until the fingerprint is stored", async () => {
+    for (const schema of SCHEMAS) {
+      await expect(claim(schema)).rejects.toMatchObject({ code: "42501" });
+      await expect(overdue(schema)).rejects.toMatchObject({ code: "42501" });
+    }
+  });
+
+  describe.each(SCHEMAS)("in %s", (schema) => {
+    beforeAll(async () => {
+      await db.query(`insert into ${schema}.lead_retry_key (key_hash) values (sha256(convert_to($1, 'UTF8')))`, [KEYS[schema]]);
+    });
+    beforeEach(() => db.exec(`truncate ${schema}.leads`));
+
+    it.each([["no key", null], ["an empty key", ""], ["a wrong key", "wrong"], ["the key of the other schema", KEYS[schema === "test" ? "public" : "test"]]])(
+      "AC-002.7 reads and changes nothing with %s",
+      async (_name, key) => {
+        const id = await addLead(schema, { created_at: ago(90) });
+        const before = (await db.query(`select * from ${schema}.leads`)).rows;
+        await expect(claim(schema, key)).rejects.toMatchObject({ code: "42501" });
+        await expect(mark(schema, id, key)).rejects.toMatchObject({ code: "42501" });
+        await expect(overdue(schema, key)).rejects.toMatchObject({ code: "42501" });
+        expect((await db.query(`select * from ${schema}.leads`)).rows).toEqual(before);
+      }
+    );
+
+    it("AC-002.7 hides the leads and the fingerprint from the public key", async () => {
+      for (const role of ["anon", "authenticated", "service_role"] as const) {
+        for (const sql of ["select * from", "delete from", "truncate"]) {
+          await expect(asRole(db, role, `${sql} ${schema}.lead_retry_key`)).rejects.toThrow("permission denied");
+        }
+        await expect(asRole(db, role, `update ${schema}.lead_retry_key set key_hash = sha256('x')`)).rejects.toThrow("permission denied");
+        await expect(asRole(db, role, `insert into ${schema}.lead_retry_key (key_hash) values (sha256('x'))`)).rejects.toThrow("permission denied");
+      }
+      await expect(asRole(db, "anon", `select * from ${schema}.leads`)).rejects.toThrow("permission denied");
+      await expect(asRole(db, "anon", `update ${schema}.leads set owner_notified_at = now()`)).rejects.toThrow("permission denied");
+      await expect(insertAs(db, "anon", `${schema}.leads`, { ...calculation(), owner_notified_at: ago(0) })).rejects.toThrow("row-level security");
+      const { rows } = await db.query("select relrowsecurity as rls from pg_class where oid = $1::regclass", [`${schema}.lead_retry_key`]);
+      expect(rows).toEqual([{ rls: true }]);
+    });
+
+    it("AC-002.7 lets only the web call the functions", async () => {
+      for (const signature of FUNCTIONS) {
+        expect(await canExecute(db, "anon", `${schema}.${signature}`)).toBe(true);
+        for (const role of ["authenticated", "service_role"] as const) expect(await canExecute(db, role, `${schema}.${signature}`)).toBe(false);
+      }
+      const { rows } = await db.query<{ acl: string }>(
+        "select proacl::text as acl from pg_proc where pronamespace = $1::regnamespace and proname like 'lead_retry_%'", [schema]);
+      expect(rows).toHaveLength(FUNCTIONS.length);
+      for (const { acl } of rows) expect(acl).not.toMatch(/[{,]=/);
+    });
+
+    it("keeps only one fingerprint of the right length", async () => {
+      await expect(db.query(`insert into ${schema}.lead_retry_key (id, key_hash) values (2, sha256('x'))`)).rejects.toThrow("singleton");
+      await expect(db.query(`update ${schema}.lead_retry_key set key_hash = 'short'`)).rejects.toThrow("length");
+      await expect(db.query(`update ${schema}.lead_retry_key set key_hash = sha256('')`)).rejects.toThrow("not_empty");
+    });
+
+    it("lets the public key choose neither the time, a broken saving nor an endless text", async () => {
+      const add = (part: Record<string, unknown>) => insertAs(db, "anon", `${schema}.leads`, { ...calculation(), ...part });
+      await add({ extras: PRICE_ITEMS.map(({ id }) => id).slice(0, 40), price_label: "x".repeat(200) });
+      await add({ savings: JSON.stringify([{ id: "x", amount: 1 }]) });
+      for (const part of [{ created_at: ago(30) }, { created_at: ago(-30) }, { savings: "[null]" }, { savings: '[{"id": "x", "amount": 1}, 5]' }, { extras: ["x".repeat(1001)] }, { price_label: "x".repeat(201) }]) {
+        await expect(add(part)).rejects.toThrow("row-level security");
+      }
+    });
+
+    it("still accepts what the old web sends", async () => {
+      await insertAs(db, "anon", `${schema}.leads`, lead);
+    });
+
+    it("binds the functions to its own tables", async () => {
+      const { rows } = await db.query<{ config: string[] }>(
+        "select proconfig as config from pg_proc where pronamespace = $1::regnamespace and proname like 'lead_retry_%'", [schema]);
+      expect(rows).toEqual(FUNCTIONS.map(() => ({ config: [`search_path=${schema}, pg_temp`] })));
+    });
+
+    it("AC-002.4 hands over a waiting calculation once and blocks it for 10 minutes", async () => {
+      const id = await addLead(schema);
+      expect(await claim(schema)).toEqual([id]);
+      expect(await claim(schema)).toEqual([]);
+      await db.exec(`update ${schema}.leads set owner_retry_at = now() - interval '9 minutes'`);
+      expect(await claim(schema)).toEqual([]);
+      await db.exec(`update ${schema}.leads set owner_retry_at = now() - interval '11 minutes'`);
+      expect(await claim(schema)).toEqual([id]);
+    });
+
+    it("AC-002.4 never hands over a marked calculation and keeps the first time", async () => {
+      const id = await addLead(schema);
+      await mark(schema, id);
+      expect(await claim(schema)).toEqual([]);
+      const read = async () => (await db.query<{ at: Date }>(`select owner_notified_at as at from ${schema}.leads`)).rows[0].at;
+      const first = await read();
+      expect(first).toBeInstanceOf(Date);
+      await mark(schema, id);
+      expect(await read()).toEqual(first);
+    });
+
+    it("skips new calculations and rows of the old web", async () => {
+      await addLead(schema, { created_at: ago(4) });
+      await addLead(schema, { pricing_version: null, created_at: ago(90) });
+      expect(await claim(schema)).toEqual([]);
+      expect(await overdue(schema)).toBe(false);
+    });
+
+    it("hands over at most 10, untried first and then the longest waiting", async () => {
+      const late = await addLead(schema, { created_at: ago(200), owner_retry_at: ago(15) });
+      const later = await addLead(schema, { created_at: ago(100), owner_retry_at: ago(45) });
+      const fresh: string[] = [];
+      for (let index = 0; index < 9; index += 1) fresh.unshift(await addLead(schema, { created_at: ago(10 + index) }));
+      expect(await claim(schema)).toEqual([...fresh, later]);
+      expect(await claim(schema)).toEqual([late]);
+    });
+
+    it("returns what the e-mail needs", async () => {
+      const id = await addLead(schema);
+      const [row] = await asRole(db, "anon", `select * from ${schema}.lead_retry_claim($1)`, [KEYS[schema]]);
+      expect(row).toMatchObject({ id, email: "a@b.cz", project_type: "byznys", pages: 12, extras: [], care: "obsah", payment: "once", rush: true, price_from: true, savings: [] });
+      expect(row.one_time).toBeGreaterThan(0);
+      expect(row).not.toHaveProperty("status");
+    });
+
+    it("AC-002.10 reports a calculation waiting over an hour until it is marked", async () => {
+      const id = await addLead(schema, { created_at: ago(59) });
+      expect(await overdue(schema)).toBe(false);
+      await db.query(`update ${schema}.leads set created_at = $1`, [ago(61)]);
+      expect(await overdue(schema)).toBe(true);
+      await claim(schema);
+      expect(await overdue(schema)).toBe(true);
+      await mark(schema, id);
+      expect(await overdue(schema)).toBe(false);
     });
   });
 });
