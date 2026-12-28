@@ -2,7 +2,7 @@
 
 Pokrývá odeslání kalkulace a kontaktního formuláře, ochranu proti spamu, uložení a e-maily. Výpočet ceny popisuje [pricing.md](pricing.md).
 
-Stav: platí.
+Stav: platí. Vazby: T-011, T-012.
 Kód: `lib/actions/`, `lib/antiSpam.ts`, `lib/services/supabase/`, `lib/services/resend/`, `components/emails/`. Požadavky: FR-002, FR-003, FR-016 (zatím nesplněné).
 
 ## Jak funguje
@@ -50,3 +50,61 @@ Případy, kdy se poptávka ztratí nebo o ní Bob neví, vyřeší návrh kalku
 ## Konfigurace
 
 `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `RESEND_API_KEY`, `CALCULATOR_FROM_EMAIL`, `CONTACT_FROM_EMAIL`, `LEAD_TO_EMAIL`. Bez `RESEND_API_KEY` nebo `LEAD_TO_EMAIL` se neposílá žádný e-mail. Bez adres odesílatele se posílá z testovací adresy Resendu.
+
+## Odeslání kalkulace (návrh)
+
+Týká se jen kalkulace. Dotaz a hovor řeší T-029.
+
+Prohlížeč pošle e-mail, souhlas, výběr, cenu, kterou návštěvník viděl, případný kód slevy a `id` odeslání (UUID). Stejné `id` použije i při opakování a drží ho v kartě spolu s výběrem a e-mailem, takže přežije i obnovení stránky. Nové vznikne po úspěchu nebo po změně výběru či e-mailu. Server:
+
+1. Vyřadí roboty a hlídá limit pokusů jako dnes. Robotovi už netvrdí úspěch, ukáže chybu s telefonem a e-mailem.
+2. Ověří e-mail, souhlas a výběr a spočítá cenu ([pricing.md](pricing.md#ceník-v-kódu-a-výpočet-návrh)). Poslaná cena slouží jen k porovnání. Když se liší, nic neuloží ani neodešle a vrátí novou cenu i s rozpadem k potvrzení. Po potvrzení posílá prohlížeč k porovnání cenu ze serveru, ne svůj výpočet.
+3. Uloží řádek do `leads` pod `id` odeslání obyčejným `insert`. Chyba 23505 znamená, že už uložený je.
+4. Pošle e-mail Bobovi a zákazníkovi. Když se řádek neuložil, pošle nejdřív Bobovi a zákazníkovi jen po jeho úspěchu.
+5. Zapíše čas odeslání Bobovi.
+
+Úspěch vidí návštěvník, když se poptávka uložila nebo e-mail Bobovi odešel. Potvrzení na obrazovce řekne, jestli mu odešel e-mail.
+
+Databáze i Resend mají na odpověď 4 s, limit pokusů a zápis času 2 s. Celé odeslání má na serveru společný termín 14 s, e-mail zákazníkovi a zápis času dostanou jen zbytek. Prohlížeč čeká 20 s. E-maily kalkulace nečtou nastavení webu.
+
+Každý e-mail nese klíč opakování (`lead-<id>-owner`, `lead-<id>-customer`), který Resend drží 24 hodin. Odpověď `invalid_idempotent_request` znamená, že e-mail už odešel. Odpověď `concurrent_idempotent_requests` znamená, že první pokus ještě běží, e-mail se proto za odeslaný nepovažuje.
+
+| Situace | Co se stane |
+|---|---|
+| selže zápis, e-mail Bobovi odejde | úspěch, Bob má celou poptávku v e-mailu s poznámkou, že v databázi není |
+| zápis projde, e-mail Bobovi ne | úspěch, e-mail pošle znovu pravidelná kontrola |
+| selže zápis i e-mail Bobovi | chyba s telefonem a e-mailem, výběr i e-mail zůstanou, tlačítko nabídne nový pokus |
+| selže jen e-mail zákazníkovi | úspěch, obrazovka řekne, že potvrzení neodešlo |
+| volání spadne nebo vyprší | stejná chyba jako výše, opakování nic nezdvojí. Po druhém pádu nabídne obnovit stránku, po novém nasazení je totiž stará verze nefunkční |
+
+## Uložení kalkulace (návrh)
+
+Migrace jen přidává a jde nasadit před kódem, starý kód zapisuje dál.
+
+| Sloupec | Obsah |
+|---|---|
+| `langs`, `care`, `payment` | výběr podle [pricing.md](pricing.md#ceník-v-kódu-a-výpočet-návrh) |
+| `one_time`, `yearly_price`, `monthly` | ceny ze serveru, u aplikace je `yearly_price` prázdné |
+| `price_from` | jestli je jednorázová cena „od“ |
+| `savings`, `discount_found_at` | uplatněná zvýhodnění a datum nalezení slevy |
+| `pricing_version` | verze ceníku, u starých řádků prázdná |
+| `owner_notified_at`, `owner_retry_at` | kdy odešel e-mail Bobovi a kdy to naposledy zkoušela kontrola |
+
+- Položky jdou do stávajícího `extras`, základ do `project_type`, `price_low` má stejnou hodnotu jako `one_time`, `price_label` je jednorázová cena slovy a `yearly` zůstává `true`.
+- U `app` a `none` se do `pages` zapíše 1, sloupec prázdný být nesmí. Horní mez `extras` se zvedne z 20 na 40.
+- Pravidlo pro zápis přijme staré i nové hodnoty `project_type` a omezí délku a rozsah nových sloupců. Veřejný klíč nesmí vyplnit `owner_notified_at` a `owner_retry_at`.
+- Telefon, název podniku ani obor se v kalkulačce nesbírají (D-016).
+
+## Opakované odeslání e-mailu Bobovi (návrh)
+
+Plánovaná funkce na Netlify každých 15 minut vyzvedne uložené kalkulace, u kterých chybí `owner_notified_at` a jsou starší než 5 minut, nejvýš 10 najednou. Pošle Bobovi krátký e-mail sestavený z řádku a označí ho jako odeslaný. Neúspěšný pokus se opakuje při další kontrole. Nejdřív jdou řádky, které se ještě nezkoušely, potom nejdéle čekající. Celý běh skončí do 20 s, co se nestihne, počká.
+
+- Do databáze přistupuje jen přes tři funkce: vyzvednutí neodeslaných, označení odeslaného a dotaz, jestli něco čeká déle než hodinu. Všechny chtějí tajný klíč, v databázi je jen jeho otisk (vestavěná `sha256`) v tabulce, kterou veřejný klíč nepřečte ani nezmění. Migrace tabulce zapne RLS a odebere všechna práva, funkcím odebere spouštění od `public` a výslovně ho povolí jen roli `anon`. Otisk vkládá Bob ručně, v migraci není.
+- Vyzvednutí řádek zamkne a na 10 minut zablokuje, takže dva běhy nepošlou totéž.
+- Používá stejný klíč `lead-<id>-owner`. Do 24 hodin tak Resend nepošle nic podruhé. Starší e-mail má v předmětu „možná už dorazilo“.
+- Staré řádky bez `pricing_version` se nikdy neposílají.
+- Adresa `/api/health/leads` vrátí chybu 503, když některá kalkulace čeká na e-mail Bobovi déle než hodinu, když chybí klíč nebo když databáze neodpoví, jinak 200. Neukáže počet ani žádný údaj. Výsledek se drží minutu. Hlídač dostupnosti z T-041 na ni Bobovi upozorní, takže se o výpadku Resendu dozví jinou cestou.
+- Funkce běží jen na živém webu. V ostatních prostředích ji ověřují testy.
+- Bez klíče funkce nic nepošle a skončí chybou v logu. Odeslání kalkulace na klíči nezávisí, jen se neoznačí odeslaný e-mail. Proto se klíč na živém webu ověří po nasazení zkušební poptávkou.
+
+Nové proměnné: `LEAD_RETRY_KEY` a `DISCOUNT_SECRET` ([pricing.md](pricing.md#sleva-5--návrh)).

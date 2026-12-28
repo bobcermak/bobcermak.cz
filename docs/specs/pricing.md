@@ -2,7 +2,7 @@
 
 Pokrývá ceny, jejich výpočet a výběr v kalkulačce. Odeslání výběru popisuje [inquiries.md](inquiries.md).
 
-Stav: platí.
+Stav: platí. Vazby: T-010, T-014, T-030.
 Kód: `lib/calculator.ts`, `types/calculator.ts`, `components/layout/calculator/`. Požadavky: FR-001, FR-005 (zatím nesplněné, změní je návrh kalkulačky v2).
 
 ## Jak funguje
@@ -34,3 +34,77 @@ Výběr je jen v paměti stránky a po obnovení zmizí.
 Roční správa není v jednorázové ceně a kalkulačka ji ukazuje zvlášť. Poznámka pod kalkulačkou a obchodní podmínky přesto tvrdí, že v ceně už je.
 
 Výpočet nepotřebuje síť. Neznámý typ projektu se nahradí prvním typem.
+
+## Ceník v kódu a výpočet (návrh)
+
+Všechny ceny jsou v `types/pricing.ts` s verzí ceníku. Bere je kalkulačka, stránka ceníku, e-maily, strukturovaná data i texty pro vyhledávače. Nikde jinde v kódu cena napsaná není.
+
+Každá položka má `id` shodné s ID v ceníku v Notionu, název, cenu, skupinu (`base`, `module`, `extra`, `design`, `service`) a případně značku „od“. Výběr návštěvníka:
+
+| Pole | Hodnoty |
+|---|---|
+| `base` | `start`, `byznys`, `app`, `none` (jen grafika, kontrola nebo vylepšení webu) |
+| `pages` | 1 až 12, 12 znamená 12 a víc |
+| `items` | ID položek |
+| `langs` | počet dalších jazyků, 0 až 5; `lang` je v `items`, právě když je aspoň 1 |
+| `care` | `none`, `pece`, `obsah` |
+| `payment` | `once`, `subscription` |
+| `rush` | ano, ne |
+
+Co jde ke kterému základu:
+
+| Základ | Funkce systému | Doplňky | Grafika | Kontrola |
+|---|---|---|---|---|
+| `start` | ne | `lang`, `local-seo`, `reviews` | ano | ne |
+| `byznys` | ano | všechny | ano | ne |
+| `app` | ne | ne | ano | ne |
+| `none` | ne | `ai`, `local-seo`, `reviews` | ano | ano |
+
+Pravidla výběru:
+
+- START má 1 až 3 stránky. Víc jde jen s BYZNYS.
+- Celá značka obsahuje logo, vizitky a šablony na sítě, proto s nimi nejde vybrat zároveň.
+- U `none` musí být vybraná aspoň jedna položka.
+- BYZNYS má v ceně 7 stránek. 8 až 11 stránek stojí 6 000 Kč navíc, 12 a víc od 12 000 Kč.
+- Funkce systému (`module`) jdou jen s BYZNYS. První přidá jednou základ systému (`core`).
+- `payments` je u `vouchers` a `eshop` v ceně, tehdy se neúčtuje.
+- `app` a `none` nemají počet stránek, péči, předplatné ani spěch.
+- Předplatné jde jen u START a BYZNYS bez funkcí systému a bez spěchu.
+- Server neplatnou kombinaci odmítne, neopravuje ji potichu. Prohlížeč ji nedovolí vybrat.
+
+Výpočet v tomto pořadí:
+
+1. Součet vybraných položek. U předplatného bez ceny základu.
+2. Zvýhodnění: oborové balíčky (`ubytovani`, `restaurace`, `sluzby`), SEO s recenzemi a launch kit. Každá položka, včetně základu, se započítá nejvýš do jednoho. Vybere se kombinace s největší úsporou. Oborový balíček jen k BYZNYS a ne k předplatnému.
+3. Spěch: 20 % z webu, stránek, funkcí a doplňků po odečtení celé úspory oborového balíčku a SEO s recenzemi, zaokrouhleno na stokoruny. Z grafiky se nepočítá. Restaurace se spěchem tak stojí 43 300 Kč.
+4. Sleva 5 %, když je platná: z celé jednorázové ceny, výsledek dolů na desetikoruny. S oborovým balíčkem se nesčítá, proto se cena spočítá s balíčkem i bez něj se slevou a použije se nižší.
+5. Ročně: BYZNYS a START 6 000 Kč, s funkcí systému 12 000 Kč, u předplatného a `none` 0, u `app` podle rozsahu.
+6. Měsíčně: předplatné a péče. První rok: jednorázově + ročně + 12 × měsíčně. U `app` se první rok neuvádí.
+
+Výsledek nese značku „od“, když ji má některá položka nebo je vybraných 12 a víc stránek. Výpočet běží stejnou funkcí v prohlížeči i na serveru. „Web se systémem“ stojí od 45 700 Kč (BYZNYS, základ systému a nejlevnější funkce).
+
+## Kroky kalkulačky (návrh)
+
+1. **Co potřebuju:** osm voleb „Chci…“ z prototypu. Volba jen nastaví `base` a předvybere položky, vlastní cenu nemá.
+2. **Funkce a doplňky:** položky, které jdou k vybranému základu. Patří sem i rezervace termínů, rezervace ubytování a denní menu, bez zvýraznění (D-011).
+3. **Rozsah a péče:** počet stránek, spěch, péče a způsob platby. Krok je jen u `start` a `byznys`.
+
+- „Chci systém“ chce aspoň jednu funkci. Do té doby je místo součtu „od 45 700 Kč“ a tlačítko řekne, co vybrat.
+- START s víc než 3 stránkami nabídne přechod na BYZNYS a ukáže rozdíl ceny.
+- Nedostupná volba zůstane vidět s důvodem, například „Předplatné jde jen bez funkcí systému“. Když výběr znemožní už zvolenou platbu nebo spěch, volba se vypne a kalkulačka to napíše.
+- „Asistent na míru“ cenu nemá, místo odeslání nabídne hovor.
+- Cena jednorázově, ročně, měsíčně a za první rok i úspora jsou vidět po celou dobu, na mobilu dole. Nulové řádky se neukazují.
+- Mezi kroky jde přecházet bez ztráty výběru. Výběr zůstane v kartě prohlížeče i po obnovení stránky, po změně verze ceníku se jen přepočítá.
+- Předvolbu z jiné stránky nese adresa, takže funguje i při příchodu odjinud.
+
+Vzhled kroků 1 a 2 a panelu odpovídá prototypu ([vzhled.md](vzhled.md)). Krok 3 se nejdřív dokreslí do prototypu a schválí ho Bob.
+
+## Sleva 5 % (návrh)
+
+Při nalezení slevy server vydá kód s časem vydání podepsaný klíčem `DISCOUNT_SECRET`. Prohlížeč si ho uloží na 30 dní. Kalkulačka s ním slevu ukáže a odešle ho s poptávkou. Server ověří podpis i 30 dní a slevu započítá sám.
+
+Po 30 dnech jde slevu najít znovu a server vydá nový kód. Potvrzení zákazníkovi proto říká, že sleva platí jednou na zákazníka.
+
+Neplatný nebo prošlý kód poptávku nezastaví. Když se cena kvůli tomu liší od té, kterou návštěvník viděl, server neodešle nic a kalkulačka ukáže novou cenu s vysvětlením k potvrzení. Stejně se zachová po změně ceníku. Jednou na zákazníka hlídá Bob: e-mail Bobovi říká, že je uplatněná sleva a kdy byla nalezena.
+
+Bez `DISCOUNT_SECRET` se slevy nevydávají ani neuplatní a hero slevu nenabízí.

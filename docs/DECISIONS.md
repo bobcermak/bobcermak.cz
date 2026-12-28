@@ -147,7 +147,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-019: Grafika se ukládá do Supabase
 - **Datum:** 2026-12-25
 - **Stav:** Platí
-- **Rozhodnutí:** Makety, náhledy projektů a další nová grafika se od teď ukládají do Supabase Storage. Podobu určí návrh v T-025.
+- **Rozhodnutí:** Makety, náhledy projektů a další nová grafika se od teď ukládají do Supabase Storage. Podobu určí návrh v T-033.
 - **Důvod:** Grafika je na jednom místě a jde měnit bez nasazení.
 - **Zamítnuto:** Obrázky jen v repu.
 
@@ -259,14 +259,14 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-035: Příspěvky na sítě se plánují přes Buffer
 - **Datum:** 2026-12-27
 - **Stav:** Platí
-- **Rozhodnutí:** Instagram studia a LinkedIn se plánují přes Buffer a jeho MCP. Agent připravuje koncepty, zveřejnění vždy schvaluje Bob. Story a výběry nahrává Bob ručně. Vazba T-013H, T-014, T-043.
+- **Rozhodnutí:** Instagram studia a LinkedIn se plánují přes Buffer a jeho MCP. Agent připravuje koncepty, zveřejnění vždy schvaluje Bob. Story a výběry nahrává Bob ručně. Vazba T-020H, T-021, T-051.
 - **Důvod:** Obě sítě jsou na jednom místě a koncepty se dají připravit z chatu.
 - **Zamítnuto:** Typefully (neumí Instagram). Ruční nahrávání všeho.
 
 ## D-036: Nabídka bez reklamy a plánu RŮST, oborové balíčky zůstávají
 - **Datum:** 2026-12-27
 - **Stav:** Platí
-- **Vazby:** T-001H, T-045
+- **Vazby:** T-001H, T-053
 - **Rozhodnutí:** Nastavení a správa Meta a Google Ads a plán RŮST se nenabízí a v kalkulačce nejsou. Měsíční plány jsou PÉČE (2 490 Kč) a OBSAH (4 490 Kč). Oborové balíčky zůstávají v cenách podle D-033. Stránky pro obory (FR-006) vzniknou až po spuštění.
 - **Důvod:** Ceník má odpovídat D-011. RŮST stál na správě reklam.
 - **Zamítnuto:** Reklama a RŮST za staré ceny. Stránky pro obory už ke spuštění (zdržely by ho).
@@ -274,7 +274,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-037: Záloha se řídí cenou zakázky
 - **Datum:** 2026-12-27
 - **Stav:** Platí
-- **Vazby:** T-001H, T-030H
+- **Vazby:** T-001H, T-038H
 - **Rozhodnutí:** Do 20 000 Kč včetně se platí 50 % předem a 50 % před spuštěním. Nad 20 000 Kč se platí 40 % předem, 40 % po schválení návrhu a 20 % při spuštění. Stejné znění je v ceníku i v obchodních podmínkách nového webu.
 - **Důvod:** Podmínky na webu tvrdily, že se záloha domlouvá zvlášť, a ceník měl pevná pravidla.
 - **Zamítnuto:** Záloha domlouvaná u každé zakázky zvlášť.
@@ -326,3 +326,43 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 - **Rozhodnutí:** Od šířky 1101 px jsou v hlavičce vidět Projekty, Ceník, Lupa na web a Kontakt. „Spočítat cenu“ se na úvodní stránce přidá až pod úvodní obrazovkou, na ostatních stránkách je vidět hned. Při rolování dolů odkazy spolkne žížala v tlačítku menu, při rolování nahoru je vyplivne. Hamburger zůstává a obsahuje všechno. Na telefonu se nic nemění.
 - **Důvod:** Schované menu na počítači nedává najevo, co na webu je.
 - **Zamítnuto:** Odkazy viditelné pořád (překážely by v obsahu). Odkazy jen nahoře v hero (níž na stránce by menu bylo zase schované).
+
+## D-044: Kalkulačka začíná potřebou a končí rozsahem a péčí
+- **Datum:** 2026-12-28
+- **Stav:** Platí
+- **Vazby:** T-009, FR-001, D-011
+- **Rozhodnutí:** Kalkulačka má tři kroky: co potřebuju, funkce a doplňky, rozsah a péče. Volby „Chci…“ jen předvyberou položky ceníku. Rezervace a denní menu jsou mezi funkcemi bez zvýraznění. Oborový balíček se uplatní sám podle výběru, na obor se web neptá.
+- **Důvod:** Začátek z prototypu je rychlý a schválený, třetí krok doplní, co požaduje FR-001.
+- **Zamítnuto:** Jen rozsah prototypu (chyběla by péče, předplatné, stránky a spěch). Sedm kroků od oboru podle zadání v Notionu (dlouhé, zahodilo by schválený začátek).
+
+## D-045: Web se systémem se počítá jako součet položek
+- **Datum:** 2026-12-28
+- **Stav:** Platí
+- **Vazby:** T-009, FR-001, D-033
+- **Rozhodnutí:** Systém nemá minimální cenu. Stojí BYZNYS, základ systému a vybrané funkce, tedy od 45 700 Kč. Text „od 52 700 Kč“ se změní v ceníku, na webu, v briefu i v Notionu.
+- **Důvod:** Cena „od“ má odpovídat tomu, co jde v kalkulačce opravdu poskládat.
+- **Zamítnuto:** Minimum 52 700 Kč s doplatkem (musel by se vysvětlovat). Malé funkce jen k velké.
+
+## D-046: Položka se počítá jen do jednoho zvýhodnění
+- **Datum:** 2026-12-28
+- **Stav:** Platí
+- **Vazby:** T-009, D-002
+- **Rozhodnutí:** Oborové balíčky, SEO s recenzemi a launch kit se uplatní samy. Každá položka patří nejvýš do jednoho a vybere se kombinace s největší úsporou. Se slevou 5 % se oborový balíček dál nesčítá (D-038), kalkulačka použije to, co vyjde levněji.
+- **Důvod:** Jedna úspora se nesmí dát dvakrát a zákazník dostane nejlepší cenu bez hledání.
+- **Zamítnuto:** Zvýhodnění nabízet jen jako hotové balíčky (kalkulačka by se rozešla s ceníkem).
+
+## D-047: Neodeslané poptávky hlídá funkce každých 15 minut
+- **Datum:** 2026-12-28
+- **Stav:** Platí
+- **Vazby:** T-009, FR-002, D-009
+- **Rozhodnutí:** Plánovaná funkce na Netlify vyzvedne neodeslané kalkulace přes dvě databázové funkce chráněné tajným klíčem a pošle je Bobovi znovu. Když poptávka čeká déle než hodinu, hlásí to kontrolní adresa, kterou sleduje hlídač dostupnosti.
+- **Důvod:** Web slibuje odpověď do 24 hodin a veřejný klíč nesmí poptávky číst.
+- **Zamítnuto:** Kontrola jednou denně (pozdě). Servisní klíč Supabase na Netlify (přečte a smaže všechno). Druhá e-mailová služba pro upozornění (další účet a zpracovatel údajů).
+
+## D-048: Slevu 5 % nese podepsaný kód
+- **Datum:** 2026-12-28
+- **Stav:** Platí
+- **Vazby:** T-009, FR-024, D-038
+- **Rozhodnutí:** Server při nalezení vydá podepsaný kód s datem a při odeslání ho ověří. Jestli zákazník slevu už měl, posoudí Bob podle poptávek.
+- **Důvod:** Není potřeba nic ukládat předem a datum v kódu nejde podvrhnout. Po 30 dnech jde slevu najít znovu, to návrh přijímá.
+- **Zamítnuto:** Jedna sleva na e-mail v databázi (jiný e-mail ji obejde a kdo pošle opravenou kalkulaci, o slevu přijde). Spuštění bez slevy.

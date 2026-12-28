@@ -43,9 +43,9 @@ Co projekt musí umět.
 ## Předpoklady
 
 - Vzhled webu, voucheru a obou konfigurátorů i nové logo vznikne v Artifacts a schválí ho Bob. Práce na UI na ně čeká.
-- Podoba, kterou popisují FR-004, FR-005, FR-007, FR-010, FR-013, FR-012, FR-017 až FR-019 a FR-022 až FR-027, je v prototypu v Artifacts, který Bob schválil 2026-12-26 (T-054H).
+- Podoba, kterou popisují FR-004, FR-005, FR-007, FR-010, FR-013, FR-012, FR-017 až FR-019 a FR-022 až FR-027, je v prototypu v Artifacts, který Bob schválil 2026-12-26 (T-062H).
 - Oborové balíčky zůstávají, reklama a plán RŮST se nenabízí a stránky z FR-006 vzniknou až po spuštění (D-036).
-- Do spuštění se pracuje s ukázkovými daty (recenze, video, fotky, čísla). Před spuštěním je nahradí skutečná data (T-026H, T-028).
+- Do spuštění se pracuje s ukázkovými daty (recenze, video, fotky, čísla). Před spuštěním je nahradí skutečná data (T-034H, T-036).
 - Hlavní projekt je CarElectronic (D-012). Zbytek výběru určí Bob `[DOPLNIT]`.
 - Případová studie CarElectronic potřebuje skutečná čísla a souhlas majitele s citátem, fotkou a videem `[DOPLNIT]`.
 - Systémové jádro stojí 7 900 Kč podle ceníku (D-033). Údaj 4 900 Kč v zadání kalkulačky je překlep.
@@ -58,7 +58,7 @@ Co projekt musí umět.
 - Popis: Návštěvník zvolí, co potřebuje, základ, rozsah, funkce, doplňky, grafiku, péči, platbu a spěch. Uvidí cenu jednorázově, ročně, měsíčně a za první rok. Žádné vymyšlené slevy ani cenové rozmezí.
 - Původ: Bob, D-001, D-002, D-011.
 - Stav: schváleno
-- Schváleno: 2026-12-25, Bob.
+- Schváleno: 2026-12-25, Bob, doplněno 2026-12-28, Bob.
 - AC:
   - AC-001.1: Podmínky: šest kontrolních příkladů ze zadání kalkulačky v2 v cenách podle D-033. Výsledek (jednorázově / ročně / měsíčně / první rok): START 9 900 / 6 000 / 0 / 15 900; Služby s PÉČE 52 900 / 12 000 / 2 490 / 94 780; Ubytování se 2 jazyky 68 800 / 12 000 / 0 / 80 800; Restaurace 36 900 / 6 000 / 0 / 42 900; BYZNYS předplatné, Launch kit a OBSAH 3 990 / 0 / 6 480 / 81 750; BYZNYS s vouchery a spěchem 69 200 / 12 000 / 0 / 81 200. Ověření: jednotkové testy.
   - AC-001.2: Podmínky: předplatné BYZNYS a AI chatbot. Výsledek: jednorázově 12 900 Kč, měsíčně 1 990 Kč. Ověření: jednotkový test.
@@ -66,6 +66,10 @@ Co projekt musí umět.
   - AC-001.4: Podmínky: vouchery nebo e-shop a platební brána. Výsledek: brána se neúčtuje. Ověření: jednotkový test.
   - AC-001.5: Podmínky: vybraný základ a „Pokračovat na funkce“. Výsledek: otevře se výběr funkcí pro daný základ, cena i rozpad položek se mění hned a jde se vrátit bez ztráty základu. Ověření: průchod všech základů.
   - AC-001.6: Podmínky: „Poslat s touto cenou“. Výsledek: kalkulačka se zeptá jen na e-mail a poptávku odešle s výběrem i cenou (D-016). Ověření: ruční kontrola na mobilu a desktopu.
+  - AC-001.7: Podmínky: „Chci systém“ bez funkce a pak jen Přehled poptávek. Výsledek: nejdřív „od 45 700 Kč“ s výzvou vybrat funkci, pak přesně 45 700 Kč. Ověření: jednotkový test a průchod.
+  - AC-001.8: Podmínky: Restaurace s vizitkami a voucherem, Služby se SEO a Ubytování se 2 jazyky. Výsledek: 40 880, 59 800 a 68 800 Kč, žádná položka není ve dvou zvýhodněních. Restaurace se spěchem stojí 43 300 Kč. Restaurace s rezervacemi termínů, e-shopem a slevou 5 % stojí 83 970 Kč, protože sleva vyjde lépe než balíček. Ověření: jednotkové testy.
+  - AC-001.9: Podmínky: START se 4 stránkami, předplatné s funkcí systému, předplatné se spěchem. Výsledek: volba řekne důvod a nabídne řešení, server neplatný výběr odmítne. Ověření: průchod a test serverové akce.
+  - AC-001.10: Podmínky: třetí krok na 390 a 1440 px. Výsledek: stránky, spěch, péče a platba mění cenu hned a cena jednorázově, ročně, měsíčně a za první rok je pořád vidět. Ověření: průchod webem.
 
 ## FR-002
 
@@ -73,12 +77,18 @@ Co projekt musí umět.
 - Popis: Poptávka z kalkulačky a konfigurátorů se uloží s cenou spočítanou na serveru a verzí ceníku. Dotaz z formuláře se uloží bez ceny.
 - Původ: Bob, D-003.
 - Stav: schváleno
-- Schváleno: 2026-12-25, Bob.
+- Schváleno: 2026-12-25, Bob, doplněno 2026-12-28, Bob.
 - AC:
-  - AC-002.1: Podmínky: požadavek s podvrženou cenou. Výsledek: uloží se cena spočítaná na serveru z výběru. Ověření: test serverové akce.
+  - AC-002.1: Podmínky: požadavek s podvrženou nebo zastaralou cenou. Výsledek: nic se neuloží, návštěvník dostane k potvrzení cenu ze serveru a po potvrzení se uloží ta. Ověření: test serverové akce, i se dvěma verzemi ceníku.
   - AC-002.2: Podmínky: selže databáze i e-mail. Výsledek: návštěvník uvidí chybu a jiný kontakt, vyplněné údaje zůstanou. Ověření: test se simulovaným výpadkem.
   - AC-002.3: Podmínky: migrace je nasazená a běží web z `main`. Výsledek: poptávka ze starého webu se dál uloží. Ověření: zkušební poptávka.
   - AC-002.4: Podmínky: poptávka se uloží, ale e-mail Bobovi neodejde. Výsledek: neodeslaný e-mail se později pošle znovu, a to jen jednou. Ověření: test se simulovaným výpadkem e-mailu.
+  - AC-002.5: Podmínky: dvojí kliknutí, nový pokus po vypršení a nový pokus po obnovení stránky. Výsledek: jeden řádek v databázi a jeden e-mail Bobovi i zákazníkovi. Ověření: průchod s místním serverem.
+  - AC-002.6: Podmínky: databáze nebo Resend neodpoví vůbec. Výsledek: odeslání skončí do 15 s úspěchem nebo chybou s jiným kontaktem, výběr zůstane. Ověření: průchod s místním serverem, který neodpovídá.
+  - AC-002.7: Podmínky: volání kontroly neodeslaných bez klíče, se špatným klíčem, veřejný klíč na tabulku poptávek a na tabulku s otiskem, zápis `owner_notified_at` veřejným klíčem. Výsledek: nic se nepřečte ani nezapíše. Ověření: test migrací.
+  - AC-002.8: Podmínky: skryté pole vyplní prohlížeč. Výsledek: návštěvník uvidí chybu s telefonem a e-mailem, ne úspěch. Ověření: test serverové akce.
+  - AC-002.9: Podmínky: poptávka se základem START, BYZNYS, aplikace a jen grafika a výběr všech položek k BYZNYS. Výsledek: každá se uloží, uloží se i poptávka se starými hodnotami. Ověření: test migrací.
+  - AC-002.10: Podmínky: poptávka čeká na e-mail Bobovi déle než hodinu a pak odejde. Výsledek: kontrolní adresa hlásí nejdřív chybu a potom v pořádku, bez údajů o poptávce. Ověření: průchod s místním serverem a test migrací.
 
 ## FR-003
 
@@ -314,9 +324,10 @@ Co projekt musí umět.
 - Název: Skrytá sleva pod lupou.
 - Popis: Pod lupou v hero je schovaná sleva 5 % s kódem. Platí jen z jednorázové ceny, jednou na zákazníka, 30 dní od nalezení a nesčítá se s oborovým balíčkem. Cena po slevě se zaokrouhluje dolů na desetikoruny, 6 900 Kč tedy vyjde na 6 550 Kč (D-038).
 - Původ: Bob, prototyp v Artifacts.
-- Stav: návrh
+- Stav: schváleno
+- Schváleno: 2026-12-28, Bob.
 - AC:
-  - AC-024.1: Podmínky: platná, prošlá a už použitá sleva a výběr oborového balíčku. Výsledek: server započítá jen platnou slevu, jen z jednorázové ceny a ne u oborového balíčku. Ověření: test serverové akce.
+  - AC-024.1: Podmínky: platná, prošlá a podvržená sleva a výběr, který odpovídá oborovému balíčku. Výsledek: server započítá jen platnou slevu, jen z jednorázové ceny a nikdy spolu s balíčkem, použije levnější z obou. E-mail Bobovi uvede slevu a datum nalezení, opakované použití posoudí Bob (D-048). Ověření: test serverové akce.
 
 ## FR-025
 
