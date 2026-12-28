@@ -37,7 +37,7 @@ const playLogo = () => {
   const line = mark.querySelector("path");
   const jump = 760;
   const paint = document.createElement("span");
-  paint.className = "barva-loga";
+  paint.className = "logo-paint";
   paint.innerHTML = `<svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="${line.getAttribute("d")}" stroke-width="34" stroke-dasharray="1 2" stroke-dashoffset="1"/></svg>${"<i></i>".repeat(9)}`;
   logo.append(paint);
 
@@ -105,13 +105,13 @@ const playLogo = () => {
       { duration: 760, delay: jump + 40 + n * 8, fill: "both" }
     );
   });
-  wave("pismena", -12, 15, jump - 60);
-  wave("mala", 9, 24, jump + 120);
+  wave("letters", -12, 15, jump - 60);
+  wave("small-letters", 9, 24, jump + 120);
 };
 
 if (!calm) {
-  splitLetters(logo.querySelector(".jmeno"), "pismena");
-  splitLetters(logo.querySelector("small"), "mala");
+  splitLetters(logo.querySelector(".name"), "letters");
+  splitLetters(logo.querySelector("small"), "small-letters");
   logo.addEventListener("pointerenter", (event) => event.pointerType !== "touch" && playLogo());
   logo.addEventListener("pointerdown", (event) => event.pointerType === "touch" && playLogo());
   if (!mouse) whenSeen(() => setTimeout(playLogo, 2600));
@@ -120,15 +120,15 @@ if (!calm) {
 // Dot with four brackets that lock onto buttons, buttons lean towards the pointer and spring back
 const startCursor = () => {
   const cursor = document.createElement("div");
-  cursor.className = "kurzor";
+  cursor.className = "cursor";
   cursor.setAttribute("aria-hidden", "true");
   cursor.innerHTML = "<div><i></i><i></i><i></i><i></i></div><b></b>";
   document.body.append(cursor);
-  document.documentElement.classList.add("vlastni-kurzor");
+  document.documentElement.classList.add("custom-cursor");
   const [frame, dot] = cursor.children;
   const box = { x: 0, y: 0, w: 38, h: 38 };
   const point = { x: -999, y: -999, seen: false, down: false };
-  const magnets = [...document.querySelectorAll(".tl,#smazat,#kopirovat")].map((element) => ({
+  const magnets = [...document.querySelectorAll(".btn,#erase,#copy")].map((element) => ({
     element,
     icon: element.querySelector("i"),
     x: 0,
@@ -194,7 +194,7 @@ const startCursor = () => {
   };
   const aim = (target) => {
     locked = target?.closest?.("a,button,.logo") ?? null;
-    cursor.classList.toggle("drzi", !!locked);
+    cursor.classList.toggle("locked", !!locked);
   };
 
   addEventListener("pointermove", (event) => {

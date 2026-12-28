@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<base href="/under-construction/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bob Čermák Studio | nový web se právě kreslí</title>
+<meta name="description" content="Web Boba Čermáka se předělává. Weby, systémy, aplikace a grafiku dělám dál, stačí zavolat nebo napsat.">
+<meta name="theme-color" content="#c6ff1a">
+<meta property="og:title" content="Nový web se právě kreslí">
+<meta property="og:description" content="Pracuju dál, stačí zavolat nebo napsat.">
+<meta property="og:image" content="https://bobcermak.cz/under-construction/preview.png">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="canvas" aria-hidden="true"></canvas>
+<main>
+<header>
+<div class="logo" role="img" aria-label="Bob Čermák Studio">
+<svg class="mark" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M88.8 80.8A21 21 0 0 1 53 66A21 21 0 0 0 11 66V16V66A21 21 0 0 0 53 66A21 21 0 0 1 88.8 51.2"/></svg>
+<p class="name">Bob Čermák<small>Studio</small></p>
+</div>
+</header>
+
+<h1>Nový web<br>se právě<br><span class="highlight"><i class="brush" aria-hidden="true"><i><svg viewBox="0 0 400 100" preserveAspectRatio="none" fill="none"><path d="M34 54C130 40 250 46 366 52"/></svg></i></i>kreslí.</span></h1>
+
+<svg class="window" viewBox="0 0 900 560" preserveAspectRatio="xMaxYMid meet" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="paper" d="M900 20H50A34 34 0 0 0 16 54V540H900Z"/>
+<path class="line" d="M900 20H50A34 34 0 0 0 16 54V540H900"/>
+<path class="line" d="M16 92H900"/>
+<path class="line thick" d="M56 56H57M88 56H89M120 56H121"/>
+<path class="line scribble" d="M96 178L352 160L92 218L358 204L94 262L356 248L100 304L350 292"/>
+<path class="line" d="M66 138H376V326H66Z"/>
+<path class="line" d="M66 290L158 214L228 276L282 236L376 306"/>
+<path class="line thick" d="M424 160H760"/>
+<path class="line thick" d="M424 208H690"/>
+<path class="line" d="M424 262H590V320H424Z"/>
+<path class="plan" d="M66 372H306V496H66ZM340 372H580V496H340ZM614 372H854V496H614Z"/>
+<path class="line" id="last-line" d="M66 496V372H306V452"/>
+<g id="crayon" transform="translate(306 452)"><g class="sway"><path class="wood" d="M0 0L18 -52L58 -28Z"/><path class="barrel" d="M18 -52L92 -176L132 -152L58 -28Z"/><path class="lead" d="M0 0L7 -20L22 -12Z"/><path class="cap" d="M92 -176L104 -196Q112 -206 123 -200L137 -191Q147 -184 142 -173L132 -152Z"/></g></g>
+</svg>
+
+<div class="bottom">
+<div class="intro">
+<p class="text">Předělávám ho od základu. Weby, systémy, aplikace i&nbsp;grafiku dělám dál, stačí se ozvat.</p>
+<button id="copy" type="button"><span class="address">bob.cermak.dev@gmail.com</span><span class="status"><b>Zkopírovat</b><b aria-hidden="true">Zkopírováno</b></span></button>
+<p class="announcement" role="status"></p>
+</div>
+<div class="actions">
+<a class="btn solid" href="tel:+420774377630"><span>774 377 630</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3L10.500 4.500L11.500 9L9 11C10 13 11 14 13 15L15 12.500L19.500 13.500L21 17C21 19.500 19.500 21 17.500 21C9.500 20.500 3.500 14.500 3 6.500C3 4.500 4.500 3 7 3Z"/></svg></i></a>
+<a class="btn outline" href="mailto:bob.cermak.dev@gmail.com"><span>Napsat e-mail</span></a>
+</div>
+</div>
+
+<footer><p>© 2026 Bob Čermák</p><p class="tip" id="tip" hidden>Zatím si můžete do okna kreslit.</p><button id="erase" hidden>Smazat kresbu</button></footer>
+</main>
+<script src="drawing.js"></script>
+<script src="cursor.js"></script>
+<script src="text.js"></script>
+</body>
+</html>

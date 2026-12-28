@@ -46,19 +46,19 @@ const jump = (letter) => {
 };
 
 if (textMotion) {
-  // The name arrives while the mark is being drawn, kurzor.js has already split it into letters
-  document.querySelectorAll(".pismena i").forEach((letter, n) =>
+  // The name arrives while the mark is being drawn, cursor.js has already split it into letters
+  document.querySelectorAll(".letters i").forEach((letter, n) =>
     enter(letter, `translateY(.8em) rotate(${around(30)}deg) scale(.4)`, 620, 220 + n * 55, spring)
   );
-  document.querySelectorAll(".mala i").forEach((letter, n) => enter(letter, "translateX(-.9em) scale(.7)", 520, 820 + n * 55, spring));
+  document.querySelectorAll(".small-letters i").forEach((letter, n) => enter(letter, "translateX(-.9em) scale(.7)", 520, 820 + n * 55, spring));
   heading.setAttribute("aria-label", heading.innerText.replace(/\s+/g, " ").trim());
-  const letters = splitText(heading, /(\s|)/, "pismeno");
+  const letters = splitText(heading, /(\s|)/, "letter");
   letters.forEach((letter, n) => {
     enter(letter, `translateY(.9em) rotate(${around(28)}deg) scale(.6)`, 640, 60 + n * 30, spring);
     letter.addEventListener("pointerenter", () => jump(letter));
   });
-  splitText(paragraph, /( )/, "slovo").forEach((word, n) => enter(word, "translateY(.8em)", 460, 260 + n * 26, "cubic-bezier(.2,.8,.3,1)"));
-  document.querySelectorAll("#kopirovat,.akce .tl").forEach((item, n) => enter(item, "translateY(34px) rotate(3deg)", 560, 320 + n * 90, spring));
+  splitText(paragraph, /( )/, "word").forEach((word, n) => enter(word, "translateY(.8em)", 460, 260 + n * 26, "cubic-bezier(.2,.8,.3,1)"));
+  document.querySelectorAll("#copy,.actions .btn").forEach((item, n) => enter(item, "translateY(34px) rotate(3deg)", 560, 320 + n * 90, spring));
   document.querySelectorAll("footer p").forEach((item, n) => enter(item, "translateY(16px)", 460, 620 + n * 90, "cubic-bezier(.2,.8,.3,1)"));
 }
 

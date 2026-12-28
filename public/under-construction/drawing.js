@@ -21,14 +21,14 @@ const whenSeen = (run) => {
 
 // Draws the window line by line, the crayon leads every stroke and stops half way
 const drawWindow = () => {
-  const crayon = $("#pastelka");
-  const lines = [...document.querySelectorAll(".okno .k")].map((path) => ({ path, length: path.getTotalLength() }));
+  const crayon = $("#crayon");
+  const lines = [...document.querySelectorAll(".window .line")].map((path) => ({ path, length: path.getTotalLength() }));
   lines.forEach(({ path, length }) => {
     path.style.strokeDasharray = `${length} ${length * 2}`;
     path.style.strokeDashoffset = length;
     path.style.opacity = 0;
   });
-  document.body.classList.add("kresli");
+  document.body.classList.add("drawing");
   let index = 0;
   let begin;
   const frame = (now) => {
@@ -46,7 +46,7 @@ const drawWindow = () => {
       begin = now + 40;
     }
     if (index < lines.length) requestAnimationFrame(frame);
-    else document.body.classList.remove("kresli");
+    else document.body.classList.remove("drawing");
   };
   whenSeen(() => requestAnimationFrame(frame));
 };
@@ -54,13 +54,13 @@ const drawWindow = () => {
 if (!still) {
   drawWindow();
   const easing = "cubic-bezier(.45,0,.15,1)";
-  const mark = $(".znacka path");
+  const mark = $(".mark path");
   mark.style.strokeDasharray = "1 2";
   mark.animate(
     [{ strokeDashoffset: 1, opacity: 0 }, { opacity: 1, offset: 0.03 }, { strokeDashoffset: 0, opacity: 1 }],
     { duration: 1000, easing, fill: "both" }
   ).onfinish = () => (mark.style.strokeDasharray = "");
-  [[".nater", "-100%"], [".nater i", "100%"]].forEach(([selector, from]) =>
+  [[".brush", "-100%"], [".brush i", "100%"]].forEach(([selector, from]) =>
     $(selector).animate([{ transform: `translateX(${from})` }, { transform: "none" }], {
       duration: 800,
       delay: 500,
@@ -70,11 +70,11 @@ if (!still) {
   );
 }
 
-const canvas = $("#kresba");
+const canvas = $("#canvas");
 const pen = canvas.getContext("2d");
 const tip = $("#tip");
-const erase = $("#smazat");
-const paper = getComputedStyle(document.documentElement).getPropertyValue("--papir").trim();
+const erase = $("#erase");
+const paper = getComputedStyle(document.documentElement).getPropertyValue("--paper").trim();
 let strokes = [];
 let current = null;
 
@@ -103,13 +103,13 @@ const fit = () => {
   pen.lineWidth = innerWidth > 900 ? 24 : 17;
   pen.strokeStyle = paper;
   const fits = document.documentElement.scrollHeight <= innerHeight + 1;
-  $("main").classList.toggle("vejde", fits);
+  $("main").classList.toggle("fits", fits);
   tip.hidden = strokes.length > 0;
   paint();
 };
 
 addEventListener("pointerdown", (event) => {
-  const scrolls = event.pointerType === "touch" && !event.target.closest(".vejde,.okno");
+  const scrolls = event.pointerType === "touch" && !event.target.closest(".fits,.window");
   if (!event.isPrimary || event.button || scrolls || event.target.closest("a,button,.logo")) return;
   current = [[event.clientX + scrollX, event.clientY + scrollY]];
   strokes.push(current);
@@ -120,21 +120,58 @@ addEventListener("pointermove", (event) => {
   current.push([event.clientX + scrollX, event.clientY + scrollY]);
   paint();
 });
+let leaving = null;
+
+// The button rises from below the footer line and sinks back the same way, a new stroke turns it around half way
+const showErase = (on) => {
+  if (on ? !erase.hidden && !leaving : erase.hidden || leaving) return;
+  const now = getComputedStyle(erase);
+  const from = erase.hidden ? { transform: "translateY(150%) rotate(5deg)", opacity: 0 } : { transform: now.transform, opacity: now.opacity };
+  leaving?.cancel();
+  leaving = null;
+  erase.getAnimations().forEach((animation) => animation.id === "erase" && animation.cancel());
+  erase.hidden = false;
+  erase.inert = !on;
+  if (still) {
+    erase.hidden = !on;
+    return;
+  }
+  const to = on ? { transform: "none", opacity: 1 } : { transform: "translateY(150%) rotate(-5deg)", opacity: 0 };
+  const move = erase.animate([from, to], {
+    id: "erase",
+    duration: on ? 480 : 380,
+    easing: on ? "cubic-bezier(.25,1.4,.4,1)" : "cubic-bezier(.5,0,.6,1)",
+    fill: on ? "none" : "forwards",
+  });
+  if (on) return;
+  leaving = move;
+  move.onfinish = () => {
+    leaving = null;
+    erase.hidden = true;
+    move.cancel();
+  };
+};
 const lift = () => {
   if (!current) return;
   current = null;
   tip.hidden = true;
-  erase.hidden = false;
+  showErase(true);
 };
 addEventListener("pointerup", lift);
 addEventListener("pointercancel", lift);
 
 erase.addEventListener("click", () => {
+  showErase(false);
+  const old = [...strokes];
   const clear = () => {
-    strokes = [];
+    strokes = strokes.filter((stroke) => !old.includes(stroke));
     paint();
-    erase.hidden = true;
     fit();
+    if (still || tip.hidden) return;
+    tip.animate([{ transform: "translateY(16px)", opacity: 0 }, { transform: "none", opacity: 1 }], {
+      duration: 360,
+      easing: "cubic-bezier(.2,.8,.3,1)",
+    });
   };
   if (still) return clear();
   canvas.animate([{ clipPath: "inset(0)" }, { clipPath: "inset(0 0 0 100%)" }], {
@@ -146,8 +183,8 @@ addEventListener("resize", fit);
 fit();
 document.fonts?.ready.then(fit);
 
-const copy = $("#kopirovat");
-const address = $(".adresa");
+const copy = $("#copy");
+const address = $(".address");
 let copyTimer = 0;
 
 // Copies the address and confirms it, a blocked clipboard leaves the address selected
@@ -159,13 +196,13 @@ copy.addEventListener("click", async () => {
     getSelection().selectAllChildren(address);
     done = document.execCommand("copy");
   }
-  $(".hlas").textContent = done ? "E-mail je zkopírovaný." : "Kopírování nešlo, adresa je označená.";
+  $(".announcement").textContent = done ? "E-mail je zkopírovaný." : "Kopírování nešlo, adresa je označená.";
   if (!done) return;
   getSelection().removeAllRanges();
-  copy.classList.add("hotovo");
+  copy.classList.add("copied");
   clearTimeout(copyTimer);
   copyTimer = setTimeout(() => {
-    copy.classList.remove("hotovo");
-    $(".hlas").textContent = "";
+    copy.classList.remove("copied");
+    $(".announcement").textContent = "";
   }, 2200);
 });
