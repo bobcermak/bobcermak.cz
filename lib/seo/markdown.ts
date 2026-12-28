@@ -1,9 +1,10 @@
 import { yearsSince } from "@/lib/age";
 import { formatCzk } from "@/lib/calculator";
+import { systemFrom } from "@/lib/pricing";
 import { ABOUT_BIRTH, ABOUT_STACK, aboutBio } from "@/types/about";
 import { apis } from "@/types/apis";
-import { calculatorExtras, projectTypes, RUSH_LABEL, RUSH_SUB, YEARLY_LABEL, YEARLY_NOTE, YEARLY_PRICE } from "@/types/calculator";
 import { CONTACT_EMAIL, CONTACT_PHONE, GITHUB_URL, LINKEDIN_URL } from "@/types/contact";
+import { BASES, CARE, CORE, DEALS, PAGES, PRICE_ITEMS, RUSH_NOTE, YEARLY, type PriceItem } from "@/types/pricing";
 import { PROJECT_GROUPS } from "@/types/projectCatalog";
 import { services } from "@/types/services";
 import { absoluteUrl, SITE_DESCRIPTION, SITE_NAME, SITE_NAME_LEGAL, SITE_ROUTES, SITE_TAGLINE } from "@/types/site";
@@ -49,30 +50,51 @@ const servicesSection = () => [
     "",
   ]),
 ];
+const price = (value: number, from?: boolean) => `${from ? "od " : ""}${formatCzk(value)} Kč`;
+const itemList = (group: PriceItem["group"]) =>
+  PRICE_ITEMS.filter((item) => item.group === group).map(
+    (item) => `- ${item.label}: ${item.quote ? "cena po hovoru" : price(item.price, item.from)}`
+  );
 const pricingSection = () => [
   "## Ceník (orientační)",
   "",
-  "Ceny jsou orientační, konečná nabídka vzniká po domluvě. Kalkulačka na webu",
-  "sečte základ podle typu projektu, příplatek za rozsah a zvolené doplňky.",
+  "Ceny jsou orientační, konečná nabídka vzniká po domluvě. Bob není plátce DPH, daň se k cenám nepřičítá.",
   "",
-  "### Typy projektu",
+  "### Weby a aplikace",
   "",
-  ...projectTypes.map((type) => `- **${type.label}** (${type.priceLabel}): ${type.desc}`),
+  `- ${BASES.start.label}: ${price(BASES.start.price)}, do ${BASES.start.maxPages} stránek`,
+  `- ${BASES.byznys.label}: ${price(BASES.byznys.price)}, do ${PAGES.included} stránek a s administrací`,
+  `- Web se systémem: ${price(systemFrom(), true)} (BYZNYS, základ systému a aspoň jedna funkce)`,
+  `- ${BASES.app.label}: ${price(BASES.app.price, BASES.app.from)}`,
+  `- 8 až 11 stránek: +${formatCzk(PAGES.fee8to11)} Kč, 12 a víc stránek: od +${formatCzk(PAGES.fee12)} Kč`,
   "",
-  "### Rozsah",
+  "### Funkce systému",
   "",
-  "- 1 až 3 stránky: bez příplatku",
-  "- 4 až 7 stránek: +5 000 Kč",
-  "- 8 a více stránek: +11 000 Kč",
+  `- ${CORE.label} (jednou s první funkcí): ${price(CORE.price)}`,
+  ...itemList("module"),
   "",
   "### Doplňky",
   "",
-  ...calculatorExtras.map((extra) => `- ${extra.label}: +${formatCzk(extra.price)} Kč`),
+  ...itemList("extra"),
   "",
-  "### Další podmínky",
+  "### Grafika",
   "",
-  `- ${RUSH_LABEL}: ${RUSH_SUB}`,
-  `- ${YEARLY_LABEL}: ${formatCzk(YEARLY_PRICE)} Kč/rok (${YEARLY_NOTE}), v ceně každé zakázky`,
+  ...itemList("design"),
+  "",
+  "### Kontrola",
+  "",
+  ...itemList("service"),
+  "",
+  "### Výhodné kombinace",
+  "",
+  ...DEALS.map((deal) => `- ${deal.label}: ${price(deal.price)}`),
+  "",
+  "### Provoz a podmínky",
+  "",
+  `- Roční správa webu: ${price(YEARLY.web)}, u webu se systémem ${price(YEARLY.system)}, platí se zvlášť`,
+  `- Měsíční plány: ${CARE.pece.label} ${price(CARE.pece.monthly)}, ${CARE.obsah.label} ${price(CARE.obsah.monthly)}`,
+  `- Předplatné: ${BASES.start.label} ${price(BASES.start.subscription)} měsíčně, ${BASES.byznys.label} ${price(BASES.byznys.subscription)} měsíčně`,
+  `- Spěch: ${RUSH_NOTE}`,
   "",
 ];
 const projectsSection = () => [

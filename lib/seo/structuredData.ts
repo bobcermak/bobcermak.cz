@@ -1,6 +1,7 @@
 import { yearsSince } from "@/lib/age";
 import { ABOUT_BIRTH, ABOUT_PHOTO, ABOUT_STACK } from "@/types/about";
-import { projectTypes } from "@/types/calculator";
+import { systemFrom } from "@/lib/pricing";
+import { BASES } from "@/types/pricing";
 import { CONTACT_EMAIL, CONTACT_PHONE, GITHUB_URL, LINKEDIN_URL } from "@/types/contact";
 import { BUSINESS_ICO } from "@/types/legal";
 import { PROJECT_GROUPS } from "@/types/projectCatalog";
@@ -44,13 +45,19 @@ export const websiteSchema = () => ({
   inLanguage: SITE_LANG,
   publisher: { "@id": PERSON_ID },
 });
+const startingPrice = (calc?: string) => {
+  if (calc === "static") return BASES.start.price;
+  if (calc === "admin") return BASES.byznys.price;
+  if (calc === "system") return systemFrom();
+  return calc === "app" ? BASES.app.price : 0;
+};
 export const servicesSchema = () => ({
   "@context": "https://schema.org",
   "@type": "OfferCatalog",
   name: "Co dělám",
   url: absoluteUrl("/"),
   itemListElement: services.map((service, index) => {
-    const type = projectTypes.find((item) => item.id === service.calc);
+    const price = startingPrice(service.calc);
     return {
       "@type": "Offer",
       position: index + 1,
@@ -61,9 +68,7 @@ export const servicesSchema = () => ({
         provider: { "@id": PERSON_ID },
         areaServed: { "@type": "Country", name: "Česko" },
       },
-      ...(type && type.base > 0
-        ? { price: type.base, priceCurrency: "CZK", availability: "https://schema.org/InStock" }
-        : {}),
+      ...(price > 0 ? { price, priceCurrency: "CZK", availability: "https://schema.org/InStock" } : {}),
     };
   }),
 });

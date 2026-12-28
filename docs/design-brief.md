@@ -34,7 +34,7 @@ Barvy se při scrollu a přechodech mezi stránkami samy nakreslí. Jednotlivé 
 4. **Co dostanete:** web a data patří vám, obsah si měníte sami, jeden člověk od návrhu po správu, rychlý web vidět na Googlu, péče po spuštění.
 5. **Proces:** zadání, návrh, vývoj, spuštění, péče. U každého kroku co udělá Bob, co dodá klient a jak dlouho to trvá.
 6. **Případová studie:** problém, řešení, výsledek a citát. Obsah `[DOPLNIT]`.
-7. **Ceník:** START 9 900 Kč, BYZNYS 29 900 Kč, web se systémem od 52 700 Kč, roční správa od 6 000 Kč.
+7. **Ceník:** START 9 900 Kč, BYZNYS 29 900 Kč, web se systémem od 45 700 Kč, roční správa od 6 000 Kč.
 8. **Kalkulačka:** viz níže.
 9. **Časté otázky.**
 10. **O mně:** velká fotka, krátký text, ocenění, vlastní a soutěžní projekty.

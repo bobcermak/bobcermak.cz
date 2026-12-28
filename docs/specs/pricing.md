@@ -2,10 +2,12 @@
 
 Pokrývá ceny, jejich výpočet a výběr v kalkulačce. Odeslání výběru popisuje [inquiries.md](inquiries.md).
 
-Stav: platí. Vazby: T-010, T-014, T-030.
-Kód: `lib/calculator.ts`, `types/calculator.ts`, `components/layout/calculator/`. Požadavky: FR-001, FR-005 (zatím nesplněné, změní je návrh kalkulačky v2).
+Stav: platí. Vazby: T-014, T-030.
+Kód: nový ceník `types/pricing.ts` a výpočet `lib/pricing.ts`, stará kalkulačka `lib/calculator.ts`, `types/calculator.ts`, `components/layout/calculator/`. Požadavky: FR-001, FR-005 (zatím nesplněné, změní je návrh kalkulačky v2).
 
 ## Jak funguje
+
+Kalkulačka na webu, její e-maily a obchodní podmínky zatím používají starý ceník a výpočet, dokud je T-030 nenahradí. Strukturovaná data a texty pro vyhledávače už berou nový ceník ([níže](#ceník-v-kódu-a-výpočet)), proto se do té doby ceny liší. Větev `redesign` se s oběma ceníky nesmí nasadit.
 
 1. Návštěvník vybere typ projektu (`static`, `admin`, `system`, `app`), počet stránek (1 až 12), doplňky a spěch.
 2. `calculatePrice()` sečte základ typu, příplatek za rozsah a doplňky. Spěch násobí součet 1,2 a zaokrouhlí na 500 Kč.
@@ -16,16 +18,15 @@ Jiná část webu předvybere typ přes `openCalculator(type)`, který vyvolá u
 
 ## Data
 
-Jeden zdroj cen zatím v kódu neplatí:
+Ceny staré kalkulačky:
 
 | Co | Kde |
 |---|---|
 | typy, doplňky, roční správa, koeficient spěchu | `types/calculator.ts` |
 | příplatek za rozsah a rozmezí 1,18 | `lib/calculator.ts` |
-| příplatek za rozsah znovu jako text | `lib/seo/markdown.ts` |
 | text „+20 %“ | `types/calculator.ts`, `lib/calculator.ts`, `CalculatorPanel.tsx` |
 
-Typy projektu používá i sekce služeb (jen předvolbu) a strukturovaná data, roční správu i obchodní podmínky. Zdroj pravdy je ceník v Notionu, do kódu se přepisuje ručně.
+Typy projektu používá i sekce služeb (jen předvolbu), roční správu i obchodní podmínky. Zdroj pravdy je ceník v Notionu, do `types/pricing.ts` se přepisuje ručně.
 
 Výběr je jen v paměti stránky a po obnovení zmizí.
 
@@ -35,11 +36,11 @@ Roční správa není v jednorázové ceně a kalkulačka ji ukazuje zvlášť. 
 
 Výpočet nepotřebuje síť. Neznámý typ projektu se nahradí prvním typem.
 
-## Ceník v kódu a výpočet (návrh)
+## Ceník v kódu a výpočet
 
-Všechny ceny jsou v `types/pricing.ts` s verzí ceníku. Bere je kalkulačka, stránka ceníku, e-maily, strukturovaná data i texty pro vyhledávače. Nikde jinde v kódu cena napsaná není.
+Všechny ceny nového ceníku jsou v `types/pricing.ts` s verzí ceníku (`PRICING_VERSION`). Berou je strukturovaná data a texty pro vyhledávače. Kalkulačka a e-maily je začnou brát s T-011 a T-030, stránka ceníku s T-029.
 
-Každá položka má `id` shodné s ID v ceníku v Notionu, název, cenu, skupinu (`base`, `module`, `extra`, `design`, `service`) a případně značku „od“. Výběr návštěvníka:
+Každá položka má `id` shodné s ID v ceníku v Notionu, pokud ho tam má, název, cenu, skupinu (`base`, `module`, `extra`, `design`, `service`) a případně značku „od“. Výběr návštěvníka:
 
 | Pole | Hodnoty |
 |---|---|
@@ -70,7 +71,8 @@ Pravidla výběru:
 - `payments` je u `vouchers` a `eshop` v ceně, tehdy se neúčtuje.
 - `app` a `none` nemají počet stránek, péči, předplatné ani spěch.
 - Předplatné jde jen u START a BYZNYS bez funkcí systému a bez spěchu.
-- Server neplatnou kombinaci odmítne, neopravuje ji potichu. Prohlížeč ji nedovolí vybrat.
+- Neplatnou kombinaci výpočet odmítne, neopravuje ji potichu. Důvod vrátí `checkSelection()`, `calculate()` na takovém výběru skončí chybou.
+- „Asistent na míru“ nemá cenu, proto ho výpočet odmítne také.
 
 Výpočet v tomto pořadí:
 
@@ -81,7 +83,7 @@ Výpočet v tomto pořadí:
 5. Ročně: BYZNYS a START 6 000 Kč, s funkcí systému 12 000 Kč, u předplatného a `none` 0, u `app` podle rozsahu.
 6. Měsíčně: předplatné a péče. První rok: jednorázově + ročně + 12 × měsíčně. U `app` se první rok neuvádí.
 
-Výsledek nese značku „od“, když ji má některá položka nebo je vybraných 12 a víc stránek. Výpočet běží stejnou funkcí v prohlížeči i na serveru. „Web se systémem“ stojí od 45 700 Kč (BYZNYS, základ systému a nejlevnější funkce).
+Výsledek nese značku „od“, když ji má některá položka nebo je vybraných 12 a víc stránek. Výpočet je jedna funkce `calculate()` bez závislosti na prohlížeči, aby ji mohl použít i server. „Web se systémem“ stojí od 45 700 Kč (BYZNYS, základ systému a nejlevnější funkce).
 
 ## Kroky kalkulačky (návrh)
 

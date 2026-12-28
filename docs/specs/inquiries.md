@@ -58,7 +58,7 @@ Týká se jen kalkulace. Dotaz a hovor řeší T-029.
 Prohlížeč pošle e-mail, souhlas, výběr, cenu, kterou návštěvník viděl, případný kód slevy a `id` odeslání (UUID). Stejné `id` použije i při opakování a drží ho v kartě spolu s výběrem a e-mailem, takže přežije i obnovení stránky. Nové vznikne po úspěchu nebo po změně výběru či e-mailu. Server:
 
 1. Vyřadí roboty a hlídá limit pokusů jako dnes. Robotovi už netvrdí úspěch, ukáže chybu s telefonem a e-mailem.
-2. Ověří e-mail, souhlas a výběr a spočítá cenu ([pricing.md](pricing.md#ceník-v-kódu-a-výpočet-návrh)). Poslaná cena slouží jen k porovnání. Když se liší, nic neuloží ani neodešle a vrátí novou cenu i s rozpadem k potvrzení. Po potvrzení posílá prohlížeč k porovnání cenu ze serveru, ne svůj výpočet.
+2. Ověří e-mail, souhlas a výběr a spočítá cenu ([pricing.md](pricing.md#ceník-v-kódu-a-výpočet)). Poslaná cena slouží jen k porovnání. Když se liší, nic neuloží ani neodešle a vrátí novou cenu i s rozpadem k potvrzení. Po potvrzení posílá prohlížeč k porovnání cenu ze serveru, ne svůj výpočet.
 3. Uloží řádek do `leads` pod `id` odeslání obyčejným `insert`. Chyba 23505 znamená, že už uložený je.
 4. Pošle e-mail Bobovi a zákazníkovi. Když se řádek neuložil, pošle nejdřív Bobovi a zákazníkovi jen po jeho úspěchu.
 5. Zapíše čas odeslání Bobovi.
@@ -83,7 +83,7 @@ Migrace jen přidává a jde nasadit před kódem, starý kód zapisuje dál.
 
 | Sloupec | Obsah |
 |---|---|
-| `langs`, `care`, `payment` | výběr podle [pricing.md](pricing.md#ceník-v-kódu-a-výpočet-návrh) |
+| `langs`, `care`, `payment` | výběr podle [pricing.md](pricing.md#ceník-v-kódu-a-výpočet) |
 | `one_time`, `yearly_price`, `monthly` | ceny ze serveru, u aplikace je `yearly_price` prázdné |
 | `price_from` | jestli je jednorázová cena „od“ |
 | `savings`, `discount_found_at` | uplatněná zvýhodnění a datum nalezení slevy |

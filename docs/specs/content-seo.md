@@ -19,7 +19,7 @@ Texty jsou v `types/` a v komponentách. Projekty jsou na dvou místech: vybran�
 
 Každá podstránka volá `pageMetadata()`, protože jinak by zdědila adresu a název homepage pro sdílení. Novou stránku je potřeba přidat do `SITE_ROUTES` v `types/site.ts`, odkud ji bere sitemapa i `llms.txt`.
 
-Strukturovaná data skládá `lib/seo/structuredData.ts`, textovou verzi webu pro AI `lib/seo/markdown.ts`. Část textů je napsaná přímo v nich a `llms-full.txt` obsahuje i free API, která na webu nejsou.
+Strukturovaná data skládá `lib/seo/structuredData.ts`, textovou verzi webu pro AI `lib/seo/markdown.ts`. Ceny v obou jsou z nového ceníku ([pricing.md](pricing.md#ceník-v-kódu-a-výpočet)). Část textů je napsaná přímo v nich a `llms-full.txt` obsahuje i free API, která na webu nejsou.
 
 ## Značka
 

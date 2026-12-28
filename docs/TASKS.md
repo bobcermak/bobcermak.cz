@@ -15,7 +15,7 @@ Pracuje se odshora podle čísla. Nový úkol dostane číslo podle svého míst
 | T-007 | Zkušební prostředí: databáze, e-maily, značka na stránkách | agent | hotovo |
 | T-008 | Navrhnout ceník v kódu a kalkulačku v2, z návrhu vzniknou úkoly na kód | agent | hotovo |
 | T-009 | Kalkulačka v2, zastřešuje T-010 až T-015 a T-030 | agent | Sprint 1 |
-| T-010 | Kalkulačka: ceník v kódu a výpočet | agent | Sprint 1 |
+| T-010 | Kalkulačka: ceník v kódu a výpočet | agent | hotovo |
 | T-011 | Kalkulačka: uložení a odeslání poptávky | agent | Sprint 1 |
 | T-012 | Kalkulačka: opakované odeslání a kontrolní adresa | agent | Sprint 1 |
 | T-013H | Kalkulačka: pustit SQL pro `test` a uložit klíče | Bob | Sprint 1 |
@@ -290,14 +290,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Cíl: Celý ceník je v kódu na jednom místě a výpočet dává stejné ceny jako ceník v Notionu.
 - Rodič: T-009
 - Vazby: AC-001.1, AC-001.2, AC-001.3, AC-001.4, AC-001.8, AC-005.1, D-044, D-045, D-046.
-- Rozsah: `pricing.md#ceník-v-kódu-a-výpočet-návrh`. Nový modul s cenami a výpočtem vedle starého, stará kalkulačka zůstává do T-030. Strukturovaná data a texty pro vyhledávače, které jdou odvodit z nového ceníku. „Od 52 700 Kč“ na „od 45 700 Kč“ v prototypu, `docs/design-brief.md` a po Bobově souhlasu v Notionu. Stránku ceníku řeší T-029.
+- Rozsah: `pricing.md#ceník-v-kódu-a-výpočet`. Nový modul s cenami a výpočtem vedle starého, stará kalkulačka zůstává do T-030. Strukturovaná data a texty pro vyhledávače, které jdou odvodit z nového ceníku. „Od 52 700 Kč“ na „od 45 700 Kč“ v prototypu, `docs/design-brief.md` a po Bobově souhlasu v Notionu. Stránku ceníku řeší T-029.
 - Závislosti: T-008.
 - Riziko: Cena v kódu se rozejde s ceníkem v Notionu.
 - Hotovo když: Kritéria z `Vazby` jsou ověřená.
 - Ověření:
   - Plán: Jednotkové testy všech příkladů, porovnání každé položky s katalogem v Notionu.
-  - Výsledek:
-- Stav: nezahajeno
+  - Výsledek: 2026-12-28. Jednotkové testy pokrývají všechny příklady z AC-001.1 až AC-001.4, AC-001.8 a AC-005.1 (pro výpočet, strukturovaná data a texty pro vyhledávače; kalkulačka a e-maily přijdou s T-011 a T-030). Porovnání s katalogem v Notionu: 42 cen, 0 rozdílů, jen „Web se systémem“ má v Notionu dál 52 700 Kč a čeká na Bobův souhlas. Testy 150 ze 150 (bez souběhu, se souběhem na tomhle počítači dochází paměť), e2e 29 z 29 včetně buildů, typy a lint bez chyb. Kontrola přes `/code-review` místo agenta `code-reviewer`: 3 nálezy, opravený text o konečných cenách; dva ceníky vedle sebe jsou podle `Rozsah` do T-030, padající testy způsobila paměť. Prototyp počítá systém od 45 700 Kč, ověřeno na 390 a 1440 px.
+- Stav: dokonceno
 - Poznámky: Návrh schválil Bob 2026-12-28.
 
 ### T-011
@@ -474,7 +474,7 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
   - Plán: Kontrola náhledů, rozměrů, odkazů a cen proti ceníku.
   - Výsledek:
 - Stav: nezahajeno
-- Poznámky: Zadal Bob 2026-12-27. Původně T-037.
+- Poznámky: Zadal Bob 2026-12-27. Původně T-037. Obrázek „Kolik to stojí“ a texty dvou příspěvků v prototypu mají starou cenu systému 52 700 Kč, správně je od 45 700 Kč. Zkontrolovat i video „Kolik stojí web“.
 
 ## Sprint 2 (2027-01-11 až 2027-01-24)
 
