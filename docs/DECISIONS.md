@@ -147,7 +147,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-019: Grafika se ukládá do Supabase
 - **Datum:** 2026-12-25
 - **Stav:** Platí
-- **Rozhodnutí:** Makety, náhledy projektů a další nová grafika se od teď ukládají do Supabase Storage. Podobu určí návrh v T-036.
+- **Rozhodnutí:** Makety, náhledy projektů a další nová grafika se od teď ukládají do Supabase Storage. Podobu určí návrh v T-032.
 - **Důvod:** Grafika je na jednom místě a jde měnit bez nasazení.
 - **Zamítnuto:** Obrázky jen v repu.
 
@@ -259,14 +259,14 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-035: Příspěvky na sítě se plánují přes Buffer
 - **Datum:** 2026-12-27
 - **Stav:** Platí
-- **Rozhodnutí:** Instagram studia a LinkedIn se plánují přes Buffer a jeho MCP. Agent připravuje koncepty, zveřejnění vždy schvaluje Bob. Story a výběry nahrává Bob ručně. Vazba T-021H, T-022, T-054.
+- **Rozhodnutí:** Instagram studia a LinkedIn se plánují přes Buffer a jeho MCP. Agent připravuje koncepty, zveřejnění vždy schvaluje Bob. Story a výběry nahrává Bob ručně. Vazba T-055H, T-056, T-058.
 - **Důvod:** Obě sítě jsou na jednom místě a koncepty se dají připravit z chatu.
 - **Zamítnuto:** Typefully (neumí Instagram). Ruční nahrávání všeho.
 
 ## D-036: Nabídka bez reklamy a plánu RŮST, oborové balíčky zůstávají
 - **Datum:** 2026-12-27
 - **Stav:** Platí
-- **Vazby:** T-001H, T-056
+- **Vazby:** T-001H, T-049
 - **Rozhodnutí:** Nastavení a správa Meta a Google Ads a plán RŮST se nenabízí a v kalkulačce nejsou. Měsíční plány jsou PÉČE (2 490 Kč) a OBSAH (4 490 Kč). Oborové balíčky zůstávají v cenách podle D-033. Stránky pro obory (FR-006) vzniknou až po spuštění.
 - **Důvod:** Ceník má odpovídat D-011. RŮST stál na správě reklam.
 - **Zamítnuto:** Reklama a RŮST za staré ceny. Stránky pro obory už ke spuštění (zdržely by ho).
@@ -274,7 +274,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-037: Záloha se řídí cenou zakázky
 - **Datum:** 2026-12-27
 - **Stav:** Platí
-- **Vazby:** T-001H, T-041H
+- **Vazby:** T-001H, T-037H
 - **Rozhodnutí:** Do 20 000 Kč včetně se platí 50 % předem a 50 % před spuštěním. Nad 20 000 Kč se platí 40 % předem, 40 % po schválení návrhu a 20 % při spuštění. Stejné znění je v ceníku i v obchodních podmínkách nového webu.
 - **Důvod:** Podmínky na webu tvrdily, že se záloha domlouvá zvlášť, a ceník měl pevná pravidla.
 - **Zamítnuto:** Záloha domlouvaná u každé zakázky zvlášť.
@@ -370,7 +370,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-049: START nemá příplatek za spěch
 - **Datum:** 2026-12-29
 - **Stav:** Platí
-- **Vazby:** T-015, T-033, FR-001
+- **Vazby:** T-015, T-029, FR-001
 - **Rozhodnutí:** Spěch jde jen k balíčku BYZNYS. U START ho kalkulačka nenabídne a server odmítne.
 - **Důvod:** START bývá hotový za 2 týdny, spěch slibuje 3 týdny. Zákazník by platil 20 % navíc za nic.
 - **Zamítnuto:** Spěch i u START (platba bez protihodnoty).
@@ -378,7 +378,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-050: Kalkulačka se ptá na e-mail, poznámku a souhlas
 - **Datum:** 2026-12-29
 - **Stav:** Platí
-- **Vazby:** T-015, T-033, FR-001, D-016
+- **Vazby:** T-015, T-029, FR-001, D-016
 - **Rozhodnutí:** Povinný je e-mail a souhlas, poznámka je nepovinná. Jméno se nesbírá.
 - **Důvod:** U kontroly webu a aplikace je potřeba adresa nebo popis, server bez souhlasu nic nepřijme.
 - **Zamítnuto:** Jen e-mail (Bob by se musel na adresu webu doptávat). Jméno (k odpovědi není potřeba).
@@ -386,7 +386,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-051: Z tiskových grafik jen vizitka a leták
 - **Datum:** 2026-12-29
 - **Stav:** Platí
-- **Vazby:** T-016, T-030, T-031, FR-015
+- **Vazby:** T-016, T-026, T-027, FR-015
 - **Rozhodnutí:** Pro Boba se vyrobí vizitka a leták. Šablona nabídky a faktury a QR stojánek se nevyrábí. Voucher k tisku zatím ne, stačí elektronický.
 - **Důvod:** Rozhodl Bob nad soupisem grafik.
 - **Zamítnuto:** Vyrobit všechny nakreslené ukázky.
@@ -413,7 +413,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 - **Vazby:** T-017, T-018, D-019, FR-032
 - **Rozhodnutí:** Obrázky e-mailů jsou v repu v `public/email/` a načítají se z bobcermak.cz. Odeslaný soubor se nepřepisuje ani nemaže. Pro tyto obrázky neplatí D-019.
 - **Důvod:** Stejná doména jako web, nic nového se nenastavuje a obrázky fungují i ve starých e-mailech.
-- **Zamítnuto:** Supabase (úložiště navrhne až T-036 a uspaná databáze by obrázky skryla). Obrázky přiložené v e-mailu (větší zpráva, sponka u přílohy, vyšší riziko spamu).
+- **Zamítnuto:** Supabase (úložiště navrhne až T-032 a uspaná databáze by obrázky skryla). Obrázky přiložené v e-mailu (větší zpráva, sponka u přílohy, vyšší riziko spamu).
 
 ## D-055: Dotaz je úspěšný, až když e-mail Bobovi odejde
 - **Datum:** 2026-12-29
