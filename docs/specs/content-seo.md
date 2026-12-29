@@ -23,13 +23,15 @@ Strukturovaná data skládá `lib/seo/structuredData.ts`, textovou verzi webu pr
 
 ## Značka
 
-Logo nemá společnou komponentu. Při výměně (FR-008) je potřeba projít:
+Tvar značky, jméno a barva jsou na jednom místě v `types/brand.ts`. Vzhled popisuje [vzhled.md](vzhled.md#kurzor-logo-a-navigace). Značka je na těchto místech:
 
-- `components/layout/header/Logo.tsx`, `components/layout/LogoLoader.tsx`, `components/emails/EmailLogo.tsx`
-- `lib/helpers/drawBcLogo.ts` (3D visačka) a `.logo-grid-edges` v `app/globals.css`
-- barevný pruh v `components/overlays/CookieBanner.tsx`
-- ikony v `public/images/assets/`; `logo.webp` kód nepoužívá
-- `app/opengraph-image.tsx`, kde dnes logo chybí
+- `components/brand/BcMark.tsx` je společná komponenta, používá ji `components/layout/header/Logo.tsx` a `components/layout/LogoLoader.tsx`
+- `lib/helpers/drawBcLogo.ts` ji kreslí na 3D visačku
+- `public/images/brand/` má faviconu (`icon.svg`, `icon-96.png` pro Google, k tomu `public/favicon.ico` se 16, 32 a 48 px), ikony pro Android (`icon-192.png`, `icon-512.png` a `icon-maskable-512.png`, vypisuje je `app/manifest.ts`) a ikonu pro iPhone (`apple-touch-icon.png`, 180 × 180 px na bílé, protože iPhone průhledné místo vyplní černou). Soubory ke stažení a do grafik jsou `znak-*.svg` a `logo-*.svg` (se jménem) v černé, bílé a limetkové, text je převedený na křivky, totéž v PNG je ve složce `png/`. Limetková patří jen na tmavý podklad
+- `public/email/logo.png` je v e-mailech přes `components/emails/EmailLogo.tsx`, nové e-maily mají logo v obrázku hlavičky
+- `app/opengraph-image.tsx` logo zatím nemá (T-052)
+
+Že se staré logo nevrátí, hlídá `tests/unit/brand.test.ts`.
 
 ## Chyby a výpadky
 

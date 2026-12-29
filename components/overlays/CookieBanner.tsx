@@ -10,7 +10,6 @@ import { CONSENT_DELAY_MS, CONSENT_TEXTS } from "@/types/consent";
 import Button from "../buttons/Button";
 
 const LEAVE_MS = 260;
-const STRIPE = ["bg-accent-blue", "bg-accent-peach", "bg-accent-purple", "bg-ink"] as const;
 const CookieBanner: FC = () => {
   //Hooks
   const { state, accept, reject } = useConsent();
@@ -48,11 +47,6 @@ const CookieBanner: FC = () => {
             : "motion-safe:animate-[floatUp_0.45s_cubic-bezier(.2,.8,.25,1)_both]"
         }`}
       >
-        <span aria-hidden="true" className="absolute inset-x-0 top-0 flex h-1">
-          {STRIPE.map((color) => (
-            <span key={color} className={`flex-1 ${color}`}/>
-          ))}
-        </span>
         <div className="p-5 pt-6 xphone:p-6 xphone:pt-7">
           <div className="mb-2 flex items-center gap-3">
             <span

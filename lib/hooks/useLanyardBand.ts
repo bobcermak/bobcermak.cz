@@ -83,28 +83,13 @@ export const useLanyardBand = ({ maxSpeed = 50, minSpeed = 0, segmentLength = 1 
   }, [materials, photoTexture]);
   const texture = useMemo(() => {
     const canvas = document.createElement("canvas");
-    drawLanyardBand(canvas, resolveFontFamily());
+    drawLanyardBand(canvas);
     const nextTexture = new THREE.CanvasTexture(canvas);
     nextTexture.wrapS = nextTexture.wrapT = THREE.RepeatWrapping;
     nextTexture.colorSpace = THREE.SRGBColorSpace;
     nextTexture.needsUpdate = true;
     return nextTexture;
   }, []);
-  useEffect(() => {
-    let cancelled = false;
-    const fontFamily = resolveFontFamily();
-    document.fonts
-      .load(`700 116px ${fontFamily}`)
-      .then(() => {
-        if (cancelled) return;
-        drawLanyardBand(texture.image as HTMLCanvasElement, fontFamily);
-        texture.needsUpdate = true;
-      })
-      .catch(() => undefined);
-    return () => {
-      cancelled = true;
-    };
-  }, [texture]);
   useEffect(() => () => texture.dispose(), [texture]);
   const { width, height } = useThree((state) => state.size);
   const [curve] = useState(() => {

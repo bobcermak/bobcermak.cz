@@ -26,7 +26,7 @@ Pracuje se odshora podle čísla. Nový úkol dostane číslo podle svého míst
 | T-018 | Převést e-maily kalkulace a dotazu do nového vzhledu | agent | hotovo |
 | T-019 | Navrhnout stránky a formuláře nového webu, z návrhu vzniknou úkoly na kód | agent | hotovo |
 | T-020 | Navrhnout blog s reels a příspěvky z Instagramu, z návrhu vzniknou úkoly na kód | agent | Sprint 1 |
-| T-021 | Připravit soubory loga a favicony a vyměnit je na webu | agent | Sprint 1 |
+| T-021 | Připravit soubory loga a favicony a vyměnit je na webu | agent | hotovo |
 | T-022 | Lupa na web, zastřešuje T-023, T-024 a T-041 až T-044 | agent | Sprint 1 |
 | T-023 | Lupa: přijmout adresu a hlídat limity | agent | Sprint 1 |
 | T-024 | Lupa: přečíst stránku a vrátit 6 kontrol | agent | Sprint 1 |
@@ -490,8 +490,8 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Hotovo když: Kritérium z `Vazby` je ověřené.
 - Ověření:
   - Plán: Hledání v kódu, kontrola karty prohlížeče, ikony na telefonu, loaderu a zkušebního e-mailu.
-  - Výsledek:
-- Stav: nezahajeno
+  - Výsledek: 2026-12-29. AC-008.1 hlídá `tests/unit/brand.test.ts`, před výměnou selhal. Vyměněno v hlavičce, loaderu, faviconě, ikoně pro telefon, na 3D visačce a v posledním e-mailu se starým vzhledem, zmizel i čtyřbarevný pruh v liště cookies. Jednotkové testy 349 z 349, typy bez chyb, lint 1 starší varování, build prošel, e2e 32 z 32. Snímky na 320, 390, 1024 a 1440 px bez vodorovného přetečení, favicona zkontrolovaná na světlém i tmavém podkladu. `code-reviewer`: opraven pruh v cookies a zastaralé texty speců. `ui-critic`: logo a loader v pořádku, výtky se týkají starého vzhledu, který nahradí T-026 až T-030. Na skutečném telefonu a zkušebním odesláním e-mailu neověřeno: obrázky se do pošty načtou až po nasazení. Obrázek pro sdílení odkazu doplní T-052. Téhož dne po Bobově připomínce doplněny soubory loga: znak a logo se jménem v SVG, černé, bílé a limetkové, porovnané se schváleným exportem, jejich PNG a další velikosti ikon včetně `favicon.ico` a Androidu.
+- Stav: dokonceno
 - Poznámky: Zadal Bob 2026-12-29.
 
 ### T-022

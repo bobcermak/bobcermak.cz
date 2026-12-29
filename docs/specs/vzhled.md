@@ -69,8 +69,8 @@ Stav k 2026-12-29. "Prototyp" je https://claude.ai/artifact/NVka9489uwN5SaBmn4tJ
 
 | Grafika | Stav | Rozměr (px) | Kde |
 |---|---|---|---|
-| Logo | hotové, starší export mimo repo, na webu staré (T-021) | 1700 × 460 a SVG | Bobův disk, `pw-tmp/bobcermak-rebrand/logo` |
-| Favicona | návrh, soubor chybí (T-021) | SVG a PNG | prototyp `identita/logo` |
+| Logo | hotové, je na webu | SVG, se jménem 1700 × 460 | `public/images/brand`: `znak-*.svg` a `logo-*.svg` v černé, bílé a limetkové (jen na tmavou) |
+| Favicona a ikona pro telefon | hotové | SVG, ICO 16 až 48, PNG 96, 180, 192, 512 | `public/images/brand`, `public/favicon.ico` |
 | Obrázek pro sdílení odkazu | návrh, web má starý (T-052) | 1200 × 630 | prototyp `identita/v-praxi` |
 | Profilovka | hotová | 1080 × 1080 | prototyp `prispevky/instagram/avatar.png` |
 | Příspěvky na Instagram | hotové, staré ceny opraví T-071 | 1080 × 1350 | prototyp `prispevky/instagram/prispevky` |

@@ -86,7 +86,7 @@ const drawFace = (ctx: CanvasRenderingContext2D, { base, photo, name, fontFamily
 const drawReverse = (ctx: CanvasRenderingContext2D, base: CanvasImageSource, role: string, site: string, fontFamily: string) => {
   fillPaper(ctx, base, REVERSE);
   const cx = REVERSE.x + REVERSE.w / 2;
-  drawBcLogo(ctx, { cx, cy: REVERSE.y + 545, scale: 5.6, fontFamily });
+  drawBcLogo(ctx, { cx, cy: REVERSE.y + 545, size: 400 });
   drawRole(ctx, cx, REVERSE.y + 790, role, fontFamily);
   ctx.textAlign = "center";
   ctx.textBaseline = "alphabetic";

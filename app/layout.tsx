@@ -1,5 +1,5 @@
 import { PageWrapper, Navbar, ReactiveBg, ScrollProgress, Footer, PromoPopup } from "@/components";
-import { Montserrat, Orbitron, Outfit } from "next/font/google";
+import { Montserrat, Onest, Orbitron, Outfit, Unbounded } from "next/font/google";
 import type { Metadata, Viewport } from "next";
 import SiteSettingsProvider from "@/contexts/SiteSettingsProvider";
 import ConsentProvider from "@/contexts/ConsentContext";
@@ -31,6 +31,18 @@ const outfit = Outfit({
   display: "swap",
   preload: false,
   variable: "--font-outfit-next",
+});
+const unbounded = Unbounded({
+  subsets: ["latin", "latin-ext"],
+  weight: ["600"],
+  display: "swap",
+  variable: "--font-unbounded-next",
+});
+const onest = Onest({
+  subsets: ["latin", "latin-ext"],
+  weight: ["500"],
+  display: "swap",
+  variable: "--font-onest-next",
 });
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -78,10 +90,11 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/images/assets/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-      { url: "/images/assets/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
+      { url: "/images/brand/icon-96.png", sizes: "96x96", type: "image/png" },
+      { url: "/images/brand/icon.svg", type: "image/svg+xml" },
     ],
-    apple: "/images/assets/apple-touch-icon.png",
+    apple: "/images/brand/apple-touch-icon.png",
   },
 };
 export const viewport: Viewport = {
@@ -96,7 +109,7 @@ export default function RootLayout({
 }>) {
   return (
     <SiteSettingsProvider>
-      <html lang={SITE_LANG} suppressHydrationWarning className={`${montserrat.variable} ${orbitron.variable} ${outfit.variable}`}>
+      <html lang={SITE_LANG} suppressHydrationWarning className={`${montserrat.variable} ${orbitron.variable} ${outfit.variable} ${unbounded.variable} ${onest.variable}`}>
         <head>
           <meta name="app-env" content={appEnv()}/>
           <script dangerouslySetInnerHTML={{ __html: STAGE_PIN_SCRIPT }}/>

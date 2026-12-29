@@ -233,54 +233,16 @@ body {
   }
 }
 
-@keyframes logoGridSpin {
+@keyframes bcDraw {
   0% {
-    transform: rotate(0deg);
+    stroke-dashoffset: 1;
   }
-  18% {
-    transform: rotate(90deg);
-  }
-  25% {
-    transform: rotate(90deg);
-  }
-  43% {
-    transform: rotate(180deg);
-  }
-  50% {
-    transform: rotate(180deg);
-  }
-  68% {
-    transform: rotate(270deg);
-  }
+  50%,
   75% {
-    transform: rotate(270deg);
-  }
-  93% {
-    transform: rotate(360deg);
+    stroke-dashoffset: 0;
   }
   100% {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes logoGridDrift {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes logoDotPulse {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(0.6);
-    opacity: 0.55;
+    stroke-dashoffset: -1.05;
   }
 }
 
@@ -388,54 +350,6 @@ body {
   li,
   a {
     overflow-wrap: break-word;
-  }
-
-  @media (min-width: 1281px) {
-    .logo-grid-edges {
-      --logo-grid-size: clamp(64px, 6.5vw, 132px);
-      --logo-grid-x: clamp(16px, 2.6vw, 64px);
-      --logo-grid-y: clamp(20px, 4vw, 88px);
-      position: relative;
-      isolation: isolate;
-    }
-
-    .logo-grid-edges::before,
-    .logo-grid-edges::after {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      width: var(--logo-grid-size);
-      height: var(--logo-grid-size);
-      background-image:
-        radial-gradient(circle closest-side, var(--color-accent-blue) 98%, transparent 100%),
-        radial-gradient(circle closest-side, var(--color-accent-peach) 98%, transparent 100%),
-        radial-gradient(circle closest-side, var(--color-accent-purple) 98%, transparent 100%),
-        radial-gradient(circle closest-side, var(--color-ink) 98%, transparent 100%);
-      background-size: 35.7% 35.7%;
-      background-position: 0 0, 100% 0, 0 100%, 100% 100%;
-      background-repeat: no-repeat;
-      opacity: 0.3;
-      pointer-events: none;
-    }
-
-    .logo-grid-edges::before {
-      top: var(--logo-grid-y);
-      left: var(--logo-grid-x);
-      animation: logoGridDrift 34s linear infinite;
-    }
-
-    .logo-grid-edges::after {
-      bottom: var(--logo-grid-y);
-      right: var(--logo-grid-x);
-      animation: logoGridDrift 46s linear infinite reverse;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .logo-grid-edges::before,
-      .logo-grid-edges::after {
-        animation: none;
-      }
-    }
   }
 }
 
