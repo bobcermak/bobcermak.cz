@@ -418,7 +418,7 @@ Co projekt musí umět.
 - Název: E-maily ve vzhledu nového webu.
 - Popis: Kalkulace a dotaz přijdou zákazníkovi i Bobovi v novém vzhledu, zákazníkovi se vyká. Bob dostane k dotazu vlastní e-mail s tlačítkem na odpověď, ne kopii potvrzení. Lupa a vouchery použijí stejné díly ve svých úkolech.
 - Původ: Bob, T-017.
-- Stav: schváleno
+- Stav: platí
 - Schváleno: 2026-12-29, Bob.
 - AC:
   - AC-032.1: Podmínky: nová, neuložená a opožděná kalkulace a dotaz. Výsledek: e-maily mají obsah podle `emails.md` a vzhled podle prototypu na 360, 390 a 640 px, nic nepřetéká do strany a texty zákazníkovi vykají. Ověření: snímky ve světlém i tmavém režimu.

@@ -2,12 +2,12 @@
 
 Pokrývá vzhled, texty a stavbu e-mailů z webu. Kdy a komu odejdou a co se stane při výpadku, popisuje [inquiries.md](inquiries.md) a [web-check.md](web-check.md), barvy a písma [vzhled.md](vzhled.md).
 
-Stav: platí, kromě e-mailu Lupy (návrh, T-027) a voucherů (návrh, FR-012). Vazby: T-018, T-027.
+Stav: platí, kromě e-mailu Lupy (návrh, T-027) a voucherů (návrh, FR-012). Vazby: T-027.
 Kód: `components/emails/`, nové díly v `components/emails/mail/`, `lib/services/resend/`, `public/email/`, `scripts/draw-email-texts.mjs`, `scripts/send-test-emails.mjs`. Požadavky: FR-003, FR-032.
 
 ## Vzhled
 
-Předloha je v [prototypu](https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf) ve složce E-mail, stránka „E-maily z webu“. Vzhled schválil Bob 2026-12-29 (T-017), vychází z I-014 a I-015. Prototyp určuje vzhled, obsah určuje tento spec: liší se nadpis Lupy, patička Bobových e-mailů, jméno a téma v jeho dotazu a poznámka v kalkulaci.
+Předloha je v [prototypu](https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf) ve složce E-mail, stránka „E-maily z webu“. Vzhled schválil Bob 2026-12-29 (T-017), vychází z I-014 a I-015. Prototyp ukazuje původní světlou verzi, vzhled i obsah určuje tento spec. Liší se i nadpis Lupy, patička Bobových e-mailů, jméno a téma v jeho dotazu a poznámka v kalkulaci.
 
 - E-mail je sloupec široký 600 px z barevných pásů přes celou šířku, každý pás říká jednu věc. Na telefonu vyplní šířku obrazovky, okraje jsou 36 px, na telefonu 20 px.
 - Každý e-mail má vlastní hlavičku: obrázek s logem, obřím nadpisem na dva řádky a jednou kresbou. Hlavní údaj a tlačítko jsou hned pod ní.
@@ -28,7 +28,7 @@ Předloha je v [prototypu](https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf) ve
 | dotaz Bobovi | Nový dotaz od jan@vasefirma.cz | „Nový dotaz.“, černá | Odpovědět zákazníkovi | hotovo |
 | výsledek Lupy | Lupa: 6 z 8 na vasefirma.cz | „Výsledek je tady.“, černá | Chci to opravit, dole Objednat kontrolu | T-027 |
 | platba voucheru | Zbývá zaplatit voucher, 3 000 Kč | „Skoro hotovo.“, limetková | žádné, QR kód | s návrhem FR-012 |
-| doručení voucheru | Váš voucher je tady | „Dárek je tady.“, limetková, voucher pod ní na světlém pásu | žádné | s návrhem FR-012 |
+| doručení voucheru | Váš voucher je tady | „Dárek je tady.“, limetková, voucher pod ní na černém pásu | žádné | s návrhem FR-012 |
 | objednávka voucheru Bobovi | Objednávka voucheru 2026001, 3 000 Kč | „Někdo daruje.“, černá | Zaplaceno | s návrhem FR-012 |
 
 - Předmět kalkulace používá název základu a cenu z `summarize`, ne přepsaný text.
