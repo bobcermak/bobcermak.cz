@@ -11,6 +11,7 @@ export type SendPayload = {
   bcc?: string;
 };
 export type SendOptions = { idempotencyKey: string; signal: () => AbortSignal; replyToOptional?: boolean };
+const PLAIN_TEXT = { selectors: [{ selector: "table.rows", format: "dataTable" }, { selector: "a.quiet", format: "anchor", options: { ignoreHref: true } }, { selector: "img.title", format: "image", options: { pathRewrite: () => "" } }] };
 export let lastSendError = "";
 // Outside production every e-mail goes to the owner only, so a trial can never reach a customer
 const addressed = (payload: SendPayload): SendPayload | null => {
@@ -33,7 +34,7 @@ export const sendEmail = async (
     return false;
   }
   try {
-    const [html, text] = await Promise.all([render(element), render(element, { plainText: true })]);
+    const [html, text] = await Promise.all([render(element), render(element, { plainText: true, htmlToTextOptions: PLAIN_TEXT })]);
     const request = options && { idempotencyKey: options.idempotencyKey, signal: options.signal() };
     const { data, error } = await resend.emails.send({ ...message, html, text }, request);
     if (options && error?.name === "invalid_idempotent_request") {

@@ -87,7 +87,7 @@ describe("submitContact", () => {
     expect(state).toEqual({ status: "sent", confirmationSent: true });
     const [row] = await sent("/rest/v1/messages");
     expect(row.body).toMatchObject({ source: "dotazy", message: "Potřebuju web." });
-    expect(await recipients()).toEqual(["zakaznik@example.com", "majitel@example.com"]);
+    expect(await recipients()).toEqual(["majitel@example.com", "zakaznik@example.com"]);
   });
 
   it("asks for a message", async () => {

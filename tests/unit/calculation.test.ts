@@ -244,7 +244,9 @@ describe("AC-003.1 e-mails", () => {
   it("name the monthly price next to the one-time price in the subject and the price box", async () => {
     await submitCalculation(input({ selection: { ...byznys, pages: 4, items: ["ai"], care: "none", payment: "subscription" } }));
     expect((await mailTo(OWNER)).subject).toContain("12 900 Kč a 1 990 Kč měsíčně");
-    expect((await mailTo(CUSTOMER)).text).toContain("12 900 Kč a 1 990 Kč měsíčně");
+    const { text } = await mailTo(CUSTOMER);
+    expect(text).toContain("12 900 Kč");
+    expect(text).toContain("a 1 990 Kč měsíčně");
   });
 
   it("answer to the other side and carry their own idempotency key", async () => {

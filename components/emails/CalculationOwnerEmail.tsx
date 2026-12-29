@@ -1,33 +1,54 @@
-import type { FC } from "react";
-import { Link, Section, Text } from "@react-email/components";
-import CalculationPrice from "./CalculationPrice";
-import EmailShell from "./EmailShell";
-import { EMAIL_COLORS, eyebrow, heading, link, paragraph, priceBox } from "./emailTheme";
+import type { FC, ReactNode } from "react";
+import ActionButton from "./mail/ActionButton";
+import Band from "./mail/Band";
+import MailLayout from "./mail/MailLayout";
+import MailText from "./mail/MailText";
+import NoticeBox from "./mail/NoticeBox";
+import OwnerFooter from "./mail/OwnerFooter";
+import PriceHeadline from "./mail/PriceHeadline";
+import PriceRows from "./mail/PriceRows";
+import QuietLink from "./mail/QuietLink";
+import TitleImage from "./mail/TitleImage";
+import { amountSize, INK, LIME, mailtoHref, WHITE } from "./mail/theme";
 import type { CalculationSummary } from "@/lib/calculationSummary";
 
 type CalculationOwnerEmailProps = {
+  subject: string;
   summary: CalculationSummary;
   customer: string;
-  stored: boolean;
+  notice?: { label: string; text: ReactNode };
 };
-const CalculationOwnerEmail: FC<CalculationOwnerEmailProps> = ({ summary, customer, stored }) => (
-  <EmailShell preview={`${summary.title}, ${summary.headline}`} label="Nová kalkulace" accent={EMAIL_COLORS.blueStrong}>
-    <Text style={heading}>Nová kalkulace</Text>
-    <Text style={paragraph}>
-      Zákazník:{" "}
-      <Link href={`mailto:${customer}`} style={link}>
-        {customer}
-      </Link>
-    </Text>
-    {!stored && (
-      <Section style={{ ...priceBox, borderColor: EMAIL_COLORS.peachStrong }}>
-        <Text style={eyebrow}>Neuložená poptávka</Text>
-        <Text style={{ ...paragraph, margin: "10px 0 0", color: EMAIL_COLORS.ink }}>
-          Uložení se nepotvrdilo, poptávka v databázi možná není. Všechno, co zákazník poslal, je v tomhle e-mailu.
-        </Text>
-      </Section>
+const CalculationOwnerEmail: FC<CalculationOwnerEmailProps> = ({ subject, summary, customer, notice }) => (
+  <MailLayout
+    subject={subject}
+    preview={`${customer}, ${summary.title}.`}
+    image="h-bob-kalkulace.png"
+    headline="Nová kalkulace."
+    mobileAmount={amountSize(summary.amount, 44)}
+    dark
+  >
+    <Band tone="ink" padding="0 36px 32px">
+      <PriceHeadline amount={summary.amount} monthly={summary.monthlyNote} color={LIME} />
+      <MailText bold={600} color={WHITE} margin="10px 0 20px">
+        {summary.title} od <QuietLink href={mailtoHref(customer)}>{customer}</QuietLink>
+      </MailText>
+      <ActionButton href={mailtoHref(customer)} label="Odpovědět zákazníkovi" background={LIME} color={INK} />
+    </Band>
+    {notice && (
+      <Band padding="28px 36px 0">
+        <NoticeBox label={notice.label} lime>
+          {notice.text}
+        </NoticeBox>
+      </Band>
     )}
-    <CalculationPrice summary={summary} />
-  </EmailShell>
+    <Band>
+      <TitleImage title="choice" color={INK} adaptive />
+      <PriceRows rows={summary.rows} />
+      <MailText size={14} muted margin="6px 0 0">
+        Cena je orientační, konečná nabídka vzniká po domluvě. Nejsem plátce DPH, daň se k ceně nepřičítá.
+      </MailText>
+    </Band>
+    <OwnerFooter />
+  </MailLayout>
 );
 export default CalculationOwnerEmail;

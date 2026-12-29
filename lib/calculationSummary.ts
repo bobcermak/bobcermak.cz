@@ -12,21 +12,29 @@ const savingRow = ({ id, amount }: Saving) => {
   const label = DEALS.find((deal) => deal.id === id)?.label ?? `Sleva ${DISCOUNT_PERCENT} %`;
   return { label, value: `-${czk(amount)}` };
 };
+export type SummaryRow = BreakdownRow & { total?: boolean };
 const totalRows = (totals: Totals) => {
-  const rows: BreakdownRow[] = [];
-  if (totals.oneTime) rows.push({ label: "Celkem jednorázově", value: oneTimeLabel(totals) });
-  if (totals.yearly !== 0) rows.push({ label: "Celkem ročně", value: totals.yearly ? czk(totals.yearly) : "podle rozsahu" });
-  if (totals.monthly) rows.push({ label: "Celkem měsíčně", value: czk(totals.monthly) });
+  const rows: SummaryRow[] = [];
+  if (totals.oneTime) rows.push({ label: "Celkem jednorázově", value: oneTimeLabel(totals), total: true });
+  if (totals.yearly !== 0) rows.push({ label: "Celkem ročně", value: totals.yearly ? czk(totals.yearly) : "podle rozsahu", total: true });
+  if (totals.monthly) rows.push({ label: "Celkem měsíčně", value: czk(totals.monthly), total: true });
   return rows;
 };
 const headlineOf = (totals: Totals) =>
   [totals.oneTime && oneTimeLabel(totals), totals.monthly && `${czk(totals.monthly)} měsíčně`].filter(Boolean).join(" a ");
+// The big amount is the one-time price, or the monthly one when nothing is paid at once
+const priceOf = (totals: Totals) => ({
+  headline: headlineOf(totals),
+  amount: totals.oneTime ? oneTimeLabel(totals) : czk(totals.monthly),
+  monthlyNote: totals.oneTime ? (totals.monthly ? `a ${czk(totals.monthly)} měsíčně` : null) : "měsíčně",
+  yearlyNote: totals.yearly ? `Roční správa ${czk(totals.yearly).replace(/ /g, "\u00a0")}.` : null,
+});
 const foundRow = (time: string) => ({ label: "Sleva nalezená", value: pragueTime(time) });
 // Lists the choice and every price of a calculation for the e-mails, rows with nothing to pay are left out
 export const summarize = (selection: Selection, price: Price, discountFoundAt?: string) => {
   const { base, pages, langs, care, payment } = selection;
   const website = base === "start" || base === "byznys";
-  const rows: BreakdownRow[] = price.lines.map(({ id, label, price: value, from }) => ({
+  const rows: SummaryRow[] = price.lines.map(({ id, label, price: value, from }) => ({
     label: id === LANG_ID ? `${label} (${langs}×)` : label,
     value: value ? czk(value, from) : id === base ? "v předplatném" : "v ceně",
   }));
@@ -37,8 +45,8 @@ export const summarize = (selection: Selection, price: Price, discountFoundAt?: 
   if (website && payment === "subscription") rows.push({ label: `Předplatné ${BASES[base].label}`, value: `${czk(BASES[base].subscription)} měsíčně` });
   if (care !== "none") rows.push({ label: `Měsíční plán ${CARE[care].label}`, value: `${czk(CARE[care].monthly)} měsíčně` });
   rows.push(...totalRows(price));
-  if (price.firstYear !== null) rows.push({ label: "Celkem za první rok", value: czk(price.firstYear, price.from) });
-  return { title: baseLabel(selection), headline: headlineOf(price), rows };
+  if (price.firstYear !== null) rows.push({ label: "Celkem za první rok", value: czk(price.firstYear, price.from), total: true });
+  return { title: baseLabel(selection), ...priceOf(price), rows };
 };
 export type CalculationSummary = ReturnType<typeof summarize>;
 export type StoredCalculation = {
@@ -72,7 +80,7 @@ export const summarizeStored = (row: StoredCalculation): CalculationSummary => {
     monthly: row.monthly ?? 0,
     from: Boolean(row.price_from),
   };
-  const rows: BreakdownRow[] = row.extras.map((id) => {
+  const rows: SummaryRow[] = row.extras.map((id) => {
     const label = PRICE_ITEMS.find((item) => item.id === id)?.label ?? id;
     return { label: id === LANG_ID ? `${label} (${row.langs ?? 1}×)` : label, value: "vybráno" };
   });
@@ -83,5 +91,5 @@ export const summarizeStored = (row: StoredCalculation): CalculationSummary => {
   if (row.payment === "subscription") rows.push({ label: "Platba", value: "předplatné" });
   if (row.care && row.care !== "none") rows.push({ label: "Měsíční plán", value: CARE[row.care as CareId]?.label ?? row.care });
   rows.push(...totalRows(totals));
-  return { title: known ? baseLabel({ base: row.project_type as BaseId }) : row.project_type, headline: headlineOf(totals), rows };
+  return { title: known ? baseLabel({ base: row.project_type as BaseId }) : row.project_type, ...priceOf(totals), rows };
 };

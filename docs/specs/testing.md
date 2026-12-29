@@ -3,7 +3,7 @@
 Pokrývá, jak se pozná ostrý web od zkoušek, kam zkoušky zapisují a posílají e-maily a čím se web testuje. Samotné odeslání poptávky popisuje [inquiries.md](inquiries.md), kontroly podle druhu změny `docs/TASKS.md`.
 
 Stav: platí. Vazby: D-040, D-041.
-Kód: `lib/env.ts`, `next.config.ts`, `supabase/`, `scripts/migration-sql.mjs`, `tests/`, `vitest.config.mts`, `playwright*.config.ts`. Požadavky: FR-031.
+Kód: `lib/env.ts`, `next.config.ts`, `supabase/`, `scripts/`, `tests/`, `vitest.config.mts`, `playwright*.config.ts`. Požadavky: FR-031.
 
 ## Prostředí
 
@@ -51,6 +51,8 @@ V prostředí `test` každý e-mail projde jedním místem (`sendEmail`), které
 3. předmět změní na `[ZKOUŠKA] <předmět> (pro <původní adresa>)`.
 
 Bob tak dostane verzi pro zákazníka i pro sebe a nikomu cizímu nic neodejde. Když `LEAD_TO_EMAIL` chybí, nepošle se nic.
+
+Všechny e-maily najednou pošle do vybrané schránky `node scripts/send-test-emails.mjs` ([emails.md](emails.md#zkouška-ve-schránkách)).
 
 ## Automatické testy
 

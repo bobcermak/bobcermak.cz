@@ -39,7 +39,8 @@ for (const form of forms) {
       expect(row.headers.apikey).toBe("test-anon-key");
       expect(row.headers["content-profile"]).toBe("test");
       expect(await recipients()).toEqual(["majitel@example.com", "majitel@example.com"]);
-      expect((await sent("/emails"))[0].body.subject).toMatch(/^\[ZKOUŠKA\] .+ \(pro zakaznik@example\.com\)$/);
+      const subjects = (await sent("/emails")).map((item) => String(item.body.subject));
+      expect(subjects.some((subject) => /^\[ZKOUŠKA\] .+ \(pro zakaznik@example\.com\)$/.test(subject))).toBe(true);
       expect((await sent("/emails"))[0].headers.authorization).toBe("Bearer re_test_key");
     });
 
@@ -59,13 +60,26 @@ for (const form of forms) {
       expect(await recipients()).toContain("majitel@example.com");
     });
 
-    test("says the confirmation failed when the e-mail is rejected", async ({ page }) => {
-      await setMode({ rejectEmail: true });
-      const section = await form.fill(page);
-      await form.button(section).click();
-      await expect(page.getByRole("dialog")).toContainText("Potvrzovací e-mail se ale nepodařilo odeslat");
-      expect(await sent(form.table)).toHaveLength(1);
-    });
+    if (form.name === "calculation") {
+      test("says the confirmation failed when the e-mail is rejected", async ({ page }) => {
+        await setMode({ rejectEmail: true });
+        const section = await form.fill(page);
+        await form.button(section).click();
+        await expect(page.getByRole("dialog")).toContainText("Potvrzovací e-mail se ale nepodařilo odeslat");
+        expect(await sent(form.table)).toHaveLength(1);
+      });
+    } else {
+      test("says the question was not delivered when the e-mail is rejected and keeps the text", async ({ page }) => {
+        await setMode({ rejectEmail: true });
+        const section = await form.fill(page);
+        await form.button(section).click();
+        const dialog = page.getByRole("dialog");
+        await expect(dialog).toContainText("Dotaz se nepodařilo doručit");
+        await expect(section.getByRole("textbox", { name: "Zpráva" })).toHaveValue("Potřebuju web.");
+        expect(await sent(form.table)).toHaveLength(1);
+        expect(await sent("/emails")).toHaveLength(1);
+      });
+    }
 
     test("shows an error when nothing gets through", async ({ page }) => {
       await setMode({ rejectDb: true, rejectEmail: true });

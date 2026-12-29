@@ -3,9 +3,9 @@ import CalculationOwnerEmail from "@/components/emails/CalculationOwnerEmail";
 import type { Calculation } from "@/lib/calculationInput";
 import { summarize } from "@/lib/calculationSummary";
 import type { Deadline } from "@/lib/deadline";
-import { REPLY_WITHIN_HOURS } from "@/types/lead";
 import { calculatorFrom, getResend, ownerEmail } from "./client";
 import { sendEmail } from "./send";
+import { calculationSubject, ownerCalculationSubject } from "./subjects";
 
 const RESEND_MS = 4_000;
 export const ownerEmailKey = (id: string) => `lead-${id}-owner`;
@@ -20,20 +20,25 @@ export const sendCalculationEmails = async ({ id, email, selection, price, disco
   }
   const summary = summarize(selection, price, discountFoundAt);
   const signal = () => deadline(RESEND_MS);
+  const ownerSubject = ownerCalculationSubject(summary);
+  const customerSubject = calculationSubject(summary);
+  const notice = stored
+    ? undefined
+    : { label: "Neuložená poptávka", text: "Uložení se nepotvrdilo, poptávka v databázi možná není. Všechno, co zákazník poslal, je v tomto e-mailu." };
   const toOwner = () =>
     sendEmail(
       resend,
       "kalkulace majiteli",
-      { from: calculatorFrom(), to: owner, replyTo: email, subject: `Nová kalkulace: ${summary.title}, ${summary.headline}` },
-      <CalculationOwnerEmail summary={summary} customer={email} stored={stored} />,
+      { from: calculatorFrom(), to: owner, replyTo: email, subject: ownerSubject },
+      <CalculationOwnerEmail subject={ownerSubject} summary={summary} customer={email} notice={notice} />,
       { idempotencyKey: ownerEmailKey(id), signal, replyToOptional: true }
     );
   const toCustomer = () =>
     sendEmail(
       resend,
       "potvrzení kalkulace",
-      { from: calculatorFrom(), to: email, replyTo: owner, subject: `Potvrzení ceny, ozvu se do ${REPLY_WITHIN_HOURS} hodin` },
-      <CalculationCustomerEmail summary={summary} replyTo={owner} discounted={Boolean(discountFoundAt)} />,
+      { from: calculatorFrom(), to: email, replyTo: owner, subject: customerSubject },
+      <CalculationCustomerEmail subject={customerSubject} summary={summary} replyTo={owner} discounted={Boolean(discountFoundAt)} />,
       { idempotencyKey: `lead-${id}-customer`, signal }
     );
   if (stored) {

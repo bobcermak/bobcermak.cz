@@ -15,6 +15,7 @@ export const testEnv = (fakeUrl) => ({
   APP_ENV: "",
   CONTEXT: "",
   NETLIFY: "",
+  EMAIL_ASSETS_URL: "",
 });
 
 // Stops the tests when the database or e-mail address is not this computer

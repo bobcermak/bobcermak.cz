@@ -79,7 +79,7 @@ Stav k 2026-12-29. "Prototyp" je https://claude.ai/artifact/NVka9489uwN5SaBmn4tJ
 | Podpis e-mailu | hotový | 1120 × 340 | prototyp `obrazky/podpis.gif`, `podpis.svg` |
 | QR kód | hotový | SVG | prototyp `obrazky/qr.svg` |
 | Makety a náhledy projektů | hotové, nové udělá T-059 | různé | `public/images/content`, prototyp `obrazky` |
-| E-maily | návrh schválený, převede T-018, popisuje [emails.md](emails.md) | hlavičky 1200 × 480 | prototyp `e-maily`, `obrazky/mail` |
+| E-maily | kalkulace a dotaz hotové, ostatní návrh, popisuje [emails.md](emails.md) | hlavičky 1200 × 480 | prototyp `e-maily`, `obrazky/mail` |
 | Vizitka, leták | návrh, tisková data chybí (T-031) | určí T-031 | prototyp `identita/v-praxi` |
 | Voucher | hotový na obrazovce, QR kód má kulaté body a rohy ve tvaru tlačítek a nese kód voucheru, k tisku není potřeba | - | prototyp `identita/voucher` |
 | Šablona nabídky a faktury, QR stojánek | není potřeba (D-051) | - | - |

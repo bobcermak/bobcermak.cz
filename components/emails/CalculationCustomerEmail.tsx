@@ -1,49 +1,88 @@
 import type { FC } from "react";
-import { Hr, Link, Section, Text } from "@react-email/components";
-import CalculationPrice from "./CalculationPrice";
-import EmailShell from "./EmailShell";
-import ProcessSteps from "./ProcessSteps";
-import { button, divider, EMAIL_COLORS, eyebrow, heading, link, paragraph, small } from "./emailTheme";
+import { Img } from "@react-email/components";
+import ActionButton from "./mail/ActionButton";
+import Band from "./mail/Band";
+import CustomerSignature from "./mail/CustomerSignature";
+import MailLayout from "./mail/MailLayout";
+import MailText from "./mail/MailText";
+import PriceHeadline from "./mail/PriceHeadline";
+import PriceRows from "./mail/PriceRows";
+import TitleImage from "./mail/TitleImage";
+import { amountSize, assetUrl, BODY_FONT, HEADING_FONT, INK, LIME, mailtoHref, SITE_URL, WHITE } from "./mail/theme";
 import type { CalculationSummary } from "@/lib/calculationSummary";
-import { REPLY_WITHIN_HOURS } from "@/types/lead";
+import { PROCESS_STEPS, REPLY_WITHIN_HOURS } from "@/types/lead";
 import { DISCOUNT_PERCENT } from "@/types/pricing";
 
 type CalculationCustomerEmailProps = {
+  subject: string;
   summary: CalculationSummary;
   replyTo: string;
   discounted: boolean;
 };
-const CalculationCustomerEmail: FC<CalculationCustomerEmailProps> = ({ summary, replyTo, discounted }) => (
-  <EmailShell
-    preview={`${summary.headline}. Ozvu se do ${REPLY_WITHIN_HOURS} hodin.`}
-    label="Potvrzení ceny"
-    accent={EMAIL_COLORS.blueStrong}
+const NUMBER_WIDTHS = [19, 29, 29, 29, 28];
+const sentence = (text: string) => `${text.charAt(0).toUpperCase()}${text.slice(1)}.`;
+const CalculationCustomerEmail: FC<CalculationCustomerEmailProps> = ({ subject, summary, replyTo, discounted }) => (
+  <MailLayout
+    subject={subject}
+    preview={`${summary.headline}. Ozvu se vám osobně do ${REPLY_WITHIN_HOURS} hodin.`}
+    image="h-kalkulace.png"
+    headline="Vaše cena je tady."
+    mobileAmount={amountSize(summary.amount, 44)}
   >
-    <Text style={heading}>Dobrý den,</Text>
-    <Text style={paragraph}>
-      vaše kalkulace mi dorazila. Projdu si ji a ozvu se osobně do {REPLY_WITHIN_HOURS} hodin.
-      K ničemu vás nezavazuje.
-    </Text>
-    <CalculationPrice summary={summary} />
-    {discounted && <Text style={{ ...small, margin: "14px 0 0" }}>Sleva {DISCOUNT_PERCENT} % platí jednou na zákazníka.</Text>}
-    <Text style={{ ...eyebrow, margin: "22px 0 10px" }}>Jak probíhá spolupráce</Text>
-    <ProcessSteps accent={EMAIL_COLORS.blueStrong} />
-    <Hr style={divider} />
-    <Section>
-      <Link href="https://bobcermak.cz/projekty" style={button}>
-        Podívejte se na moje projekty
-      </Link>
-    </Section>
-    <Text style={{ ...paragraph, margin: "26px 0 0" }}>
-      Napadlo vás mezitím něco dalšího? Stačí odpovědět na tenhle e-mail.
-    </Text>
-    <Text style={{ ...small, margin: "18px 0 0", color: EMAIL_COLORS.text2 }}>
-      Bob Čermák
-      <br />
-      <Link href={`mailto:${replyTo}`} style={link}>
-        {replyTo}
-      </Link>
-    </Text>
-  </EmailShell>
+    <Band tone="lime" padding="4px 36px 36px">
+      <PriceHeadline amount={summary.amount} monthly={summary.monthlyNote} />
+      <MailText bold={600} margin="10px 0 22px">
+        {summary.yearlyNote ? `${summary.title}. ${summary.yearlyNote}` : summary.title}
+      </MailText>
+      <MailText margin="0 0 22px">
+        Dobrý den, kalkulace mi dorazila. Projdu si ji a do {REPLY_WITHIN_HOURS} hodin se vám osobně ozvu. K ničemu vás nezavazuje.
+      </MailText>
+      <ActionButton href={mailtoHref(replyTo)} label="Upřesnit zadání" />
+    </Band>
+    <Band>
+      <TitleImage title="rows" color={INK} adaptive />
+      <PriceRows rows={summary.rows} />
+      <MailText size={14} muted margin="6px 0 0">
+        Cena je orientační, konečná nabídka vzniká po domluvě. Nejsem plátce DPH, daň se k ceně nepřičítá.
+        {discounted && ` Sleva ${DISCOUNT_PERCENT} % platí jednou na zákazníka.`}
+      </MailText>
+    </Band>
+    <Band tone="ink" padding="32px 36px 14px">
+      <TitleImage title="steps" color={WHITE} />
+      <table role="presentation" className="rows" width="100%" cellPadding="0" cellSpacing="0" border={0}>
+        <tbody>
+          {PROCESS_STEPS.map(({ title, desc }, index) => (
+            <tr key={title}>
+              <td width="56" valign="top" style={{ fontFamily: HEADING_FONT, fontSize: "30px", fontWeight: 700, lineHeight: 1, color: LIME, paddingBottom: "20px" }}>
+                <Img
+                  src={assetUrl(`c-${index + 1}.png`)}
+                  width={NUMBER_WIDTHS[index]}
+                  height={40}
+                  alt={`${index + 1}`}
+                  className="title"
+                  style={{ display: "block", border: 0, color: LIME, font: `700 30px/1 ${HEADING_FONT}` }}
+                />
+              </td>
+              <td valign="top" style={{ fontFamily: BODY_FONT, paddingBottom: "20px" }}>
+                <MailText bold color={WHITE} margin="0 0 2px">
+                  {title}
+                </MailText>
+                <MailText size={15} color="#d6dacd" margin="0">
+                  {sentence(desc)}
+                </MailText>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Band>
+    <Band>
+      <MailText bold={600} adaptive margin="0 0 18px">
+        Napadlo vás mezitím něco dalšího? Stačí na tento e-mail odpovědět.
+      </MailText>
+      <ActionButton href={`${SITE_URL}/projekty`} label="Moje projekty" background={INK} color={WHITE} className="bk" />
+    </Band>
+    <CustomerSignature />
+  </MailLayout>
 );
 export default CalculationCustomerEmail;

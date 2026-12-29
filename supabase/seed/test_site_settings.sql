@@ -14,6 +14,6 @@ insert into test.site_settings (
   'Uplatnit slevu',
   3000,
   'Sleva 10 % pro prvních 5 zájemců',
-  'Slevu máš uplatněnou, připomenu ji v nabídce.',
+  'Slevu máte uplatněnou, připomenu ji v nabídce.',
   'sleva 10 %'
 );

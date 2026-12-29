@@ -427,9 +427,9 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Hotovo když: Kritéria z `Vazby` jsou ověřená.
 - Ověření:
   - Plán: `npm test` a `npm run test:e2e` včetně odmítnuté adresy a neodeslaného e-mailu, snímky na 360, 390 a 640 px světle, tmavě a bez obrázků, `ui-critic`, porovnání s prototypem. Potom Bob nahraje větev na GitHub a zkušební skript pošle e-maily do Gmailu, Seznamu a Outlooku.
-  - Výsledek:
-- Stav: nezahajeno
-- Poznámky: Návrh schválil Bob 2026-12-29. Předloha je v prototypu, stránka „E-maily z webu“. Zkušební e-mail potřebuje v Resendu ověřenou doménu odesílatele.
+  - Výsledek: 2026-12-29, bez AC-032.4. Jednotkové testy 340 z 340, z toho 12 nových k e-mailům, které předem selhaly. Typy bez chyb, lint 1 starší varování, build prošel, e2e 30 z 30 včetně dotazu, u kterého e-mail Bobovi neodejde. Snímky devíti variant na 360, 390 a 640 px světle, na 390 a 640 px tmavě a na 390 px bez obrázků, porovnané s prototypem. Nejdelší výběr, zpráva a adresa na 360 a 640 px nepřetečou. Zkušební skript proběhl proti místnímu serveru, skutečný e-mail neodešel. `/code-review` nenašel chybu proti schválenému návrhu. Po `ui-critic` se opravil řádek s názvem balíčku a mezera pod rámečkem akce, při vypnutých obrázcích má hlavička a podpis barvu pásu. `test:preview` neběžel, náhled na Netlify se zapne až v T-051. První zkouška v Gmailu 2026-12-29: chyběly obrázky, protože větev ještě nebyla na GitHubu, a adresy v Bobových e-mailech byly modré. Odkazy jsou opravené a skript bez dostupných obrázků nic nepošle. Nadpisy sekcí a čísla kroků jsou na Bobovo přání obrázky, protože Gmail vlastní písma nenačte. Po úpravách prošlo 342 z 342 jednotkových testů, e2e 30 z 30 včetně buildu, typy a lint. Snímky bez vlastních písem na 360 a 640 px světle, na 390 px tmavě a na 360 px bez obrázků.
+- Stav: blokovano
+- Poznámky: Kód je hotový, čeká na zkoušku ve schránkách (AC-032.4). Odblokuje ji nahraná větev `redesign`, ověřená doména odesílatele v Resendu a Bobovy snímky z Gmailu, Seznamu a Outlooku. Návrh schválil Bob 2026-12-29. Předloha je v prototypu, stránka „E-maily z webu“. Zkušební e-mail potřebuje v Resendu ověřenou doménu odesílatele.
 
 ### T-019H
 

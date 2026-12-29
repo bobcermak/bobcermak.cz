@@ -2,7 +2,7 @@
 
 Pokrývá odeslání kalkulace a kontaktního formuláře, ochranu proti spamu, uložení a e-maily. Výpočet ceny popisuje [pricing.md](pricing.md).
 
-Stav: platí. Vazby: T-018, T-033.
+Stav: platí. Vazby: T-033.
 Kód: `lib/actions/`, `lib/calculationInput.ts`, `lib/calculationSummary.ts`, `lib/deadline.ts`, `lib/antiSpam.ts`, `lib/leadRetry.ts`, `netlify/functions/lead-retry.mts`, `app/api/health/leads/`, `lib/services/supabase/`, `lib/services/resend/`, `components/emails/`. Požadavky: FR-002, FR-003, FR-016 (zatím nesplněné).
 
 ## Jak funguje
@@ -12,11 +12,13 @@ Kalkulace jde přes `submitLead`, zpráva přes `submitContact`. Obě postupují
 1. Vyplněné skryté pole `company`, odeslání do 800 ms nebo chybějící údaj o čase znamená robota. V produkci uvidí úspěch, ale nic se neuloží ani neodešle, zůstane jen záznam v logu.
 2. Příliš mnoho pokusů z jedné IP skončí hláškou, ať to zkusí později. Web posílá limit 10 za 10 minut, společný pro oba formuláře. Počítají se jen pokusy, které prošly ověřením, a bez zjištěné IP limit neplatí.
 3. Server ověří e-mail, souhlas a u zprávy i text. U kalkulace přijme jen známý typ a doplňky a cenu spočítá znovu sám.
-4. Zapíše řádek do Supabase a pošle e-mail zákazníkovi. Bob dostane stejný e-mail s adresou zákazníka pro odpověď. Mimo živý web se zapisuje do schématu `test` a oba e-maily jdou jen Bobovi ([testing.md](testing.md#zkušební-e-maily)).
+4. Zapíše řádek do Supabase a pošle e-maily. Mimo živý web se zapisuje do schématu `test` a oba e-maily jdou jen Bobovi ([testing.md](testing.md#zkušební-e-maily)).
 
-> **návrh:** U dotazu dostane Bob vlastní e-mail s adresou, jménem, tématem a zprávou zákazníka, ne kopii potvrzení. Vzhled a texty e-mailů popisuje [emails.md](emails.md). E-mail Bobovi jde první, má limit 4 s a klíč opakování z UUID vytvořeného na serveru. Když Resend odmítne adresu pro odpověď, odejde znovu bez ní jako u kalkulace. Potvrzení zákazníkovi odejde až po jeho úspěchu.
->
-> **návrh:** Úspěch dotazu znamená, že e-mail Bobovi odešel, samotné uložení nestačí. Jinak návštěvník uvidí chybu s telefonem a e-mailem a text zůstane. Nový pokus může dotaz uložit podruhé.
+Vzhled a texty e-mailů popisuje [emails.md](emails.md). Kalkulace přes `submitLead` pošle Bobovi stejný e-mail jako zákazníkovi, s adresou zákazníka pro odpověď.
+
+U dotazu dostane Bob vlastní e-mail s adresou, jménem, tématem a zprávou zákazníka. Jde první, má limit 4 s a klíč opakování z UUID vytvořeného na serveru (`message-<UUID>-owner`). Když Resend odmítne adresu pro odpověď, odejde znovu bez ní jako u kalkulace. Potvrzení zákazníkovi odejde až po jeho úspěchu.
+
+Úspěch dotazu znamená, že e-mail Bobovi odešel, samotné uložení nestačí (D-055). Jinak návštěvník uvidí chybu s telefonem a e-mailem a text zůstane. Nový pokus může dotaz uložit podruhé, a když Resend jen neodpověděl včas, dostane ho Bob dvakrát.
 
 ## Data
 
@@ -41,10 +43,12 @@ Web slibuje smazání poptávek nejdéle do 3 let, v repu ale žádné mazání 
 
 | Situace | Co se stane |
 |---|---|
-| selže zápis i e-mail zákazníkovi | návštěvník uvidí chybu a e-mail na Boba, vyplněné údaje zůstanou; kopie Bobovi přitom mohla odejít |
-| zápis projde, e-mail Bobovi ne | návštěvník uvidí úspěch, Bob se o poptávce nedozví, dokud se nepodívá do databáze |
+| kalkulace: selže zápis i e-mail zákazníkovi | návštěvník uvidí chybu a e-mail na Boba, vyplněné údaje zůstanou; kopie Bobovi přitom mohla odejít |
+| kalkulace: zápis projde, e-mail Bobovi ne | návštěvník uvidí úspěch, Bob se o poptávce nedozví, dokud se nepodívá do databáze |
 | selže jen zápis | návštěvník uvidí úspěch, Bob má jen e-mail |
-| selže zápis i e-mail Bobovi, zákazníkovi dojde | návštěvník uvidí úspěch, ale Bob se o poptávce nedozví |
+| kalkulace: selže zápis i e-mail Bobovi, zákazníkovi dojde | návštěvník uvidí úspěch, ale Bob se o poptávce nedozví |
+| dotaz: e-mail Bobovi neodejde | návštěvník uvidí chybu s telefonem a e-mailem, text zůstane, potvrzení neodejde |
+| dotaz: neodejde jen potvrzení zákazníkovi | návštěvník uvidí úspěch a že potvrzení neodešlo |
 | skryté pole vyplní prohlížeč sám | návštěvník uvidí úspěch, poptávka je ztracená |
 | volání akce spadne (offline, vypršení, stará verze stránky) | formulář chybu nezachytí a web nemá vlastní chybovou stránku; podle kódu se ukáže obecná chyba a vyplněné údaje zmizí |
 | selže limit pokusů | odeslání pokračuje bez limitu |

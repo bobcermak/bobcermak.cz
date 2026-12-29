@@ -3,6 +3,7 @@ import { summarizeStored } from "@/lib/calculationSummary";
 import type { WaitingLead } from "@/lib/services/supabase/queries/leadRetry";
 import { calculatorFrom, getResend, ownerEmail } from "./client";
 import { sendEmail } from "./send";
+import { retrySubject } from "./subjects";
 import { ownerEmailKey } from "./sendCalculationEmails";
 
 const RESEND_REMEMBERS_MS = 24 * 60 * 60 * 1000;
@@ -13,12 +14,12 @@ export const sendRetryEmail = async (lead: WaitingLead, signal: () => AbortSigna
   if (!resend || !owner) return false;
   const summary = summarizeStored(lead);
   const maybeDelivered = Date.now() - Date.parse(lead.created_at) >= RESEND_REMEMBERS_MS;
-  const subject = `Opožděná kalkulace: ${summary.title}, ${summary.headline}${maybeDelivered ? " (možná už dorazilo)" : ""}`;
+  const subject = retrySubject(summary, maybeDelivered);
   return sendEmail(
     resend,
     "opožděná kalkulace majiteli",
     { from: calculatorFrom(), to: owner, replyTo: lead.email, subject },
-    <CalculationRetryEmail summary={summary} customer={lead.email} createdAt={lead.created_at} maybeDelivered={maybeDelivered} />,
+    <CalculationRetryEmail subject={subject} summary={summary} customer={lead.email} createdAt={lead.created_at} maybeDelivered={maybeDelivered} />,
     { idempotencyKey: ownerEmailKey(lead.id), signal, replyToOptional: true }
   );
 };

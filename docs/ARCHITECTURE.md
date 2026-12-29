@@ -29,7 +29,7 @@ Co který spec pokrývá a kde je jeho kód.
 |---|---|---|
 | [Kalkulačka a ceny](specs/pricing.md) | ceny, výpočet a výběr v kalkulačce | `lib/calculator.ts`, `types/calculator.ts`, `components/layout/calculator/` |
 | [Poptávky a zprávy](specs/inquiries.md) | odeslání, ochrana proti spamu, uložení a e-maily | `lib/actions/`, `lib/services/`, `components/emails/` |
-| [E-maily](specs/emails.md) (schválený návrh) | vzhled, texty, stavba a obrázky e-mailů | `components/emails/`, `lib/services/resend/` |
+| [E-maily](specs/emails.md) (Lupa a vouchery zatím návrh) | vzhled, texty, stavba a obrázky e-mailů | `components/emails/`, `lib/services/resend/` |
 | [Obsah a SEO](specs/content-seo.md) | stránky, odkud berou obsah, metadata, výstupy pro vyhledávače a místa se značkou | `app/`, `types/`, `lib/seo/` |
 | [Pohyb a scroll](specs/motion.md) | plynulý scroll, animace, loader a omezený pohyb | `components/animations/`, `components/layout/wrappers/`, `lib/lenis.ts` |
 | [Vzhled](specs/vzhled.md) (schválený návrh) | barvy, písma, rozměry, tlačítka, okna a pohyb nového vzhledu | zatím jen prototyp |

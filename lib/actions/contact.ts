@@ -4,7 +4,7 @@ import { clientIp, isFlooding, isTracked, recordAttempt } from "@/lib/antiSpam";
 import { insertMessage } from "@/lib/services/supabase/queries/messages";
 import { sendContactEmail } from "@/lib/services/resend/sendContactEmail";
 import { lastSendError } from "@/lib/services/resend/send";
-import { CONTACT_TOPICS, DEFAULT_TOPIC, MESSAGE_MAX, type ContactTopic } from "@/types/contact";
+import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_TOPICS, DEFAULT_TOPIC, MESSAGE_MAX, type ContactTopic } from "@/types/contact";
 import { MIN_FILL_MS } from "@/types/lead";
 import { PROMO_PARAM, PROMO_PARAM_VALUE } from "@/types/promo";
 import { formFailed, formSent, type FormState } from "@/types/formState";
@@ -49,13 +49,10 @@ export const submitContact = async (_prev: FormState, data: FormData): Promise<F
   if (isTracked(ip)) await recordAttempt(ip);
   const promo = data.get(PROMO_PARAM) === PROMO_PARAM_VALUE;
   console.info(`[contact] Přijato od ${contact.email}${promo ? " — nárok na slevu" : ""}`);
-  const stored = await insertMessage(contact);
-  const { confirmationSent } = await sendContactEmail({ ...contact, promo });
-  if (!stored && !confirmationSent) {
-    return formFailed(
-      "send",
-      "Odeslání se nepovedlo. Zkus to prosím znovu, nebo mi napiš přímo na e-mail."
-    );
+  await insertMessage(contact);
+  const { ownerSent, confirmationSent } = await sendContactEmail({ ...contact, promo });
+  if (!ownerSent) {
+    return formFailed("send", `Dotaz se nepodařilo doručit. Zkuste to prosím znovu, zavolejte na ${CONTACT_PHONE}, nebo napište na ${CONTACT_EMAIL}.`);
   }
   if (!confirmationSent && isDev) console.warn("[contact] Potvrzení neodešlo:", lastSendError);
   return formSent(confirmationSent);
