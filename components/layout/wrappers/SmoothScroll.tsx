@@ -7,6 +7,7 @@ import { scrollToTarget, settleScroll } from "@/lib/lenis";
 import { followPageLinks } from "@/lib/motion/pageLinks";
 import { gsap, MOTION_OK, ScrollTrigger } from "@/lib/motion/setup";
 import { startSmoothScroll } from "@/lib/motion/smoothScroll";
+import { takeKeptPlace } from "@/lib/scrollPlace";
 import { enterRoute } from "@/lib/visitedRoutes";
 
 const HASH_WAIT_MS = 120;
@@ -26,7 +27,7 @@ const SmoothScroll: FC = () => {
     settleScroll();
     refresh();
     const timers = REFRESH_WAITS_MS.map((wait) => window.setTimeout(refresh, wait));
-    const hash = window.location.hash.slice(1);
+    const hash = takeKeptPlace(pathname) ? "" : window.location.hash.slice(1);
     timers.push(
       window.setTimeout(() => {
         const target = hash ? document.getElementById(hash) : null;

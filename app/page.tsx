@@ -1,4 +1,5 @@
 import { HeroSection, ServicesSection, FeaturedProjects, CalculatorSection, AboutSection, ContactSection, ScrollStage } from "@/components";
+import PageReady from "@/components/layout/PageReady";
 import SoftBackground from "@/components/layout/SoftBackground";
 import JsonLd from "@/components/seo/JsonLd";
 import { profileSchema, servicesSchema } from "@/lib/seo/structuredData";
@@ -25,6 +26,7 @@ const HomePage = () => {
           <ContactSection/>
         </ScrollStage>
       </div>
+      <PageReady/>
     </>
   );
 };

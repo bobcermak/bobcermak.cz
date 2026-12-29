@@ -10,7 +10,7 @@ export const TEXT_IMAGES = {
   "b-projekty": { text: "Moje projekty", width: 118, height: 26 },
   "b-odpovedet": { text: "Odpovědět zákazníkovi", width: 195, height: 26 },
   "b-web": { text: "bobcermak.cz", width: 105, height: 23 },
-  "b-sipka-cerna": { text: "→", width: 17, height: 26 },
+  "b-sipka": { text: "→", width: 26, height: 26 },
   "k-zadani": { text: "Zadání", width: 59, height: 25 },
   "k-navrh": { text: "Návrh", width: 54, height: 25 },
   "k-vyvoj": { text: "Vývoj", width: 51, height: 25 },

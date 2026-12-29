@@ -1,6 +1,7 @@
 import { Resend } from "resend";
+import { BRAND_FULL_NAME } from "@/types/brand";
 
-const FALLBACK_FROM = "Bob Čermák <onboarding@resend.dev>";
+const FALLBACK_FROM = `${BRAND_FULL_NAME} <onboarding@resend.dev>`;
 export const getResend = () => {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {

@@ -67,7 +67,7 @@ Výška 58 px (v liště cookies 50 px), text Onest 700 17 px. Ikona je ve vlast
 
 ## Grafika
 
-Stav k 2026-12-29. "Prototyp" je https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf. Ukládání do Supabase řeší T-066 (D-019).
+Stav k 2026-12-29. "Prototyp" je https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf. Ukládání do Supabase řeší T-067 (D-019).
 
 | Grafika | Stav | Rozměr (px) | Kde |
 |---|---|---|---|
@@ -75,14 +75,14 @@ Stav k 2026-12-29. "Prototyp" je https://claude.ai/artifact/NVka9489uwN5SaBmn4tJ
 | Favicona a ikona pro telefon | hotové | SVG, ICO 16 až 48, PNG 96, 180, 192, 512 | `public/images/brand`, `public/favicon.ico` |
 | Obrázek pro sdílení odkazu | návrh, web má starý (T-052) | 1200 × 630 | prototyp `identita/v-praxi` |
 | Profilovka | hotová | 1080 × 1080 | prototyp `prispevky/instagram/avatar.png` |
-| Příspěvky na Instagram | hotové, staré ceny opraví T-071 | 1080 × 1350 | prototyp `prispevky/instagram/prispevky` |
+| Příspěvky na Instagram | hotové, staré ceny opraví T-073 | 1080 × 1350 | prototyp `prispevky/instagram/prispevky` |
 | Story, výběry, reels s obálkami | hotové | 1080 × 1920 | prototyp `prispevky/instagram` |
 | LinkedIn banner a příspěvek | hotové | 1584 × 396, 1080 × 1350 | prototyp `prispevky/linkedin` |
-| Podpis e-mailu | hotový | 1120 × 340 | `public/email/podpis-2.gif` |
+| Podpis e-mailu | hotový | 1120 × 340 | `public/email/podpis-3.gif`, podpis do pošty prototyp `e-mail` |
 | QR kód | hotový | SVG | prototyp `obrazky/qr.svg` |
-| Makety a náhledy projektů | hotové, nové udělá T-067 | různé | `public/images/content`, prototyp `obrazky` |
+| Makety a náhledy projektů | hotové, nové udělá T-068 | různé | `public/images/content`, prototyp `obrazky` |
 | E-maily | kalkulace a dotaz hotové, ostatní návrh, popisuje [emails.md](emails.md) | hlavičky 1200 × 480 | prototyp `e-maily`, `obrazky/mail` |
-| Vizitka, leták | návrh, tisková data chybí (T-065) | určí T-065 | prototyp `identita/v-praxi` |
+| Vizitka, leták | návrh, tisková data chybí (T-066) | určí T-066 | prototyp `identita/v-praxi` |
 | Voucher | hotový na obrazovce, QR kód má kulaté body a rohy ve tvaru tlačítek a nese kód voucheru, k tisku není potřeba | - | prototyp `identita/voucher` |
 | Šablona nabídky a faktury, QR stojánek | není potřeba (D-051) | - | - |
 | Ukázky prací k ceníku | chybí (T-047H) | - | - |
@@ -92,7 +92,7 @@ Stav k 2026-12-29. "Prototyp" je https://claude.ai/artifact/NVka9489uwN5SaBmn4tJ
 Schválil Bob 2026-12-29 (T-015). Co jde vybrat a jak se počítá, popisuje [pricing.md](pricing.md#kroky-kalkulačky-návrh). Stavy jsou v prototypu ve složce Web, část Okna a stavy.
 
 - **Hover:** volba, která jde vybrat, se přemaluje limetkovým štětcem, povyskočí a nakloní se. Vybraná na hover nereaguje a právě odškrtnutá počká, až kurzor odejde. U listů se zvednou i všechny před ním. Na telefonu totéž vyvolá dotyk.
-- **Podtržení:** textové akce mají kreslenou vlnku a při hoveru stejný tah štětcem jako odkazy na webu. Rovné podtržení se nepoužívá.
+- **Podtržení:** textové akce mají kreslenou vlnku a při hoveru stejný tah štětcem jako odkazy na webu, vlnka se přitom [překreslí](#odkazy-a-hover). Rovné podtržení se nepoužívá.
 - **Pohyb při změně:** vybraná volba plynule dosedne z polohy, ve které byla při hoveru, a vystříknou z ní čárky, z předchozí štětec barvu setře, co mizí, odjede, listy se zalijí po jednom, cena poskočí, nové řádky rozpisu přijedou zprava a nová okénka se rozbalí. Obsah nikdy neposkočí: co zůstává, dojede na nové místo a výška formuláře se plynule změní, i u chybových hlášek. S omezeným pohybem se jen změní stav.
 - **Kroky:** 1. Základ, 2. Funkce, 3. Rozsah a péče (na telefonu „3. Rozsah“) a Odeslat. Ze druhého kroku jde rozsah přeskočit a poslat rovnou.
 - **Funkce:** skupiny Funkce systému, Doplňky webu a Grafika. Grafika je u webu sbalená za tlačítkem s čárkovaným okrajem. Další jazyk má po vybrání počítadlo.
@@ -111,19 +111,21 @@ Schválil Bob 2026-12-29 (T-015). Co jde vybrat a jak se počítá, popisuje [pr
 
 - Na klikatelných textech a řádcích přejede limetkový tah štětcem, text se lehce natočí a zvětší. Volby v kalkulačce a konfigurátoru mají jen limetkovou výplň.
 - Odkaz uvnitř věty je podtržený ručně kreslenou čárou.
+- **Podtržení se hýbe taky:** kde ho návrh má, zůstane, a při najetí se smaže a nakreslí znovu, i spolu se štětcem. Nikdy neleží bez reakce, i když to prototyp má jinak (Bob 2026-12-29). Při omezeném pohybu zůstane stát.
+- **Aktuální stránka** v hlavičce, menu i patičce drží čtyři rohové závorky jako u kurzoru, na světlé ploše černé, na tmavé limetkové. Při najetí se rozskočí a cvaknou zpět a pod slovem se nakreslí štětec. Vybral Bob 2026-12-29, kreslí je `NavLink`.
 - Hover má jen to, co po kliknutí něco udělá. Obrázky, výčty a řádky bez odkazu na myš nereagují. Každá klikatelná karta má zřetelný hover. Návrat z hoveru má taky plynulý přechod.
 - **Karta Web, Systém, AI, Aplikace** (pod velkými názvy služeb): najetí na název rovnou překreslí obrázek a černý blok k němu přejede a cestou se natáhne. Obrázek pod myší ožije podle obsahu: kurzor klikne na tlačítko, systémem projdou data, AI píše odpověď, telefon zazvoní. Po odjetí myši se pohyb dokončí. Na telefonu se přehraje jednou po každém nakreslení.
 - **Dotyk:** stav hoveru přijde s prstem a zůstane viditelný. Řádky se rozsvítí, když procházejí středem obrazovky.
 
 ## Kurzor, logo a navigace
 
-- **Kurzor** (jen myš): rohové závorky, nad klikatelným tužka, nad tím, co klik zavře, křížek. V hero lupa.
+- **Kurzor** (jen myš): rohové závorky, které obejmou tlačítko, nad textovým odkazem tužka, nad tím, co klik zavře, křížek. Na tmavé ploše je tužka černá s limetkovým obrysem, aby byla na štětci vidět (Bob 2026-12-29). V hero lupa.
 - **Logo:** symbol bc jedním tahem s „Studio“ pod jménem. V hlavičce černé bez podkladu, zůstává fixní a mění barvu podle podkladu. Po odscrollování zůstane jen značka. Ochranná zóna má šířku kruhu písmene b.
 - **Favicona:** limetkový symbol bc s černým obrysem, bez podkladového bloku, SVG. Tvar je v prototypu ve složce Logo a favicona, varianta 4 (vybral Bob 2026-12-27).
 - **Tlačítko menu:** vlnící se žížala s hrotem pastelky, 58 px (mobil 52 px), po kliknutí se zauzlí do křížku (D-030).
-- **Menu na počítači** (od 1101 px): v hlavičce jsou vidět Projekty, Ceník, Lupa na web a Kontakt, aktuální stránka je podtržená čárou. „Spočítat cenu“ se na úvodní stránce objeví až pod úvodní obrazovkou, do té doby stojí odkazy hned vedle hamburgeru a pak se plynule odsunou. Při rolování dolů je žížala jednu po druhé spolkne, při rolování nahoru je vyplivne. Mimo začátek stránky stojí na plném podkladu, černém nebo na tmavých plochách limetkovém. V užším okně a na telefonu je jen hamburger (D-043).
+- **Menu na počítači** (od 1101 px): v hlavičce jsou vidět Projekty, Ceník, Lupa na web a Kontakt, aktuální stránku drží závorky. „Spočítat cenu“ se na úvodní stránce objeví až pod úvodní obrazovkou, do té doby stojí odkazy hned vedle hamburgeru a pak se plynule odsunou. Při rolování dolů je žížala jednu po druhé spolkne, při rolování nahoru je vyplivne. Mimo začátek stránky stojí na plném podkladu, černém nebo na tmavých plochách limetkovém. V užším okně a na telefonu je jen hamburger (D-043).
 - **Menu a panel:** přes celou výšku bez posouvání. Z tlačítka se kruhem rozlijí vrstvy bílá, černá, limetková a černý panel, každá 1 s s odstupem 115 ms. Zavření 520 ms s odstupem 70 ms. Položky nemají animaci při načtení, hover štětcem ano.
-- **Místo posuvníku:** čára s hrotem pastelky vpravo, jde za ni chytit, na telefonu je vidět jen při posouvání (D-027).
+- **Místo posuvníku:** čára s hrotem pastelky vpravo, chytit jde jen za pastelku, na telefonu je vidět jen při posouvání (D-027).
 
 ## Okna, lišty a potvrzení
 

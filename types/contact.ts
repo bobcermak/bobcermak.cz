@@ -11,6 +11,7 @@ export const DEFAULT_TOPIC: ContactTopic = "Spolupráce";
 export const MESSAGE_MAX = 2000;
 export const CONTACT_EMAIL = "bob.cermak.dev@gmail.com";
 export const CONTACT_PHONE = "+420 774 377 630";
+export const CONTACT_REACH = "Celé Česko i online";
 export const CONTACT_PHONE_HREF = `tel:${CONTACT_PHONE.replace(/\s/g, "")}`;
 export const GITHUB_URL = "https://github.com/bobcermak";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/bob-%C4%8Derm%C3%A1k-0020ba376/";
@@ -32,7 +33,7 @@ export const CONTACT_INFO: ContactInfoItem[] = [
   { icon: "mail", label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
   { icon: "phone", label: CONTACT_PHONE, href: CONTACT_PHONE_HREF },
   { icon: "speed", label: "odpověď do 24 h" },
-  { icon: "place", label: "Praha, Liberec, online" },
+  { icon: "place", label: CONTACT_REACH },
 ];
 export const CONTACT_EYEBROW = "Spolupráce a dotazy";
 export const CONTACT_TITLE = "Napiš mi.";

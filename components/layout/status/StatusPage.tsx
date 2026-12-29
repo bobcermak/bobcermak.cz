@@ -1,4 +1,5 @@
 import type { CSSProperties, FC, ReactNode } from "react";
+import PageReady from "@/components/layout/PageReady";
 import PaintFlood from "./PaintFlood";
 
 type StatusPageProps = {
@@ -32,6 +33,7 @@ const StatusPage: FC<StatusPageProps> = ({ title, lead, drawing, children }) => 
     </h1>
     <p className="max-w-[30em] animate-rise [animation-delay:1.1s] motion-reduce:animate-none text-lead/[1.42] font-medium text-ink">{lead}</p>
     <div className="flex animate-rise flex-wrap gap-2 [animation-delay:1.22s] motion-reduce:animate-none">{children}</div>
+    <PageReady/>
   </section>
 );
 export default StatusPage;

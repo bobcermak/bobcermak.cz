@@ -1,5 +1,6 @@
 import type { FC, ReactNode } from "react";
 import Link from "next/link";
+import PageReady from "@/components/layout/PageReady";
 import SoftBackground from "@/components/layout/SoftBackground";
 import RevealSection from "@/components/layout/wrappers/RevealSection";
 import JsonLd from "@/components/seo/JsonLd";
@@ -37,6 +38,7 @@ const LegalPage: FC<LegalPageProps> = ({ title, updated, path, children }) => (
         </div>
       </div>
     </RevealSection>
+    <PageReady/>
   </>
 );
 export default LegalPage;

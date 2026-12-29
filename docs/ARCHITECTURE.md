@@ -31,7 +31,7 @@ Co který spec pokrývá a kde je jeho kód.
 | [Poptávky a zprávy](specs/inquiries.md) | odeslání, ochrana proti spamu, uložení a e-maily | `lib/actions/`, `lib/services/`, `components/emails/` |
 | [E-maily](specs/emails.md) (Lupa a vouchery zatím návrh) | vzhled, texty, stavba a obrázky e-mailů | `components/emails/`, `lib/services/resend/` |
 | [Obsah a SEO](specs/content-seo.md) | stránky dnešního i nového webu, odkud berou obsah, metadata, výstupy pro vyhledávače a místa se značkou | `app/`, `types/`, `lib/seo/` |
-| [Pohyb a scroll](specs/motion.md) | plynulý scroll, animace, loader a omezený pohyb | `lib/motion/`, `components/layout/header/`, `components/layout/menu/`, `components/animations/`, `components/layout/wrappers/`, `lib/lenis.ts` |
+| [Pohyb a scroll](specs/motion.md) | plynulý scroll, animace, loader, přechod mezi stránkami, kurzor, čára místo posuvníku a omezený pohyb | `lib/motion/`, `components/layout/header/`, `components/layout/menu/`, `components/layout/frame/`, `components/animations/`, `components/layout/wrappers/`, `lib/lenis.ts` |
 | [Vzhled](specs/vzhled.md) (schválený návrh) | barvy, písma, rozměry, tlačítka, okna a pohyb nového vzhledu | `app/globals.css`, `components/buttons/`, `components/icons/`, zbytek zatím jen prototyp |
 | [Nastavení webu a souhlas](specs/site-settings.md) | texty měněné bez nasazení, akce, cookies a analytika | `contexts/`, `components/overlays/`, `components/analytics/` |
 | [Vouchery](specs/vouchers.md) (schválený návrh) | konfigurátor pro podniky, prodej, platba, kód, faktura a uplatnění | zatím není |

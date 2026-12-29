@@ -43,7 +43,7 @@ Co projekt musí umět.
 ## Předpoklady
 
 - Vzhled webu, voucheru a obou konfigurátorů i nové logo vznikne v Artifacts a schválí ho Bob. Práce na UI na ně čeká.
-- Podoba, kterou popisují FR-004, FR-005, FR-007, FR-010, FR-013, FR-012, FR-017 až FR-019 a FR-022 až FR-027, je v prototypu v Artifacts, který Bob schválil 2026-12-26 (T-080H).
+- Podoba, kterou popisují FR-004, FR-005, FR-007, FR-010, FR-013, FR-012, FR-017 až FR-019 a FR-022 až FR-027, je v prototypu v Artifacts, který Bob schválil 2026-12-26 (T-082H).
 - Oborové balíčky zůstávají, reklama a plán RŮST se nenabízí a stránky z FR-006 vzniknou až po spuštění (D-036).
 - Do spuštění se pracuje s ukázkovými daty (recenze, video, fotky, čísla). Před spuštěním je nahradí skutečná data (T-046H, T-048).
 - Hlavní projekt je CarElectronic (D-012). Zbytek výběru určí Bob `[DOPLNIT]`.
@@ -205,7 +205,7 @@ Co projekt musí umět.
 - Schváleno: 2026-12-29, Bob.
 - AC:
   - AC-012.1: Podmínky: Bob potvrdí příchozí platbu. Výsledek: hned a jen jednou odejde e-mail s voucherem v PDF a unikátním kódem, který jde uplatnit jen jednou, a s fakturou. Ověření: zkušební objednávka, dvojí potvrzení platby a dvojí uplatnění.
-  - AC-012.2: Podmínky: objednávka částky i služby, dvojí kliknutí, změna částky po nepovedeném pokusu a podvržená cena. Výsledek: jedna objednávka s posledními údaji a cenou ze serveru, QR platba nese správný účet, částku a variabilní symbol. Ověření: test akce, přečtení QR kódu testem a na živém webu načtení bankovní aplikací (T-061).
+  - AC-012.2: Podmínky: objednávka částky i služby, dvojí kliknutí, změna částky po nepovedeném pokusu a podvržená cena. Výsledek: jedna objednávka s posledními údaji a cenou ze serveru, QR platba nese správný účet, částku a variabilní symbol. Ověření: test akce, přečtení QR kódu testem a na živém webu načtení bankovní aplikací (T-062).
   - AC-012.3: Podmínky: otevření odkazu z e-mailu bez klepnutí, neplatný token, přímé volání tlačítka jen s `id` objednávky a volání databáze veřejným klíčem. Výsledek: nic se nezmění a nic se neukáže. Ověření: test stránky a test migrací.
   - AC-012.4: Podmínky: výpadek databáze při objednávce, výpadek e-mailu Bobovi, kupujícímu a při doručení voucheru. Výsledek: bez uložení se platba neukáže, neodeslaný e-mail se pošle znovu nebo ho jde poslat tlačítkem a kód ani číslo faktury se nezmění. Ověření: průchod s místním serverem.
   - AC-012.5: Podmínky: voucher pro obdarovaného. Výsledek: obdarovaný dostane voucher bez faktury, kupující kopii voucheru a fakturu. Ověření: zkušební objednávka.

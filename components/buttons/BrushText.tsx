@@ -14,5 +14,5 @@ const PAINT = [
   "link-hover:before:animate-brush link-hover:before:[clip-path:inset(0)] link-hover:before:transition-none",
   "motion-reduce:link-hover:before:hidden",
 ].join(" ");
-const BrushText: FC<{ children: ReactNode }> = ({ children }) => <span className={`${TEXT} ${PAINT}`}>{children}</span>;
+const BrushText: FC<{ children: ReactNode }> = ({ children }) => <span data-brush className={`${TEXT} ${PAINT}`}>{children}</span>;
 export default BrushText;

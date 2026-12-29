@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
-import { BRAND_NAME, BRAND_SUFFIX } from "@/types/brand";
+import { BRAND_FULL_NAME, BRAND_NAME } from "@/types/brand";
 import { SITE_DESCRIPTION, SITE_LANG } from "@/types/site";
 
 const manifest = (): MetadataRoute.Manifest => ({
-  name: `${BRAND_NAME} ${BRAND_SUFFIX}`,
+  name: BRAND_FULL_NAME,
   short_name: BRAND_NAME,
   description: SITE_DESCRIPTION,
   lang: SITE_LANG,

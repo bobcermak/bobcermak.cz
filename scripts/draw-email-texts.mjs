@@ -1,6 +1,7 @@
 import { existsSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
+import { ICON_PATHS } from "../components/icons/paths.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const INK = "#0b0c0a";
@@ -24,7 +25,7 @@ const TEXTS = {
   "b-projekty": { text: "Moje projekty", size: 17, ...BODY, ...on(INK, LIME) },
   "b-odpovedet": { text: "Odpovědět zákazníkovi", size: 17, ...BODY, ...on(INK, LIME) },
   "b-web": { text: "bobcermak.cz", size: 15, ...BODY, ...on(INK, LIME) },
-  "b-sipka-cerna": { text: "→", size: 17, ...BODY, ...on(INK, LIME) },
+  "b-sipka": { text: "→", icon: "arrow", ...on(INK, LIME) },
   "k-zadani": { text: "Zadání", size: 17, ...BODY, ...on(WHITE, INK) },
   "k-navrh": { text: "Návrh", size: 17, ...BODY, ...on(WHITE, INK) },
   "k-vyvoj": { text: "Vývoj", size: 17, ...BODY, ...on(WHITE, INK) },
@@ -41,12 +42,18 @@ const span = ([name, { text, size, font, weight, spacing, color, outline, tight,
   `<span id="${name}" style="position:absolute;left:0;top:0;visibility:hidden;box-sizing:border-box;white-space:nowrap;` +
   `padding:${marked ? "3px 11px" : tight ? "0 3px 0 1px" : "2px"};font:${weight} ${size}px/1.2 ${font};letter-spacing:${spacing};color:${color};` +
   `-webkit-text-stroke:3px ${outline};paint-order:stroke fill"${marked ? " data-marked" : ""}>${text}</span>`;
+const ICON_BOX = 26;
+const ICON_SIZE = 23;
+const drawing = ([name, { icon, color, outline }]) =>
+  `<span id="${name}" data-icon style="position:absolute;left:0;top:0;visibility:hidden;width:${ICON_BOX}px;height:${ICON_BOX}px">` +
+  `<svg viewBox="0 0 24 24" width="${ICON_SIZE}" height="${ICON_SIZE}" fill="none" stroke-linecap="round" stroke-linejoin="round" style="display:block;overflow:visible;margin:${(ICON_BOX - ICON_SIZE) / 2}px">` +
+  `<path d="${ICON_PATHS[icon]}" stroke="${outline}" stroke-width="5"/><path d="${ICON_PATHS[icon]}" stroke="${color}" stroke-width="2.4"/></svg></span>`;
 const browser = await chromium.launch({ channel: "chrome" });
 try {
   const page = await browser.newPage({ deviceScaleFactor: 2 });
   await page.setContent(
     '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Onest:wght@700&display=swap">' +
-      `<body style="margin:0;background:transparent">${Object.entries(TEXTS).map(span).join("")}`,
+      `<body style="margin:0;background:transparent">${Object.entries(TEXTS).map((entry) => (entry[1].icon ? drawing(entry) : span(entry))).join("")}`,
     { waitUntil: "networkidle" }
   );
   const loaded = await page.evaluate(async () => {
@@ -59,12 +66,12 @@ try {
     const [width, height] = await page.evaluate((id) => {
       document.querySelectorAll("span").forEach((item) => (item.style.visibility = item.id === id ? "visible" : "hidden"));
       const item = document.getElementById(id);
-      if (id.startsWith("b-")) {
+      if (id.startsWith("b-") && !("icon" in item.dataset)) {
         const { font, lineHeight } = getComputedStyle(item);
         const canvas = document.createElement("canvas").getContext("2d");
         canvas.font = font;
         const { fontBoundingBoxAscent: up, fontBoundingBoxDescent: down } = canvas.measureText("H");
-        const shape = canvas.measureText(id === "b-sipka-cerna" ? item.textContent : "H");
+        const shape = canvas.measureText("H");
         const offset = up - down - shape.actualBoundingBoxAscent + shape.actualBoundingBoxDescent;
         item.style[offset > 0 ? "paddingBottom" : "paddingTop"] = `${2 + Math.abs(offset)}px`;
         item.style.lineHeight = lineHeight;

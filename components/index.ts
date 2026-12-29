@@ -8,5 +8,4 @@ export { default as CalculatorSection } from "./layout/calculator/CalculatorSect
 export { default as AboutSection } from "./layout/about/AboutSection";
 export { default as ContactSection } from "./layout/contact/ContactSection";
 export { default as SharedApis } from "./layout/apis/SharedApis";
-export { default as ScrollProgress } from "./layout/ScrollProgress";
 export { default as PromoPopup } from "./overlays/PromoPopup";

@@ -69,7 +69,11 @@ describe("AC-032.1 calculation e-mails", () => {
     expect(customer.subject).toBe("Vaše kalkulace: BYZNYS, 35 800 Kč");
     expect(owner.subject).toBe("Nová kalkulace: BYZNYS, 35 800 Kč");
     expect(customer.html).toContain("https://bobcermak.cz/email/h-kalkulace.png");
-    expect(customer.html).toContain("https://bobcermak.cz/email/podpis-2.gif");
+    expect(customer.html).toContain("https://bobcermak.cz/email/podpis-3.gif");
+    expect(customer.html).toContain("https://bobcermak.cz/email/b-sipka-3.png");
+    expect(customer.text).toContain("Bob Čermák Studio");
+    expect(customer.text).toContain("30107601");
+    expect(customer.html).toContain("linkedin.com/in/");
     expect(customer.html).toContain(`href="mailto:${OWNER}"`);
     expect(customer.html).toContain('href="https://bobcermak.cz/projekty"');
     expect(customer.text).toContain("vám osobně ozvu");

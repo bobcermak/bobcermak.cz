@@ -3,7 +3,7 @@ import { formatCzk } from "@/lib/calculator";
 import { systemFrom } from "@/lib/pricing";
 import { ABOUT_BIRTH, ABOUT_STACK, aboutBio } from "@/types/about";
 import { apis } from "@/types/apis";
-import { CONTACT_EMAIL, CONTACT_PHONE, GITHUB_URL, LINKEDIN_URL } from "@/types/contact";
+import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_REACH, GITHUB_URL, LINKEDIN_URL } from "@/types/contact";
 import { BASES, CARE, CORE, DEALS, PAGES, PRICE_ITEMS, RUSH_NOTE, YEARLY, type PriceItem } from "@/types/pricing";
 import { PROJECT_GROUPS } from "@/types/projectCatalog";
 import { services } from "@/types/services";
@@ -14,7 +14,7 @@ const contactBlock = () => [
   `- Telefon: ${CONTACT_PHONE}`,
   `- GitHub: ${GITHUB_URL}`,
   `- LinkedIn: ${LINKEDIN_URL}`,
-  "- Působiště: Praha, Liberec, online",
+  `- Působiště: ${CONTACT_REACH}`,
   "- Odpověď na poptávku: do 24 hodin",
 ];
 export const buildLlmsIndex = (): string =>

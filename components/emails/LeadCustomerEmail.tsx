@@ -5,6 +5,7 @@ import PriceBreakdown from "./PriceBreakdown";
 import ProcessSteps from "./ProcessSteps";
 import { button, divider, EMAIL_COLORS, eyebrow, heading, link, paragraph, price, priceBox, small } from "./emailTheme";
 import type { CalculatorResult } from "@/lib/calculator";
+import { BRAND_FULL_NAME } from "@/types/brand";
 import { REPLY_WITHIN_HOURS } from "@/types/lead";
 import { DEFAULT_SITE_SETTINGS } from "@/types/siteSettings";
 
@@ -67,7 +68,7 @@ const LeadCustomerEmail: FC<LeadCustomerEmailProps> = ({
       Napadlo tě mezitím něco dalšího? Stačí odpovědět na tenhle e-mail.
     </Text>
     <Text style={{ ...small, margin: "18px 0 0", color: EMAIL_COLORS.text2 }}>
-      Bob Čermák
+      {BRAND_FULL_NAME}
       <br />
       <Link href={`mailto:${replyTo}`} style={link}>
         {replyTo}

@@ -1,8 +1,9 @@
 import type { FC } from "react";
 import BrushText from "@/components/buttons/BrushText";
+import NavLink from "@/components/buttons/NavLink";
 import SiteLink from "@/components/buttons/SiteLink";
 import Icon from "@/components/icons/Icon";
-import { BRAND_NAME } from "@/types/brand";
+import { BRAND_FULL_NAME } from "@/types/brand";
 import { SOCIAL_LINKS } from "@/types/contact";
 import { ARES_URL, BUSINESS_ICO, LEGAL_LINKS, SOURCE_REPO } from "@/types/legal";
 import BackToTop from "./BackToTop";
@@ -30,7 +31,7 @@ const LEGAL = [
   "grid grid-cols-[repeat(3,auto)] items-center justify-between gap-x-10 gap-y-4 pb-6.5",
   "max-mid:grid-cols-[minmax(0,1fr)] max-mid:justify-items-start max-mid:gap-3.5",
 ].join(" ");
-const LEGAL_LINK = "inline-flex items-center font-medium text-on-dark";
+const LEGAL_LINK = "[--hold-color:var(--color-lime)] inline-flex items-center font-medium text-on-dark";
 const BOTTOM = [
   "grid grid-cols-[1fr_auto_1fr] items-center gap-4 pt-5.5 pb-7.5 *:last:justify-self-end",
   "max-mid:grid-cols-[minmax(0,1fr)] max-mid:justify-items-start max-mid:gap-2.5 max-mid:pt-5 max-mid:pb-6.5 max-mid:*:last:justify-self-start",
@@ -49,7 +50,7 @@ const Footer: FC = () => (
       <FooterMark/>
       <nav aria-label="Sociální sítě" className="grid flex-[0_1_560px] gap-2.5 max-mid:w-full max-mid:flex-none">
         {SOCIAL_LINKS.map((link) => (
-          <SiteLink key={link.icon} href={link.href} className={SOCIAL}>
+          <SiteLink key={link.icon} href={link.href} data-cursor-hold className={SOCIAL}>
             <Icon name={link.icon} stroke={2} className={`${SOCIAL_ICON} ${NETWORK}`}/>
             <span className="relative">{link.label}</span>
             <Icon name="arrow" stroke={2.6} className={`${SOCIAL_ICON} ${ARROW}`}/>
@@ -60,7 +61,7 @@ const Footer: FC = () => (
     <div className={LEGAL}>
       <div>
         <p className="text-[16px]/[1.5] text-balance text-inherit">
-          © {new Date().getFullYear()} {BRAND_NAME}. Všechna práva vyhrazena
+          © {new Date().getFullYear()} {BRAND_FULL_NAME}. Všechna práva vyhrazena
         </p>
         <p className="text-[14px]/[1.5] text-balance text-inherit">
           IČO{" "}
@@ -71,9 +72,9 @@ const Footer: FC = () => (
       </div>
       <nav aria-label="Právní informace" className="flex flex-wrap gap-x-8 max-mid:flex-col">
         {LEGAL_LINKS.map((link) => (
-          <SiteLink key={link.href} href={link.href} className={`${LEGAL_LINK} min-h-11`}>
-            <BrushText>{link.label}</BrushText>
-          </SiteLink>
+          <NavLink key={link.href} href={link.href} className={`${LEGAL_LINK} min-h-11`}>
+            {link.label}
+          </NavLink>
         ))}
       </nav>
       <SiteLink href={SOURCE_REPO} className={`${LEGAL_LINK} min-h-11`}>

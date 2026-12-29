@@ -3,7 +3,7 @@
 Pokrývá plynulý scroll, animace sekcí, loader a chování při omezeném pohybu. Vzhled jednotlivých sekcí sem nepatří.
 
 Stav: platí. Vazby: T-025.
-Kód: `lib/motion/`, `components/layout/header/`, `components/layout/menu/`, `components/animations/`, `components/layout/wrappers/`, `components/three/`, `lib/lenis.ts`, `lib/stagePin.ts`, `lib/firstInteraction.ts`, `lib/visitedRoutes.ts`. Požadavky: FR-009, FR-013, FR-017, NFR-001 (zatím nesplněné).
+Kód: `lib/motion/`, `components/layout/header/`, `components/layout/menu/`, `components/layout/frame/`, `components/layout/PageReady.tsx`, `components/animations/`, `components/layout/wrappers/`, `components/three/`, `lib/lenis.ts`, `lib/stagePin.ts`, `lib/firstInteraction.ts`, `lib/visitedRoutes.ts`. Požadavky: FR-009, FR-013, FR-017, NFR-001 (zatím nesplněné).
 
 ## Jak funguje
 
@@ -12,7 +12,7 @@ Kód: `lib/motion/`, `components/layout/header/`, `components/layout/menu/`, `co
 - **Sekce:** `RevealSection` animuje prvky s `data-reveal`, `data-scroll-out` a `data-drift`.
 - **Dvojice sekcí:** `ScrollStage` drží O mně a Služby na místě a posouvá je scrollem, když je okno vysoké aspoň 600 px a obsah se vejde. Jinak, a u dvojice Kalkulačka a Kontakt vždy, běží v toku stránky.
 - **Ztlumení:** v toku stránky první sekce při odjezdu zeslábne na 20 % a druhá z 20 % nabíhá. Týká se to i kalkulačky a kontaktního formuláře, což odporuje AC-009.2.
-- **Pozadí a ukazatele:** `ScrollProgress`, linky za kalkulačkou a na stránkách se starým vzhledem barevné skvrny `SoftBackground`. Skvrny jsou nehybné přechody bez rozmazání a bez JavaScriptu, na stránky v novém vzhledu nepatří.
+- **Pozadí a ukazatele:** linky za kalkulačkou a na stránkách se starým vzhledem barevné skvrny `SoftBackground`. Skvrny jsou nehybné přechody bez rozmazání a bez JavaScriptu, na stránky v novém vzhledu nepatří.
 - **Úvod homepage** se animuje v CSS, aby nečekal na JavaScript.
 - **Úvodní logo:** značka v hlavičce se při načtení webu nakreslí a jméno naskočí po písmenech. Při přechodu mezi stránkami se to neopakuje.
 - **Start úvodních animací:** jsou v CSS a skript v hlavičce je podrží (`data-intro`), dokud se stránka nenačte a prohlížeč není volný, nejdéle 2 s. Bez toho by část proběhla během načítání a obraz by jen problikl. Bez JavaScriptu jdou hned. Spouští je `lib/motion/intro.ts`, za 0,45 s po nich žížala vyplivne odkazy hlavičky.
@@ -30,7 +30,7 @@ Navštívené adresy se pamatují do obnovení stránky. Při návratu se obsah 
 
 ## Chyby a výpadky
 
-Při omezeném pohybu (`prefers-reduced-motion`) se obsah sekcí ukáže hned. Hlavička, menu, patička a scroll jsou bez pohybu. Pohyb ale zůstává u 3D visačky a tečky u aktivity z GitHubu.
+Při omezeném pohybu (`prefers-reduced-motion`) se obsah sekcí ukáže hned. Hlavička, menu, patička a scroll jsou bez pohybu, stránky se vymění hned a kreslený kurzor se nespustí. Pohyb ale zůstává u 3D visačky a tečky u aktivity z GitHubu.
 
 ## Menu
 
@@ -43,32 +43,36 @@ Chování a vzhled popisuje FR-017 a [vzhled.md](vzhled.md#kurzor-logo-a-navigac
 - „Spočítat cenu“ vede na `/#kalkulacka`. Panel s rychlou kalkulačkou dodá T-040. Blog přidá jeho vlastní návrh.
 - Bez JavaScriptu se menu na telefonu neotevře, obsah stránky a patička fungují dál.
 
-## Společný základ nového webu (návrh)
+## Kurzor a čára místo posuvníku
 
-Nahradí ještě `ScrollStage`, `SoftBackground`, `ScrollProgress` i `stagePin`. Podobu a časy animací určuje [vzhled.md](vzhled.md#pohyb).
+Kreslí je `PageFrame` v layoutu, vzhled popisuje [vzhled.md](vzhled.md#kurzor-logo-a-navigace).
 
-Do layoutu přibude kurzor, čára místo posuvníku, přechod mezi stránkami, místo pro okna a potvrzení odeslání.
+- **Místo posuvníku:** systémový posuvník skryje krátký skript ještě před prvním vykreslením, jinak by stránka poskočila. Bez JavaScriptu zůstane běžný a vrátí se i tehdy, když se čára do 10 s neobjeví. Klávesy, kolečko i dotyk fungují dál, čára je pro čtečku skrytá.
+- **Čára:** myš i prst reagují jen na tužku na jejím konci, zbytek čáry ani prázdný okraj ne. Za tužku jde stránka posouvat levým tlačítkem nebo prstem a popisek ukáže název sekce. Popisek zůstává pod hlavičkou, aby se neschoval za její tlačítka. Barvu bere z ploch pod sebou. Na telefonu je vidět jen při posouvání a barvy čte v každém druhém snímku, aby nezdržovala.
+- **Kurzor:** jen s myší a oknem od 901 px, bez omezeného pohybu. U pera, dotyku a bez skriptu zůstane systémový, v textových polích textový.
+- **Co kurzor pozná:** `data-brush` na textu ukáže tužku, `data-cursor-hold` nechá závorky obejmout i velký prvek, `data-closes` ukáže křížek.
 
-- **Náročné věci:** lupa v hero, magnetická tlačítka a kresby mimo obrazovku začnou až po načtení. Animace mimo obrazovku a na skryté kartě stojí.
+## Přechod mezi stránkami
 
-### Kurzor a čára místo posuvníku (návrh)
-
-- **Místo posuvníku:** systémový posuvník se skryje, až když kreslená čára běží. Bez JavaScriptu tak zůstane běžný. Klávesy, kolečko i dotyk fungují dál, čára je pro čtečku skrytá.
-- **Kurzor:** jen u myši. Když skript neběží, zůstane systémový.
-
-### Přechod mezi stránkami (návrh)
-
-1. Klepnutí na odkaz v rámci webu zachytí jedno místo v layoutu. Nová karta, stažení, jiný web, klepnutí s klávesou Ctrl nebo Shift a kotva na stejné stránce jdou beze změny.
+1. Klepnutí na odkaz v rámci webu zachytí `lib/motion/pageTransition.ts`. Nová karta, stažení, soubor, jiný web, klepnutí s klávesou Ctrl nebo Shift a kotva na stejné stránce jdou beze změny.
 2. Stránka se začne načítat hned, tahy mezitím zakryjí starou (0,8 s).
 3. Adresa se změní, až když je zakryto. Nová stránka začne nahoře nebo u kotvy a tahy se smažou (0,75 s), až když je vykreslená.
-4. Když nová stránka není do 4 s po zakrytí, prohlížeč ji otevře běžným načtením. Když animace selže, odkaz funguje jako obyčejný. Tahy nikdy nezůstanou přes stránku.
+4. Když nová stránka není do 4 s po zakrytí, prohlížeč ji otevře běžným načtením. Tahy odjedou hned, do načtení je vidět stará stránka. Když animace selže, odkaz funguje jako obyčejný. Tahy nikdy nezůstanou přes stránku.
 
-- Další klepnutí během přechodu se ignoruje, kromě tlačítka Zpět.
-- Nová stránka se bere jako vykreslená, až když se ohlásí její vlastní obsah. Čekání zakrývají tahy.
+- **Hlášení stránky:** nová stránka se bere jako vykreslená, až když se ohlásí její vlastní obsah. Každá stránka proto obsahuje `PageReady` (`LegalPage` a `StatusPage` ho mají v sobě), hlídá to `tests/unit/pageReady.test.ts`.
+- Další klepnutí během zakrývání a čekání se ignoruje, kromě tlačítka Zpět. Klepnutí na jiný odkaz během mazání platí: tahy se vrátí a web pokračuje na novou stránku (Bob 2026-12-29).
 - Zpět během zakrývání zruší čekající přechod a tahy se smažou.
 - Zpět a vpřed v prohlížeči přechod nepřehrává a vrátí stránku na místo, kde byla.
 - Po přechodu je fokus na začátku obsahu a čtečka oznámí název stránky.
 - Při omezeném pohybu se stránka vymění hned.
+
+## Společný základ nového webu (návrh)
+
+Nahradí ještě `ScrollStage`, `SoftBackground` i `stagePin`. Podobu a časy animací určuje [vzhled.md](vzhled.md#pohyb).
+
+Do layoutu přibude místo pro okna a potvrzení odeslání.
+
+- **Náročné věci:** lupa v hero, magnetická tlačítka a kresby mimo obrazovku začnou až po načtení. Animace mimo obrazovku a na skryté kartě stojí.
 
 ### Okna (návrh)
 

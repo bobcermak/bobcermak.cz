@@ -1,9 +1,9 @@
-import { gsap, motionAllowed } from "./setup";
+import { gsap, motionAllowed, MOUSE } from "./setup";
 
 const REACH = 46;
 type Magnet = { button: HTMLElement; icon: HTMLElement | null; limit: number; near: boolean };
 const magnets = new Set<Magnet>();
-const canPull = () => window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 901px)").matches && motionAllowed();
+const canPull = () => window.matchMedia(MOUSE).matches && motionAllowed();
 const moveTo = (magnet: Magnet, x: number, y: number, settle = false) => {
   const how = settle
     ? { duration: 0.7, ease: "elastic.out(1,.45)", clearProps: "transform", overwrite: true }

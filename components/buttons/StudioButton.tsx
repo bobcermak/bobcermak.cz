@@ -61,7 +61,7 @@ const StudioButton: FC<LinkProps | NativeProps> = (props) => {
   );
   if (props.href !== undefined) {
     return (
-      <SiteLink ref={(node) => void (rootRef.current = node)} href={props.href} onClick={onClick} className={className}>
+      <SiteLink ref={(node) => void (rootRef.current = node)} href={props.href} onClick={onClick} data-cursor-hold className={className}>
         {content}
       </SiteLink>
     );
@@ -70,6 +70,7 @@ const StudioButton: FC<LinkProps | NativeProps> = (props) => {
     <button
       ref={(node) => void (rootRef.current = node)}
       type={props.type}
+      data-cursor-hold
       aria-busy={busy || undefined}
       aria-disabled={blocked || undefined}
       onClick={blocked ? (event) => event.preventDefault() : onClick}

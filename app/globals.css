@@ -79,6 +79,7 @@
   --ease-spring: cubic-bezier(0.3, 1.6, 0.5, 1);
   --ease-brush: cubic-bezier(0.5, 0, 0.15, 1);
   --animate-brush: brush 0.56s var(--ease-brush);
+  --animate-snap: snap 0.5s var(--ease-spring);
   --animate-ring: ring 0.7s var(--ease-studio);
   --animate-hop: hop 0.6s cubic-bezier(0.4, 0, 0.2, 1);
   --animate-draw: draw 0.62s cubic-bezier(0.45, 0, 0.2, 1) backwards;
@@ -121,6 +122,7 @@
 @custom-variant over-lime ([data-surface="lime"] &);
 @custom-variant over-dark ([data-surface="dark"] &);
 @custom-variant short (@media (max-height: 560px));
+@custom-variant no-hover (@media (hover: none));
 @custom-variant link-hover {
   @media (hover: hover) {
     :is(a, button, summary):hover & {
@@ -156,12 +158,23 @@ html {
   text-rendering: optimizeLegibility;
   overscroll-behavior: none;
   overflow-x: clip;
-  /* Nativní scrollbar skrytý, používáme vlastní ScrollProgress. */
+}
+
+:root[data-scrollbar] {
   scrollbar-width: none;
 }
 
-html::-webkit-scrollbar {
+:root[data-scrollbar]::-webkit-scrollbar {
   display: none;
+}
+
+:root[data-mouse="drawn"],
+:root[data-mouse="drawn"] * {
+  cursor: none !important;
+}
+
+:root[data-mouse="drawn"] :is(input:not([type="radio"], [type="checkbox"], [type="range"], [type="color"], [type="file"], [type="submit"]), textarea) {
+  cursor: text !important;
 }
 
 body {
@@ -236,6 +249,12 @@ body {
 }
 
 /*Animations*/
+
+@keyframes snap {
+  40% {
+    translate: var(--snap);
+  }
+}
 
 @keyframes brush {
   from {
@@ -497,15 +516,6 @@ body {
 }
 
 @layer components {
-  .scroll-progress__bar {
-    background-color: var(--color-accent-blue-strong);
-    box-shadow: 0 0 14px rgba(111, 134, 214, 0.55);
-    width: 0;
-    border-radius: 999px;
-    opacity: 0;
-    transition: opacity 250ms ease;
-  }
-
   .hero-lines-anim {
     width: 100%;
     height: 100%;

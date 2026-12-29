@@ -1,13 +1,25 @@
 import { scrollToTarget } from "@/lib/lenis";
 
-const samePageUrl = (event: MouseEvent): URL | null => {
-  const link = (event.target as HTMLElement).closest("a");
+const FILE = /\.\w+$/;
+const clickedLink = (event: MouseEvent) => (event.target as Element).closest<HTMLAnchorElement>("a[href]");
+// Address that this web opens in the same tab, nothing for other webs, files, new tabs and clicks with a key
+const ownUrl = (event: MouseEvent): URL | null => {
+  const link = clickedLink(event);
   if (!link?.href || link.hasAttribute("download")) return null;
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return null;
   if (link.target && link.target !== "_self") return null;
-  const url = new URL(link.href);
-  const same = url.origin === window.location.origin && url.pathname === window.location.pathname;
-  return same ? url : null;
+  const url = new URL(link.href, window.location.href);
+  return url.origin === window.location.origin && !FILE.test(url.pathname) ? url : null;
+};
+const samePageUrl = (event: MouseEvent): URL | null => {
+  const url = ownUrl(event);
+  return url?.pathname === window.location.pathname ? url : null;
+};
+// The address when the click leaves for another page of this web, undefined when the browser alone handles the link
+export const leavingUrl = (event: MouseEvent): URL | null | undefined => {
+  const url = ownUrl(event);
+  if (!url) return clickedLink(event) ? undefined : null;
+  return url.pathname === window.location.pathname ? null : url;
 };
 // Scrolls smoothly to anchors on the same page and to its top when a link leads to the page itself
 export const followPageLinks = () => {
@@ -30,11 +42,11 @@ export const followPageLinks = () => {
     if (url.search === window.location.search) event.preventDefault();
     goTo(target);
   };
-  window.addEventListener("click", goToTop, true);
+  document.addEventListener("click", goToTop, true);
   window.addEventListener("click", goToAnchor);
   return () => {
     cancelAnimationFrame(frame);
-    window.removeEventListener("click", goToTop, true);
+    document.removeEventListener("click", goToTop, true);
     window.removeEventListener("click", goToAnchor);
   };
 };

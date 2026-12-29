@@ -11,5 +11,6 @@ if (typeof window !== "undefined") {
   CustomEase.create("dive", "0.5,0,0.9,0.7");
 }
 export const MOTION_OK = "(prefers-reduced-motion: no-preference)";
+export const MOUSE = "(hover: hover) and (pointer: fine) and (min-width: 901px)";
 export const motionAllowed = () => window.matchMedia(MOTION_OK).matches;
 export { gsap, ScrollTrigger };

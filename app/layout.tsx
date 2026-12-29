@@ -5,12 +5,13 @@ import ConsentProvider from "@/contexts/ConsentContext";
 import Header from "@/components/layout/header/Header";
 import Footer from "@/components/layout/footer/Footer";
 import SmoothScroll from "@/components/layout/wrappers/SmoothScroll";
-import ScrollProgress from "@/components/layout/ScrollProgress";
+import PageFrame from "@/components/layout/frame/PageFrame";
 import CookieBanner from "@/components/overlays/CookieBanner";
 import PromoPopup from "@/components/overlays/PromoPopup";
 import Analytics from "@/components/analytics/Analytics";
 import JsonLd from "@/components/seo/JsonLd";
 import { INTRO_SCRIPT } from "@/lib/motion/intro";
+import { SCROLLBAR_SCRIPT } from "@/lib/scrollbar";
 import { STAGE_PIN_SCRIPT } from "@/lib/stagePin";
 import { appEnv } from "@/lib/env";
 import { personSchema, websiteSchema } from "@/lib/seo/structuredData";
@@ -119,17 +120,18 @@ export default function RootLayout({
           <meta name="app-env" content={appEnv()}/>
           <script dangerouslySetInnerHTML={{ __html: STAGE_PIN_SCRIPT }}/>
           <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }}/>
+          <script dangerouslySetInnerHTML={{ __html: SCROLLBAR_SCRIPT }}/>
           <JsonLd data={personSchema()}/>
           <JsonLd data={websiteSchema()}/>
           <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt"/>
         </head>
         <body className="font-montserrat">
           <ConsentProvider>
-            <ScrollProgress/>
             <Header/>
-            <main>{children}</main>
+            <main tabIndex={-1} className="outline-none">{children}</main>
             <Footer/>
             <SmoothScroll/>
+            <PageFrame/>
             <PromoPopup/>
             <CookieBanner/>
             <Analytics/>

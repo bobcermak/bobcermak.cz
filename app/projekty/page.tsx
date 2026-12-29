@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/metadata";
+import PageReady from "@/components/layout/PageReady";
 import SoftBackground from "@/components/layout/SoftBackground";
 import RevealSection from "@/components/layout/wrappers/RevealSection";
 import GithubSection from "@/components/layout/github/GithubSection";
@@ -58,6 +59,7 @@ const ProjectsPage = async () => {
         />
         <GithubSection activity={github}/>
       </RevealSection>
+      <PageReady/>
     </>
   );
 };

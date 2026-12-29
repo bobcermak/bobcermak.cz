@@ -3,8 +3,7 @@
 import { useCallback, useRef, useState, type FC } from "react";
 import { usePathname } from "next/navigation";
 import { useGSAP } from "@gsap/react";
-import BrushText from "@/components/buttons/BrushText";
-import SiteLink from "@/components/buttons/SiteLink";
+import NavLink from "@/components/buttons/NavLink";
 import StudioButton from "@/components/buttons/StudioButton";
 import Menu from "@/components/layout/menu/Menu";
 import { watchHeader, type HeaderLook } from "@/lib/motion/headerScroll";
@@ -22,8 +21,9 @@ const RESIZE_WAIT_MS = 150;
 const LINKS_WAIT_MS = 450;
 const NAV = [
   "relative -z-1 hidden h-14.5 items-center gap-0.5 px-2 font-text text-[17px]/[1.1] font-bold text-ink wide:flex",
-  "[--brush-inset:-0.45em_-11px_-0.4em] [transition:color_0.25s,translate_0.42s_var(--ease-studio)] motion-reduce:transition-none",
+  "[--brush-inset:-0.45em_-11px_-0.4em] [--hold-inset:-9px_-11px] [transition:color_0.25s,translate_0.42s_var(--ease-studio)] motion-reduce:transition-none",
   "group-data-price/bar:-translate-x-[var(--price-width,238px)]",
+  "data-solid:[--hold-color:var(--color-lime)] over-dark:[--hold-color:var(--color-lime)] over-dark:data-solid:[--hold-color:var(--color-ink)]",
   "data-solid:text-paper over-lime:not-data-solid:[--brush-paint:var(--color-paper)]",
   "over-dark:text-paper over-dark:data-solid:text-ink over-dark:data-solid:[--brush-paint:var(--color-paper)]",
 ].join(" ");
@@ -127,33 +127,11 @@ const Header: FC = () => {
           data-solid={look.linksSolid || undefined}
           className={`${NAV} ${NAV_BASE}`}
         >
-          {HEADER_LINKS.map((link) => {
-            const current = pathname === link.href;
-            return (
-              <SiteLink
-                key={link.href}
-                href={link.href}
-                aria-current={current ? "page" : undefined}
-                className="relative flex min-h-12 items-center px-3.25 whitespace-nowrap"
-              >
-                <BrushText>{link.label}</BrushText>
-                {current && (
-                  <svg
-                    viewBox="0 0 100 10"
-                    preserveAspectRatio="none"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={3.2}
-                    strokeLinecap="round"
-                    aria-hidden="true"
-                    className="absolute bottom-1.5 left-3.25 h-2 w-[calc(100%-26px)] overflow-visible"
-                  >
-                    <path vectorEffect="non-scaling-stroke" d="M2 6C14 1 24 9 38 5S62 2 74 6S92 7 98 3"/>
-                  </svg>
-                )}
-              </SiteLink>
-            );
-          })}
+          {HEADER_LINKS.map((link) => (
+            <NavLink key={link.href} href={link.href} className="relative flex min-h-12 items-center px-3.25 whitespace-nowrap">
+              {link.label}
+            </NavLink>
+          ))}
         </nav>
         <div ref={priceRef} className={PRICE}>
           <StudioButton href={PRICE_HREF} variant={look.surface === "dark" ? "lime" : "ink"} icon="calculator" pull={3}>

@@ -21,9 +21,9 @@ const ActionButton: FC<ActionButtonProps> = ({ href, label }) => {
             </a>
           </td>
           <td width="4" />
-          <td {...bg(LIME)} style={cell("15px 18px")}>
-            <a href={href} aria-hidden="true" data-skip-in-text="true" tabIndex={-1} style={{ ...link, padding: "15px 18px" }}>
-              <TextImage name="b-sipka-cerna" />
+          <td {...bg(LIME)} style={cell("15px")}>
+            <a href={href} aria-hidden="true" data-skip-in-text="true" tabIndex={-1} style={{ ...link, padding: "15px" }}>
+              <TextImage name="b-sipka" />
             </a>
           </td>
         </tr>

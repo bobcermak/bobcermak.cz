@@ -55,6 +55,7 @@ const Modal: FC<ModalProps> = ({ open, onClose, labelledBy, accentClass, wide = 
   return createPortal(
     <div
       data-lenis-prevent
+      data-closes
       className={`fixed inset-0 z-100 overflow-y-auto overscroll-contain bg-ink/45 backdrop-blur-sm ${
         leaving
           ? "pointer-events-none motion-safe:animate-[fadeOut_0.26s_ease-in_both]"

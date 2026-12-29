@@ -13,9 +13,9 @@ Předloha je v [prototypu](https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf) ve
 - Každý e-mail má vlastní hlavičku: obrázek s logem, obřím nadpisem na dva řádky a jednou kresbou. Hlavní údaj a tlačítko jsou hned pod ní.
 - E-mail má jeden vzhled, stejný ve světlém i tmavém režimu (D-056). Podklad je neutrální černá `#0a0a0a`, oddělené pásy a rámečky `#1c1c1c`, linky `#3d3d3d`, výrazné plochy limetková `#c6ff1a`. Text je bílý nebo šedý `#bdbdbd`. Bílé pásy ani jiný odstín zelené v e-mailu nejsou. Značková černá `#0b0c0a` má zelený nádech, který po zesvětlení v Gmailu vystoupí, proto na plochách není.
 - Na limetkovém pásu a v tlačítkách jsou jen obrázky, protože běžný text by Gmail v tmavém režimu přebarvil na bílou. Ostatní text je na černé. Zpráva zákazníka, akce a upozornění jsou v tmavě šedém rámečku.
-- Tlačítko je limetkové, má tři oblé rohy a levý dolní ostrý, šipka je ve vlastním bloku. Hover ani animace e-mail nemá, kromě podpisu.
+- Tlačítko je limetkové, má tři oblé rohy a levý dolní ostrý, šipka je ve vlastním bloku a je to kreslená šipka z tlačítek webu (`components/icons/paths.ts`), ne znak z písma. Hover ani animace e-mail nemá, kromě podpisu.
 - Hlavní částka je velký text (56 px, na telefonu 44 px). Částka delší než 10 znaků se zmenší, aby se na 360 px vešla na jeden řádek. Měsíční cena je na vlastním řádku pod jednorázovou, a když jednorázová není, je hlavní částkou ona s dovětkem „měsíčně“.
-- E-mail zákazníkovi končí podpisem: `podpis-2.gif`, telefon, e-mail a tlačítko bobcermak.cz. E-mail Bobovi má místo něj řádek „Automatická zpráva z bobcermak.cz. Zákazníkovi odpovíte tlačítkem nahoře.“
+- E-mail zákazníkovi končí podpisem: `podpis-3.gif` s celou značkou Bob Čermák Studio, telefon, e-mail a tlačítko bobcermak.cz, pod linkou název studia, „Celé Česko i online“, IČO a odkazy na LinkedIn a GitHub (`SOCIAL_LINKS`). E-mail Bobovi má místo něj řádek „Automatická zpráva z bobcermak.cz. Zákazníkovi odpovíte tlačítkem nahoře.“
 
 ## Přehled e-mailů
 
@@ -55,13 +55,13 @@ Předloha je v [prototypu](https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf) ve
 - Každý obrázek má rozměry, hlavička i text, který se ukáže místo ní. S vypnutými obrázky zůstane nadpis, cena, text i tlačítka.
 - Každá plocha má kromě barvy i přechod ve stejné barvě, ten Gmail v tmavém režimu nepřebarví. Gmail na iPhonu převrací barvu textu, dvojí prolnutí ve `FixedText` ji vrátí zpět. Obrázky do `FixedText` nepatří. Ikony mají průhledné rohy.
 - Obrázky textů i černé hlavičky jsou průhledné, jen s tenkým obrysem v barvě pásu. Když Gmail pás přebarví, kolem textu nevznikne rámeček. Nadpisy sekcí mají pod sebou limetkový štětec jako hero, takže jsou čitelné na každém podkladu.
-- Popisek tlačítka je v obrázku vystředěný podle výšky velkých písmen, šipka podle své kresby.
+- Popisek tlačítka je v obrázku vystředěný podle výšky velkých písmen, šipka je na střed čtvercového bloku.
 - Outlook na počítači nezná odsazení odkazu ani náhradní písmo. Velikost tlačítka proto drží `Button` z React Email a Outlook dostane Arial podmíněným stylem. Rohy ukáže hranaté a z podpisu jen první snímek, to je v pořádku.
 - HTML jednoho e-mailu má nejvýš 90 kB, Gmail delší uřízne. Ke každému jde i textová verze.
 
 ## Obrázky
 
-Obrázky jsou v `public/email/` a e-mail je načítá z `https://bobcermak.cz/email/` (D-054). Hlavičky jsou PNG 1200 × 480 px, ikony 112 × 112 px, texty mají dvojnásobek zobrazené velikosti: nadpisy sekcí `n-*`, čísla `c-*`, kroky `k-*`, tlačítka `b-*` a znaky částky `p-*`. Na konci jména je číslo verze (`VERSION` ve skriptu), při změně vzhledu se zvýší. Podpis je `podpis-2.gif`, starší `podpis.gif` zůstává kvůli odeslaným e-mailům.
+Obrázky jsou v `public/email/` a e-mail je načítá z `https://bobcermak.cz/email/` (D-054). Hlavičky jsou PNG 1200 × 480 px, ikony 112 × 112 px, texty mají dvojnásobek zobrazené velikosti: nadpisy sekcí `n-*`, čísla `c-*`, kroky `k-*`, tlačítka `b-*` a znaky částky `p-*`. Na konci jména je číslo verze (`VERSION` ve skriptu), při změně vzhledu se zvýší. Podpis je `podpis-3.gif`, starší `podpis.gif` a `podpis-2.gif` zůstávají kvůli odeslaným e-mailům.
 
 - Texty kreslí `node scripts/draw-email-texts.mjs` (potřebuje Chrome) a zapíše jejich rozměry do `components/emails/mail/textImages.ts`. Existující obrázek přeskočí.
 - Soubor, který už v nějakém e-mailu odešel, se nepřepisuje ani nemaže. Změněný obrázek dostane nové jméno.
@@ -71,7 +71,7 @@ Obrázky jsou v `public/email/` a e-mail je načítá z `https://bobcermak.cz/em
 
 Skript `node scripts/send-test-emails.mjs` vykreslí všech pět e-mailů včetně neuložené a opožděné kalkulace, akce a předplatného s pevnými ukázkovými údaji a pošle je přes `sendEmail`. Běží jen mimo živý web, takže předmět má `[ZKOUŠKA]`. Příjemce je `LEAD_TO_EMAIL`, pro každou schránku se nastaví zvlášť. Odesílatel musí být z domény ověřené v Resendu, zkušební adresa Resendu do cizích schránek neposílá.
 
-Zkouší se Gmail na počítači a v telefonu, Seznam a Outlook (web i program pro Windows, pokud je po ruce). U každého se zapíše, jestli e-mail přišel do doručené pošty a prošel SPF, DKIM a DMARC. Po spuštění webu se zkouška zopakuje s obrázky z bobcermak.cz (T-061).
+Zkouší se Gmail na počítači a v telefonu, Seznam a Outlook (web i program pro Windows, pokud je po ruce). U každého se zapíše, jestli e-mail přišel do doručené pošty a prošel SPF, DKIM a DMARC. Po spuštění webu se zkouška zopakuje s obrázky z bobcermak.cz (T-062).
 
 ## Chyby a výpadky
 

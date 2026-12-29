@@ -205,6 +205,25 @@ test("D-043 the header links hide while scrolling down and return on the way up"
   await expect(links.getByRole("link", { name: "Projekty" })).toHaveAttribute("aria-current", "page");
 });
 
+test("brackets hold the current page in the header, the menu and the footer and snap under the mouse", async ({ page }) => {
+  await visit(page, "/cookies");
+  const places = [page.getByRole("contentinfo").getByRole("navigation", { name: "Právní informace" })];
+  await expect(places[0].locator("[aria-current=page]")).toHaveText("Cookies");
+  await visit(page, "/projekty");
+  if (!isPhone(page)) places.push(page.getByRole("navigation", { name: "Hlavní menu" }));
+  await page.getByRole("button", { name: "Otevřít menu" }).click();
+  const menu = page.getByRole("dialog", { name: "Menu" }).getByRole("navigation");
+  await expect(menu.locator("[data-held]")).toHaveCount(1);
+  await expect(menu.getByRole("link", { name: "Projekty" })).toHaveAttribute("aria-current", "page");
+  if (isPhone(page)) return;
+  await page.keyboard.press("Escape");
+  const link = places[1].getByRole("link", { name: "Projekty" });
+  await expect(places[1].locator("[data-held]")).toHaveCount(1);
+  await page.waitForTimeout(1500);
+  await link.hover();
+  await expect(link.locator("[data-held] i").first()).toHaveCSS("animation-name", (await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches)) ? "none" : "snap");
+});
+
 test("the header links sit on whole pixels so their text stays sharp", async ({ page }) => {
   test.skip(isPhone(page), "the links are only on wide screens");
   for (const width of [1280, 1440, 1920]) {

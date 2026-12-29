@@ -2,7 +2,7 @@
 
 import { useRef, type FC, type KeyboardEvent, type MouseEvent, type RefObject } from "react";
 import { useGSAP } from "@gsap/react";
-import BrushText from "@/components/buttons/BrushText";
+import NavLink from "@/components/buttons/NavLink";
 import SiteLink from "@/components/buttons/SiteLink";
 import StudioButton from "@/components/buttons/StudioButton";
 import Icon from "@/components/icons/Icon";
@@ -25,6 +25,7 @@ const CONTENT = [
   "short:grid-cols-[minmax(0,1fr)_auto] short:grid-rows-[auto] short:content-center short:items-end",
 ].join(" ");
 const LINK = [
+  "[--hold-color:var(--color-lime)] [--hold-corner:max(9px,0.21em)] [--hold-inset:0.02em_-0.24em_0] [--hold-line:max(3px,0.06em)]",
   "block w-max max-w-full py-[0.04em] font-heading font-semibold tracking-heading max-mid:py-[0.14em] short:py-0",
   "text-[length:min(6vw,calc((100vh-150px)/8.2),150px)]/[1.18]",
   "max-mid:text-[length:min(8vw,calc((100svh-360px)/8.4),60px)] short:text-[length:min(6vw,calc((100svh-96px)/8))]",
@@ -146,9 +147,9 @@ const Menu: FC<MenuProps> = ({ open, onClose, buttonRef, crossRef }) => {
         <div className={CONTENT}>
           <nav aria-label="Menu" className="max-mid:self-center">
             {MENU_LINKS.map((link) => (
-              <SiteLink key={link.href} href={link.href} className={LINK}>
-                <BrushText>{link.label}</BrushText>
-              </SiteLink>
+              <NavLink key={link.href} href={link.href} className={LINK}>
+                {link.label}
+              </NavLink>
             ))}
           </nav>
           <div className={CONTACTS}>
