@@ -112,3 +112,19 @@ Ukládání: vše jen lokálně, v gitu je pouze tento katalog
 - Líbí se: dvanáct služeb ve třech sloupcích, u každé jednoduchá ikona, vše hned pod nadpisem
 - Nebrat: modrá barva a texty
 - Stav: nová
+
+### I-014 Greenlane: e-mail z barevných pásů
+- Soubory: 2026-12-29-greenlane-email-pasy.png
+- Zdroj: od uživatele, 2026-12-29
+- Štítky: rozvržení, typografie; e-maily
+- Líbí se: plné bloky přes celou šířku, každý říká jednu věc; obří nadpis na dva řádky s jedním velkým obrázkem; body s velkou jednoduchou ikonou; tlačítko hned nahoře
+- Nebrat: logo, fotky, texty, barvy cizí značky
+- Stav: nová
+
+### I-015 Bite: sada e-mailů
+- Soubory: 2026-12-29-bite-emaily.png
+- Zdroj: od uživatele, 2026-12-29
+- Štítky: rozvržení, barva; e-maily
+- Líbí se: stejná značka, ale každý e-mail má vlastní horní část a barvu
+- Nebrat: logo, fotky, texty, barvy a písma cizí značky
+- Stav: nová

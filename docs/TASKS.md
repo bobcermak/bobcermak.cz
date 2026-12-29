@@ -410,7 +410,7 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Hotovo když: Bob schválí vzhled všech e-mailů a návrh je zapsaný ve specu.
 - Ověření:
   - Plán: Náhled každého e-mailu na 390 px a na počítači, ve světlém i tmavém režimu, a zkušební odeslání Bobovi.
-  - Výsledek:
+  - Výsledek: 2026-12-29, vzhled schválil Bob s dvěma úpravami, obě jsou v prototypu: voucher v e-mailu není na zeleném pozadí a posuvník se nikde neukazuje. Zbývá zápis do specu přes `/design`. V prototypu je 9 e-mailů (složka „E-mail“, stránka „E-maily z webu“), proti rozsahu navíc 3 e-maily k voucheru z D-053. Snímky na 390 a 640 px ve světlém i tmavém režimu bez vodorovného přetečení a chybějících obrázků (šířka e-mailu je pevně nejvýš 600 px, proto bez 768 a 1440 px). Slepý posudek `ui-critic`: nešablonovité, opraveny chyby provedení (ikony a chyby v tmavém režimu, patička na mobilu, zalamování, odporující si tlačítko u dotazu); velikost podpisu nechána k rozhodnutí. Zkušební odeslání neproběhlo: obrázky ze soukromého prototypu se v poště nenačtou. Gmail a Outlook nevyzkoušeny.
 - Stav: nezahajeno
 - Poznámky: Zadal Bob 2026-12-27. Dnešní e-maily jsou v `components/emails/`, mají starý vzhled.
 
