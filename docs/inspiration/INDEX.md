@@ -119,7 +119,7 @@ Ukládání: vše jen lokálně, v gitu je pouze tento katalog
 - Štítky: rozvržení, typografie; e-maily
 - Líbí se: plné bloky přes celou šířku, každý říká jednu věc; obří nadpis na dva řádky s jedním velkým obrázkem; body s velkou jednoduchou ikonou; tlačítko hned nahoře
 - Nebrat: logo, fotky, texty, barvy cizí značky
-- Stav: nová
+- Stav: použitá (`specs/emails.md`)
 
 ### I-015 Bite: sada e-mailů
 - Soubory: 2026-12-29-bite-emaily.png
@@ -127,4 +127,4 @@ Ukládání: vše jen lokálně, v gitu je pouze tento katalog
 - Štítky: rozvržení, barva; e-maily
 - Líbí se: stejná značka, ale každý e-mail má vlastní horní část a barvu
 - Nebrat: logo, fotky, texty, barvy a písma cizí značky
-- Stav: nová
+- Stav: použitá (`specs/emails.md`)

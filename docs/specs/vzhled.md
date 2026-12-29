@@ -65,25 +65,25 @@ Výška 58 px (v liště cookies 50 px), text Onest 700 17 px. Ikona je ve vlast
 
 ## Grafika
 
-Stav k 2026-12-29. "Prototyp" je https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf. Ukládání do Supabase řeší T-035 (D-019).
+Stav k 2026-12-29. "Prototyp" je https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf. Ukládání do Supabase řeší T-036 (D-019).
 
 | Grafika | Stav | Rozměr (px) | Kde |
 |---|---|---|---|
-| Logo | hotové, starší export mimo repo, na webu staré (T-029) | 1700 × 460 a SVG | Bobův disk, `pw-tmp/bobcermak-rebrand/logo` |
-| Favicona | návrh, soubor chybí (T-029) | SVG a PNG | prototyp `identita/logo` |
-| Obrázek pro sdílení odkazu | návrh, web má starý (T-042) | 1200 × 630 | prototyp `identita/v-praxi` |
+| Logo | hotové, starší export mimo repo, na webu staré (T-030) | 1700 × 460 a SVG | Bobův disk, `pw-tmp/bobcermak-rebrand/logo` |
+| Favicona | návrh, soubor chybí (T-030) | SVG a PNG | prototyp `identita/logo` |
+| Obrázek pro sdílení odkazu | návrh, web má starý (T-043) | 1200 × 630 | prototyp `identita/v-praxi` |
 | Profilovka | hotová | 1080 × 1080 | prototyp `prispevky/instagram/avatar.png` |
-| Příspěvky na Instagram | hotové, staré ceny opraví T-021 | 1080 × 1350 | prototyp `prispevky/instagram/prispevky` |
+| Příspěvky na Instagram | hotové, staré ceny opraví T-022 | 1080 × 1350 | prototyp `prispevky/instagram/prispevky` |
 | Story, výběry, reels s obálkami | hotové | 1080 × 1920 | prototyp `prispevky/instagram` |
 | LinkedIn banner a příspěvek | hotové | 1584 × 396, 1080 × 1350 | prototyp `prispevky/linkedin` |
 | Podpis e-mailu | hotový | 1120 × 340 | prototyp `obrazky/podpis.gif`, `podpis.svg` |
 | QR kód | hotový | SVG | prototyp `obrazky/qr.svg` |
-| Makety a náhledy projektů | hotové, nové udělá T-058 | různé | `public/images/content`, prototyp `obrazky` |
-| E-maily | vzhled navrhne T-017 | - | - |
-| Vizitka, leták | návrh, tisková data chybí (T-030) | určí T-030 | prototyp `identita/v-praxi` |
+| Makety a náhledy projektů | hotové, nové udělá T-059 | různé | `public/images/content`, prototyp `obrazky` |
+| E-maily | návrh schválený, převede T-018, popisuje [emails.md](emails.md) | hlavičky 1200 × 480 | prototyp `e-maily`, `obrazky/mail` |
+| Vizitka, leták | návrh, tisková data chybí (T-031) | určí T-031 | prototyp `identita/v-praxi` |
 | Voucher | hotový na obrazovce, QR kód má kulaté body a rohy ve tvaru tlačítek a nese kód voucheru, k tisku není potřeba | - | prototyp `identita/voucher` |
 | Šablona nabídky a faktury, QR stojánek | není potřeba (D-051) | - | - |
-| Ukázky prací k ceníku | chybí (T-037H) | - | - |
+| Ukázky prací k ceníku | chybí (T-038H) | - | - |
 
 ## Kalkulačka
 

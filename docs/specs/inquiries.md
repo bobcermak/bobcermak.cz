@@ -2,7 +2,7 @@
 
 Pokrývá odeslání kalkulace a kontaktního formuláře, ochranu proti spamu, uložení a e-maily. Výpočet ceny popisuje [pricing.md](pricing.md).
 
-Stav: platí. Vazby: T-032.
+Stav: platí. Vazby: T-018, T-033.
 Kód: `lib/actions/`, `lib/calculationInput.ts`, `lib/calculationSummary.ts`, `lib/deadline.ts`, `lib/antiSpam.ts`, `lib/leadRetry.ts`, `netlify/functions/lead-retry.mts`, `app/api/health/leads/`, `lib/services/supabase/`, `lib/services/resend/`, `components/emails/`. Požadavky: FR-002, FR-003, FR-016 (zatím nesplněné).
 
 ## Jak funguje
@@ -13,6 +13,10 @@ Kalkulace jde přes `submitLead`, zpráva přes `submitContact`. Obě postupují
 2. Příliš mnoho pokusů z jedné IP skončí hláškou, ať to zkusí později. Web posílá limit 10 za 10 minut, společný pro oba formuláře. Počítají se jen pokusy, které prošly ověřením, a bez zjištěné IP limit neplatí.
 3. Server ověří e-mail, souhlas a u zprávy i text. U kalkulace přijme jen známý typ a doplňky a cenu spočítá znovu sám.
 4. Zapíše řádek do Supabase a pošle e-mail zákazníkovi. Bob dostane stejný e-mail s adresou zákazníka pro odpověď. Mimo živý web se zapisuje do schématu `test` a oba e-maily jdou jen Bobovi ([testing.md](testing.md#zkušební-e-maily)).
+
+> **návrh:** U dotazu dostane Bob vlastní e-mail s adresou, jménem, tématem a zprávou zákazníka, ne kopii potvrzení. Vzhled a texty e-mailů popisuje [emails.md](emails.md). E-mail Bobovi jde první, má limit 4 s a klíč opakování z UUID vytvořeného na serveru. Když Resend odmítne adresu pro odpověď, odejde znovu bez ní jako u kalkulace. Potvrzení zákazníkovi odejde až po jeho úspěchu.
+>
+> **návrh:** Úspěch dotazu znamená, že e-mail Bobovi odešel, samotné uložení nestačí. Jinak návštěvník uvidí chybu s telefonem a e-mailem a text zůstane. Nový pokus může dotaz uložit podruhé.
 
 ## Data
 
@@ -55,7 +59,7 @@ Případy, kdy se poptávka ztratí nebo o ní Bob neví, vyřeší návrh kalku
 
 ## Odeslání kalkulace
 
-Serverová akce `submitCalculation` pro nový výběr. Stránka ji zatím nevolá, nahradí s ní `submitLead` v T-032, a to včetně části pro prohlížeč. Dotaz a hovor řeší T-031.
+Serverová akce `submitCalculation` pro nový výběr. Stránka ji zatím nevolá, nahradí s ní `submitLead` v T-033, a to včetně části pro prohlížeč. Dotaz a hovor řeší T-032.
 
 Prohlížeč pošle e-mail, souhlas, výběr, cenu, kterou návštěvník viděl, a `id` odeslání (UUID). Stejné `id` použije i při opakování a drží ho v kartě spolu s výběrem a e-mailem, takže přežije i obnovení stránky. Nové vznikne po úspěchu, po změně výběru či e-mailu a po potvrzení nové ceny ze serveru. Když první pokus prošel a jen se ztratila odpověď, vznikne tak druhý řádek a další e-maily s novou cenou, platí ten poslední. Server:
 
@@ -113,7 +117,7 @@ Databázová část je v migraci `0004_lead_retry.sql`, která přidává tabulk
 - Vyzvednutí řádek zamkne a na 10 minut zablokuje, takže dva běhy nepošlou totéž.
 - Používá stejný klíč `lead-<id>-owner`. Do 24 hodin tak Resend nepošle nic podruhé. Starší e-mail má v předmětu „možná už dorazilo“.
 - Staré řádky bez `pricing_version` se nikdy neposílají.
-- Adresa `/api/health/leads` vrátí chybu 503, když některá kalkulace čeká na e-mail Bobovi déle než hodinu, když chybí klíč nebo když databáze neodpoví, jinak 200. Neukáže počet ani žádný údaj. Výsledek se drží minutu v paměti serveru, každá jeho běžící kopie má vlastní. Hlídač dostupnosti z T-043 na ni Bobovi upozorní, takže se o výpadku Resendu dozví jinou cestou.
+- Adresa `/api/health/leads` vrátí chybu 503, když některá kalkulace čeká na e-mail Bobovi déle než hodinu, když chybí klíč nebo když databáze neodpoví, jinak 200. Neukáže počet ani žádný údaj. Výsledek se drží minutu v paměti serveru, každá jeho běžící kopie má vlastní. Hlídač dostupnosti z T-044 na ni Bobovi upozorní, takže se o výpadku Resendu dozví jinou cestou.
 - Funkce běží jen na živém webu. V ostatních prostředích ji ověřují testy.
 - Bez klíče, `RESEND_API_KEY` nebo `LEAD_TO_EMAIL` funkce nic nepošle a skončí chybou v logu. Odeslání kalkulace na klíči nezávisí, jen se neoznačí odeslaný e-mail. Proto se klíč na živém webu ověří po nasazení zkušební poptávkou.
 

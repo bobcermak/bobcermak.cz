@@ -1,0 +1,79 @@
+# E-maily
+
+Pokrývá vzhled, texty a stavbu e-mailů z webu. Kdy a komu odejdou a co se stane při výpadku, popisuje [inquiries.md](inquiries.md) a [web-check.md](web-check.md), barvy a písma [vzhled.md](vzhled.md).
+
+Stav: schváleno. Vazby: T-018, T-027.
+Kód: `components/emails/`, `lib/services/resend/`, `public/email/`. Požadavky: FR-003, FR-032.
+
+## Vzhled
+
+Předloha je v [prototypu](https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf) ve složce E-mail, stránka „E-maily z webu“. Vzhled schválil Bob 2026-12-29 (T-017), vychází z I-014 a I-015. Prototyp určuje vzhled, obsah určuje tento spec: liší se nadpis Lupy, patička Bobových e-mailů, jméno a téma v jeho dotazu a poznámka v kalkulaci.
+
+- E-mail je sloupec široký 600 px z barevných pásů přes celou šířku, každý pás říká jednu věc. Na telefonu vyplní šířku obrazovky, okraje jsou 36 px, na telefonu 20 px.
+- Každý e-mail má vlastní hlavičku: obrázek s logem, obřím nadpisem na dva řádky a jednou kresbou. Hlavní údaj a tlačítko jsou hned pod ní.
+- Pásy jsou bílé, světle šedé `#f2f4ee`, limetkové `#c6ff1a` a černé `#0b0c0a`. Dva limetkové pásy vedle sebe jsou jen hlavička s navazujícím textem a výzva před podpisem.
+- Tlačítko má tři oblé rohy a levý dolní ostrý, šipka je ve vlastním bloku. Hover ani animace e-mail nemá, kromě podpisu.
+- Hlavní částka je velký text (56 px, na telefonu 44 px). Částka delší než 10 znaků se zmenší, aby se na 360 px vešla na jeden řádek. Měsíční cena je na vlastním řádku pod jednorázovou, a když jednorázová není, je hlavní částkou ona s dovětkem „měsíčně“.
+- E-mail zákazníkovi končí podpisem: `podpis.gif`, telefon, e-mail a tlačítko bobcermak.cz. E-mail Bobovi má místo něj řádek „Automatická zpráva z bobcermak.cz. Zákazníkovi odpovíte tlačítkem nahoře.“
+
+## Přehled e-mailů
+
+| E-mail | Předmět | Hlavička | Tlačítko | Kód |
+|---|---|---|---|---|
+| kalkulace zákazníkovi | Vaše kalkulace: BYZNYS, 35 800 Kč | „Vaše cena je tady.“, limetková | Upřesnit zadání, dole Moje projekty | T-018 |
+| dotaz zákazníkovi | Dotaz dorazil, odpovím do 24 hodin | „Dotaz dorazil.“, černá | dole Spočítat cenu | T-018 |
+| kalkulace Bobovi | Nová kalkulace: BYZNYS, 35 800 Kč | „Nová kalkulace.“, černá | Odpovědět zákazníkovi | T-018 |
+| opožděná kalkulace Bobovi | jako dnes | stejná jako u nové kalkulace | Odpovědět zákazníkovi | T-018 |
+| dotaz Bobovi | Nový dotaz od jan@vasefirma.cz | „Nový dotaz.“, černá | Odpovědět zákazníkovi | T-018 |
+| výsledek Lupy | Lupa: 6 z 8 na vasefirma.cz | „Výsledek je tady.“, černá | Chci to opravit, dole Objednat kontrolu | T-027 |
+| platba voucheru | Zbývá zaplatit voucher, 3 000 Kč | „Skoro hotovo.“, limetková | žádné, QR kód | s návrhem FR-012 |
+| doručení voucheru | Váš voucher je tady | „Dárek je tady.“, limetková, voucher pod ní na světlém pásu | žádné | s návrhem FR-012 |
+| objednávka voucheru Bobovi | Objednávka voucheru 2026001, 3 000 Kč | „Někdo daruje.“, černá | Zaplaceno | s návrhem FR-012 |
+
+- Předmět kalkulace používá název základu a cenu z `summarize`, ne přepsaný text.
+- Neuložená kalkulace je e-mail Bobovi s limetkovým rámečkem „Neuložená poptávka“ nad rozpisem. Opožděná má na stejném místě rámeček „Opožděná kalkulace“ s časem odeslání a informací, jestli první e-mail možná už dorazil.
+- `summarize` a `summarizeStored` vrátí hlavní a měsíční částku zvlášť a u řádků příznak součtu. Rozpis ukáže všechny řádky, všechny součty jsou výraznější. Pod ním je věta, že cena je orientační a Bob není plátce DPH. Se slevou přibude „Sleva 5 % platí jednou na zákazníka.“ Poznámku zákazníka přidá T-033, do té doby se její blok nevykreslí.
+- Dotaz zákazníkovi opíše jeho zprávu. Bob v tom svém vidí e-mail, jméno, téma a zprávu. Kdo přišel přes akci, má ji v rámečku s textem z nastavení webu a Bob u něj uvidí, že má na akci nárok, i v předmětu. Ostatním se rámeček neukáže. Výchozí text akce v kódu vyká, text v živé databázi upraví T-040.
+- Text od návštěvníka je vždy prostý text se zachovanými řádky, dlouhé slovo nebo adresa se zalomí. Jméno se neoslovuje, e-mail začíná „Dobrý den“.
+- U Lupy je číslo výsledku text, protože se mění a kontrol může proběhnout míň než 8. Chyby jsou první a mají obrys s vykřičníkem, splněné body limetkovou fajfku. Kontrola, která neproběhla nebo by se dala zlepšit, má vlastní znak a stav slovy, nakreslí je T-027.
+- Upřesnit zadání, Chci to opravit a Odpovědět zákazníkovi otevřou nový e-mail. Adresa se v odkazu kóduje, aby do něj zákazník nepropašoval skrytou kopii ani text.
+- Spočítat cenu a Objednat kontrolu vedou na `/cenik`, Moje projekty na `/projekty`. Adresa z odeslaného e-mailu musí fungovat napořád nebo mít přesměrování.
+- Dotaz s telefonem místo e-mailu (FR-016) web zatím nepřijímá, jeho předmět a tlačítko určí T-032.
+- Odkaz Zaplaceno musí vést na stránku s potvrzením, ne potvrdit platbu sám. Poštovní ochrana odkazy v e-mailech otevírá předem. Podrobnosti určí návrh FR-012.
+
+## Stavba
+
+- Nové díly vznikají vedle starých. Staré (`EmailShell`, `EmailLogo`, `emailTheme`, `PriceBreakdown`, `ProcessSteps`) používá ještě `LeadCustomerEmail` a smaže je s ním T-033.
+- Rozložení je z tabulek a stylů přímo na prvcích, přes React Email. Styl v hlavičce jen vylepšuje: telefon, tmavý režim a písma. E-mail musí být čitelný i bez něj.
+- Každý pás má barvu pozadí i textu na stejné buňce, aby text nezmizel, když aplikace jednu z nich změní.
+- Písma jsou Unbounded a Onest s náhradou Arial. Gmail a Outlook vlastní písma nenačtou, proto jsou nadpisy hlaviček obrázky. Údaj, který se mění, v obrázku nikdy není.
+- Každý obrázek má rozměry, hlavička i text, který se ukáže místo ní. S vypnutými obrázky zůstane nadpis, cena, text i tlačítka.
+- Tmavý režim ztmaví bílé a šedé pásy, limetkové a černé zůstanou. Ikony mají průhledné rohy. Gmail si barvy upravuje po svém, stačí, že je vše čitelné.
+- Hlavička je obrázek, v tmavém režimu proto může mít o odstín jinou barvu než pás pod ní. To je v pořádku, dokud je text čitelný.
+- Outlook na počítači nezná odsazení odkazu ani náhradní písmo. Velikost tlačítka proto drží `Button` z React Email a Outlook dostane Arial podmíněným stylem. Rohy ukáže hranaté a z podpisu jen první snímek, to je v pořádku.
+- HTML jednoho e-mailu má nejvýš 90 kB, Gmail delší uřízne. Ke každému jde i textová verze.
+
+## Obrázky
+
+Obrázky jsou v `public/email/` a e-mail je načítá z `https://bobcermak.cz/email/` (D-054). Hlavičky jsou PNG 1200 × 480 px, ikony 112 × 112 px, podpis je `podpis.gif`.
+
+- Soubor, který už v nějakém e-mailu odešel, se nepřepisuje ani nemaže. Změněný obrázek dostane nové jméno.
+- Adresu jde změnit přes `EMAIL_ASSETS_URL`. Do spuštění nového webu obrázky na živém webu nejsou, zkoušky je proto berou z veřejného repa z větve `redesign`, kam se musí nejdřív nahrát.
+
+## Zkouška ve schránkách
+
+Skript v `scripts/` vykreslí všech pět e-mailů včetně neuložené a opožděné kalkulace, akce a předplatného s pevnými ukázkovými údaji a pošle je přes `sendEmail`. Běží jen mimo živý web, takže předmět má `[ZKOUŠKA]`. Příjemce je `LEAD_TO_EMAIL`, pro každou schránku se nastaví zvlášť. Odesílatel musí být z domény ověřené v Resendu, zkušební adresa Resendu do cizích schránek neposílá.
+
+Zkouší se Gmail na počítači a v telefonu, Seznam a Outlook (web i program pro Windows, pokud je po ruce). U každého se zapíše, jestli e-mail přišel do doručené pošty a prošel SPF, DKIM a DMARC. Po spuštění webu se zkouška zopakuje s obrázky z bobcermak.cz (T-052).
+
+## Chyby a výpadky
+
+| Situace | Co se stane |
+|---|---|
+| obrázky se nenačtou nebo jsou vypnuté | místo hlavičky je nadpis textem, ostatní obsah zůstává |
+| aplikace vyhodí styl z hlavičky | e-mail zůstane 600 px široký a světlý, vše je čitelné |
+| Resend odmítne adresu pro odpověď | Bob dostane e-mail bez ní, adresa zákazníka je v textu i v tlačítku |
+
+## Konfigurace
+
+`EMAIL_ASSETS_URL`: nepovinná adresa složky s obrázky, výchozí `https://bobcermak.cz/email`. Na živém webu se nenastavuje.

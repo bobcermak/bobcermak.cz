@@ -43,9 +43,9 @@ Co projekt musí umět.
 ## Předpoklady
 
 - Vzhled webu, voucheru a obou konfigurátorů i nové logo vznikne v Artifacts a schválí ho Bob. Práce na UI na ně čeká.
-- Podoba, kterou popisují FR-004, FR-005, FR-007, FR-010, FR-013, FR-012, FR-017 až FR-019 a FR-022 až FR-027, je v prototypu v Artifacts, který Bob schválil 2026-12-26 (T-064H).
+- Podoba, kterou popisují FR-004, FR-005, FR-007, FR-010, FR-013, FR-012, FR-017 až FR-019 a FR-022 až FR-027, je v prototypu v Artifacts, který Bob schválil 2026-12-26 (T-065H).
 - Oborové balíčky zůstávají, reklama a plán RŮST se nenabízí a stránky z FR-006 vzniknou až po spuštění (D-036).
-- Do spuštění se pracuje s ukázkovými daty (recenze, video, fotky, čísla). Před spuštěním je nahradí skutečná data (T-036H, T-038).
+- Do spuštění se pracuje s ukázkovými daty (recenze, video, fotky, čísla). Před spuštěním je nahradí skutečná data (T-037H, T-039).
 - Hlavní projekt je CarElectronic (D-012). Zbytek výběru určí Bob `[DOPLNIT]`.
 - Případová studie CarElectronic potřebuje skutečná čísla a souhlas majitele s citátem, fotkou a videem `[DOPLNIT]`.
 - Systémové jádro stojí 7 900 Kč podle ceníku (D-033). Údaj 4 900 Kč v zadání kalkulačky je překlep.
@@ -412,6 +412,22 @@ Co projekt musí umět.
   - AC-031.6: Podmínky: volání každé databázové funkce ve schématu `test`. Výsledek: v `public` se nic nezmění. Ověření: porovnání počtu řádků před voláním a po něm.
   - AC-031.7: Podmínky: `npm run test:e2e`. Výsledek: projde kalkulace, dotaz, chybné pole, odmítnutý zápis, odmítnutý e-mail a dvojí kliknutí na 390 i 1440 px. Ověření: výpis testů na počítači.
   - AC-031.8: Podmínky: testy spuštěné proti webu, který není označený jako `test`. Výsledek: skončí chybou a nic neodešlou. Ověření: automatický test s napodobenou stránkou.
+
+## FR-032
+
+- Název: E-maily ve vzhledu nového webu.
+- Popis: Kalkulace a dotaz přijdou zákazníkovi i Bobovi v novém vzhledu, zákazníkovi se vyká. Bob dostane k dotazu vlastní e-mail s tlačítkem na odpověď, ne kopii potvrzení. Lupa a vouchery použijí stejné díly ve svých úkolech.
+- Původ: Bob, T-017.
+- Stav: schváleno
+- Schváleno: 2026-12-29, Bob.
+- AC:
+  - AC-032.1: Podmínky: nová, neuložená a opožděná kalkulace a dotaz. Výsledek: e-maily mají obsah podle `emails.md` a vzhled podle prototypu na 360, 390 a 640 px, nic nepřetéká do strany a texty zákazníkovi vykají. Ověření: snímky ve světlém i tmavém režimu.
+  - AC-032.2: Podmínky: odeslaný dotaz. Výsledek: zákazník dostane potvrzení a Bob vlastní e-mail s adresou, jménem, tématem a zprávou, tlačítko otevře odpověď zákazníkovi. Ověření: test serverové akce a zkušební odeslání.
+  - AC-032.3: Podmínky: vypnuté obrázky. Výsledek: nadpis, cena, text i tlačítka jsou čitelné. Ověření: snímek bez obrázků a zkušební e-mail v Gmailu.
+  - AC-032.4: Podmínky: zkušební e-maily otevřené v Gmailu na počítači a v telefonu, v Seznamu a v Outlooku, světle i tmavě. Výsledek: e-mail je v doručené poště, prošel SPF, DKIM a DMARC, všechen text je čitelný a tlačítka fungují. Ověření: zkušební skript, Bob e-maily otevře a pošle snímky.
+  - AC-032.5: Podmínky: nejdelší možný výběr v kalkulačce, zpráva s 2000 znaky, dlouhé slovo a HTML ve zprávě, adresa `a@b.cz?bcc=x%40y.cz`. Výsledek: e-mail má nejvýš 90 kB, nerozšíří se, HTML se vypíše jako text a tlačítko nepředvyplní skrytou kopii. Ověření: test vykreslení.
+  - AC-032.6: Podmínky: dotaz, u kterého Resend odmítne adresu pro odpověď, a dotaz, u kterého e-mail Bobovi neodejde vůbec. Výsledek: v prvním případě Bob e-mail dostane, ve druhém návštěvník uvidí chybu s telefonem a e-mailem, text zůstane a potvrzení neodejde. Ověření: test serverové akce a průchod s místním serverem.
+  - AC-032.7: Podmínky: dotaz s nárokem na akci a bez něj. Výsledek: rámeček akce a údaj pro Boba jsou jen u prvního. Ověření: test serverové akce.
 
 ## NFR-001
 
