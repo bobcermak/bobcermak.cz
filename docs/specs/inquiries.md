@@ -2,7 +2,7 @@
 
 Pokrývá odeslání kalkulace a kontaktního formuláře, ochranu proti spamu, uložení a e-maily. Výpočet ceny popisuje [pricing.md](pricing.md).
 
-Stav: platí. Vazby: T-025.
+Stav: platí. Vazby: T-025, T-040.
 Kód: `lib/actions/`, `lib/calculationInput.ts`, `lib/calculationSummary.ts`, `lib/deadline.ts`, `lib/antiSpam.ts`, `lib/leadRetry.ts`, `netlify/functions/lead-retry.mts`, `app/api/health/leads/`, `lib/services/supabase/`, `lib/services/resend/`, `components/emails/`. Požadavky: FR-002, FR-003, FR-016 (zatím nesplněné).
 
 ## Jak funguje
@@ -63,7 +63,7 @@ Případy, kdy se poptávka ztratí nebo o ní Bob neví, vyřeší návrh kalku
 
 ## Odeslání kalkulace
 
-Serverová akce `submitCalculation` pro nový výběr. Stránka ji zatím nevolá, nahradí s ní `submitLead` v T-025, a to včetně části pro prohlížeč. Dotaz a hovor řeší T-019.
+Serverová akce `submitCalculation` pro nový výběr. Stránka ji zatím nevolá, nahradí s ní `submitLead` v T-040, a to včetně části pro prohlížeč. Dotaz a hovor popisuje [návrh níže](#dotaz-a-hovor-na-novém-webu-návrh).
 
 Prohlížeč pošle e-mail, souhlas, výběr, cenu, kterou návštěvník viděl, a `id` odeslání (UUID). Stejné `id` použije i při opakování a drží ho v kartě spolu s výběrem a e-mailem, takže přežije i obnovení stránky. Nové vznikne po úspěchu, po změně výběru či e-mailu a po potvrzení nové ceny ze serveru. Když první pokus prošel a jen se ztratila odpověď, vznikne tak druhý řádek a další e-maily s novou cenou, platí ten poslední. Server:
 
@@ -121,8 +121,49 @@ Databázová část je v migraci `0004_lead_retry.sql`, která přidává tabulk
 - Vyzvednutí řádek zamkne a na 10 minut zablokuje, takže dva běhy nepošlou totéž.
 - Používá stejný klíč `lead-<id>-owner`. Do 24 hodin tak Resend nepošle nic podruhé. Starší e-mail má v předmětu „možná už dorazilo“.
 - Staré řádky bez `pricing_version` se nikdy neposílají.
-- Adresa `/api/health/leads` vrátí chybu 503, když některá kalkulace čeká na e-mail Bobovi déle než hodinu, když chybí klíč nebo když databáze neodpoví, jinak 200. Neukáže počet ani žádný údaj. Výsledek se drží minutu v paměti serveru, každá jeho běžící kopie má vlastní. Hlídač dostupnosti z T-038 na ni Bobovi upozorní, takže se o výpadku Resendu dozví jinou cestou.
+- Adresa `/api/health/leads` vrátí chybu 503, když některá kalkulace čeká na e-mail Bobovi déle než hodinu, když chybí klíč nebo když databáze neodpoví, jinak 200. Neukáže počet ani žádný údaj. Výsledek se drží minutu v paměti serveru, každá jeho běžící kopie má vlastní. Hlídač dostupnosti z T-053 na ni Bobovi upozorní, takže se o výpadku Resendu dozví jinou cestou.
 - Funkce běží jen na živém webu. V ostatních prostředích ji ověřují testy.
 - Bez klíče, `RESEND_API_KEY` nebo `LEAD_TO_EMAIL` funkce nic nepošle a skončí chybou v logu. Odeslání kalkulace na klíči nezávisí, jen se neoznačí odeslaný e-mail. Proto se klíč na živém webu ověří po nasazení zkušební poptávkou.
 
 `DISCOUNT_SECRET` je tajný klíč pro [kód slevy](pricing.md#sleva-5-).
+
+## Dotaz a hovor na novém webu (návrh)
+
+Nahradí dnešní kontaktní formulář. Vzhled je v [vzhled.md](vzhled.md#okna-lišty-a-potvrzení), požadavky FR-016 a FR-028.
+
+**Dotaz** má jméno (nepovinné), jedno pole na e-mail nebo telefon a text do 2000 znaků. Téma se nevybírá, ukládá se „Dotaz“. U telefonu se ptá, kdy zavolat: `odpoledne`, `vecer`, nebo `kdykoliv`.
+
+- **Souhlas:** zaškrtávací políčko není, u tlačítka je věta „Údaje použiju jen k odpovědi“ s odkazem na osobní údaje (D-059). Kalkulačka souhlas má dál.
+- **Telefon** se ukládá v mezinárodním tvaru. Server si předvolbu a počet číslic ověří sám stejnou funkcí jako prohlížeč (`lib/phone.ts`).
+- **Opakování:** prohlížeč pošle `id` (UUID) a drží ho, dokud se kterékoli pole nezmění nebo formulář neodejde. Server pod ním uloží řádek a použije ho v klíči e-mailu `message-<id>-owner`, takže dvojí kliknutí ani nový pokus Bobovi nic nezdvojí. Jméno skrytého pole, limity a termíny jsou stejné jako u [kalkulace](#odeslání-kalkulace): databáze a Resend 4 s, prohlížeč čeká 20 s.
+- **Úspěch** znamená, že e-mail Bobovi odešel (D-055), i u hovoru. Robot nedostane falešný úspěch, ale chybu s telefonem a e-mailem.
+- **Potvrzení na obrazovce** řekne u e-mailu, že odpověď přijde do 24 hodin a jestli odešla kopie, u telefonu kdy Bob zavolá, u hovoru že čas ještě potvrdí. Kdo nechal telefon, e-mail nedostane.
+
+| Situace | Co se stane |
+|---|---|
+| selže zápis, e-mail Bobovi odejde | úspěch, dotaz je jen v e-mailu |
+| e-mail Bobovi neodejde, server neodpoví nebo volání spadne | chyba s telefonem a e-mailem, vyplněné údaje zůstanou, tlačítko nabídne nový pokus |
+| neodejde jen potvrzení zákazníkovi | úspěch a věta, že kopie neodešla |
+
+### Hovor (návrh)
+
+Platí pro něj stejná pravidla jako pro dotaz.
+
+- Má den, čas a telefon. Prohlížeč nabídne 5 nejbližších pracovních dnů od zítřka bez českých svátků a čas po půlhodinách od 15:00 do 20:00.
+- **Termín hovoru** počítá společná funkce `lib/callSlots.ts` v čase Europe/Prague. Server přijme jen pracovní den v příštích 14 dnech, který není svátek, a čas po půlhodině od 15:00 do 20:00. Když stránka zůstala otevřená přes noc a den už prošel, řekne to a nabídne nové dny.
+
+### Data dotazu a hovoru (návrh)
+
+Obojí jde do `messages`. Migrace jen přidává a uvolňuje, starý kód zapisuje dál, a musí proběhnout před nasazením kódu:
+
+- nové nepovinné sloupce `phone`, `call_window` a `call_at` (čas hovoru s časovým pásmem),
+- `email` smí být prázdný, pravidlo pro zápis ale chce platný e-mail, nebo telefon,
+- `source` přijme i `hovor`. U hovoru je povinný telefon a `call_at`, do `message` se zapíše přání slovy,
+- téma hovoru i dotazu je „Dotaz“, dnešní pravidlo jiné než své téma nepřijme,
+- délky nových sloupců omezí pravidlo pro zápis.
+
+Pravidlo pro zápis do `messages` mění i Lupa (zdroj `lupa`) a do `leads` poznámka a zadání voucheru. Každá migrace proto vychází z pravidla z poslední předchozí a test migrací po ní ověří všechny dosavadní zdroje a sloupce.
+
+### Rozepsaný dotaz (návrh)
+
+Text se ukládá v prohlížeči (`localStorage`) 7 dní od poslední změny, po odeslání nebo smazání zmizí a smazání jde vrátit. Jméno a kontakt se drží jen v kartě a předvyplní se ve všech formulářích. Když úložiště nejde použít, formulář funguje bez něj a stav „Uloženo“ se neukáže.

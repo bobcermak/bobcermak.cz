@@ -10,35 +10,28 @@ import { CONSENT_DELAY_MS, CONSENT_TEXTS } from "@/types/consent";
 import Button from "../buttons/Button";
 
 const LEAVE_MS = 260;
-type Phase = "hidden" | "in" | "out";
 const STRIPE = ["bg-accent-blue", "bg-accent-peach", "bg-accent-purple", "bg-ink"] as const;
 const CookieBanner: FC = () => {
   //Hooks
   const { state, accept, reject } = useConsent();
-  const [phase, setPhase] = useState<Phase>("hidden");
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (state) return;
+    if (state) {
+      const leave = window.setTimeout(() => setVisible(false), LEAVE_MS);
+      return () => window.clearTimeout(leave);
+    }
     let timer = 0;
     const stop = onFirstInteraction(() => {
-      timer = window.setTimeout(() => setPhase("in"), CONSENT_DELAY_MS);
+      timer = window.setTimeout(() => setVisible(true), CONSENT_DELAY_MS);
     });
     return () => {
       stop();
       window.clearTimeout(timer);
     };
   }, [state]);
-  useEffect(() => {
-    if (phase !== "out") return;
-    const timer = window.setTimeout(() => setPhase("hidden"), LEAVE_MS);
-    return () => window.clearTimeout(timer);
-  }, [phase]);
-  const close = (decide: () => void) => () => {
-    decide();
-    setPhase("out");
-  };
-  if (phase === "hidden" || typeof document === "undefined") return null;
-  const leaving = phase === "out";
+  if (!visible || typeof document === "undefined") return null;
+  const leaving = state !== null;
   return createPortal(
     <div
       role="dialog"
@@ -80,7 +73,7 @@ const CookieBanner: FC = () => {
           <div className="flex flex-col gap-2.5">
             <Button
               type="button"
-              onClick={close(accept)}
+              onClick={accept}
               wFull
               ariaLabel={CONSENT_TEXTS.accept}
             >
@@ -89,7 +82,7 @@ const CookieBanner: FC = () => {
             <Button
               type="button"
               variant="dark"
-              onClick={close(reject)}
+              onClick={reject}
               wFull
               ariaLabel={CONSENT_TEXTS.reject}
             >

@@ -147,7 +147,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-019: Grafika se ukládá do Supabase
 - **Datum:** 2026-12-25
 - **Stav:** Platí
-- **Rozhodnutí:** Makety, náhledy projektů a další nová grafika se od teď ukládají do Supabase Storage. Podobu určí návrh v T-051.
+- **Rozhodnutí:** Makety, náhledy projektů a další nová grafika se od teď ukládají do Supabase Storage. Podobu určí návrh v T-066.
 - **Důvod:** Grafika je na jednom místě a jde měnit bez nasazení.
 - **Zamítnuto:** Obrázky jen v repu.
 
@@ -259,14 +259,14 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-035: Příspěvky na sítě se plánují přes Buffer
 - **Datum:** 2026-12-27
 - **Stav:** Platí
-- **Rozhodnutí:** Instagram studia a LinkedIn se plánují přes Buffer a jeho MCP. Agent připravuje koncepty, zveřejnění vždy schvaluje Bob. Story a výběry nahrává Bob ručně. Vazba T-055H, T-056, T-058.
+- **Rozhodnutí:** Instagram studia a LinkedIn se plánují přes Buffer a jeho MCP. Agent připravuje koncepty, zveřejnění vždy schvaluje Bob. Story a výběry nahrává Bob ručně. Vazba T-070H, T-071, T-073.
 - **Důvod:** Obě sítě jsou na jednom místě a koncepty se dají připravit z chatu.
 - **Zamítnuto:** Typefully (neumí Instagram). Ruční nahrávání všeho.
 
 ## D-036: Nabídka bez reklamy a plánu RŮST, oborové balíčky zůstávají
 - **Datum:** 2026-12-27
 - **Stav:** Platí
-- **Vazby:** T-001H, T-047
+- **Vazby:** T-001H, T-062
 - **Rozhodnutí:** Nastavení a správa Meta a Google Ads a plán RŮST se nenabízí a v kalkulačce nejsou. Měsíční plány jsou PÉČE (2 490 Kč) a OBSAH (4 490 Kč). Oborové balíčky zůstávají v cenách podle D-033. Stránky pro obory (FR-006) vzniknou až po spuštění.
 - **Důvod:** Ceník má odpovídat D-011. RŮST stál na správě reklam.
 - **Zamítnuto:** Reklama a RŮST za staré ceny. Stránky pro obory už ke spuštění (zdržely by ho).
@@ -274,7 +274,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-037: Záloha se řídí cenou zakázky
 - **Datum:** 2026-12-27
 - **Stav:** Platí
-- **Vazby:** T-001H, T-035H
+- **Vazby:** T-001H, T-050H
 - **Rozhodnutí:** Do 20 000 Kč včetně se platí 50 % předem a 50 % před spuštěním. Nad 20 000 Kč se platí 40 % předem, 40 % po schválení návrhu a 20 % při spuštění. Stejné znění je v ceníku i v obchodních podmínkách nového webu.
 - **Důvod:** Podmínky na webu tvrdily, že se záloha domlouvá zvlášť, a ceník měl pevná pravidla.
 - **Zamítnuto:** Záloha domlouvaná u každé zakázky zvlášť.
@@ -370,7 +370,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-049: START nemá příplatek za spěch
 - **Datum:** 2026-12-29
 - **Stav:** Platí
-- **Vazby:** T-015, T-025, FR-001
+- **Vazby:** T-015, T-040, FR-001
 - **Rozhodnutí:** Spěch jde jen k balíčku BYZNYS. U START ho kalkulačka nenabídne a server odmítne.
 - **Důvod:** START bývá hotový za 2 týdny, spěch slibuje 3 týdny. Zákazník by platil 20 % navíc za nic.
 - **Zamítnuto:** Spěch i u START (platba bez protihodnoty).
@@ -378,7 +378,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-050: Kalkulačka se ptá na e-mail, poznámku a souhlas
 - **Datum:** 2026-12-29
 - **Stav:** Platí
-- **Vazby:** T-015, T-025, FR-001, D-016
+- **Vazby:** T-015, T-040, FR-001, D-016
 - **Rozhodnutí:** Povinný je e-mail a souhlas, poznámka je nepovinná. Jméno se nesbírá.
 - **Důvod:** U kontroly webu a aplikace je potřeba adresa nebo popis, server bez souhlasu nic nepřijme.
 - **Zamítnuto:** Jen e-mail (Bob by se musel na adresu webu doptávat). Jméno (k odpovědi není potřeba).
@@ -386,7 +386,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-051: Z tiskových grafik jen vizitka a leták
 - **Datum:** 2026-12-29
 - **Stav:** Platí
-- **Vazby:** T-016, T-021, T-050, FR-015
+- **Vazby:** T-016, T-021, T-065, FR-015
 - **Rozhodnutí:** Pro Boba se vyrobí vizitka a leták. Šablona nabídky a faktury a QR stojánek se nevyrábí. Voucher k tisku zatím ne, stačí elektronický.
 - **Důvod:** Rozhodl Bob nad soupisem grafik.
 - **Zamítnuto:** Vyrobit všechny nakreslené ukázky.
@@ -413,7 +413,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 - **Vazby:** T-017, T-018, D-019, FR-032
 - **Rozhodnutí:** Obrázky e-mailů jsou v repu v `public/email/` a načítají se z bobcermak.cz. Odeslaný soubor se nepřepisuje ani nemaže. Pro tyto obrázky neplatí D-019.
 - **Důvod:** Stejná doména jako web, nic nového se nenastavuje a obrázky fungují i ve starých e-mailech.
-- **Zamítnuto:** Supabase (úložiště navrhne až T-051 a uspaná databáze by obrázky skryla). Obrázky přiložené v e-mailu (větší zpráva, sponka u přílohy, vyšší riziko spamu).
+- **Zamítnuto:** Supabase (úložiště navrhne až T-066 a uspaná databáze by obrázky skryla). Obrázky přiložené v e-mailu (větší zpráva, sponka u přílohy, vyšší riziko spamu).
 
 ## D-055: Dotaz je úspěšný, až když e-mail Bobovi odejde
 - **Datum:** 2026-12-29
@@ -430,3 +430,51 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 - **Rozhodnutí:** E-maily jsou vždy černé s limetkovou, ve světlém i tmavém režimu stejné. Podklad je neutrální černá místo značkové.
 - **Důvod:** Rozhodl Bob: mají být vždy v barvách značky. Bílé pásy navíc Gmail v tmavém režimu přebarvoval a značková černá po zesvětlení zezelenala.
 - **Zamítnuto:** Světlá verze s bílými pásy a vlastní tmavý režim (každá aplikace ji přebarvila jinak).
+
+## D-057: Prototyp se převádí do Reactu s vlastním CSS
+- **Datum:** 2026-12-29
+- **Stav:** Platí
+- **Vazby:** T-019, T-025, D-010
+- **Rozhodnutí:** Stránky jsou serverové komponenty, vzhled je v tokenech a CSS Modules se srozumitelnými názvy, animace jsou samostatné funkce s úklidem. Tailwind zůstává na jednoduché rozložení.
+- **Důvod:** Schválený vzhled zůstane přesný a kód jde dál upravovat a testovat.
+- **Zamítnuto:** Vložit prototyp tak, jak je (hledá prvky po celé stránce a hádal by se s Reactem). Přepsat všechno do tříd Tailwindu (dlouhé a vzhled by se cestou změnil).
+
+## D-058: Stránka projektu je na /projekty/[slug]
+- **Datum:** 2026-12-29
+- **Stav:** Platí
+- **Vazby:** T-019, T-025, FR-007
+- **Rozhodnutí:** Přehled je na `/projekty` a projekt na `/projekty/[slug]`. Adresa `/reference` nevznikne.
+- **Důvod:** Rozhodl Bob. Na `/projekty` vedou odeslané e-maily, nic se nemusí přesměrovat a vlastní projekty nejsou reference klientů.
+- **Zamítnuto:** `/reference/[slug]`.
+
+## D-059: Dotaz a hovor nemají zaškrtávací souhlas
+- **Datum:** 2026-12-29
+- **Stav:** Platí
+- **Vazby:** T-019, T-025, FR-016, D-050
+- **Rozhodnutí:** U tlačítka je věta, že údaje slouží jen k odpovědi, a odkaz na osobní údaje. Kalkulačka souhlas má dál.
+- **Důvod:** Rozhodl Bob. Návštěvník o odpověď sám žádá. Text potvrdí T-050H.
+- **Zamítnuto:** Povinné políčko jako na dnešním webu.
+
+## D-060: Fakturu k voucheru vystaví web ve vlastní řadě
+- **Datum:** 2026-12-29
+- **Stav:** Platí
+- **Vazby:** T-019, T-025, FR-012, D-053
+- **Rozhodnutí:** Po potvrzení platby odejde PDF faktura s číslem `V` + rok + pořadí, kopii dostane Bob. Datum úhrady zadává Bob, rok řady je podle dne vystavení. Ostatní fakturace zůstává mimo web.
+- **Důvod:** Rozhodl Bob. Kupující má doklad hned a čísla se nepletou s jeho řadou.
+- **Zamítnuto:** Fakturu vystavuje Bob ručně.
+
+## D-061: Voucher jde použít jednou a do 14 dní vrátit
+- **Datum:** 2026-12-29
+- **Stav:** Platí
+- **Vazby:** T-019, T-025, FR-012, T-046H, T-050H
+- **Rozhodnutí:** Voucher se uplatní najednou, dražší práci zákazník doplatí a zbytek z levnější propadá. Nepoužitý jde vrátit do 14 dní od doručení voucheru. Stránka i podmínky to říkají před objednáním.
+- **Důvod:** Rozhodl Bob, je to jednoduché a nikdo nehlídá zůstatek.
+- **Zamítnuto:** Čerpání na víckrát. Vrácení kdykoliv během platnosti.
+
+## D-062: Objednávky voucherů spravuje Bob přes tajnou adresu
+- **Datum:** 2026-12-29
+- **Stav:** Platí
+- **Vazby:** T-019, T-025, FR-012, D-053
+- **Rozhodnutí:** Každá objednávka má podepsanou adresu, kterou dostane jen Bob e-mailem. Na ní potvrdí platbu, uplatní kód, vrátí peníze nebo pošle e-mail znovu.
+- **Důvod:** Nevzniká administrace ani přihlašování. Prodejů bude málo a Bob e-mail podle kódu najde.
+- **Zamítnuto:** Administrace s heslem. Potvrzení přímo odkazem v e-mailu (poštovní ochrana ho otevře sama). Ruční úpravy v Supabase.

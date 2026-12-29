@@ -43,9 +43,9 @@ Co projekt musí umět.
 ## Předpoklady
 
 - Vzhled webu, voucheru a obou konfigurátorů i nové logo vznikne v Artifacts a schválí ho Bob. Práce na UI na ně čeká.
-- Podoba, kterou popisují FR-004, FR-005, FR-007, FR-010, FR-013, FR-012, FR-017 až FR-019 a FR-022 až FR-027, je v prototypu v Artifacts, který Bob schválil 2026-12-26 (T-065H).
+- Podoba, kterou popisují FR-004, FR-005, FR-007, FR-010, FR-013, FR-012, FR-017 až FR-019 a FR-022 až FR-027, je v prototypu v Artifacts, který Bob schválil 2026-12-26 (T-080H).
 - Oborové balíčky zůstávají, reklama a plán RŮST se nenabízí a stránky z FR-006 vzniknou až po spuštění (D-036).
-- Do spuštění se pracuje s ukázkovými daty (recenze, video, fotky, čísla). Před spuštěním je nahradí skutečná data (T-031H, T-033).
+- Do spuštění se pracuje s ukázkovými daty (recenze, video, fotky, čísla). Před spuštěním je nahradí skutečná data (T-046H, T-048).
 - Hlavní projekt je CarElectronic (D-012). Zbytek výběru určí Bob `[DOPLNIT]`.
 - Případová studie CarElectronic potřebuje skutečná čísla a souhlas majitele s citátem, fotkou a videem `[DOPLNIT]`.
 - Systémové jádro stojí 7 900 Kč podle ceníku (D-033). Údaj 4 900 Kč v zadání kalkulačky je překlep.
@@ -106,13 +106,15 @@ Co projekt musí umět.
 - Popis: Hero se seznamem služeb, co postavím, čísla, projekty včetně vlastních a soutěžních, přínosy, jak to půjde, případová studie s recenzí, kolik to stojí, kalkulačka, časté otázky, o mně, kontakt s formulářem na dotazy, patička. Pořadí určuje schválený prototyp.
 - Původ: Bob, D-010 až D-012, D-014 až D-018.
 - Stav: schváleno
-- Schváleno: 2026-12-25, Bob.
+- Schváleno: 2026-12-25, Bob, doplněno 2026-12-29, Bob.
 - AC:
   - AC-004.1: Podmínky: mobil a desktop. Výsledek: sekce jsou v daném pořadí a z hero vede CTA na kalkulačku. Ověření: ruční kontrola.
   - AC-004.2: Podmínky: chybí skutečná čísla nebo souhlas k případové studii. Výsledek: sekce se nezobrazí. Ověření: ruční kontrola.
   - AC-004.3: Podmínky: patička. Výsledek: obsahuje jen položky z D-018, tlačítko Nahoru vrátí stránku na začátek. Sídlo, zápis v rejstříku a informace o DPH jsou v obchodních podmínkách. Ověření: ruční kontrola.
   - AC-004.4: Podmínky: každé tlačítko a odkaz na stránce. Výsledek: něco udělá, nikde není tlačítko bez akce. Ověření: průchod všech prvků myší a klávesnicí.
   - AC-004.5: Podmínky: šířka 390 až 2560 px, výška od 640 px. Výsledek: okno v hero sahá na desktopu k pravému kraji, nic se nepřekrývá ani neposouvá do strany. Ověření: snímky v šesti rozměrech.
+  - AC-004.6: Podmínky: build pro živý web s nedodanými recenzemi, čísly a citátem. Výsledek: na žádné stránce není ukázkový údaj ani `[DOPLNIT]`, mimo živý web má každý ukázkový údaj štítek „Ukázka“. Ověření: test vygenerovaných stránek.
+  - AC-004.7: Podmínky: vypnutý JavaScript, nebo skript stránky selže. Výsledek: celý text, ceny, telefon a e-mail jsou vidět a odkazy fungují. Ověření: průchod s vypnutým JavaScriptem.
 
 ## FR-005
 
@@ -120,9 +122,10 @@ Co projekt musí umět.
 - Popis: `/cenik` ukazuje balíčky, moduly, doplňky, péči a oborové balíčky.
 - Původ: Bob.
 - Stav: schváleno
-- Schváleno: 2026-12-25, Bob.
+- Schváleno: 2026-12-25, Bob, doplněno 2026-12-29, Bob.
 - AC:
   - AC-005.1: Podmínky: změna ceny v configu. Výsledek: změní se v ceníku, kalkulačce i strukturovaných datech. Ověření: test nad společným configem.
+  - AC-005.2: Podmínky: stránka ceníku. Výsledek: je na ní každá položka ceníku i oborové balíčky a v textech není žádná ručně napsaná částka. Ověření: test nad daty stránky.
 
 ## FR-006
 
@@ -137,12 +140,13 @@ Co projekt musí umět.
 ## FR-007
 
 - Název: Výběr nejlepších projektů s vlastní stránkou.
-- Popis: Web ukazuje jen vybrané nejlepší projekty. Každý má výraznou sekci v přehledu a vlastní stránku `/reference/[slug]`. Vlastní a soutěžní projekty jsou oddělené od klientských.
+- Popis: Web ukazuje jen vybrané nejlepší projekty. Každý má výraznou sekci v přehledu a vlastní stránku `/projekty/[slug]` (D-058). Vlastní a soutěžní projekty jsou oddělené od klientských.
 - Původ: Bob.
 - Stav: schváleno
-- Schváleno: 2026-12-25, Bob.
+- Schváleno: 2026-12-25, Bob, doplněno 2026-12-29, Bob.
 - AC:
   - AC-007.1: Podmínky: reference na homepage. Výsledek: každá otevře svůj detail, neznámá adresa vrátí 404. Ověření: průchod odkazů.
+  - AC-007.2: Podmínky: barvy každého projektu. Výsledek: text má kontrast aspoň 4,5 : 1. Ověření: test nad daty projektů.
 
 ## FR-008
 
@@ -172,11 +176,13 @@ Co projekt musí umět.
 - Popis: Majitel podniku ukáže svou představu o dárkovém voucheru v náčrtu se živým náhledem (šablona, logo, barvy, texty, hodnota nebo služba, platnost), vyzkouší ukázku nákupu a ověření kódu a pošle zadání na design nebo prodej voucherů online. Hotový voucher navrhuje Bob a stránka to říká hned nahoře i u náhledu. Vzniká po homepage a ceníku.
 - Původ: Bob.
 - Stav: schváleno
-- Schváleno: 2026-12-25, Bob.
+- Schváleno: 2026-12-25, Bob, doplněno 2026-12-29, Bob.
 - AC:
   - AC-010.1: Podmínky: změna libovolného údaje. Výsledek: náhled obou stran se hned změní. Ověření: ruční kontrola na mobilu a desktopu.
   - AC-010.2: Podmínky: náhled a ukázkový kód. Výsledek: jsou zřetelně označené jako náčrt a vzor, kód nejde uplatnit a náčrt nejde stáhnout. Ověření: kontrola stránky a ukázky ověření.
-  - AC-010.3: Podmínky: odeslaná poptávka. Výsledek: Bob dostane zadání voucheru a cenu podle ceníku. Ověření: zkušební poptávka.
+  - AC-010.3: Podmínky: odeslaná poptávka, i po změně textu mezi dvěma pokusy a s opožděným e-mailem. Výsledek: Bob dostane poslední zadání voucheru a cenu podle ceníku, opožděný e-mail řekne, že zákazník nahrál logo. Ověření: test akce, test migrací a zkušební poptávka.
+  - AC-010.4: Podmínky: volba „Jen návrh“ a „Prodej na webu“. Výsledek: 2 490 Kč a od 60 190 Kč, na stránce i v e-mailu. Ověření: jednotkový test a průchod.
+  - AC-010.5: Podmínky: logo v PNG, SVG, logo na horní hranici velikosti, moc velký soubor a soubor, který není obrázek. Výsledek: Bob dostane logo jako PNG v příloze, nevhodný soubor se odmítne s důvodem a zbytek náčrtu zůstane. Ověření: test akce a průchod.
 
 ## FR-011
 
@@ -193,11 +199,22 @@ Co projekt musí umět.
 ## FR-012
 
 - Název: Prodej voucherů na Bobovy služby.
-- Popis: Návštěvník koupí voucher na Bobovy služby jako dárek. Ve třech krocích vybere hodnotu nebo službu, vzhled a věnování, a nakonec vidí, co bude dál. Platí se QR platbou na účet. Bob příchozí platbu potvrdí odkazem v e-mailu a tím hned odejde voucher s fakturou, voucher platí 12 měsíců od zaplacení (D-053). Evidence kódů, zabezpečení potvrzovacího odkazu, nezaplacené objednávky, údaje na fakturu, vrácení peněz a obchodní podmínky se určí v návrhu. Vzniká až po FR-010.
+- Popis: Návštěvník koupí voucher na Bobovy služby jako dárek. Ve třech krocích vybere hodnotu nebo službu, vzhled a věnování, a nakonec vidí, co bude dál. Platí se QR platbou na účet. Bob příchozí platbu potvrdí odkazem v e-mailu a tím hned odejde voucher s fakturou, voucher platí 12 měsíců od zaplacení (D-053). Voucher jde použít jednou a nepoužitý do 14 dní od doručení vrátit (D-061), fakturu vystaví web (D-060). Objednávky Bob spravuje přes tajnou adresu z e-mailu (D-062). Vzniká až po FR-010.
 - Původ: Bob.
-- Stav: návrh
+- Stav: schváleno
+- Schváleno: 2026-12-29, Bob.
 - AC:
-  - AC-012.1: Podmínky: Bob potvrdí příchozí platbu. Výsledek: hned a jen jednou odejde e-mail s voucherem v PDF a unikátním kódem, který jde uplatnit jen jednou. Ověření: zkušební objednávka, potvrzení platby a dvojí uplatnění.
+  - AC-012.1: Podmínky: Bob potvrdí příchozí platbu. Výsledek: hned a jen jednou odejde e-mail s voucherem v PDF a unikátním kódem, který jde uplatnit jen jednou, a s fakturou. Ověření: zkušební objednávka, dvojí potvrzení platby a dvojí uplatnění.
+  - AC-012.2: Podmínky: objednávka částky i služby, dvojí kliknutí, změna částky po nepovedeném pokusu a podvržená cena. Výsledek: jedna objednávka s posledními údaji a cenou ze serveru, QR platba nese správný účet, částku a variabilní symbol. Ověření: test akce, přečtení QR kódu testem a na živém webu načtení bankovní aplikací (T-061).
+  - AC-012.3: Podmínky: otevření odkazu z e-mailu bez klepnutí, neplatný token, přímé volání tlačítka jen s `id` objednávky a volání databáze veřejným klíčem. Výsledek: nic se nezmění a nic se neukáže. Ověření: test stránky a test migrací.
+  - AC-012.4: Podmínky: výpadek databáze při objednávce, výpadek e-mailu Bobovi, kupujícímu a při doručení voucheru. Výsledek: bez uložení se platba neukáže, neodeslaný e-mail se pošle znovu nebo ho jde poslat tlačítkem a kód ani číslo faktury se nezmění. Ověření: průchod s místním serverem.
+  - AC-012.5: Podmínky: voucher pro obdarovaného. Výsledek: obdarovaný dostane voucher bez faktury, kupující kopii voucheru a fakturu. Ověření: zkušební objednávka.
+  - AC-012.6: Podmínky: stránka před objednáním. Výsledek: je na ní cena, platnost, jedno použití, vrácení do 14 dní od doručení a odkaz na podmínky, tlačítko říká, že jde o placenou objednávku. Ověření: ruční kontrola.
+  - AC-012.7: Podmínky: na živém webu chybí účet, chybí klíče, web není živý. Výsledek: bez účtu nebo klíčů prodej není vidět a server objednávku odmítne, bez účtu dál funguje správa prodaných voucherů, mimo živý web má objednávka začátek `TEST` a nejde zaplatit. Ověření: test akce a průchod.
+  - AC-012.8: Podmínky: vrácený voucher, uplatnění po platnosti a dvě faktury za sebou i současně. Výsledek: vrácený kód neplatí, po platnosti stránka upozorní a čísla faktur jdou po sobě bez děr. Ověření: test migrací.
+  - AC-012.9: Podmínky: roboti a opakované objednávky z jedné IP. Výsledek: po limitu nevznikne objednávka ani e-mail a návštěvník vidí důvod, objednávka s vyplněnou firmou projde. Ověření: test akce.
+  - AC-012.10: Podmínky: „Poslat znovu“ do 24 hodin na stejnou i opravenou adresu. Výsledek: e-mail skutečně odejde se stejným kódem a fakturou. Ověření: test s místním serverem.
+  - AC-012.11: Podmínky: platba přijatá 31. 12. a potvrzená 3. 1., kliknutí 1. 1. v 0:30. Výsledek: datum úhrady a platnost jsou podle dne přijetí, číslo faktury podle roku vystavení v českém čase. Ověření: jednotkový test.
 
 ## FR-013
 
@@ -239,13 +256,16 @@ Co projekt musí umět.
 - Popis: Telefon je v menu a v kontaktu, jde vytočit klepnutím. Tlačítko na 20min hovor otevře vlastní okno, kde zájemce vybere den a čas od pondělí do pátku mezi 15:00 a 20:00 a nechá telefon s předvolbou země (výchozí +420). Čas je přání, Bob ho potvrdí (D-031). E-mail zůstává jako dnes: viditelná adresa a formulář na dotazy, který pošle zprávu Bobovi a potvrzení odesílateli. Kontakt ve formuláři je jedno pole na e-mail nebo telefon, u telefonu s předvolbou. Kdo nechá telefon, dostane potvrzení jen na obrazovce a vybere, kdy se mu ve všední den hodí zavolat: 15 až 17 h, 17 až 20 h nebo kdykoliv. Rozepsaný dotaz zůstane v prohlížeči 7 dní.
 - Původ: Bob.
 - Stav: schváleno
-- Schváleno: 2026-12-25, Bob.
+- Schváleno: 2026-12-25, Bob, doplněno 2026-12-29, Bob.
 - AC:
   - AC-016.1: Podmínky: mobil. Výsledek: klepnutí na telefon nabídne hovor. Ověření: ruční kontrola.
   - AC-016.2: Podmínky: vybraný den, čas a vyplněný telefon. Výsledek: Bob dostane žádost e-mailem a zájemce vidí, že čas Bob ještě potvrdí. Server odmítne víkend a čas mimo 15:00 až 20:00. Ověření: zkušební žádost a test serverové akce.
   - AC-016.3: Podmínky: žádost o hovor se nepodaří odeslat. Výsledek: okno řekne, co se stalo, údaje zůstanou a nabídne telefon a e-mail. Ověření: simulovaný výpadek.
   - AC-016.4: Podmínky: odeslaný kontaktní formulář. Výsledek: zpráva se uloží, Bob ji dostane e-mailem a odesílateli přijde potvrzení, pokud nechal e-mail. Ověření: zkušební zpráva.
   - AC-016.5: Podmínky: návštěvník rozepíše dotaz, zavře web a do 7 dní se vrátí. Výsledek: text je ve formuláři, jde smazat i vrátit a po odeslání nebo po 7 dnech zmizí. Ověření: průchod formuláře.
+  - AC-016.6: Podmínky: dotaz s telefonem včetně cizí předvolby a s neplatným číslem. Výsledek: Bob dostane číslo v mezinárodním tvaru a dobu, kdy volat, návštěvník vidí potvrzení jen na obrazovce, neplatné číslo server odmítne. Ověření: test akce a průchod.
+  - AC-016.7: Podmínky: dvojí kliknutí, nový pokus po chybě a server, který neodpoví. Výsledek: Bob má jeden e-mail a databáze jeden řádek, odeslání skončí do 20 s úspěchem nebo chybou s telefonem a e-mailem. Ověření: průchod s místním serverem.
+  - AC-016.8: Podmínky: migrace je nasazená a běží starý kód. Výsledek: dotaz ze starého webu se dál uloží, řádek bez e-mailu i telefonu databáze odmítne. Ověření: test migrací.
 
 ## FR-017
 
@@ -297,7 +317,8 @@ Co projekt musí umět.
 - Název: Kontrola webu a systému.
 - Popis: Služba pro firmy, které už web nebo systém mají. Bob ho projde a sepíše, co opravit a v jakém pořadí. Kontrola webu stojí 3 900 Kč, kontrola systému od 6 900 Kč. Když opravu udělá Bob, cena kontroly se odečte. Kontrola webu zahrnuje rychlost, zobrazení na telefonu, texty, formuláře a Google. Kontrola systému zahrnuje, co zdržuje, co se dělá ručně, co propojit, zabezpečení a zálohy. Výstupem je seznam oprav podle důležitosti.
 - Původ: Bob, D-011, D-022.
-- Stav: návrh
+- Stav: schváleno
+- Schváleno: 2026-12-29, Bob.
 - AC:
   - AC-021.1: Podmínky: cena je v ceníku. Výsledek: služba má vlastní stránku a volbu „Chci zkontrolovat web“ v části „Kolik to stojí“ i v kalkulačce, bez ceny se na živém webu neukáže. Ověření: ruční kontrola.
 
@@ -306,16 +327,19 @@ Co projekt musí umět.
 - Název: Přechod mezi stránkami.
 - Popis: Limetkový tah štětcem se klikatí přes obrazovku jako v hero, pod ním se vymění stránka a tah pokračuje pryč. Je to jeden pohyb, ne dva.
 - Původ: Bob, prototyp v Artifacts.
-- Stav: návrh
+- Stav: schváleno
+- Schváleno: 2026-12-29, Bob.
 - AC:
   - AC-022.1: Podmínky: klepnutí na odkaz na jinou stránku, i když se animace nespustí. Výsledek: nová stránka se vždy otevře a starý obsah mezi tahy neproblikne. Ověření: průchod odkazů na desktopu a na telefonu.
+  - AC-022.2: Podmínky: nová stránka se do 4 s nenačte, tlačítko Zpět po přechodu i během zakrývání a dvojí klepnutí. Výsledek: tahy nezůstanou přes obrazovku ani neodkryjí nedokončenou stránku, Zpět vrátí předchozí místo a už na něm zůstane, otevře se jen jedna stránka. Ověření: průchod se zpomalenou sítí.
 
 ## FR-023
 
 - Název: Potvrzení odeslání.
 - Popis: Po odeslání kalkulace, voucheru nebo dotazu se obrazovka přemaluje, nakreslí se fajfka a text řekne, co bude dál.
 - Původ: Bob, prototyp v Artifacts.
-- Stav: návrh
+- Stav: schváleno
+- Schváleno: 2026-12-29, Bob.
 - AC:
   - AC-023.1: Podmínky: úspěšné odeslání a chyba. Výsledek: potvrzení se ukáže až po úspěchu, při chybě zůstane formulář s údaji. Ověření: zkušební odeslání a simulovaný výpadek.
 
@@ -352,7 +376,8 @@ Co projekt musí umět.
 - Název: Na telefonu stejný zážitek jako na počítači.
 - Popis: Kreslené najetí se na telefonu spustí dotykem a u položky uprostřed obrazovky. Projekty se vybarví při posouvání, logo a hero se animují stejně jako na počítači.
 - Původ: Bob, prototyp v Artifacts.
-- Stav: návrh
+- Stav: schváleno
+- Schváleno: 2026-12-29, Bob.
 - AC:
   - AC-026.1: Podmínky: dotykové zařízení. Výsledek: každý kreslený efekt z počítače má dotykovou podobu a nezdrží klepnutí ani posouvání. Ověření: ruční kontrola na telefonu.
 
@@ -361,7 +386,8 @@ Co projekt musí umět.
 - Název: Vlastní animace v hero každé stránky.
 - Popis: Každá stránka, služba i projekt má v hero vlastní animaci textu a kresby. Homepage má jen lehkou animaci textu. Barva nikdy nezakryje text a stránka se posouvá plynule.
 - Původ: Bob, prototyp v Artifacts.
-- Stav: návrh
+- Stav: schváleno
+- Schváleno: 2026-12-29, Bob.
 - AC:
   - AC-027.1: Podmínky: načtení každé stránky. Výsledek: text je po celou dobu nad barvou, tlačítka jdou hned stisknout. Ověření: snímky průběhu na mobilu a desktopu.
   - AC-027.2: Podmínky: zapnuté `prefers-reduced-motion`. Výsledek: hotový obsah hned, bez animace a bez plynulého posouvání. Ověření: ruční kontrola.
@@ -371,7 +397,8 @@ Co projekt musí umět.
 - Název: Formulářová pole.
 - Popis: Pole, do kterého návštěvník klikne, obtáhne pastelka, po odchodu čára zmizí. Chyba zmizí hned, jak je údaj v pořádku. Překlep v doméně e-mailu web nabídne opravit jedním klepnutím. Prázdná pole ukazují příklad, co napsat.
 - Původ: Bob, prototyp v Artifacts.
-- Stav: návrh
+- Stav: schváleno
+- Schváleno: 2026-12-29, Bob.
 - AC:
   - AC-028.1: Podmínky: odeslání bez e-mailu a pak jeho doplnění. Výsledek: chyba zmizí při psaní, bez dalšího odeslání. Ověření: průchod všech formulářů.
   - AC-028.2: Podmínky: zapnuté `prefers-reduced-motion`. Výsledek: aktivní pole má výrazný okraj bez pohybu. Ověření: ruční kontrola.
@@ -383,7 +410,8 @@ Co projekt musí umět.
 - Název: Kreslená čára místo posuvníku.
 - Popis: Vpravo se při posouvání kreslí čára, která ukazuje polohu na stránce a názvy sekcí a dá se za ni posouvat.
 - Původ: Bob, prototyp v Artifacts.
-- Stav: návrh
+- Stav: schváleno
+- Schváleno: 2026-12-29, Bob.
 - AC:
   - AC-029.1: Podmínky: posouvání kolečkem, klávesnicí, dotykem a tažením čáry. Výsledek: stránka se posune a čára odpovídá poloze. Ověření: ruční kontrola na počítači a telefonu.
 
@@ -392,9 +420,11 @@ Co projekt musí umět.
 - Název: Stránka pro každou službu z hero.
 - Popis: Každá z 12 služeb vede na vlastní stránku s obsahem, cenou, projekty a předvyplněnou kalkulačkou.
 - Původ: Bob, prototyp v Artifacts.
-- Stav: návrh
+- Stav: schváleno
+- Schváleno: 2026-12-29, Bob.
 - AC:
   - AC-030.1: Podmínky: klepnutí na každou službu. Výsledek: 12 různých stránek, cena odpovídá ceníku a stejná cena se otevře v kalkulačce. Ověření: průchod odkazů.
+  - AC-030.2: Podmínky: neznámá adresa služby. Výsledek: stránka 404. Ověření: průchod.
 
 ## FR-031
 

@@ -2,7 +2,7 @@
 
 Pokrývá vzhled, texty a stavbu e-mailů z webu. Kdy a komu odejdou a co se stane při výpadku, popisuje [inquiries.md](inquiries.md) a [web-check.md](web-check.md), barvy a písma [vzhled.md](vzhled.md).
 
-Stav: platí, kromě e-mailu Lupy (návrh, T-027) a voucherů (návrh, FR-012). Vazby: T-027.
+Stav: platí, kromě e-mailu Lupy (návrh, T-042) a voucherů (návrh, FR-012). Vazby: T-025, T-042.
 Kód: `components/emails/`, nové díly v `components/emails/mail/`, `lib/services/resend/`, `public/email/`, `scripts/draw-email-texts.mjs`, `scripts/send-test-emails.mjs`. Požadavky: FR-003, FR-032.
 
 ## Vzhled
@@ -26,25 +26,28 @@ Předloha je v [prototypu](https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf) ve
 | kalkulace Bobovi | Nová kalkulace: BYZNYS, 35 800 Kč | „Nová kalkulace.“, černá | Odpovědět zákazníkovi | hotovo |
 | opožděná kalkulace Bobovi | Opožděná kalkulace: BYZNYS, 35 800 Kč, po 24 hodinách i „(možná už dorazilo)“ | stejná jako u nové kalkulace | Odpovědět zákazníkovi | hotovo |
 | dotaz Bobovi | Nový dotaz od jan@vasefirma.cz | „Nový dotaz.“, černá | Odpovědět zákazníkovi | hotovo |
-| výsledek Lupy | Lupa: 6 z 8 na vasefirma.cz | „Výsledek je tady.“, černá | Chci to opravit, dole Objednat kontrolu | T-027 |
+| výsledek Lupy | Lupa: 6 z 8 na vasefirma.cz | „Výsledek je tady.“, černá | Chci to opravit, dole Objednat kontrolu | T-042 |
 | platba voucheru | Zbývá zaplatit voucher, 3 000 Kč | „Skoro hotovo.“, limetková | žádné, QR kód | s návrhem FR-012 |
 | doručení voucheru | Váš voucher je tady | „Dárek je tady.“, limetková, voucher pod ní na černém pásu | žádné | s návrhem FR-012 |
 | objednávka voucheru Bobovi | Objednávka voucheru 2026001, 3 000 Kč | „Někdo daruje.“, černá | Zaplaceno | s návrhem FR-012 |
 
 - Předmět kalkulace používá název základu a cenu z `summarize`, ne přepsaný text.
 - Neuložená kalkulace je e-mail Bobovi s limetkovým rámečkem „Neuložená poptávka“ nad rozpisem. Opožděná má na stejném místě rámeček „Opožděná kalkulace“ s časem odeslání a informací, jestli první e-mail možná už dorazil.
-- `summarize` a `summarizeStored` vrací hlavní a měsíční částku zvlášť a u řádků příznak součtu. Rozpis ukáže všechny řádky, všechny součty jsou výraznější. Pod ním je věta, že cena je orientační a Bob není plátce DPH. Se slevou přibude „Sleva 5 % platí jednou na zákazníka.“ Poznámku zákazníka přidá T-025, do té doby se její blok nevykreslí.
-- Dotaz zákazníkovi opíše jeho zprávu. Bob v tom svém vidí e-mail, jméno, téma a zprávu. Kdo přišel přes akci, má ji v rámečku s textem z nastavení webu a Bob u něj uvidí, že má na akci nárok, i v předmětu. Ostatním se rámeček neukáže. Výchozí text akce v kódu vyká, text v živé databázi upraví T-034.
+- `summarize` a `summarizeStored` vrací hlavní a měsíční částku zvlášť a u řádků příznak součtu. Rozpis ukáže všechny řádky, všechny součty jsou výraznější. Pod ním je věta, že cena je orientační a Bob není plátce DPH. Se slevou přibude „Sleva 5 % platí jednou na zákazníka.“ Poznámku zákazníka přidá T-040, do té doby se její blok nevykreslí.
+- Dotaz zákazníkovi opíše jeho zprávu. Bob v tom svém vidí e-mail, jméno, téma a zprávu. Kdo přišel přes akci, má ji v rámečku s textem z nastavení webu a Bob u něj uvidí, že má na akci nárok, i v předmětu. Ostatním se rámeček neukáže. Výchozí text akce v kódu vyká, text v živé databázi upraví T-049.
 - Text od návštěvníka je vždy prostý text se zachovanými řádky, dlouhé slovo nebo adresa se zalomí. Jméno se neoslovuje, e-mail začíná „Dobrý den“.
-- U Lupy je číslo výsledku text, protože se mění a kontrol může proběhnout míň než 8. Chyby jsou první a mají obrys s vykřičníkem, splněné body limetkovou fajfku. Kontrola, která neproběhla nebo by se dala zlepšit, má vlastní znak a stav slovy, nakreslí je T-027.
+- U Lupy je číslo výsledku text, protože se mění a kontrol může proběhnout míň než 8. Chyby jsou první a mají obrys s vykřičníkem, splněné body limetkovou fajfku. Kontrola, která neproběhla nebo by se dala zlepšit, má vlastní znak a stav slovy, nakreslí je T-042.
 - Upřesnit zadání, Chci to opravit a Odpovědět zákazníkovi otevřou nový e-mail. Adresa se v odkazu kóduje, aby do něj zákazník nepropašoval skrytou kopii ani text.
 - Spočítat cenu a Objednat kontrolu vedou na `/cenik`, Moje projekty na `/projekty`. Adresa z odeslaného e-mailu musí fungovat napořád nebo mít přesměrování.
-- Dotaz s telefonem místo e-mailu (FR-016) web zatím nepřijímá, jeho předmět a tlačítko určí T-019.
+- Dotaz s telefonem místo e-mailu (FR-016) web zatím nepřijímá.
+
+> **návrh:** viz [Dotaz s telefonem](#dotaz-s-telefonem-návrh).
+
 - Odkaz Zaplaceno musí vést na stránku s potvrzením, ne potvrdit platbu sám. Poštovní ochrana odkazy v e-mailech otevírá předem. Podrobnosti určí návrh FR-012.
 
 ## Stavba
 
-- Nové díly jsou v `components/emails/mail/` vedle starých. Staré (`EmailShell`, `EmailLogo`, `emailTheme`, `PriceBreakdown`, `ProcessSteps`) používá ještě `LeadCustomerEmail` a smaže je s ním T-025.
+- Nové díly jsou v `components/emails/mail/` vedle starých. Staré (`EmailShell`, `EmailLogo`, `emailTheme`, `PriceBreakdown`, `ProcessSteps`) používá ještě `LeadCustomerEmail` a smaže je s ním T-040.
 - Rozložení je z tabulek a stylů přímo na prvcích, přes React Email. Styl v hlavičce jen vylepšuje: telefon, Gmail na iPhonu a písma. E-mail musí být čitelný i bez něj.
 - Každý pás má barvu pozadí i textu na stejné buňce, aby text nezmizel, když aplikace jednu z nich změní.
 - Písma jsou Unbounded a Onest s náhradou Google Sans, Roboto a Arial. Gmail a Outlook vlastní písma nenačtou, proto jsou nadpisy, názvy kroků a popisky tlačítek obrázky (Bob, 2026-12-29). Hlavní i měsíční částka se skládá z obrázků číslic, stejná částka je v rozpisu i textem. Jména, adresy, názvy položek a delší text zůstávají textem a v Gmailu mají náhradní písmo.
@@ -68,7 +71,7 @@ Obrázky jsou v `public/email/` a e-mail je načítá z `https://bobcermak.cz/em
 
 Skript `node scripts/send-test-emails.mjs` vykreslí všech pět e-mailů včetně neuložené a opožděné kalkulace, akce a předplatného s pevnými ukázkovými údaji a pošle je přes `sendEmail`. Běží jen mimo živý web, takže předmět má `[ZKOUŠKA]`. Příjemce je `LEAD_TO_EMAIL`, pro každou schránku se nastaví zvlášť. Odesílatel musí být z domény ověřené v Resendu, zkušební adresa Resendu do cizích schránek neposílá.
 
-Zkouší se Gmail na počítači a v telefonu, Seznam a Outlook (web i program pro Windows, pokud je po ruce). U každého se zapíše, jestli e-mail přišel do doručené pošty a prošel SPF, DKIM a DMARC. Po spuštění webu se zkouška zopakuje s obrázky z bobcermak.cz (T-046).
+Zkouší se Gmail na počítači a v telefonu, Seznam a Outlook (web i program pro Windows, pokud je po ruce). U každého se zapíše, jestli e-mail přišel do doručené pošty a prošel SPF, DKIM a DMARC. Po spuštění webu se zkouška zopakuje s obrázky z bobcermak.cz (T-061).
 
 ## Chyby a výpadky
 
@@ -81,3 +84,31 @@ Zkouší se Gmail na počítači a v telefonu, Seznam a Outlook (web i program p
 ## Konfigurace
 
 `EMAIL_ASSETS_URL`: nepovinná adresa složky s obrázky, výchozí `https://bobcermak.cz/email`. Na živém webu se nenastavuje.
+
+## Dotaz s telefonem (návrh)
+
+Jde jen Bobovi a používá stejné díly jako dotaz Bobovi. Předmět je „Nový dotaz od +420 777 123 456“, hlavička stávající „Nový dotaz.“ a tlačítko „Zavolat“.
+
+- Zavolat je odkaz `tel:`. Číslo je i v textu velkým písmem, protože na počítači odkaz nemusí nic otevřít.
+- V rámečku je, kdy se zákazníkovi hodí zavolat.
+- Nové obrázky textů vzniknou stejným postupem jako ostatní.
+
+## Žádost o hovor (návrh)
+
+Jde jen Bobovi. Předmět je „Hovor čt 14. 1. v 17:00, +420 777 123 456“, hlavička „Někdo chce hovor.“, černá s novou kresbou telefonu, tlačítko „Zavolat“ jako u dotazu. Hlavní údaj je den a čas, pod ním věta, že zákazník čeká na potvrzení času.
+
+## Platba a objednávka voucheru (návrh)
+
+Předměty a hlavičky určuje [přehled](#přehled-e-mailů), kdy odejdou [vouchers.md](vouchers.md#prodej-voucherů).
+
+- **Platba voucheru:** QR kód, číslo účtu, částka, variabilní symbol a do kdy zaplatit. QR kód je obrázek přiložený v e-mailu, ne odkaz, protože nese údaje jedné objednávky. Údaje jsou i textem.
+- **Objednávka Bobovi:** co, za kolik, od koho, komu a tlačítko „Zaplaceno“, které vede na [stránku objednávky](vouchers.md#stránka-objednávky).
+
+## Doručení voucheru (návrh)
+
+- Voucher PDF je v příloze a kód v textu. Faktura PDF jde jen kupujícímu. Když voucher dostane obdarovaný, stojí v e-mailu, od koho je, a vzkaz jako prostý text. Kupující dostane kopii s fakturou.
+- Bob dostane kopii s kódem v předmětu, aby ji podle kódu našel v poště, a fakturu.
+
+## Zadání voucheru (návrh)
+
+Přijde Bobovi jako kalkulace s blokem „Zadání voucheru“ a logem v příloze.

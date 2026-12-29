@@ -2,7 +2,7 @@
 
 Pokrývá stránky, zdroj jejich obsahu a výstupy pro vyhledávače. Texty měněné v databázi popisuje [site-settings.md](site-settings.md).
 
-Stav: platí.
+Stav: platí. Vazby: T-025.
 Kód: `app/`, `types/`, `lib/seo/`, `lib/projects.ts`. Požadavky: FR-004 až FR-007, FR-013, FR-014 (zatím nesplněné).
 
 ## Jak funguje
@@ -34,3 +34,84 @@ Logo nemá společnou komponentu. Při výměně (FR-008) je potřeba projít:
 ## Chyby a výpadky
 
 Aktivita z GitHubu se obnovuje po 30 minutách. Bez `GITHUB_TOKEN` nebo při chybě se použije poslední uložená verze ze Supabase.
+
+## Stránky nového webu (návrh)
+
+Vzhled a texty určuje [prototyp](vzhled.md), tady je, co stránka je, odkud bere obsah a co se smaže. Všechny stránky se generují předem.
+
+| Adresa | Obsah | Předloha |
+|---|---|---|
+| `/` | sekce níže | `homepage.html` |
+| `/projekty` | přehled všech projektů s filtry | `projekty.html` |
+| `/projekty/[slug]` | stránka projektu v jeho barvách a písmu (D-058) | `projekt.html` |
+| `/sluzby/[slug]` | 12 služeb | `sluzba.html` |
+| `/cenik` | celý ceník | `cenik.html` |
+| `/vouchery`, `/vouchery/darovat` | konfigurátor a prodej, popisuje [vouchers.md](vouchers.md) | `konfigurator-voucheru.html` |
+| `/cookies`, `/obchodni-podminky`, `/zasady-ochrany-osobnich-udaju` | právní texty | `cookies.html`, `podminky.html`, `soukromi.html` |
+| neznámá adresa | „Tady nic není“ | `404.html` |
+
+`/lupa` popisuje [web-check.md](web-check.md). Adresa `/sluzby` přesměruje na `/#sluzby`. Neznámý projekt nebo služba vrátí 404.
+
+Když stránka spadne, ukáže se vlastní chybová stránka ve vzhledu webu s tlačítkem na nový pokus, telefonem a e-mailem. Rozepsaný dotaz a výběr v kalkulačce zůstanou.
+
+### Homepage (návrh)
+
+Pořadí sekcí: hero se seznamem služeb, čtyři obory s velkými názvy a čísla, vybrané projekty s recenzemi, vlastní a soutěžní projekty, tři přínosy, jak to půjde, případová studie, pozvánka k Lupě, kolik to stojí, kalkulačka, vouchery, časté otázky, Jsem Bob, dotaz.
+
+- Kotvy: `#sluzby`, `#projekty`, `#postup`, `#lupa`, `#ceny`, `#kalkulacka`, `#voucher`, `#otazky`, `#bob`, `#kontakt`. Dnešní `#napis-mi` vede dál na dotaz.
+- Pozvánka k Lupě přenese zadanou adresu na `/lupa` přes paměť karty, ne v odkazu. Dokud `/lupa` není, sekce ani odkazy na ni nejsou vidět.
+- Do dokončení nové kalkulačky (T-040) zůstává na svém místě stará i se svými okny, aby testy odeslání běžely dál. Předvolbu z adresy umí až nová, do té doby odkazy vedou jen na kalkulačku.
+- Volba v „Kolik to stojí“ a tlačítka s cenou na jiných stránkách vedou na `/?chci=<volba>&polozky=<id,id>#kalkulacka`. `chci` je volba z prvního kroku kalkulačky, `polozky` jsou ID z [ceníku](pricing.md#ceník-v-kódu-a-výpočet). Neznámé hodnoty se vynechají. Předvolbu čte kalkulačka až v prohlížeči, stránka proto zůstává předem vygenerovaná.
+
+### Sleva pod lupou (návrh)
+
+Nález na serveru vydá kód přes `findDiscount` a prohlížeč si ho uloží na 30 dní. Okno s nálezem se ukáže, až když kód přijde. Při výpadku toast řekne, ať to návštěvník zkusí znovu. Když `DISCOUNT_SECRET` chybí, stránka samolepku ani slevu nevykreslí. Na slevu dosáhne i klávesnice a čtečka skrytým tlačítkem, jako v prototypu.
+
+### Projekty (návrh)
+
+- Jeden zdroj `types/projects.ts` podle `spolecne/projekty.js`: název, popis, rok, druh, barvy, písmo, obrázky, body, výsledek, odkazy a pořadí na homepage. Nahradí `types/projectCatalog.ts` a dnešní `types/projects.ts`.
+- Písma projektů se nahrávají přes `next/font` bez přednačtení, takže se stáhnou jen ta, která jsou na stránce. V přehledu se písmo karty použije, až když se karta blíží na obrazovku.
+- Text na barvách projektu má kontrast aspoň 4,5 : 1, hlídá to test nad daty.
+- Aktivita z GitHubu končí (D-006). Funkce a tabulka v databázi zůstanou, dokud běží starý web.
+
+### Služby (návrh)
+
+Adresy: `weby`, `e-shopy`, `systemy`, `aplikace`, `ai`, `ai-chatboti`, `zakaznicke-ucty`, `darkove-vouchery`, `loga-a-znacky`, `grafika`, `kontrola`, `sprava-a-pece`. Texty jsou v `types/services.ts`, cena se vždy počítá z `types/pricing.ts` výběrem položek, který jde i do odkazu na kalkulačku. Stejná cena se tak ukáže na obou místech.
+
+- „Zeptat se“ vede na `/?sluzba=<slug>#kontakt` a dotaz začne názvem služby. Rozepsaný dotaz se nepřepíše, služba se připíše před něj.
+- Správa a péče nemá kalkulačku, její hlavní tlačítko je dotaz. Kontrola má tlačítko „Chci kontrolu“ (FR-021).
+
+### Ceník (návrh)
+
+- Názvy, ceny a příznak „od“ jsou jen v `types/pricing.ts`. Popisy, skupiny a ukázkové projekty jsou v `types/priceList.ts`, které na položky odkazuje přes ID a žádnou cenu neobsahuje.
+- Položky, které jsou jen v ceníku a kalkulačka je nenabízí (profil na Googlu samostatně, překlad s korekturou), dostanou ID v `types/pricing.ts` s příznakem, že nejdou vybrat. Výpočet je odmítne.
+- Ceník ukazuje i oborové balíčky z `DEALS` s úsporou, v prototypu chybí a FR-005 je chce.
+- Test hlídá, že na stránce je každá položka ceníku a že v textech není žádná částka napsaná ručně.
+
+### Právní stránky (návrh)
+
+Texty se převezmou z prototypu. Částky, telefon, e-mail a údaje o podnikateli berou z `types/pricing.ts`, `types/contact.ts` a `types/legal.ts`. Každá stránka má shrnutí, řadu odkazů a obsah bez bočního panelu (D-026). Na stránce cookies je tlačítko „Změnit souhlas“ a seznam všeho, co si web v prohlížeči ukládá. Texty zkontroluje Bob v T-050H.
+
+Co si web ukládá v prohlížeči: souhlas s cookies, rozepsaný dotaz (7 dní), kód slevy (30 dní) a do zavření karty výběr v kalkulačce, vyplněné jméno, e-mail a telefon, předvolba, adresa pro Lupu a zavřená okna.
+
+### Ukázková data (návrh)
+
+- Recenze, citát, video, čísla a výsledky, které Bob ještě nedodal, mají v datech příznak `sample: true`. Sekce bez skutečných dat se na živém webu nevykreslí vůbec, včetně nadpisu.
+- Rozhoduje se při buildu podle prostředí ([testing.md](testing.md#prostředí)). Mimo živý web má každý ukázkový údaj viditelný štítek „Ukázka“.
+- Štítek ukázkového údaje nese atribut `data-sample`. Test buildu pro živý web projde vygenerované stránky a selže, když najde tento atribut, `[DOPLNIT]` nebo text ze záznamu se `sample: true`. Samotné slovo „Ukázka“ nevadí, web tak označuje odkazy na projekty a zkušební nákup voucheru.
+
+### Metadata (návrh)
+
+Každá stránka má vlastní titulek a popis přes `pageMetadata()` a řádek v `SITE_ROUTES`. Stránky projektů a služeb se do sitemapy přidají z dat. Strukturovaná data a obrázky pro sdílení řeší T-052.
+
+## Převod prototypu (návrh)
+
+Platí pro všechny nové stránky (D-057).
+
+- Stránky jsou serverové komponenty. V prohlížeči běží jen části, které reagují na návštěvníka.
+- Barvy, písma, mezery a rohy jsou tokeny v `app/globals.css`. Komponenta má vlastní soubor CSS Module se srozumitelnými názvy, Tailwind zůstává na jednoduché rozložení.
+- Animace jsou samostatné funkce v `lib/motion/`, dostanou prvek a vrátí úklid. Komponenta je spustí přes `useGSAP`. Kód prototypu se nevkládá jako hotový skript a nehledá prvky po celé stránce.
+- Obsah je v HTML od začátku a viditelný i bez JavaScriptu. Skrýt ho smí až animace, která ho hned odkryje.
+- Text od návštěvníka se nikdy nevkládá jako HTML. Prototyp to na několika místech dělá.
+- Každý úkol smaže starý kód, který nahradil, včetně balíčků, které po něm nikdo nepoužívá (3D visačka, `embla-carousel-react`, `react-day-picker`, `@phosphor-icons/react`).
+- Hotová část se porovná se snímky prototypu na 390, 768 a 1440 px.

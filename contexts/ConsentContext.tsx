@@ -18,12 +18,6 @@ const readStored = (): ConsentState | null => {
 let snapshot: ConsentState | null = null;
 let initialised = false;
 const listeners = new Set<() => void>();
-const subscribe = (listener: () => void) => {
-  listeners.add(listener);
-  return () => {
-    listeners.delete(listener);
-  };
-};
 const getSnapshot = (): ConsentState | null => {
   if (!initialised) {
     snapshot = readStored();
@@ -36,6 +30,17 @@ const publish = (next: ConsentState | null) => {
   snapshot = next;
   initialised = true;
   listeners.forEach((listener) => listener());
+};
+const syncFromOtherTab = (event: StorageEvent) => {
+  if (event.key === CONSENT_STORAGE_KEY || event.key === null) publish(readStored());
+};
+const subscribe = (listener: () => void) => {
+  if (!listeners.size) window.addEventListener("storage", syncFromOtherTab);
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+    if (!listeners.size) window.removeEventListener("storage", syncFromOtherTab);
+  };
 };
 const ConsentContext = createContext<ConsentValue>({
   state: null,

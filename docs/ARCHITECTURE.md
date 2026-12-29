@@ -30,15 +30,14 @@ Co který spec pokrývá a kde je jeho kód.
 | [Kalkulačka a ceny](specs/pricing.md) | ceny, výpočet a výběr v kalkulačce | `lib/calculator.ts`, `types/calculator.ts`, `components/layout/calculator/` |
 | [Poptávky a zprávy](specs/inquiries.md) | odeslání, ochrana proti spamu, uložení a e-maily | `lib/actions/`, `lib/services/`, `components/emails/` |
 | [E-maily](specs/emails.md) (Lupa a vouchery zatím návrh) | vzhled, texty, stavba a obrázky e-mailů | `components/emails/`, `lib/services/resend/` |
-| [Obsah a SEO](specs/content-seo.md) | stránky, odkud berou obsah, metadata, výstupy pro vyhledávače a místa se značkou | `app/`, `types/`, `lib/seo/` |
+| [Obsah a SEO](specs/content-seo.md) | stránky dnešního i nového webu, odkud berou obsah, metadata, výstupy pro vyhledávače a místa se značkou | `app/`, `types/`, `lib/seo/` |
 | [Pohyb a scroll](specs/motion.md) | plynulý scroll, animace, loader a omezený pohyb | `components/animations/`, `components/layout/wrappers/`, `lib/lenis.ts` |
 | [Vzhled](specs/vzhled.md) (schválený návrh) | barvy, písma, rozměry, tlačítka, okna a pohyb nového vzhledu | zatím jen prototyp |
 | [Nastavení webu a souhlas](specs/site-settings.md) | texty měněné bez nasazení, akce, cookies a analytika | `contexts/`, `components/overlays/`, `components/analytics/` |
+| [Vouchery](specs/vouchers.md) (schválený návrh) | konfigurátor pro podniky, prodej, platba, kód, faktura a uplatnění | zatím není |
 | [Testování a zkušební prostředí](specs/testing.md) | ostrý web a zkoušky, zkušební databáze a její změny, zkušební e-maily, automatické testy | `lib/env.ts`, `supabase/`, `scripts/`, `tests/` |
 | [Lupa na web](specs/web-check.md) (schválený návrh) | kontrola cizí stránky zdarma, limity, ochrana serveru a výsledek e-mailem | zatím není |
 
 ## Otevřené otázky
 
-- Kam povede `/projekty`, až projekty dostanou stránky `/reference/[slug]`, a vznikne i přehled `/reference`? Na `/projekty` vedou i odeslané e-maily a repo zatím nemá žádná přesměrování.
-- Kde budou uložené návrhy z konfigurátoru voucheru (FR-010) a jak dlouho?
 - Kdo a jak maže poptávky po 3 letech, které web slibuje?

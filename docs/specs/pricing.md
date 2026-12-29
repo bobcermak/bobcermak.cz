@@ -2,12 +2,12 @@
 
 Pokrývá ceny, jejich výpočet a výběr v kalkulačce. Odeslání výběru popisuje [inquiries.md](inquiries.md).
 
-Stav: platí. Vazby: T-019, T-025.
+Stav: platí. Vazby: T-025, T-040.
 Kód: nový ceník `types/pricing.ts` a výpočet `lib/pricing.ts`, kód slevy `lib/discount.ts` a `lib/actions/discount.ts`, stará kalkulačka `lib/calculator.ts`, `types/calculator.ts`, `components/layout/calculator/`. Požadavky: FR-001, FR-005 (zatím nesplněné, změní je návrh kalkulačky v2).
 
 ## Jak funguje
 
-Kalkulačka na webu, její e-maily a obchodní podmínky zatím používají starý ceník a výpočet, dokud je T-025 nenahradí. Strukturovaná data a texty pro vyhledávače už berou nový ceník ([níže](#ceník-v-kódu-a-výpočet)), proto se do té doby ceny liší. Větev `redesign` se s oběma ceníky nesmí nasadit.
+Kalkulačka na webu, její e-maily a obchodní podmínky zatím používají starý ceník a výpočet, dokud je T-040 nenahradí. Strukturovaná data a texty pro vyhledávače už berou nový ceník ([níže](#ceník-v-kódu-a-výpočet)), proto se do té doby ceny liší. Větev `redesign` se s oběma ceníky nesmí nasadit.
 
 1. Návštěvník vybere typ projektu (`static`, `admin`, `system`, `app`), počet stránek (1 až 12), doplňky a spěch.
 2. `calculatePrice()` sečte základ typu, příplatek za rozsah a doplňky. Spěch násobí součet 1,2 a zaokrouhlí na 500 Kč.
@@ -38,7 +38,7 @@ Výpočet nepotřebuje síť. Neznámý typ projektu se nahradí prvním typem.
 
 ## Ceník v kódu a výpočet
 
-Všechny ceny nového ceníku jsou v `types/pricing.ts` s verzí ceníku (`PRICING_VERSION`). Berou je strukturovaná data a texty pro vyhledávače. Kalkulačka a e-maily je začnou brát s T-011 a T-025, stránka ceníku s T-019.
+Všechny ceny nového ceníku jsou v `types/pricing.ts` s verzí ceníku (`PRICING_VERSION`). Berou je strukturovaná data a texty pro vyhledávače. Kalkulačka a e-maily je začnou brát s T-011 a T-040, stránka ceníku s [návrhem stránek](content-seo.md#ceník-návrh).
 
 Každá položka má `id` shodné s ID v ceníku v Notionu, pokud ho tam má, název, cenu, skupinu (`base`, `module`, `extra`, `design`, `service`) a případně značku „od“. Výběr návštěvníka:
 
@@ -115,4 +115,4 @@ Akce `findDiscount` vydá kód s časem nalezení podepsaný klíčem `DISCOUNT_
 
 ### V prohlížeči (návrh)
 
-Lupa v hero kód vyžádá, prohlížeč si ho uloží na 30 dní, kalkulačka s ním slevu ukáže a odešle ho s poptávkou. Bez `DISCOUNT_SECRET` hero slevu nenabízí. Lupu přidá T-019, kalkulačku T-025.
+Lupa v hero kód vyžádá, prohlížeč si ho uloží na 30 dní, kalkulačka s ním slevu ukáže a odešle ho s poptávkou. Bez `DISCOUNT_SECRET` hero slevu nenabízí. Lupu přidá T-029, kalkulačku T-040.
