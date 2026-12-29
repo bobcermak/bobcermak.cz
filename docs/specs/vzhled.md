@@ -76,7 +76,7 @@ Stav k 2026-12-29. "Prototyp" je https://claude.ai/artifact/NVka9489uwN5SaBmn4tJ
 | Příspěvky na Instagram | hotové, staré ceny opraví T-022 | 1080 × 1350 | prototyp `prispevky/instagram/prispevky` |
 | Story, výběry, reels s obálkami | hotové | 1080 × 1920 | prototyp `prispevky/instagram` |
 | LinkedIn banner a příspěvek | hotové | 1584 × 396, 1080 × 1350 | prototyp `prispevky/linkedin` |
-| Podpis e-mailu | hotový | 1120 × 340 | prototyp `obrazky/podpis.gif`, `podpis.svg` |
+| Podpis e-mailu | hotový | 1120 × 340 | `public/email/podpis-2.gif` |
 | QR kód | hotový | SVG | prototyp `obrazky/qr.svg` |
 | Makety a náhledy projektů | hotové, nové udělá T-059 | různé | `public/images/content`, prototyp `obrazky` |
 | E-maily | kalkulace a dotaz hotové, ostatní návrh, popisuje [emails.md](emails.md) | hlavičky 1200 × 480 | prototyp `e-maily`, `obrazky/mail` |

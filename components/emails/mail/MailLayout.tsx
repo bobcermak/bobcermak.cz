@@ -1,6 +1,6 @@
 import type { FC, ReactNode } from "react";
 import { Body, Html, Img, Preview } from "@react-email/components";
-import { assetUrl, bg, BODY_FONT, headHtml, INK, LIME, PAGE, WHITE } from "./theme";
+import { assetUrl, bg, BODY_FONT, fill, headHtml, INK, LIME, PAGE, WHITE } from "./theme";
 
 type MailLayoutProps = {
   subject: string;
@@ -24,7 +24,7 @@ const MailLayout: FC<MailLayoutProps> = ({ subject, preview, image, headline, da
               <table role="presentation" className="c" width="600" cellPadding="0" cellSpacing="0" border={0} style={{ width: "600px", maxWidth: "600px", tableLayout: "fixed", textAlign: "left" }}>
                 <tbody>
                   <tr>
-                    <td {...bg(dark ? INK : LIME)} style={{ backgroundColor: dark ? INK : LIME, padding: 0 }}>
+                    <td {...bg(dark ? INK : LIME)} style={{ ...fill(dark ? INK : LIME), padding: 0 }}>
                       <Img
                         src={assetUrl(image)}
                         width="600"

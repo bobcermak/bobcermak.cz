@@ -3,7 +3,7 @@
 Pokrývá vzhled, texty a stavbu e-mailů z webu. Kdy a komu odejdou a co se stane při výpadku, popisuje [inquiries.md](inquiries.md) a [web-check.md](web-check.md), barvy a písma [vzhled.md](vzhled.md).
 
 Stav: platí, kromě e-mailu Lupy (návrh, T-027) a voucherů (návrh, FR-012). Vazby: T-018, T-027.
-Kód: `components/emails/`, nové díly v `components/emails/mail/`, `lib/services/resend/`, `public/email/`, `scripts/send-test-emails.mjs`. Požadavky: FR-003, FR-032.
+Kód: `components/emails/`, nové díly v `components/emails/mail/`, `lib/services/resend/`, `public/email/`, `scripts/draw-email-texts.mjs`, `scripts/send-test-emails.mjs`. Požadavky: FR-003, FR-032.
 
 ## Vzhled
 
@@ -11,10 +11,11 @@ Předloha je v [prototypu](https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf) ve
 
 - E-mail je sloupec široký 600 px z barevných pásů přes celou šířku, každý pás říká jednu věc. Na telefonu vyplní šířku obrazovky, okraje jsou 36 px, na telefonu 20 px.
 - Každý e-mail má vlastní hlavičku: obrázek s logem, obřím nadpisem na dva řádky a jednou kresbou. Hlavní údaj a tlačítko jsou hned pod ní.
-- Pásy jsou bílé, světle šedé `#f2f4ee`, limetkové `#c6ff1a` a černé `#0b0c0a`. Dva limetkové pásy vedle sebe jsou jen hlavička s navazujícím textem a výzva před podpisem.
-- Tlačítko má tři oblé rohy a levý dolní ostrý, šipka je ve vlastním bloku. Hover ani animace e-mail nemá, kromě podpisu.
+- Barvy jsou jen bílá, limetková `#c6ff1a` a černá `#0b0c0a`, tlumený text je neutrálně šedý. Žádný jiný odstín zelené v e-mailu není, ani v tmavém režimu (Bob, 2026-12-29). Pozadí kolem e-mailu je bílé.
+- Na limetkovém pásu jsou jen obrázky a měsíční cena, ostatní text je na bílém nebo černém. Zpráva zákazníka, akce a upozornění jsou v rámečku s černou linkou.
+- Tlačítko je limetkové, má tři oblé rohy a levý dolní ostrý, šipka je ve vlastním bloku. Hover ani animace e-mail nemá, kromě podpisu.
 - Hlavní částka je velký text (56 px, na telefonu 44 px). Částka delší než 10 znaků se zmenší, aby se na 360 px vešla na jeden řádek. Měsíční cena je na vlastním řádku pod jednorázovou, a když jednorázová není, je hlavní částkou ona s dovětkem „měsíčně“.
-- E-mail zákazníkovi končí podpisem: `podpis.gif`, telefon, e-mail a tlačítko bobcermak.cz. E-mail Bobovi má místo něj řádek „Automatická zpráva z bobcermak.cz. Zákazníkovi odpovíte tlačítkem nahoře.“
+- E-mail zákazníkovi končí podpisem: `podpis-2.gif`, telefon, e-mail a tlačítko bobcermak.cz. E-mail Bobovi má místo něj řádek „Automatická zpráva z bobcermak.cz. Zákazníkovi odpovíte tlačítkem nahoře.“
 
 ## Přehled e-mailů
 
@@ -46,10 +47,10 @@ Předloha je v [prototypu](https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf) ve
 - Nové díly jsou v `components/emails/mail/` vedle starých. Staré (`EmailShell`, `EmailLogo`, `emailTheme`, `PriceBreakdown`, `ProcessSteps`) používá ještě `LeadCustomerEmail` a smaže je s ním T-033.
 - Rozložení je z tabulek a stylů přímo na prvcích, přes React Email. Styl v hlavičce jen vylepšuje: telefon, tmavý režim a písma. E-mail musí být čitelný i bez něj.
 - Každý pás má barvu pozadí i textu na stejné buňce, aby text nezmizel, když aplikace jednu z nich změní.
-- Písma jsou Unbounded a Onest s náhradou Arial. Gmail a Outlook vlastní písma nenačtou, proto jsou nadpisy hlaviček, nadpisy sekcí a čísla kroků obrázky (Bob, 2026-12-29). Cena, adresa a ostatní text zůstávají textem a v Gmailu mají náhradní písmo. Údaj, který se mění, v obrázku nikdy není.
-- Adresa vypsaná v textu je vlastní odkaz v barvě textu, jinak ji Gmail obarví modře a podtrhne.
+- Písma jsou Unbounded a Onest s náhradou Google Sans, Roboto a Arial. Gmail a Outlook vlastní písma nenačtou, proto jsou všechny stálé texty v Unbounded a popisky tlačítek obrázky (Bob, 2026-12-29). Hlavní částka se skládá z obrázků číslic, stejná částka je v rozpisu i textem. Jména, adresy, názvy položek a delší text zůstávají textem a v Gmailu mají náhradní písmo.
+- Adresa vypsaná v textu je vlastní odkaz s barvou zapsanou přímo na odkazu i na textu v něm. Zděděnou barvu Gmail přepíše modrou.
 - Každý obrázek má rozměry, hlavička i text, který se ukáže místo ní. S vypnutými obrázky zůstane nadpis, cena, text i tlačítka.
-- Tmavý režim ztmaví bílé a šedé pásy, limetkové a černé zůstanou. Ikony mají průhledné rohy. Gmail si barvy upravuje po svém, stačí, že je vše čitelné.
+- Tmavý režim ztmaví bílé pásy na neutrální `#141414`, limetkové a černé zůstanou. Ikony mají průhledné rohy. Limetková plocha má i přechod ve stejné barvě, aby ji Gmail neztmavil do zelenohnědé. Ostatní barvy si Gmail upravuje po svém, stačí, že je vše čitelné.
 - Nadpis na bílém pásu je černý s bílým obrysem na průhledném pozadí. Tmavý režim ho převrátí filtrem, a kde filtr nefunguje, zůstane čitelný díky obrysu.
 - Hlavička je obrázek, v tmavém režimu proto může mít o odstín jinou barvu než pás pod ní. To je v pořádku, dokud je text čitelný.
 - Outlook na počítači nezná odsazení odkazu ani náhradní písmo. Velikost tlačítka proto drží `Button` z React Email a Outlook dostane Arial podmíněným stylem. Rohy ukáže hranaté a z podpisu jen první snímek, to je v pořádku.
@@ -57,10 +58,11 @@ Předloha je v [prototypu](https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf) ve
 
 ## Obrázky
 
-Obrázky jsou v `public/email/` a e-mail je načítá z `https://bobcermak.cz/email/` (D-054). Hlavičky jsou PNG 1200 × 480 px, ikony 112 × 112 px, nadpisy sekcí `n-*.png` a čísla `c-*.png` mají dvojnásobek zobrazené velikosti, podpis je `podpis.gif`.
+Obrázky jsou v `public/email/` a e-mail je načítá z `https://bobcermak.cz/email/` (D-054). Hlavičky jsou PNG 1200 × 480 px, ikony 112 × 112 px, texty mají dvojnásobek zobrazené velikosti: nadpisy sekcí `n-*`, čísla `c-*`, kroky `k-*`, body `v-*`, tlačítka `b-*` a číslice částky `p-*`. Podpis je `podpis-2.gif`, starší `podpis.gif` zůstává kvůli odeslaným e-mailům.
 
+- Texty kreslí `node scripts/draw-email-texts.mjs` (potřebuje Chrome) a zapíše jejich rozměry do `components/emails/mail/textImages.ts`. Existující obrázek přeskočí.
 - Soubor, který už v nějakém e-mailu odešel, se nepřepisuje ani nemaže. Změněný obrázek dostane nové jméno.
-- Adresu jde změnit přes `EMAIL_ASSETS_URL`. Do spuštění nového webu obrázky na živém webu nejsou, zkoušky je proto berou z veřejného repa z větve `redesign`, kam se musí nejdřív nahrát. Když tam nejsou, zkušební skript skončí chybou a nic nepošle.
+- Adresu jde změnit přes `EMAIL_ASSETS_URL`. Do spuštění nového webu obrázky na živém webu nejsou, zkoušky je proto berou z veřejného repa z větve `redesign`, kam se musí nejdřív nahrát. Skript ověří každý soubor z `public/email/`, a když jediný chybí, skončí chybou a nic nepošle.
 
 ## Zkouška ve schránkách
 

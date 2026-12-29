@@ -8,8 +8,9 @@ import OwnerFooter from "./mail/OwnerFooter";
 import PriceHeadline from "./mail/PriceHeadline";
 import PriceRows from "./mail/PriceRows";
 import QuietLink from "./mail/QuietLink";
-import TitleImage from "./mail/TitleImage";
-import { amountSize, INK, LIME, mailtoHref, WHITE } from "./mail/theme";
+import SectionTitle from "./mail/SectionTitle";
+import { mobileAmountSize } from "./mail/amount";
+import { mailtoHref, WHITE } from "./mail/theme";
 import type { CalculationSummary } from "@/lib/calculationSummary";
 
 type CalculationOwnerEmailProps = {
@@ -24,25 +25,25 @@ const CalculationOwnerEmail: FC<CalculationOwnerEmailProps> = ({ subject, summar
     preview={`${customer}, ${summary.title}.`}
     image="h-bob-kalkulace.png"
     headline="Nová kalkulace."
-    mobileAmount={amountSize(summary.amount, 44)}
+    mobileAmount={mobileAmountSize(summary.amount)}
     dark
   >
     <Band tone="ink" padding="0 36px 32px">
-      <PriceHeadline amount={summary.amount} monthly={summary.monthlyNote} color={LIME} />
+      <PriceHeadline amount={summary.amount} monthly={summary.monthlyNote} lime />
       <MailText bold={600} color={WHITE} margin="10px 0 20px">
-        {summary.title} od <QuietLink href={mailtoHref(customer)}>{customer}</QuietLink>
+        {summary.title} od <QuietLink href={mailtoHref(customer)} color={WHITE}>{customer}</QuietLink>
       </MailText>
-      <ActionButton href={mailtoHref(customer)} label="Odpovědět zákazníkovi" background={LIME} color={INK} />
+      <ActionButton href={mailtoHref(customer)} label="b-odpovedet" />
     </Band>
     {notice && (
       <Band padding="28px 36px 0">
-        <NoticeBox label={notice.label} lime>
+        <NoticeBox label={notice.label}>
           {notice.text}
         </NoticeBox>
       </Band>
     )}
     <Band>
-      <TitleImage title="choice" color={INK} adaptive />
+      <SectionTitle name="n-vyber" adaptive />
       <PriceRows rows={summary.rows} />
       <MailText size={14} muted margin="6px 0 0">
         Cena je orientační, konečná nabídka vzniká po domluvě. Nejsem plátce DPH, daň se k ceně nepřičítá.

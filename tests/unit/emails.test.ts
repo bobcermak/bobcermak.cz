@@ -35,6 +35,9 @@ const question = (fields: Record<string, string> = {}) => {
 };
 const calculation = (selection = byznys, stored = true, email = CUSTOMER) =>
   sendCalculationEmails({ id: ID, email, selection, price: calculate(selection), stored, deadline: startDeadline(10_000) });
+// Reads the big amount back from its pictures
+const priceOf = (html: string) =>
+  [.../<p class="h"[\s\S]*?<\/p>/.exec(html)![0].matchAll(/alt="([^"]*)"/g)].map(([, alt]) => alt).join("");
 const checkImages = (html: string) => {
   const images = html.match(/<img[^>]*>/g) ?? [];
   expect(images.length).toBeGreaterThan(0);
@@ -66,14 +69,14 @@ describe("AC-032.1 calculation e-mails", () => {
     expect(customer.subject).toBe("Vaše kalkulace: BYZNYS, 35 800 Kč");
     expect(owner.subject).toBe("Nová kalkulace: BYZNYS, 35 800 Kč");
     expect(customer.html).toContain("https://bobcermak.cz/email/h-kalkulace.png");
-    expect(customer.html).toContain("https://bobcermak.cz/email/podpis.gif");
+    expect(customer.html).toContain("https://bobcermak.cz/email/podpis-2.gif");
     expect(customer.html).toContain(`href="mailto:${OWNER}"`);
     expect(customer.html).toContain('href="https://bobcermak.cz/projekty"');
     expect(customer.text).toContain("vám osobně ozvu");
     expect(owner.html).toContain(`href="mailto:${CUSTOMER}"`);
     expect(owner.text).toContain("Odpovědět zákazníkovi");
     expect(owner.text).toContain("Automatická zpráva");
-    expect(owner.html).not.toContain("podpis.gif");
+    expect(owner.html).not.toContain("podpis");
     for (const mail of [customer, owner]) expect(`${mail.subject} ${mail.text}`).not.toMatch(/[·–—]|undefined|NaN|tenhle/);
   });
 
@@ -87,7 +90,7 @@ describe("AC-032.1 calculation e-mails", () => {
     await calculation(subscription);
     const { html, subject } = await mailTo(CUSTOMER);
     expect(subject).toBe("Vaše kalkulace: START, 990 Kč měsíčně");
-    expect(html).toMatch(/class="h"[^>]*>990 Kč</);
+    expect(priceOf(html)).toBe("990Kč");
   });
 
   it("shrink a long main price so it stays on one line", async () => {
@@ -150,6 +153,7 @@ describe("section headings as pictures", () => {
     expect(customer.text.toLowerCase()).toContain("co se do ceny počítá");
     expect(customer.text.toLowerCase()).toContain("co bude dál");
     expect(owner.text.toLowerCase()).toContain("co si vybral");
+    expect(owner.text).toMatch(/Odpovědět zákazníkovi\s+zakaznik@example\.com/);
     const texts = (await mails()).map((mail) => mail.text.toLowerCase());
     expect(texts.some((text) => text.includes("mezitím si spočítejte cenu."))).toBe(true);
     expect(texts.every((text) => !text.includes("/email/"))).toBe(true);
@@ -161,8 +165,9 @@ describe("addresses in the text", () => {
     await calculation();
     await question();
     for (const { html } of (await mails()).filter((mail) => mail.to === OWNER)) {
-      expect(html).toMatch(/<a [^>]*text-decoration:none[^>]*>zakaznik@example\.com<\/a>/);
-      expect(html).toMatch(/<a [^>]*text-decoration:none[^>]*>bobcermak\.cz<\/a>/);
+      expect(html).toMatch(/<a [^>]*color:#[^>]*><span style="color:#[^>]*>zakaznik@example\.com<\/span><\/a>/);
+      expect(html).toMatch(/<a [^>]*color:#[^>]*><span style="color:#[^>]*>bobcermak\.cz<\/span><\/a>/);
+      expect(html).not.toContain("color:inherit");
     }
   });
 });
