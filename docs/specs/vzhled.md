@@ -65,13 +65,13 @@ Výška 58 px (v liště cookies 50 px), text Onest 700 17 px. Ikona je ve vlast
 
 ## Grafika
 
-Stav k 2026-12-29. "Prototyp" je https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf. Ukládání do Supabase řeší T-032 (D-019).
+Stav k 2026-12-29. "Prototyp" je https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf. Ukládání do Supabase řeší T-051 (D-019).
 
 | Grafika | Stav | Rozměr (px) | Kde |
 |---|---|---|---|
-| Logo | hotové, starší export mimo repo, na webu staré (T-026) | 1700 × 460 a SVG | Bobův disk, `pw-tmp/bobcermak-rebrand/logo` |
-| Favicona | návrh, soubor chybí (T-026) | SVG a PNG | prototyp `identita/logo` |
-| Obrázek pro sdílení odkazu | návrh, web má starý (T-039) | 1200 × 630 | prototyp `identita/v-praxi` |
+| Logo | hotové, starší export mimo repo, na webu staré (T-021) | 1700 × 460 a SVG | Bobův disk, `pw-tmp/bobcermak-rebrand/logo` |
+| Favicona | návrh, soubor chybí (T-021) | SVG a PNG | prototyp `identita/logo` |
+| Obrázek pro sdílení odkazu | návrh, web má starý (T-037) | 1200 × 630 | prototyp `identita/v-praxi` |
 | Profilovka | hotová | 1080 × 1080 | prototyp `prispevky/instagram/avatar.png` |
 | Příspěvky na Instagram | hotové, staré ceny opraví T-056 | 1080 × 1350 | prototyp `prispevky/instagram/prispevky` |
 | Story, výběry, reels s obálkami | hotové | 1080 × 1920 | prototyp `prispevky/instagram` |
@@ -80,10 +80,10 @@ Stav k 2026-12-29. "Prototyp" je https://claude.ai/artifact/NVka9489uwN5SaBmn4tJ
 | QR kód | hotový | SVG | prototyp `obrazky/qr.svg` |
 | Makety a náhledy projektů | hotové, nové udělá T-052 | různé | `public/images/content`, prototyp `obrazky` |
 | E-maily | kalkulace a dotaz hotové, ostatní návrh, popisuje [emails.md](emails.md) | hlavičky 1200 × 480 | prototyp `e-maily`, `obrazky/mail` |
-| Vizitka, leták | návrh, tisková data chybí (T-027) | určí T-027 | prototyp `identita/v-praxi` |
+| Vizitka, leták | návrh, tisková data chybí (T-050) | určí T-050 | prototyp `identita/v-praxi` |
 | Voucher | hotový na obrazovce, QR kód má kulaté body a rohy ve tvaru tlačítek a nese kód voucheru, k tisku není potřeba | - | prototyp `identita/voucher` |
 | Šablona nabídky a faktury, QR stojánek | není potřeba (D-051) | - | - |
-| Ukázky prací k ceníku | chybí (T-034H) | - | - |
+| Ukázky prací k ceníku | chybí (T-032H) | - | - |
 
 ## Kalkulačka
 
