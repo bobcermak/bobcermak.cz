@@ -42,10 +42,10 @@ const CalculationCustomerEmail: FC<CalculationCustomerEmailProps> = ({ subject, 
       <MailText adaptive margin="0 0 22px">
         Dobrý den, kalkulace mi dorazila. Projdu si ji a do {REPLY_WITHIN_HOURS} hodin se vám osobně ozvu. K ničemu vás nezavazuje.
       </MailText>
-      <ActionButton href={mailtoHref(replyTo)} label="b-upresnit-2" />
+      <ActionButton href={mailtoHref(replyTo)} label="b-upresnit" />
     </Band>
     <Band>
-      <SectionTitle name="n-rozpis" adaptive />
+      <SectionTitle name="n-rozpis" />
       <PriceRows rows={summary.rows} />
       <MailText size={14} muted margin="6px 0 0">
         Cena je orientační, konečná nabídka vzniká po domluvě. Nejsem plátce DPH, daň se k ceně nepřičítá.

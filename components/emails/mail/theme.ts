@@ -23,7 +23,6 @@ const DARK: [string, string][] = [
   [".ln", "border-color:#4a4a4a!important"],
   [".tx", "color:#ffffff!important"],
   [".mu", "color:#bdbdbd!important"],
-  [".inv", "filter:invert(1)!important"],
 ];
 export const headHtml = (title: string, mobileAmount: number) => {
   const escaped = title.replace(/&/g, "&amp;").replace(/</g, "&lt;");

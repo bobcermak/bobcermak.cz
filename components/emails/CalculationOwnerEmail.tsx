@@ -23,7 +23,7 @@ const CalculationOwnerEmail: FC<CalculationOwnerEmailProps> = ({ subject, summar
   <MailLayout
     subject={subject}
     preview={`${customer}, ${summary.title}.`}
-    image="h-bob-kalkulace.png"
+    image="h-bob-kalkulace-2.png"
     headline="Nová kalkulace."
     mobileAmount={mobileAmountSize(summary.amount)}
     dark
@@ -43,7 +43,7 @@ const CalculationOwnerEmail: FC<CalculationOwnerEmailProps> = ({ subject, summar
       </Band>
     )}
     <Band>
-      <SectionTitle name="n-vyber" adaptive />
+      <SectionTitle name="n-vyber" />
       <PriceRows rows={summary.rows} />
       <MailText size={14} muted margin="6px 0 0">
         Cena je orientační, konečná nabídka vzniká po domluvě. Nejsem plátce DPH, daň se k ceně nepřičítá.

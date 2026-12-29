@@ -18,7 +18,7 @@ type ContactOwnerEmailProps = {
   promoLabel?: string;
 };
 const ContactOwnerEmail: FC<ContactOwnerEmailProps> = ({ subject, customer, name, topic, message, promoLabel }) => (
-  <MailLayout subject={subject} preview={message.slice(0, 120)} image="h-bob-dotaz.png" headline="Nový dotaz." dark>
+  <MailLayout subject={subject} preview={message.slice(0, 120)} image="h-bob-dotaz-2.png" headline="Nový dotaz." dark>
     <Band tone="ink" padding="0 36px 32px">
       <MailText heading size={22} color={LIME} margin="0 0 8px">
         <QuietLink href={mailtoHref(customer)} color={LIME}>{customer}</QuietLink>

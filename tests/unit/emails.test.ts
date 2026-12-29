@@ -110,7 +110,7 @@ describe("AC-032.1 calculation e-mails", () => {
     const { text, html } = await mailTo(OWNER);
     expect(text).toContain("Opožděná kalkulace");
     expect(text).toContain("35 800 Kč");
-    expect(html).toContain("h-bob-kalkulace.png");
+    expect(html).toContain("h-bob-kalkulace-2.png");
     checkImages(html);
   });
 });
@@ -149,7 +149,7 @@ describe("section headings as pictures", () => {
     await calculation();
     await question();
     const [customer, owner] = [await mailTo(CUSTOMER), await mailTo(OWNER)];
-    expect(customer.html).toMatch(/<img[^>]*alt="Co se do ceny počítá"[^>]*src="[^"]*n-rozpis\.png"/);
+    expect(customer.html).toMatch(/<img[^>]*alt="Co se do ceny počítá"[^>]*src="[^"]*n-rozpis-3\.png"/);
     expect(customer.text.toLowerCase()).toContain("co se do ceny počítá");
     expect(customer.text.toLowerCase()).toContain("co bude dál");
     expect(owner.text.toLowerCase()).toContain("co si vybral");
