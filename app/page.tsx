@@ -1,4 +1,5 @@
 import { HeroSection, ServicesSection, FeaturedProjects, CalculatorSection, AboutSection, ContactSection, ScrollStage } from "@/components";
+import SoftBackground from "@/components/layout/SoftBackground";
 import JsonLd from "@/components/seo/JsonLd";
 import { profileSchema, servicesSchema } from "@/lib/seo/structuredData";
 
@@ -10,6 +11,7 @@ const HomePage = () => {
         <JsonLd data={profileSchema()}/>
         <JsonLd data={servicesSchema()}/>
       </section>
+      <SoftBackground/>
       <HeroSection/>
       <ScrollStage>
         <AboutSection/>
@@ -17,10 +19,12 @@ const HomePage = () => {
       </ScrollStage>
       <FeaturedProjects/>
       {/* <SharedApis/> */}
-      <ScrollStage direction="vertical">
-        <CalculatorSection/>
-        <ContactSection/>
-      </ScrollStage>
+      <div className="pb-15 tablet:pb-20">
+        <ScrollStage direction="vertical">
+          <CalculatorSection/>
+          <ContactSection/>
+        </ScrollStage>
+      </div>
     </>
   );
 };

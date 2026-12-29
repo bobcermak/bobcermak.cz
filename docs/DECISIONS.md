@@ -433,7 +433,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 
 ## D-057: Prototyp se převádí do Reactu s vlastním CSS
 - **Datum:** 2026-12-29
-- **Stav:** Platí
+- **Stav:** Nahrazeno D-063
 - **Vazby:** T-019, T-025, D-010
 - **Rozhodnutí:** Stránky jsou serverové komponenty, vzhled je v tokenech a CSS Modules se srozumitelnými názvy, animace jsou samostatné funkce s úklidem. Tailwind zůstává na jednoduché rozložení.
 - **Důvod:** Schválený vzhled zůstane přesný a kód jde dál upravovat a testovat.
@@ -478,3 +478,19 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 - **Rozhodnutí:** Každá objednávka má podepsanou adresu, kterou dostane jen Bob e-mailem. Na ní potvrdí platbu, uplatní kód, vrátí peníze nebo pošle e-mail znovu.
 - **Důvod:** Nevzniká administrace ani přihlašování. Prodejů bude málo a Bob e-mail podle kódu najde.
 - **Zamítnuto:** Administrace s heslem. Potvrzení přímo odkazem v e-mailu (poštovní ochrana ho otevře sama). Ruční úpravy v Supabase.
+
+## D-063: Nový web se píše v Tailwindu
+- **Datum:** 2026-12-29
+- **Stav:** Platí
+- **Vazby:** T-025, T-026, D-010, D-057
+- **Rozhodnutí:** Vzhled je v třídách Tailwindu a hodnoty v `@theme` v `app/globals.css`. V CSS zůstávají jen `@keyframes`, varianty a společný základ stránky, CSS Modules se nepoužívají. Z D-057 dál platí serverové komponenty a animace jako samostatné funkce s úklidem.
+- **Důvod:** Rozhodl Bob. Zbytek webu Tailwind používá a jeden způsob se líp upravuje. Přepis hotového rámu vzhled nezměnil, vypočtené styly před ním a po něm sedí.
+- **Zamítnuto:** CSS Modules podle D-057 (dva způsoby vedle sebe).
+
+## D-064: Krátké kresby jsou ve Web Animations podle prototypu
+- **Datum:** 2026-12-29
+- **Stav:** Platí
+- **Vazby:** T-025, T-026, D-063
+- **Rozhodnutí:** Co prototyp kreslí přes CSS nebo `element.animate`, se do webu převezme se stejnými časy a křivkami. GSAP zůstává na časové osy a scroll, Lenis na plynulý scroll.
+- **Důvod:** Chtěl Bob, aby animace seděly s prototypem 1:1. GSAP navíc zaokrouhloval délku čáry, takže se logo nekreslilo, jen probliklo.
+- **Zamítnuto:** Přepsat všechno do GSAP (jiné zaokrouhlování a křivky). Vložit celý skript prototypu (hledá prvky po celé stránce a hádal by se s Reactem).

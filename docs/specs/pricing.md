@@ -115,4 +115,4 @@ Akce `findDiscount` vydá kód s časem nalezení podepsaný klíčem `DISCOUNT_
 
 ### V prohlížeči (návrh)
 
-Lupa v hero kód vyžádá, prohlížeč si ho uloží na 30 dní, kalkulačka s ním slevu ukáže a odešle ho s poptávkou. Bez `DISCOUNT_SECRET` hero slevu nenabízí. Lupu přidá T-029, kalkulačku T-040.
+Lupa v hero kód vyžádá, prohlížeč si ho uloží na 30 dní, kalkulačka s ním slevu ukáže a odešle ho s poptávkou. Bez `DISCOUNT_SECRET` hero slevu nenabízí. Lupu přidá T-023, kalkulačku T-040.

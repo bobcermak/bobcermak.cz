@@ -17,7 +17,9 @@ Stránky se obnovují nejdřív po 5 minutách, protože layout čte nastavení 
 
 Texty jsou v `types/` a v komponentách. Projekty jsou na dvou místech: vybrané v `types/projects.ts`, všechny v `types/projectCatalog.ts`.
 
-Každá podstránka volá `pageMetadata()`, protože jinak by zdědila adresu a název homepage pro sdílení. Novou stránku je potřeba přidat do `SITE_ROUTES` v `types/site.ts`, odkud ji bere sitemapa i `llms.txt`.
+Neznámá adresa ukáže „Tady nic není“ (`app/not-found.tsx`). Když stránka spadne, `app/error.tsx` ukáže tlačítko na nový pokus, telefon a e-mail. Chybu v samotném layoutu nezachytí.
+
+Každá podstránka kromě 404 volá `pageMetadata()`, protože jinak by zdědila adresu a název homepage pro sdílení. Novou stránku je potřeba přidat do `SITE_ROUTES` v `types/site.ts`, odkud ji bere sitemapa i `llms.txt`.
 
 Strukturovaná data skládá `lib/seo/structuredData.ts`, textovou verzi webu pro AI `lib/seo/markdown.ts`. Ceny v obou jsou z nového ceníku ([pricing.md](pricing.md#ceník-v-kódu-a-výpočet)). Část textů je napsaná přímo v nich a `llms-full.txt` obsahuje i free API, která na webu nejsou.
 
@@ -25,7 +27,7 @@ Strukturovaná data skládá `lib/seo/structuredData.ts`, textovou verzi webu pr
 
 Tvar značky, jméno a barva jsou na jednom místě v `types/brand.ts`. Vzhled popisuje [vzhled.md](vzhled.md#kurzor-logo-a-navigace). Značka je na těchto místech:
 
-- `components/brand/BcMark.tsx` je společná komponenta, používá ji `components/layout/header/Logo.tsx` a `components/layout/LogoLoader.tsx`
+- `components/layout/header/Logo.tsx` v hlavičce a v menu, `components/layout/footer/FooterMark.tsx` v patičce
 - `lib/helpers/drawBcLogo.ts` ji kreslí na 3D visačku
 - `public/images/brand/` má faviconu (`icon.svg`, `icon-96.png` pro Google, k tomu `public/favicon.ico` se 16, 32 a 48 px), ikony pro Android (`icon-192.png`, `icon-512.png` a `icon-maskable-512.png`, vypisuje je `app/manifest.ts`) a ikonu pro iPhone (`apple-touch-icon.png`, 180 × 180 px na bílé, protože iPhone průhledné místo vyplní černou). Soubory ke stažení a do grafik jsou `znak-*.svg` a `logo-*.svg` (se jménem) v černé, bílé a limetkové, text je převedený na křivky, totéž v PNG je ve složce `png/`. Limetková patří jen na tmavý podklad
 - `public/email/logo.png` je v e-mailech přes `components/emails/EmailLogo.tsx`, nové e-maily mají logo v obrázku hlavičky
@@ -50,11 +52,10 @@ Vzhled a texty určuje [prototyp](vzhled.md), tady je, co stránka je, odkud ber
 | `/cenik` | celý ceník | `cenik.html` |
 | `/vouchery`, `/vouchery/darovat` | konfigurátor a prodej, popisuje [vouchers.md](vouchers.md) | `konfigurator-voucheru.html` |
 | `/cookies`, `/obchodni-podminky`, `/zasady-ochrany-osobnich-udaju` | právní texty | `cookies.html`, `podminky.html`, `soukromi.html` |
-| neznámá adresa | „Tady nic není“ | `404.html` |
 
 `/lupa` popisuje [web-check.md](web-check.md). Adresa `/sluzby` přesměruje na `/#sluzby`. Neznámý projekt nebo služba vrátí 404.
 
-Když stránka spadne, ukáže se vlastní chybová stránka ve vzhledu webu s tlačítkem na nový pokus, telefonem a e-mailem. Rozepsaný dotaz a výběr v kalkulačce zůstanou.
+Když stránka spadne, rozepsaný dotaz (T-027) a výběr v kalkulačce (T-040) zůstanou.
 
 ### Homepage (návrh)
 
@@ -102,17 +103,19 @@ Co si web ukládá v prohlížeči: souhlas s cookies, rozepsaný dotaz (7 dní)
 - Rozhoduje se při buildu podle prostředí ([testing.md](testing.md#prostředí)). Mimo živý web má každý ukázkový údaj viditelný štítek „Ukázka“.
 - Štítek ukázkového údaje nese atribut `data-sample`. Test buildu pro živý web projde vygenerované stránky a selže, když najde tento atribut, `[DOPLNIT]` nebo text ze záznamu se `sample: true`. Samotné slovo „Ukázka“ nevadí, web tak označuje odkazy na projekty a zkušební nákup voucheru.
 
-### Metadata (návrh)
+### Metadata nových stránek (návrh)
 
-Každá stránka má vlastní titulek a popis přes `pageMetadata()` a řádek v `SITE_ROUTES`. Stránky projektů a služeb se do sitemapy přidají z dat. Strukturovaná data a obrázky pro sdílení řeší T-052.
+Stránky projektů a služeb se do sitemapy přidají z dat. Strukturovaná data a obrázky pro sdílení řeší T-052.
 
-## Převod prototypu (návrh)
+## Převod prototypu
 
-Platí pro všechny nové stránky (D-057).
+Platí pro všechny nové stránky (D-057, D-063).
 
 - Stránky jsou serverové komponenty. V prohlížeči běží jen části, které reagují na návštěvníka.
-- Barvy, písma, mezery a rohy jsou tokeny v `app/globals.css`. Komponenta má vlastní soubor CSS Module se srozumitelnými názvy, Tailwind zůstává na jednoduché rozložení.
-- Animace jsou samostatné funkce v `lib/motion/`, dostanou prvek a vrátí úklid. Komponenta je spustí přes `useGSAP`. Kód prototypu se nevkládá jako hotový skript a nehledá prvky po celé stránce.
+- Vzhled se píše třídami Tailwindu. Barvy, písma, rohy, křivky a animace jsou tokeny v `@theme` v `app/globals.css`, v CSS jsou jen `@keyframes`, varianty a základ stránky. CSS Modules se nepoužívají.
+- Vlastní varianty: `over-lime:` a `over-dark:` podle `data-surface` plochy, `link-hover:` pro prvek uvnitř odkazu pod myší nebo prstem, `short:` pro nízké okno. Hranice `mid` je 901 px a `wide` 1101 px.
+- Dlouhý seznam tříd je v pojmenované konstantě nad komponentou. Co hýbe GSAP přes `transform`, nemá v klidu třídy `translate-*`, `scale-*` ani `rotate-*`, ale `transform-[…]`.
+- Animace jsou samostatné funkce v `lib/motion/`, dostanou prvek a vrátí úklid. Komponenta je spustí přes `useGSAP`, Web Animations přes `useEffect`. Co prototyp dělá přes `element.animate`, se převezme se stejnými časy a křivkami (D-064). Kód prototypu se nevkládá jako hotový skript a nehledá prvky po celé stránce.
 - Obsah je v HTML od začátku a viditelný i bez JavaScriptu. Skrýt ho smí až animace, která ho hned odkryje.
 - Text od návštěvníka se nikdy nevkládá jako HTML. Prototyp to na několika místech dělá.
 - Každý úkol smaže starý kód, který nahradil, včetně balíčků, které po něm nikdo nepoužívá (3D visačka, `embla-carousel-react`, `react-day-picker`, `@phosphor-icons/react`).

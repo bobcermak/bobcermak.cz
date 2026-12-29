@@ -3,20 +3,22 @@
 Pokrývá barvy, písma, rozměry, tlačítka, pole, okna a pohyb nového vzhledu. Nepatří sem obsah stránek, ceny, odesílání formulářů ani plynulý scroll současného webu (`motion.md`).
 
 Stav: schváleno. Vazby: T-025.
-Kód: zatím jen v prototypu. Požadavky: FR-009, FR-013, FR-017.
+Kód: tokeny v `app/globals.css`, tlačítka `components/buttons/StudioButton.tsx`, ikony `components/icons/`, hlavička, menu a patička `components/layout/`. Ostatní je zatím jen v prototypu. Požadavky: FR-009, FR-013, FR-017.
 
 Vzorem je prototyp „Bob Čermák, homepage a identita“ v Artifacts (https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf), který Bob schválil 2026-12-26 a 2026-12-27 doplnil. Rozhodnutí jsou v D-010 až D-031. Tvary ilustrací, tahů štětcem a animací se přebírají z kódu prototypu, spec je popisem nenahrazuje.
 
 ## Barvy
 
+Token je v `@theme` jako `--color-…` a v Tailwindu třída `bg-…` nebo `text-…`.
+
 | Token | Hodnota | Použití |
 |---|---|---|
-| `--lime` | `#c6ff1a` | plochy, čáry, zvýraznění |
-| `--ink` | `#0b0c0a` | text, tmavé pásy a tlačítka |
-| `--paper` | `#ffffff` | podklad |
-| `--fog` | `#eceee8` | světlá plocha |
-| `--mute` | `#555a4f` | tlumený text na světlé |
-| na tmavé | `#d6dacd`, `#a3a99a` | text a patička |
+| `lime` | `#c6ff1a` | plochy, čáry, zvýraznění |
+| `ink` | `#0b0c0a` | text, tmavé pásy a tlačítka |
+| `paper` | `#ffffff` | podklad |
+| `fog` | `#eceee8` | světlá plocha |
+| `mute` | `#555a4f` | tlumený text na světlé |
+| na tmavé | `#c9cebf`, `#d6dacd`, `#a3a99a` | text a patička |
 | tmavé plochy | `#1d201a`, `#24271f`, `#262923` | volby, ikony sítí, zavírací tlačítko |
 | linka na tmavé | `#32362d` | oddělovače |
 | chyba | `#b32508` text, `#c42a0b` okraj | pole a hlášky |

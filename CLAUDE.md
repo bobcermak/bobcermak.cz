@@ -15,7 +15,7 @@ Pro firmy z celého Česka, které potřebují web, systém, prodej online, apli
 ## Klíčová rozhodnutí (neměnit bez domluvy)
 - Redesign vzniká ve větvi `redesign`. Živý web se nasazuje z větve `production`, každý push do ní je hned vidět. Do spuštění nového webu na ní běží stránka o rekonstrukci.
 - Vzhled navrhuje agent v Artifacts podle `docs/design-brief.md` a `docs/inspiration/`. Bob ho schválil 2026-12-26 (T-080H), další změny vzhledu schvaluje zvlášť. Hlavní barva je zářivá limetkově zelená, hlavní motiv jsou barvy, které se při scrollu a přechodech mezi stránkami samy nakreslí.
-- Animace jsou v GSAP a Lenis.
+- Animace jsou v GSAP a Lenis, krátké kresby v CSS a Web Animations podle prototypu (D-064).
 - Zdroj pravdy pro ceny je ceník v Notionu. V kódu jsou ceny na jednom místě a cena poptávky se vždy počítá na serveru.
 - Čísla úkolů jdou v pořadí práce: nový úkol posune nedokončené za sebou (pravidla v hlavičce `docs/TASKS.md`).
 
@@ -51,3 +51,13 @@ Pro firmy z celého Česka, které potřebují web, systém, prodej online, apli
 ## Jazyk
 - Kód a komentáře: angličtina.
 - Dokumentace a texty webu: čeština.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

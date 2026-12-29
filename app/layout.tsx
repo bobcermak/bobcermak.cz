@@ -1,11 +1,16 @@
-import { PageWrapper, Navbar, ReactiveBg, ScrollProgress, Footer, PromoPopup } from "@/components";
 import { Montserrat, Onest, Orbitron, Outfit, Unbounded } from "next/font/google";
 import type { Metadata, Viewport } from "next";
 import SiteSettingsProvider from "@/contexts/SiteSettingsProvider";
 import ConsentProvider from "@/contexts/ConsentContext";
+import Header from "@/components/layout/header/Header";
+import Footer from "@/components/layout/footer/Footer";
+import SmoothScroll from "@/components/layout/wrappers/SmoothScroll";
+import ScrollProgress from "@/components/layout/ScrollProgress";
 import CookieBanner from "@/components/overlays/CookieBanner";
+import PromoPopup from "@/components/overlays/PromoPopup";
 import Analytics from "@/components/analytics/Analytics";
 import JsonLd from "@/components/seo/JsonLd";
+import { INTRO_SCRIPT } from "@/lib/motion/intro";
 import { STAGE_PIN_SCRIPT } from "@/lib/stagePin";
 import { appEnv } from "@/lib/env";
 import { personSchema, websiteSchema } from "@/lib/seo/structuredData";
@@ -23,6 +28,7 @@ const orbitron = Orbitron({
   weight: ["400", "500"],
   display: "swap",
   preload: false,
+  adjustFontFallback: false,
   variable: "--font-orbitron-next",
 });
 const outfit = Outfit({
@@ -40,7 +46,6 @@ const unbounded = Unbounded({
 });
 const onest = Onest({
   subsets: ["latin", "latin-ext"],
-  weight: ["500"],
   display: "swap",
   variable: "--font-onest-next",
 });
@@ -113,21 +118,18 @@ export default function RootLayout({
         <head>
           <meta name="app-env" content={appEnv()}/>
           <script dangerouslySetInnerHTML={{ __html: STAGE_PIN_SCRIPT }}/>
+          <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }}/>
           <JsonLd data={personSchema()}/>
           <JsonLd data={websiteSchema()}/>
           <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt"/>
         </head>
         <body className="font-montserrat">
           <ConsentProvider>
-            <ReactiveBg/>
             <ScrollProgress/>
-            <header>
-              <Navbar/>
-            </header>
-            <PageWrapper>
-              <main>{children}</main>
-              <Footer/>
-            </PageWrapper>
+            <Header/>
+            <main>{children}</main>
+            <Footer/>
+            <SmoothScroll/>
             <PromoPopup/>
             <CookieBanner/>
             <Analytics/>

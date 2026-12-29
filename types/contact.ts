@@ -14,6 +14,14 @@ export const CONTACT_PHONE = "+420 774 377 630";
 export const CONTACT_PHONE_HREF = `tel:${CONTACT_PHONE.replace(/\s/g, "")}`;
 export const GITHUB_URL = "https://github.com/bobcermak";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/bob-%C4%8Derm%C3%A1k-0020ba376/";
+export const MISSING = "[DOPLNIT]";
+export const INSTAGRAM_URL: string = MISSING;
+export type SocialNetwork = "linkedin" | "github" | "instagram";
+export const SOCIAL_LINKS: { icon: SocialNetwork; label: string; href: string }[] = [
+  { icon: "linkedin" as const, label: "LinkedIn", href: LINKEDIN_URL },
+  { icon: "github" as const, label: "GitHub", href: GITHUB_URL },
+  { icon: "instagram" as const, label: "Instagram", href: INSTAGRAM_URL },
+].filter((link) => link.href !== MISSING);
 export type ContactInfoIcon = "mail" | "phone" | "speed" | "place";
 export type ContactInfoItem = {
   icon: ContactInfoIcon;

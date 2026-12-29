@@ -2,7 +2,7 @@ import type { CalculatorExtra, ProjectType } from "@/types/calculator";
 import { PAGES_MAX, RUSH_MULTIPLIER, YEARLY_PRICE } from "@/types/calculator";
 
 export type CalculatorType = "static" | "admin" | "system" | "app";
-export const CALCULATOR_SECTION_ID = "calculator";
+export const CALCULATOR_SECTION_ID = "kalkulacka";
 export const CALCULATOR_SELECT_EVENT = "calculator:select";
 export type CalculatorSelectDetail = { type: CalculatorType };
 export const openCalculator = (type: CalculatorType) => {

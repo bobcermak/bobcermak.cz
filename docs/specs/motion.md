@@ -3,17 +3,24 @@
 Pokrývá plynulý scroll, animace sekcí, loader a chování při omezeném pohybu. Vzhled jednotlivých sekcí sem nepatří.
 
 Stav: platí. Vazby: T-025.
-Kód: `components/animations/`, `components/layout/wrappers/`, `components/three/`, `lib/lenis.ts`, `lib/stagePin.ts`, `lib/firstInteraction.ts`, `lib/visitedRoutes.ts`. Požadavky: FR-009, FR-013, FR-017, NFR-001 (zatím nesplněné).
+Kód: `lib/motion/`, `components/layout/header/`, `components/layout/menu/`, `components/animations/`, `components/layout/wrappers/`, `components/three/`, `lib/lenis.ts`, `lib/stagePin.ts`, `lib/firstInteraction.ts`, `lib/visitedRoutes.ts`. Požadavky: FR-009, FR-013, FR-017, NFR-001 (zatím nesplněné).
 
 ## Jak funguje
 
-- **Scroll:** `PageWrapper` při každé změně adresy vytvoří Lenis, napojí ho na GSAP ScrollTrigger a obslouží odkazy v rámci stránky. Okna `Modal` scroll zastaví přes `lockScroll()`, mobilní menu ne.
+- **Scroll:** `SmoothScroll` v layoutu spustí jednu Lenis pro celý web a napojí ji na ScrollTrigger. Při změně adresy běží dál, jen přepočítá výšku stránky. Prstem zůstává nativní posouvání, při omezeném pohybu se Lenis nespustí. Okna i menu ji zastaví přes `lockScroll()`.
+- **Hlavička a patička** jsou v layoutu jednou a mezi stránkami se nevytváří znovu, takže logo ani menu neproblikne. Barvu hlavičky určuje `data-surface` plochy pod ní.
 - **Sekce:** `RevealSection` animuje prvky s `data-reveal`, `data-scroll-out` a `data-drift`.
 - **Dvojice sekcí:** `ScrollStage` drží O mně a Služby na místě a posouvá je scrollem, když je okno vysoké aspoň 600 px a obsah se vejde. Jinak, a u dvojice Kalkulačka a Kontakt vždy, běží v toku stránky.
 - **Ztlumení:** v toku stránky první sekce při odjezdu zeslábne na 20 % a druhá z 20 % nabíhá. Týká se to i kalkulačky a kontaktního formuláře, což odporuje AC-009.2.
-- **Pozadí a ukazatele:** `ReactiveBg`, `ScrollProgress` a linky za kalkulačkou.
+- **Pozadí a ukazatele:** `ScrollProgress`, linky za kalkulačkou a na stránkách se starým vzhledem barevné skvrny `SoftBackground`. Skvrny jsou nehybné přechody bez rozmazání a bez JavaScriptu, na stránky v novém vzhledu nepatří.
 - **Úvod homepage** se animuje v CSS, aby nečekal na JavaScript.
-- **Loader:** `app/loading.tsx` ukazuje `LogoLoader` jen při čekání na stránku.
+- **Úvodní logo:** značka v hlavičce se při načtení webu nakreslí a jméno naskočí po písmenech. Při přechodu mezi stránkami se to neopakuje.
+- **Start úvodních animací:** jsou v CSS a skript v hlavičce je podrží (`data-intro`), dokud se stránka nenačte a prohlížeč není volný, nejdéle 2 s. Bez toho by část proběhla během načítání a obraz by jen problikl. Bez JavaScriptu jdou hned. Spouští je `lib/motion/intro.ts`, za 0,45 s po nich žížala vyplivne odkazy hlavičky.
+- **Stránka 404 a chyba:** plochu zalije limetková spirála, přes ni přejede bílý tah, nakreslí se číslice, spadnou písmena nadpisu a přijede text s tlačítky. Zalití kreslí `PaintFlood`.
+- **Logo podruhé:** pod myší se značka přetře barvou, nakreslí znovu a poskočí. Bez myši a do 900 px se to přehraje samo 2,6 s po načtení a po každém návratu na začátek stránky.
+- **Číslice 404:** na myš nereagují, rozhodl Bob 2026-12-29. Nula se kutálí sama a vždy odjede celá za okraj obrazovky, na širším monitoru jede déle (prototyp ji nechal zmizet uprostřed).
+- **Čím se hýbe:** úvodní animace jsou v CSS. Logo podruhé a kresby v patičce jsou Web Animations s hodnotami z prototypu, časové osy a scroll dělá GSAP (D-064).
+- **Výkon:** animace musí být plynulé i bez grafické akcelerace. Za obsahem nesmí běžet velké rozmazané vrstvy (`filter: blur`), na 404 to hlídá test.
 
 Náročné věci (3D visačka, animace `ScrollStage`, analytika) začínají až po první interakci, aby nebrzdily načtení. Při otevření s kotvou nebo na posunuté stránce začnou hned.
 
@@ -23,22 +30,31 @@ Navštívené adresy se pamatují do obnovení stránky. Při návratu se obsah 
 
 ## Chyby a výpadky
 
-Při omezeném pohybu (`prefers-reduced-motion`) se obsah sekcí ukáže hned. Pohyb ale zůstává u scrollu (Lenis ho vyhlazuje dál), 3D visačky a tečky u aktivity z GitHubu.
+Při omezeném pohybu (`prefers-reduced-motion`) se obsah sekcí ukáže hned. Hlavička, menu, patička a scroll jsou bez pohybu. Pohyb ale zůstává u 3D visačky a tečky u aktivity z GitHubu.
+
+## Menu
+
+Chování a vzhled popisuje FR-017 a [vzhled.md](vzhled.md#kurzor-logo-a-navigace).
+
+- Odkazy jsou v `types/navigation.ts`: Projekty, Ceník, Lupa na web, Vouchery, O mně a Kontakt. Stránka, která ještě není hotová, je v `UNFINISHED_PAGES` a její odkaz není v menu ani v hlavičce vidět. Úkol, který stránku postaví, ji z toho seznamu smaže.
+- Menu je `<dialog>` přes celou obrazovku s telefonem, e-mailem, sítěmi a „Spočítat cenu“. Zavře ho Escape, klepnutí mimo, odkaz i tlačítko Zpět v prohlížeči. Odkaz jde kliknout, i když se menu teprve otevírá.
+- Odkazy v hlavičce stojí na celých pixelech (`lib/motion/wholePixels.ts`), jinak se tahy písmen rozmažou a text působí tenčí.
+- Odkazy v hlavičce, které spolkla žížala, nejdou vybrat klávesou Tab, hamburger obsahuje všechny.
+- „Spočítat cenu“ vede na `/#kalkulacka`. Panel s rychlou kalkulačkou dodá T-040. Blog přidá jeho vlastní návrh.
+- Bez JavaScriptu se menu na telefonu neotevře, obsah stránky a patička fungují dál.
 
 ## Společný základ nového webu (návrh)
 
-Nahradí dnešní `PageWrapper`, `ScrollStage`, `ReactiveBg`, `ScrollProgress`, `LogoLoader` i `stagePin`. Podobu a časy animací určuje [vzhled.md](vzhled.md#pohyb).
+Nahradí ještě `ScrollStage`, `SoftBackground`, `ScrollProgress` i `stagePin`. Podobu a časy animací určuje [vzhled.md](vzhled.md#pohyb).
 
-V layoutu jsou jednou pro celý web: hlavička s menu, patička, scroll, kurzor, čára místo posuvníku, přechod mezi stránkami, místo pro okna a potvrzení odeslání. Mezi stránkami se nevytváří znovu, takže logo ani menu při přechodu neproblikne.
+Do layoutu přibude kurzor, čára místo posuvníku, přechod mezi stránkami, místo pro okna a potvrzení odeslání.
 
-- **Scroll:** jedna Lenis pro celý web, napojená na ScrollTrigger. Prstem zůstává nativní posouvání. Při omezeném pohybu se Lenis vůbec nespustí. Otevřené okno nebo menu ji zastaví přes `lockScroll()`, i menu, které to dnes nedělá.
 - **Náročné věci:** lupa v hero, magnetická tlačítka a kresby mimo obrazovku začnou až po načtení. Animace mimo obrazovku a na skryté kartě stojí.
 
-### Kurzor, čára a úvodní logo (návrh)
+### Kurzor a čára místo posuvníku (návrh)
 
 - **Místo posuvníku:** systémový posuvník se skryje, až když kreslená čára běží. Bez JavaScriptu tak zůstane běžný. Klávesy, kolečko i dotyk fungují dál, čára je pro čtečku skrytá.
 - **Kurzor:** jen u myši. Když skript neběží, zůstane systémový.
-- **Úvodní logo:** nakreslí se v CSS přes připravený obsah a nečeká na JavaScript. Ukáže se jen při prvním načtení v kartě.
 
 ### Přechod mezi stránkami (návrh)
 
@@ -48,15 +64,11 @@ V layoutu jsou jednou pro celý web: hlavička s menu, patička, scroll, kurzor,
 4. Když nová stránka není do 4 s po zakrytí, prohlížeč ji otevře běžným načtením. Když animace selže, odkaz funguje jako obyčejný. Tahy nikdy nezůstanou přes stránku.
 
 - Další klepnutí během přechodu se ignoruje, kromě tlačítka Zpět.
-- Nová stránka se bere jako vykreslená, až když se ohlásí její vlastní obsah. `app/loading.tsx` a `LogoLoader` proto končí, čekání zakrývají tahy.
+- Nová stránka se bere jako vykreslená, až když se ohlásí její vlastní obsah. Čekání zakrývají tahy.
 - Zpět během zakrývání zruší čekající přechod a tahy se smažou.
 - Zpět a vpřed v prohlížeči přechod nepřehrává a vrátí stránku na místo, kde byla.
 - Po přechodu je fokus na začátku obsahu a čtečka oznámí název stránky.
 - Při omezeném pohybu se stránka vymění hned.
-
-### Menu (návrh)
-
-Chování a vzhled popisuje FR-017 a [vzhled.md](vzhled.md#kurzor-logo-a-navigace). Menu obsahuje Projekty, Ceník, Lupa na web, Vouchery, O mně a Kontakt, telefon, e-mail, sítě a „Spočítat cenu“, stejně jako prototyp. Blog přidá jeho vlastní návrh. Odkazy v hlavičce, které spolkla žížala, nejdou vybrat klávesou Tab, hamburger obsahuje všechny. Panel s rychlou kalkulačkou otevírá stejný základ, jeho obsah dodá T-040, do té doby „Spočítat cenu“ vede na `/#kalkulacka`.
 
 ### Okna (návrh)
 

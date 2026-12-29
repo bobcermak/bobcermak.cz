@@ -32,7 +32,7 @@ The website includes:
 | Styling | Tailwind CSS v4 (`@theme`, design tokens), `tailwind-merge` |
 | Animations | GSAP + `@gsap/react`, Lenis (smooth scroll) |
 | DB / Auth / Storage | Supabase (Postgres, Auth, Storage) |
-| Calendar and dates | `react-day-picker`, `date-fns` |
+| Dates | `date-fns` |
 | Icons | `@phosphor-icons/react` |
 | Emails | Resend + `@react-email/components` |
 
@@ -59,7 +59,7 @@ npm run lint       # eslint
 ## Structure
 
 ```
-app/                # routes (App Router), globals.css, layout, loading, not-found
+app/                # routes (App Router), globals.css, layout, error, not-found
 components/
   buttons/          # shared UI (Button with primary/secondary/tertiary/danger/light variants)
   layout/           # FloatNav (floating navigation), HeroSection, Footer
