@@ -63,6 +63,23 @@ Výška 58 px (v liště cookies 50 px), text Onest 700 17 px. Ikona je ve vlast
 - Chyba je pod polem tučně, pole se zatřese (320 ms) a chyba mizí při psaní.
 - Výběr barvy je vlastní, nikdy systémový.
 
+## Kalkulačka
+
+Schválil Bob 2026-12-29 (T-015). Co jde vybrat a jak se počítá, popisuje [pricing.md](pricing.md#kroky-kalkulačky-návrh). Stavy jsou v prototypu ve složce Web, část Okna a stavy.
+
+- **Kroky:** 1. Základ, 2. Funkce, 3. Rozsah a péče (na telefonu „3. Rozsah“) a Odeslat. Ze druhého kroku jde rozsah přeskočit a poslat rovnou.
+- **Funkce:** skupiny Funkce systému, Doplňky webu a Grafika. Grafika je u webu sbalená za tlačítkem s čárkovaným okrajem. Další jazyk má po vybrání počítadlo.
+- **Stránky:** 12 nakreslených listů, vybrané se zalijí limetkovou a poslední se povytáhne. Pod nimi je čárou vyznačené, co je v ceně a kde začíná příplatek. Na telefonu se řada láme za sedmým listem.
+- **Víc než 3 stránky u START:** cena se nezmění, pod listy se objeví nabídka přejít na BYZNYS s rozdílem ceny.
+- **Termín a platba:** dvě volby vedle sebe, na telefonu pod sebou. START termín nenabízí (D-049). **Péče:** tři řádky s cenou vpravo.
+- **Nedostupná volba:** čárkovaný okraj, přeškrtnutý název, důvod a pod ní odkaz, který překážku odstraní, když to jde. Když kalkulačka sama přepne platbu, řekne to černý pruh s tlačítkem „Zpět“.
+- **Cena:** na počítači vpravo a zůstává na očích, součet za první rok je v černém bloku. Na telefonu je to černý pruh u spodního okraje bez tlačítek, na konci formuláře se zastaví nad tlačítkem. Bez jednorázové ceny je velká měsíční.
+- **Změněná cena:** stará je přeškrtnutá tahem, hláška řekne důvod a tlačítko nese novou cenu („Poslat za 29 900 Kč“). Na telefonu je stará cena v textu hlášky.
+- **Údaje k odeslání:** e-mail, nepovinná poznámka a souhlas s nakreslenou fajfkou, vedle něj odkaz na osobní údaje. Chybějící souhlas ohlásí stejná bublina jako špatný e-mail.
+- **Odesílání:** formulář je zamčený a zesvětlený, po 3 s se objeví „Trvá to déle než obvykle“.
+- **Chyba:** okno papírové koule s novým pokusem, po druhé chybě nabídne obnovit stránku. Po zavření zůstane nad tlačítkem hláška s telefonem a e-mailem.
+- **Omezený pohyb:** kroky se vymění bez štětce, čísla a listy se změní bez animace.
+
 ## Odkazy a hover
 
 - Na klikatelných textech a řádcích přejede limetkový tah štětcem, text se lehce natočí a zvětší. Volby v kalkulačce a konfigurátoru mají jen limetkovou výplň.

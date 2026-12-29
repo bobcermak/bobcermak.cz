@@ -81,6 +81,10 @@ Každý e-mail nese klíč opakování (`lead-<id>-owner`, `lead-<id>-customer`)
 | selže jen e-mail zákazníkovi | úspěch, obrazovka řekne, že potvrzení neodešlo |
 | volání spadne nebo vyprší | stejná chyba jako výše, opakování nic nezdvojí. Po druhém pádu nabídne obnovit stránku, po novém nasazení je totiž stará verze nefunkční |
 
+### Poznámka (návrh)
+
+Prohlížeč pošle i nepovinnou poznámku, nejvýš 1000 znaků (D-050). Server z ní odstraní krajní mezery, delší odmítne, a uloží ji do nového nepovinného sloupce `note` tabulky `leads`. Vypíše ji v obou e-mailech i v opakovaném e-mailu Bobovi. Text je od návštěvníka, v e-mailu se proto vypisuje jen jako prostý text. Text souhlasu i zásady zmíní poznámku. Migrace musí proběhnout před nasazením kódu, SQL schválí Bob.
+
 ## Uložení kalkulace
 
 Migrace `0003_calculation_leads.sql` jen přidává a musí proběhnout před nasazením kódu, starý kód zapisuje dál.

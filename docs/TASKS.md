@@ -20,7 +20,7 @@ Pracuje se odshora podle čísla. Nový úkol dostane číslo podle svého míst
 | T-012 | Kalkulačka: opakované odeslání a kontrolní adresa | agent | hotovo |
 | T-013H | Kalkulačka: pustit SQL pro `test` a uložit klíče | Bob | hotovo |
 | T-014 | Kalkulačka: sleva 5 % s podepsaným kódem | agent | hotovo |
-| T-015 | Kalkulačka: dokreslit třetí krok do prototypu | agent | Sprint 1 |
+| T-015 | Kalkulačka: dokreslit třetí krok do prototypu | agent | hotovo |
 | T-016 | Projít s Bobem všechny grafiky a sepsat, co chybí | oba | Sprint 1 |
 | T-017 | Navrhnout vzhled všech e-mailů z webu | agent | Sprint 1 |
 | T-018H | Založit pracovní Instagram, uklidit osobní | Bob | Sprint 1 |
@@ -369,15 +369,15 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Název: Kalkulačka: dokreslit třetí krok do prototypu.
 - Cíl: Bob schválí vzhled kroku „Rozsah a péče“ a všech stavů kalkulačky.
 - Rodič: T-009
-- Vazby: D-044.
+- Vazby: D-044, D-049, D-050.
 - Rozsah: Jen prototyp v Artifacts a zápis do `vzhled.md`: stránky, spěch, péče, platba, nové funkce, nedostupná volba s důvodem, změněná cena k potvrzení, odesílání, chyba. Počítač i mobil, omezený pohyb.
 - Závislosti: T-010.
 - Riziko: Třetí krok kalkulačku protáhne a lidé ji nedokončí.
 - Hotovo když: Bob vzhled schválí.
 - Ověření:
   - Plán: Průchod prototypu na 390 a 1440 px a s omezeným pohybem.
-  - Výsledek:
-- Stav: nezahajeno
+  - Výsledek: 2026-12-29. Bob vzhled schválil, zároveň rozhodl D-049 a D-050. Proklikání prototypu 37 kontrol z 37 na 390 a 1440 px, část s omezeným pohybem, na 768 px snímky. Výpočet v prototypu je vygenerovaný z `lib/pricing.ts` a sedí na příklady z AC-001.1. `ui-critic`: vzhled není šablonovitý, 6 nálezů, 4 opravené (kroky a cenová pásma na telefonu, rozpis ceny, obrys tlačítka), logo přes nadpis a limetková výplň voleb patří ke schválenému vzhledu. Kód webu se neměnil, proto se `/code-review`, testy a build nespouštěly.
+- Stav: dokonceno
 - Poznámky: Návrh schválil Bob 2026-12-28.
 
 ### T-016
@@ -609,8 +609,8 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Název: Kalkulačka na novém webu.
 - Cíl: Návštěvník spočítá cenu a pošle poptávku na novém webu.
 - Rodič: T-009
-- Vazby: AC-001.5, AC-001.6, AC-001.7, AC-001.9, AC-001.10, AC-002.2, AC-002.5, AC-002.6.
-- Rozsah: `pricing.md#kroky-kalkulačky-návrh`. Kalkulačka na homepage i v panelu podle prototypu, předvolba z adresy, stavy odeslání. Smaže starou kalkulačku, její ceny, výpočet a akci a převede na nový ceník i obchodní podmínky a sekci služeb.
+- Vazby: AC-001.5, AC-001.6, AC-001.7, AC-001.9, AC-001.10, AC-002.2, AC-002.5, AC-002.6, D-049, D-050.
+- Rozsah: `pricing.md#kroky-kalkulačky-návrh`, `inquiries.md#poznámka-návrh` včetně migrace, odmítnutí spěchu u START na serveru. Kalkulačka na homepage i v panelu podle prototypu, předvolba z adresy, stavy odeslání. Smaže starou kalkulačku, její ceny, výpočet a akci a převede na nový ceník i obchodní podmínky a sekci služeb.
 - Závislosti: T-010, T-011, T-012, T-013H, T-014, T-015, T-029.
 - Riziko: Animace zdrží cestu k ceně, nebo zůstane stará cena.
 - Hotovo když: Kritéria z `Vazby` jsou ověřená, ve starém kódu nezůstala žádná cena a T-009 jde uzavřít.

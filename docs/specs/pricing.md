@@ -92,14 +92,16 @@ Výsledek nese značku „od“, když ji má některá položka nebo je vybran�
 3. **Rozsah a péče:** počet stránek, spěch, péče a způsob platby. Krok je jen u `start` a `byznys`.
 
 - „Chci systém“ chce aspoň jednu funkci. Do té doby je místo součtu „od 45 700 Kč“ a tlačítko řekne, co vybrat.
+- Spěch jde jen s BYZNYS (D-049). U `start` se nenabídne, `checkSelection()` ho odmítne a při přechodu na START se vypne s hláškou.
 - START s víc než 3 stránkami nabídne přechod na BYZNYS a ukáže rozdíl ceny.
 - Nedostupná volba zůstane vidět s důvodem, například „Předplatné jde jen bez funkcí systému“. Když výběr znemožní už zvolenou platbu nebo spěch, volba se vypne a kalkulačka to napíše.
 - „Asistent na míru“ cenu nemá, místo odeslání nabídne hovor.
+- K odeslání stačí e-mail a souhlas, poznámka je nepovinná (D-050).
 - Cena jednorázově, ročně, měsíčně a za první rok i úspora jsou vidět po celou dobu, na mobilu dole. Nulové řádky se neukazují.
 - Mezi kroky jde přecházet bez ztráty výběru. Výběr zůstane v kartě prohlížeče i po obnovení stránky, po změně verze ceníku se jen přepočítá.
 - Předvolbu z jiné stránky nese adresa, takže funguje i při příchodu odjinud.
 
-Vzhled kroků 1 a 2 a panelu odpovídá prototypu ([vzhled.md](vzhled.md)). Krok 3 se nejdřív dokreslí do prototypu a schválí ho Bob.
+Vzhled všech kroků a stavů odpovídá prototypu ([vzhled.md](vzhled.md#kalkulačka)).
 
 ## Sleva 5 %
 

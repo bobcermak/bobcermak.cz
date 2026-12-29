@@ -366,3 +366,19 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 - **Rozhodnutí:** Server při nalezení vydá podepsaný kód s datem a při odeslání ho ověří. Jestli zákazník slevu už měl, posoudí Bob podle poptávek.
 - **Důvod:** Není potřeba nic ukládat předem a datum v kódu nejde podvrhnout. Po 30 dnech jde slevu najít znovu, to návrh přijímá.
 - **Zamítnuto:** Jedna sleva na e-mail v databázi (jiný e-mail ji obejde a kdo pošle opravenou kalkulaci, o slevu přijde). Spuštění bez slevy.
+
+## D-049: START nemá příplatek za spěch
+- **Datum:** 2026-12-29
+- **Stav:** Platí
+- **Vazby:** T-015, T-030, FR-001
+- **Rozhodnutí:** Spěch jde jen k balíčku BYZNYS. U START ho kalkulačka nenabídne a server odmítne.
+- **Důvod:** START bývá hotový za 2 týdny, spěch slibuje 3 týdny. Zákazník by platil 20 % navíc za nic.
+- **Zamítnuto:** Spěch i u START (platba bez protihodnoty).
+
+## D-050: Kalkulačka se ptá na e-mail, poznámku a souhlas
+- **Datum:** 2026-12-29
+- **Stav:** Platí
+- **Vazby:** T-015, T-030, FR-001, D-016
+- **Rozhodnutí:** Povinný je e-mail a souhlas, poznámka je nepovinná. Jméno se nesbírá.
+- **Důvod:** U kontroly webu a aplikace je potřeba adresa nebo popis, server bez souhlasu nic nepřijme.
+- **Zamítnuto:** Jen e-mail (Bob by se musel na adresu webu doptávat). Jméno (k odpovědi není potřeba).

@@ -65,10 +65,10 @@ Co projekt musí umět.
   - AC-001.3: Podmínky: BYZNYS, lokální SEO a automat na recenze. Výsledek: za obě položky 9 900 Kč; v oborovém balíčku Služby se úspora 1 900 Kč nepřičte. Ověření: jednotkové testy.
   - AC-001.4: Podmínky: vouchery nebo e-shop a platební brána. Výsledek: brána se neúčtuje. Ověření: jednotkový test.
   - AC-001.5: Podmínky: vybraný základ a „Pokračovat na funkce“. Výsledek: otevře se výběr funkcí pro daný základ, cena i rozpad položek se mění hned a jde se vrátit bez ztráty základu. Ověření: průchod všech základů.
-  - AC-001.6: Podmínky: „Poslat s touto cenou“. Výsledek: kalkulačka se zeptá jen na e-mail a poptávku odešle s výběrem i cenou (D-016). Ověření: ruční kontrola na mobilu a desktopu.
+  - AC-001.6: Podmínky: „Poslat s touto cenou“. Výsledek: kalkulačka se zeptá na e-mail, nepovinnou poznámku a souhlas a poptávku odešle s výběrem i cenou (D-016, D-050). Ověření: ruční kontrola na mobilu a desktopu.
   - AC-001.7: Podmínky: „Chci systém“ bez funkce a pak jen Přehled poptávek. Výsledek: nejdřív „od 45 700 Kč“ s výzvou vybrat funkci, pak přesně 45 700 Kč. Ověření: jednotkový test a průchod.
   - AC-001.8: Podmínky: Restaurace s vizitkami a voucherem, Služby se SEO a Ubytování se 2 jazyky. Výsledek: 40 880, 59 800 a 68 800 Kč, žádná položka není ve dvou zvýhodněních. Restaurace se spěchem stojí 43 300 Kč. Restaurace s rezervacemi termínů, e-shopem a slevou 5 % stojí 83 970 Kč, protože sleva vyjde lépe než balíček. Ověření: jednotkové testy.
-  - AC-001.9: Podmínky: START se 4 stránkami, předplatné s funkcí systému, předplatné se spěchem. Výsledek: volba řekne důvod a nabídne řešení, server neplatný výběr odmítne. Ověření: průchod a test serverové akce.
+  - AC-001.9: Podmínky: START se 4 stránkami, START se spěchem, předplatné s funkcí systému, předplatné se spěchem. Výsledek: volba řekne důvod a nabídne řešení, spěch se u START nenabízí (D-049), server neplatný výběr odmítne. Ověření: průchod a test serverové akce.
   - AC-001.10: Podmínky: třetí krok na 390 a 1440 px. Výsledek: stránky, spěch, péče a platba mění cenu hned a cena jednorázově, ročně, měsíčně a za první rok je pořád vidět. Ověření: průchod webem.
 
 ## FR-002
