@@ -24,7 +24,7 @@ Barvy se při scrollu a přechodech mezi stránkami samy nakreslí. Jednotlivé 
 - Verze: samotný symbol, symbol se jménem Bob Čermák, jednobarevná a ukázka s budoucím dodatkem Studio.
 - Musí fungovat v 16 × 16 px, na bílé, černé i limetkové. Ukaž tři různé varianty, než jednu dotáhneš.
 - Krátký manuál: barvy s hodnotami, písma, ochranná zóna, špatné použití.
-- Vizitka, podpis e-mailu, profilovka, příspěvek a story, šablona nabídky a faktury, leták a QR stojánek.
+- Vizitka, podpis e-mailu, profilovka, příspěvek a story, leták.
 - E-mail s kalkulací, favicon a obrázek pro sdílení odkazu (1200 × 630 px).
 
 ## 2. Homepage, mobil i desktop

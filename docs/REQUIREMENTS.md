@@ -43,9 +43,9 @@ Co projekt musí umět.
 ## Předpoklady
 
 - Vzhled webu, voucheru a obou konfigurátorů i nové logo vznikne v Artifacts a schválí ho Bob. Práce na UI na ně čeká.
-- Podoba, kterou popisují FR-004, FR-005, FR-007, FR-010, FR-013, FR-012, FR-017 až FR-019 a FR-022 až FR-027, je v prototypu v Artifacts, který Bob schválil 2026-12-26 (T-062H).
+- Podoba, kterou popisují FR-004, FR-005, FR-007, FR-010, FR-013, FR-012, FR-017 až FR-019 a FR-022 až FR-027, je v prototypu v Artifacts, který Bob schválil 2026-12-26 (T-064H).
 - Oborové balíčky zůstávají, reklama a plán RŮST se nenabízí a stránky z FR-006 vzniknou až po spuštění (D-036).
-- Do spuštění se pracuje s ukázkovými daty (recenze, video, fotky, čísla). Před spuštěním je nahradí skutečná data (T-034H, T-036).
+- Do spuštění se pracuje s ukázkovými daty (recenze, video, fotky, čísla). Před spuštěním je nahradí skutečná data (T-036H, T-038).
 - Hlavní projekt je CarElectronic (D-012). Zbytek výběru určí Bob `[DOPLNIT]`.
 - Případová studie CarElectronic potřebuje skutečná čísla a souhlas majitele s citátem, fotkou a videem `[DOPLNIT]`.
 - Systémové jádro stojí 7 900 Kč podle ceníku (D-033). Údaj 4 900 Kč v zadání kalkulačky je překlep.
@@ -193,11 +193,11 @@ Co projekt musí umět.
 ## FR-012
 
 - Název: Prodej voucherů na Bobovy služby.
-- Popis: Návštěvník koupí voucher na Bobovy služby jako dárek. Ve třech krocích vybere hodnotu nebo službu, vzhled a věnování, a nakonec vidí, co bude dál. Platební brána, evidence kódů, platnost a obchodní podmínky se určí v návrhu. Vzniká až po FR-010.
+- Popis: Návštěvník koupí voucher na Bobovy služby jako dárek. Ve třech krocích vybere hodnotu nebo službu, vzhled a věnování, a nakonec vidí, co bude dál. Platí se QR platbou na účet. Bob příchozí platbu potvrdí odkazem v e-mailu a tím hned odejde voucher s fakturou, voucher platí 12 měsíců od zaplacení (D-053). Evidence kódů, zabezpečení potvrzovacího odkazu, nezaplacené objednávky, údaje na fakturu, vrácení peněz a obchodní podmínky se určí v návrhu. Vzniká až po FR-010.
 - Původ: Bob.
 - Stav: návrh
 - AC:
-  - AC-012.1: Podmínky: zaplacený voucher. Výsledek: kupující dostane PDF s unikátním kódem, který jde uplatnit jen jednou. Ověření: zkušební platba a dvojí uplatnění.
+  - AC-012.1: Podmínky: Bob potvrdí příchozí platbu. Výsledek: hned a jen jednou odejde e-mail s voucherem v PDF a unikátním kódem, který jde uplatnit jen jednou. Ověření: zkušební objednávka, potvrzení platby a dvojí uplatnění.
 
 ## FR-013
 
@@ -224,7 +224,7 @@ Co projekt musí umět.
 ## FR-015
 
 - Název: Vizuální identita.
-- Popis: Logo jako symbol z písmen B a C nakreslitelný jedním tahem, limetkově zelená, písma a krátký manuál. K tomu vizitky, podpis e-mailu, banner a příspěvky na LinkedIn a Instagram, šablony na sítě, šablona nabídky a dokumentů, vlastní voucher, leták a QR stojánek. Podoba vzniká v Artifacts.
+- Popis: Logo jako symbol z písmen B a C nakreslitelný jedním tahem, limetkově zelená, písma a krátký manuál. K tomu vizitky, podpis e-mailu, banner a příspěvky na LinkedIn a Instagram, šablony na sítě, vlastní voucher a leták. Podoba vzniká v Artifacts.
 - Původ: Bob, D-005, D-010, D-013.
 - Stav: schváleno
 - Schváleno: 2026-12-25, Bob.

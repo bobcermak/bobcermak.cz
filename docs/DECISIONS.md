@@ -147,7 +147,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-019: Grafika se ukládá do Supabase
 - **Datum:** 2026-12-25
 - **Stav:** Platí
-- **Rozhodnutí:** Makety, náhledy projektů a další nová grafika se od teď ukládají do Supabase Storage. Podobu určí návrh v T-033.
+- **Rozhodnutí:** Makety, náhledy projektů a další nová grafika se od teď ukládají do Supabase Storage. Podobu určí návrh v T-035.
 - **Důvod:** Grafika je na jednom místě a jde měnit bez nasazení.
 - **Zamítnuto:** Obrázky jen v repu.
 
@@ -259,14 +259,14 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-035: Příspěvky na sítě se plánují přes Buffer
 - **Datum:** 2026-12-27
 - **Stav:** Platí
-- **Rozhodnutí:** Instagram studia a LinkedIn se plánují přes Buffer a jeho MCP. Agent připravuje koncepty, zveřejnění vždy schvaluje Bob. Story a výběry nahrává Bob ručně. Vazba T-020H, T-021, T-051.
+- **Rozhodnutí:** Instagram studia a LinkedIn se plánují přes Buffer a jeho MCP. Agent připravuje koncepty, zveřejnění vždy schvaluje Bob. Story a výběry nahrává Bob ručně. Vazba T-020H, T-021, T-053.
 - **Důvod:** Obě sítě jsou na jednom místě a koncepty se dají připravit z chatu.
 - **Zamítnuto:** Typefully (neumí Instagram). Ruční nahrávání všeho.
 
 ## D-036: Nabídka bez reklamy a plánu RŮST, oborové balíčky zůstávají
 - **Datum:** 2026-12-27
 - **Stav:** Platí
-- **Vazby:** T-001H, T-053
+- **Vazby:** T-001H, T-055
 - **Rozhodnutí:** Nastavení a správa Meta a Google Ads a plán RŮST se nenabízí a v kalkulačce nejsou. Měsíční plány jsou PÉČE (2 490 Kč) a OBSAH (4 490 Kč). Oborové balíčky zůstávají v cenách podle D-033. Stránky pro obory (FR-006) vzniknou až po spuštění.
 - **Důvod:** Ceník má odpovídat D-011. RŮST stál na správě reklam.
 - **Zamítnuto:** Reklama a RŮST za staré ceny. Stránky pro obory už ke spuštění (zdržely by ho).
@@ -274,7 +274,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-037: Záloha se řídí cenou zakázky
 - **Datum:** 2026-12-27
 - **Stav:** Platí
-- **Vazby:** T-001H, T-038H
+- **Vazby:** T-001H, T-040H
 - **Rozhodnutí:** Do 20 000 Kč včetně se platí 50 % předem a 50 % před spuštěním. Nad 20 000 Kč se platí 40 % předem, 40 % po schválení návrhu a 20 % při spuštění. Stejné znění je v ceníku i v obchodních podmínkách nového webu.
 - **Důvod:** Podmínky na webu tvrdily, že se záloha domlouvá zvlášť, a ceník měl pevná pravidla.
 - **Zamítnuto:** Záloha domlouvaná u každé zakázky zvlášť.
@@ -370,7 +370,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-049: START nemá příplatek za spěch
 - **Datum:** 2026-12-29
 - **Stav:** Platí
-- **Vazby:** T-015, T-030, FR-001
+- **Vazby:** T-015, T-032, FR-001
 - **Rozhodnutí:** Spěch jde jen k balíčku BYZNYS. U START ho kalkulačka nenabídne a server odmítne.
 - **Důvod:** START bývá hotový za 2 týdny, spěch slibuje 3 týdny. Zákazník by platil 20 % navíc za nic.
 - **Zamítnuto:** Spěch i u START (platba bez protihodnoty).
@@ -378,7 +378,31 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-050: Kalkulačka se ptá na e-mail, poznámku a souhlas
 - **Datum:** 2026-12-29
 - **Stav:** Platí
-- **Vazby:** T-015, T-030, FR-001, D-016
+- **Vazby:** T-015, T-032, FR-001, D-016
 - **Rozhodnutí:** Povinný je e-mail a souhlas, poznámka je nepovinná. Jméno se nesbírá.
 - **Důvod:** U kontroly webu a aplikace je potřeba adresa nebo popis, server bez souhlasu nic nepřijme.
 - **Zamítnuto:** Jen e-mail (Bob by se musel na adresu webu doptávat). Jméno (k odpovědi není potřeba).
+
+## D-051: Z tiskových grafik jen vizitka a leták
+- **Datum:** 2026-12-29
+- **Stav:** Platí
+- **Vazby:** T-016, T-029, T-030, FR-015
+- **Rozhodnutí:** Pro Boba se vyrobí vizitka a leták. Šablona nabídky a faktury a QR stojánek se nevyrábí. Voucher k tisku zatím ne, stačí elektronický.
+- **Důvod:** Rozhodl Bob nad soupisem grafik.
+- **Zamítnuto:** Vyrobit všechny nakreslené ukázky.
+
+## D-052: Voucher na Bobovy služby se platí převodem na fakturu
+- **Datum:** 2026-12-29
+- **Stav:** Nahrazeno D-053
+- **Vazby:** FR-012
+- **Rozhodnutí:** Po objednávce přijde kupujícímu faktura, platí se převodem na účet. Po zaplacení hned odejde e-mail s voucherem. Voucher platí 12 měsíců od zaplacení.
+- **Důvod:** Rozhodl Bob.
+- **Zamítnuto:** Platba kartou přes platební bránu.
+
+## D-053: Voucher na Bobovy služby se platí QR platbou a Bob ji potvrdí
+- **Datum:** 2026-12-29
+- **Stav:** Platí
+- **Vazby:** FR-012, D-052
+- **Rozhodnutí:** Po objednávce uvidí kupující QR platbu s číslem účtu, částkou a variabilním symbolem, stejné údaje přijdou e-mailem. Bob dostane e-mail o objednávce, a až peníze dorazí, klikne na „Zaplaceno“. Tím hned odejde voucher a faktura. Voucher platí 12 měsíců od zaplacení. Automatické hlídání účtu se může přidat později.
+- **Důvod:** Funguje s každou bankou, bez poplatku za platbu, a nezaplacené objednávky nemají fakturu.
+- **Zamítnuto:** Platba kartou přes bránu (poplatky). Hlídání účtu hned od začátku (závisí na bance). Faktura předem (D-052, nezaplacené by se stornovaly).

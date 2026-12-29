@@ -63,15 +63,40 @@ Výška 58 px (v liště cookies 50 px), text Onest 700 17 px. Ikona je ve vlast
 - Chyba je pod polem tučně, pole se zatřese (320 ms) a chyba mizí při psaní.
 - Výběr barvy je vlastní, nikdy systémový.
 
+## Grafika
+
+Stav k 2026-12-29. "Prototyp" je https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf. Ukládání do Supabase řeší T-035 (D-019).
+
+| Grafika | Stav | Rozměr (px) | Kde |
+|---|---|---|---|
+| Logo | hotové, starší export mimo repo, na webu staré (T-029) | 1700 × 460 a SVG | Bobův disk, `pw-tmp/bobcermak-rebrand/logo` |
+| Favicona | návrh, soubor chybí (T-029) | SVG a PNG | prototyp `identita/logo` |
+| Obrázek pro sdílení odkazu | návrh, web má starý (T-042) | 1200 × 630 | prototyp `identita/v-praxi` |
+| Profilovka | hotová | 1080 × 1080 | prototyp `prispevky/instagram/avatar.png` |
+| Příspěvky na Instagram | hotové, staré ceny opraví T-021 | 1080 × 1350 | prototyp `prispevky/instagram/prispevky` |
+| Story, výběry, reels s obálkami | hotové | 1080 × 1920 | prototyp `prispevky/instagram` |
+| LinkedIn banner a příspěvek | hotové | 1584 × 396, 1080 × 1350 | prototyp `prispevky/linkedin` |
+| Podpis e-mailu | hotový | 1120 × 340 | prototyp `obrazky/podpis.gif`, `podpis.svg` |
+| QR kód | hotový | SVG | prototyp `obrazky/qr.svg` |
+| Makety a náhledy projektů | hotové, nové udělá T-058 | různé | `public/images/content`, prototyp `obrazky` |
+| E-maily | vzhled navrhne T-017 | - | - |
+| Vizitka, leták | návrh, tisková data chybí (T-030) | určí T-030 | prototyp `identita/v-praxi` |
+| Voucher | hotový na obrazovce, QR kód má kulaté body a rohy ve tvaru tlačítek a nese kód voucheru, k tisku není potřeba | - | prototyp `identita/voucher` |
+| Šablona nabídky a faktury, QR stojánek | není potřeba (D-051) | - | - |
+| Ukázky prací k ceníku | chybí (T-037H) | - | - |
+
 ## Kalkulačka
 
 Schválil Bob 2026-12-29 (T-015). Co jde vybrat a jak se počítá, popisuje [pricing.md](pricing.md#kroky-kalkulačky-návrh). Stavy jsou v prototypu ve složce Web, část Okna a stavy.
 
+- **Hover:** volba, která jde vybrat, se přemaluje limetkovým štětcem, povyskočí a nakloní se. Vybraná na hover nereaguje a právě odškrtnutá počká, až kurzor odejde. U listů se zvednou i všechny před ním. Na telefonu totéž vyvolá dotyk.
+- **Podtržení:** textové akce mají kreslenou vlnku a při hoveru stejný tah štětcem jako odkazy na webu. Rovné podtržení se nepoužívá.
+- **Pohyb při změně:** vybraná volba plynule dosedne z polohy, ve které byla při hoveru, a vystříknou z ní čárky, z předchozí štětec barvu setře, co mizí, odjede, listy se zalijí po jednom, cena poskočí, nové řádky rozpisu přijedou zprava a nová okénka se rozbalí. Obsah nikdy neposkočí: co zůstává, dojede na nové místo a výška formuláře se plynule změní, i u chybových hlášek. S omezeným pohybem se jen změní stav.
 - **Kroky:** 1. Základ, 2. Funkce, 3. Rozsah a péče (na telefonu „3. Rozsah“) a Odeslat. Ze druhého kroku jde rozsah přeskočit a poslat rovnou.
 - **Funkce:** skupiny Funkce systému, Doplňky webu a Grafika. Grafika je u webu sbalená za tlačítkem s čárkovaným okrajem. Další jazyk má po vybrání počítadlo.
 - **Stránky:** 12 nakreslených listů, vybrané se zalijí limetkovou a poslední se povytáhne. Pod nimi je čárou vyznačené, co je v ceně a kde začíná příplatek. Na telefonu se řada láme za sedmým listem.
 - **Víc než 3 stránky u START:** cena se nezmění, pod listy se objeví nabídka přejít na BYZNYS s rozdílem ceny.
-- **Termín a platba:** dvě volby vedle sebe, na telefonu pod sebou. START termín nenabízí (D-049). **Péče:** tři řádky s cenou vpravo.
+- **Termín a platba:** dvě volby vedle sebe, na telefonu pod sebou. START termín nenabízí (D-049). U volby „Měsíčně“ je napsané, že platí nejméně 24 měsíců, kolik to je za balíček celkem a že potom zbývá jen roční správa. **Péče:** tři řádky s cenou vpravo.
 - **Nedostupná volba:** čárkovaný okraj, přeškrtnutý název, důvod a pod ní odkaz, který překážku odstraní, když to jde. Když kalkulačka sama přepne platbu, řekne to černý pruh s tlačítkem „Zpět“.
 - **Cena:** na počítači vpravo a zůstává na očích, součet za první rok je v černém bloku. Na telefonu je to černý pruh u spodního okraje bez tlačítek, na konci formuláře se zastaví nad tlačítkem. Bez jednorázové ceny je velká měsíční.
 - **Změněná cena:** stará je přeškrtnutá tahem, hláška řekne důvod a tlačítko nese novou cenu („Poslat za 29 900 Kč“). Na telefonu je stará cena v textu hlášky.
@@ -106,6 +131,9 @@ Schválil Bob 2026-12-29 (T-015). Co jde vybrat a jak se počítá, popisuje [pr
 - Co se rozbaluje, otevírá se plynule, nikdy skokem.
 - **Cookies:** lišta vlevo dole se sušenkou, tlačítka „Ano“ limetkové a „Ne“ černé.
 - **Chyby ve formuláři:** bublina hned pod polem, kterého se chyba týká, naskočí, spadne do ní vykřičník a slova se do ní sesypou. Pole má červený okraj. Po opravě slova odpadnou a zmizí u spodního okraje bubliny, na tlačítka nikdy nelezou. Bublina má od pole i od tlačítek volné místo. Bublina je černá, na tmavých plochách limetková. Při omezeném pohybu se jen ukáže.
+- **Výsledek akce** (ověření kódu, zkušební nákup): stejná bublina jako chyba. Úspěch je limetkový s fajfkou, chyba na tmavé ploše se stejným místem je bílá s korálovým vykřičníkem. Opakovaná hláška naskočí znovu.
+- **Hláška je vždy vidět:** když by skončila pod připnutým náhledem, hlavičkou nebo mimo obrazovku, stránka k ní i k jejímu poli plynule doroluje.
+- **QR platba po objednání voucheru:** nakreslená fajfka se zmenší a na její místo spadne bílá karta s QR kódem. Vedle jsou účet, částka a variabilní symbol, částka a symbol jdou zkopírovat. QR kód jde uložit jako obrázek, na telefonu to řekne i text.
 - **Texty tlačítka při odesílání** a slova v hlášce naskakují stejným pohybem.
 - **Předvolba telefonu:** tlačítko s vlajkou vedle čísla otevře vytáčecí ciferník s 9 zeměmi a volbou „jiná“. Vybraná země se dotočí k zarážce. „Jiná“ přidá políčko, kam se předvolba napíše, a tlačítko pak místo vlajky ukáže zkratku země, třeba FR. Vložené číslo s předvolbou zemi vybere samo a počet číslic se hlídá podle země.
 - **E-mail nebo telefon:** formulář „Máte dotaz?“ má na kontakt jedno pole. Po dvou číslicích nebo znaku + se před ním objeví předvolba, po písmenu zase zmizí. U telefonu se rozbalí otázka, kdy se hodí zavolat: odpoledne (15 až 17 h), večer (17 až 20 h) nebo kdykoliv.
