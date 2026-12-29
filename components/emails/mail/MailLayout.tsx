@@ -1,6 +1,6 @@
 import type { FC, ReactNode } from "react";
 import { Body, Html, Img, Preview } from "@react-email/components";
-import { assetUrl, bg, BODY_FONT, fill, headHtml, INK, LIME, PAGE, WHITE } from "./theme";
+import { assetUrl, bg, BODY_FONT, fill, headHtml, INK, LIME, WHITE } from "./theme";
 
 type MailLayoutProps = {
   subject: string;
@@ -15,12 +15,12 @@ type MailLayoutProps = {
 const MailLayout: FC<MailLayoutProps> = ({ subject, preview, image, headline, dark, mobileAmount = 44, children }) => (
   <Html lang="cs">
     <head dangerouslySetInnerHTML={{ __html: headHtml(subject, mobileAmount) }} />
-    <Body className="bg" style={{ margin: 0, padding: 0, backgroundColor: PAGE }}>
+    <Body className="body" style={{ margin: 0, padding: 0, ...fill(INK) }}>
       <Preview>{preview}</Preview>
       <table role="presentation" width="100%" cellPadding="0" cellSpacing="0" border={0}>
         <tbody>
           <tr>
-            <td className="out bg" align="center" {...bg(PAGE)} style={{ backgroundColor: PAGE, padding: "24px 12px" }}>
+            <td className="out" align="center" {...bg(INK)} style={{ ...fill(INK), padding: "24px 12px" }}>
               <table role="presentation" className="c" width="600" cellPadding="0" cellSpacing="0" border={0} style={{ width: "600px", maxWidth: "600px", tableLayout: "fixed", textAlign: "left" }}>
                 <tbody>
                   <tr>

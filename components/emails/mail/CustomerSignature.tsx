@@ -1,6 +1,7 @@
 import type { FC } from "react";
 import { Img } from "@react-email/components";
 import Band from "./Band";
+import FixedText from "./FixedText";
 import QuietLink from "./QuietLink";
 import TextImage from "./TextImage";
 import { assetUrl, bg, BODY_FONT, fill, INK, LIME, SHARP, SITE_URL, WHITE } from "./theme";
@@ -15,14 +16,16 @@ const CustomerSignature: FC = () => (
         </a>
       </td>
     </tr>
-    <Band tone="ink" padding="20px 36px 26px">
+    <Band padding="20px 36px 26px">
       <table role="presentation" width="100%" cellPadding="0" cellSpacing="0" border={0}>
         <tbody>
           <tr>
             <td className="fc fs" style={{ fontFamily: BODY_FONT, fontSize: "16px", fontWeight: 700, lineHeight: 1.7, color: WHITE, paddingRight: "12px" }}>
-              <QuietLink href={CONTACT_PHONE_HREF} color={WHITE}>{CONTACT_PHONE}</QuietLink>
-              <br />
-              <QuietLink href={`mailto:${CONTACT_EMAIL}`} color={WHITE}>{CONTACT_EMAIL}</QuietLink>
+              <FixedText>
+                <QuietLink href={CONTACT_PHONE_HREF} color={WHITE}>{CONTACT_PHONE}</QuietLink>
+                <br />
+                <QuietLink href={`mailto:${CONTACT_EMAIL}`} color={WHITE}>{CONTACT_EMAIL}</QuietLink>
+              </FixedText>
             </td>
             <td className="fs fw" align="right">
               <table role="presentation" cellPadding="0" cellSpacing="0" border={0}>

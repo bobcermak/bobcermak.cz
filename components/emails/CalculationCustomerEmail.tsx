@@ -10,7 +10,7 @@ import SectionTitle from "./mail/SectionTitle";
 import TextImage from "./mail/TextImage";
 import { mobileAmountSize } from "./mail/amount";
 import type { TextImageName } from "./mail/textImages";
-import { BODY_FONT, HEADING_FONT, LIME, mailtoHref, ON_INK, SITE_URL, WHITE } from "./mail/theme";
+import { BODY_FONT, HEADING_FONT, LIME, mailtoHref, SITE_URL, WHITE } from "./mail/theme";
 import type { CalculationSummary } from "@/lib/calculationSummary";
 import { PROCESS_STEPS, REPLY_WITHIN_HOURS } from "@/types/lead";
 import { DISCOUNT_PERCENT } from "@/types/pricing";
@@ -36,10 +36,10 @@ const CalculationCustomerEmail: FC<CalculationCustomerEmailProps> = ({ subject, 
       <PriceHeadline amount={summary.amount} monthly={summary.monthlyNote} />
     </Band>
     <Band padding="30px 36px 6px">
-      <MailText bold={600} adaptive margin="0 0 10px">
+      <MailText bold={600} margin="0 0 10px">
         {summary.yearlyNote ? `${summary.title}. ${summary.yearlyNote}` : summary.title}
       </MailText>
-      <MailText adaptive margin="0 0 22px">
+      <MailText margin="0 0 22px">
         Dobrý den, kalkulace mi dorazila. Projdu si ji a do {REPLY_WITHIN_HOURS} hodin se vám osobně ozvu. K ničemu vás nezavazuje.
       </MailText>
       <ActionButton href={mailtoHref(replyTo)} label="b-upresnit" />
@@ -52,7 +52,7 @@ const CalculationCustomerEmail: FC<CalculationCustomerEmailProps> = ({ subject, 
         {discounted && ` Sleva ${DISCOUNT_PERCENT} % platí jednou na zákazníka.`}
       </MailText>
     </Band>
-    <Band tone="ink" padding="32px 36px 14px">
+    <Band tone="panel" padding="32px 36px 14px">
       <SectionTitle name="n-dal" color={WHITE} />
       <table role="presentation" className="rows" width="100%" cellPadding="0" cellSpacing="0" border={0}>
         <tbody>
@@ -63,7 +63,7 @@ const CalculationCustomerEmail: FC<CalculationCustomerEmailProps> = ({ subject, 
               </td>
               <td valign="top" style={{ fontFamily: BODY_FONT, paddingBottom: "20px" }}>
                 <TextImage name={STEP_IMAGES[index]} color={WHITE} margin="0 0 2px" />
-                <MailText size={15} color={ON_INK} margin="0">
+                <MailText size={15} margin="0">
                   {sentence(desc)}
                 </MailText>
               </td>
@@ -73,7 +73,7 @@ const CalculationCustomerEmail: FC<CalculationCustomerEmailProps> = ({ subject, 
       </table>
     </Band>
     <Band>
-      <MailText bold={600} adaptive margin="0 0 18px">
+      <MailText bold={600} margin="0 0 18px">
         Napadlo vás mezitím něco dalšího? Stačí na tento e-mail odpovědět.
       </MailText>
       <ActionButton href={`${SITE_URL}/projekty`} label="b-projekty" />

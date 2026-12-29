@@ -7,7 +7,7 @@ import NoticeBox from "./mail/NoticeBox";
 import OwnerFooter from "./mail/OwnerFooter";
 import QuietLink from "./mail/QuietLink";
 import VisitorText from "./mail/VisitorText";
-import { LIME, mailtoHref, WHITE } from "./mail/theme";
+import { mailtoHref, WHITE } from "./mail/theme";
 
 type ContactOwnerEmailProps = {
   subject: string;
@@ -19,11 +19,11 @@ type ContactOwnerEmailProps = {
 };
 const ContactOwnerEmail: FC<ContactOwnerEmailProps> = ({ subject, customer, name, topic, message, promoLabel }) => (
   <MailLayout subject={subject} preview={message.slice(0, 120)} image="h-bob-dotaz-2.png" headline="Nový dotaz." dark>
-    <Band tone="ink" padding="0 36px 32px">
-      <MailText heading size={22} color={LIME} margin="0 0 8px">
-        <QuietLink href={mailtoHref(customer)} color={LIME}>{customer}</QuietLink>
+    <Band padding="0 36px 32px">
+      <MailText heading size={22} margin="0 0 8px">
+        <QuietLink href={mailtoHref(customer)} color={WHITE}>{customer}</QuietLink>
       </MailText>
-      <MailText bold={600} color={WHITE} margin="0 0 20px">
+      <MailText bold={600} margin="0 0 20px">
         Jméno: {name || "neuvedeno"}. Téma: {topic}.
       </MailText>
       <ActionButton href={mailtoHref(customer)} label="b-odpovedet" />

@@ -422,3 +422,11 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 - **Rozhodnutí:** Když e-mail Bobovi neodejde, návštěvník uvidí chybu s telefonem a e-mailem, i když se dotaz uložil.
 - **Důvod:** Dotazy se na rozdíl od kalkulací neposílají znovu, Bob by se o nich nedozvěděl.
 - **Zamítnuto:** Opakované odeslání jako u kalkulací (změna databáze a další úkol). Nechat úspěch po uložení (dotaz se tiše ztratí).
+
+## D-056: E-mail má jeden vzhled bez ohledu na režim
+- **Datum:** 2026-12-29
+- **Stav:** Platí
+- **Vazby:** T-018, FR-032
+- **Rozhodnutí:** E-maily jsou vždy černé s limetkovou, ve světlém i tmavém režimu stejné. Podklad je neutrální černá místo značkové.
+- **Důvod:** Rozhodl Bob: mají být vždy v barvách značky. Bílé pásy navíc Gmail v tmavém režimu přebarvoval a značková černá po zesvětlení zezelenala.
+- **Zamítnuto:** Světlá verze s bílými pásy a vlastní tmavý režim (každá aplikace ji přebarvila jinak).

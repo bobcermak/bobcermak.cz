@@ -28,9 +28,9 @@ const CalculationOwnerEmail: FC<CalculationOwnerEmailProps> = ({ subject, summar
     mobileAmount={mobileAmountSize(summary.amount)}
     dark
   >
-    <Band tone="ink" padding="0 36px 32px">
+    <Band padding="0 36px 32px">
       <PriceHeadline amount={summary.amount} monthly={summary.monthlyNote} lime />
-      <MailText bold={600} color={WHITE} margin="10px 0 20px">
+      <MailText bold={600} margin="10px 0 20px">
         {summary.title} od <QuietLink href={mailtoHref(customer)} color={WHITE}>{customer}</QuietLink>
       </MailText>
       <ActionButton href={mailtoHref(customer)} label="b-odpovedet" />

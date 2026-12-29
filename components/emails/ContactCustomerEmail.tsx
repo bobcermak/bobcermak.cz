@@ -8,7 +8,7 @@ import MailText from "./mail/MailText";
 import NoticeBox from "./mail/NoticeBox";
 import SectionTitle from "./mail/SectionTitle";
 import VisitorText from "./mail/VisitorText";
-import { assetUrl, SITE_URL, WHITE } from "./mail/theme";
+import { assetUrl, SITE_URL } from "./mail/theme";
 import { REPLY_WITHIN_HOURS } from "@/types/lead";
 
 type ContactCustomerEmailProps = {
@@ -23,8 +23,8 @@ const POINTS: { icon: string; title: string; text: string }[] = [
 ];
 const ContactCustomerEmail: FC<ContactCustomerEmailProps> = ({ subject, message, promo }) => (
   <MailLayout subject={subject} preview="Kopii vašeho dotazu máte uvnitř." image="h-dotaz-2.png" headline="Dotaz dorazil." dark>
-    <Band tone="ink" padding="0 36px 34px">
-      <MailText size={19} bold={600} color={WHITE} margin="0" lineHeight={1.5}>
+    <Band padding="0 36px 34px">
+      <MailText size={19} bold={600} margin="0" lineHeight={1.5}>
         Dobrý den, váš dotaz mám. Do {REPLY_WITHIN_HOURS} hodin vám na tento {nowrap} osobně odpovím.
       </MailText>
     </Band>
@@ -49,10 +49,10 @@ const ContactCustomerEmail: FC<ContactCustomerEmailProps> = ({ subject, message,
                 <Img src={assetUrl(icon)} width="56" height="56" alt="" style={{ display: "block", border: 0 }} />
               </td>
               <td valign="top" style={{ paddingBottom: "20px" }}>
-                <MailText size={18} bold adaptive margin="0 0 2px" lineHeight={1.3}>
+                <MailText size={18} bold margin="0 0 2px" lineHeight={1.3}>
                   {title}
                 </MailText>
-                <MailText size={16} adaptive margin="0">
+                <MailText size={16} margin="0">
                   {text}
                 </MailText>
               </td>
@@ -63,7 +63,7 @@ const ContactCustomerEmail: FC<ContactCustomerEmailProps> = ({ subject, message,
     </Band>
     <Band padding="10px 36px 32px">
       <SectionTitle name="n-spocitejte" margin="0 0 10px" />
-      <MailText adaptive margin="0 0 18px">
+      <MailText margin="0 0 18px">
         Kalkulačka ji ukáže hned. Dotaz můžete doplnit odpovědí na tento {nowrap}.
       </MailText>
       <ActionButton href={`${SITE_URL}/cenik`} label="b-spocitat" />
