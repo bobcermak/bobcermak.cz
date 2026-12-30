@@ -9,6 +9,7 @@ import { calculatorExtras, PAGES_MAX, PAGES_MIN, projectTypes } from "@/types/ca
 import { MIN_FILL_MS, type LeadSelection } from "@/types/lead";
 import { formFailed, formSent, type FormState } from "@/types/formState";
 import { PROMO_PARAM, PROMO_PARAM_VALUE } from "@/types/promo";
+import { getSiteSettings } from "@/lib/services/supabase/queries/siteSettings";
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const isDev = process.env.NODE_ENV !== "production";
@@ -66,7 +67,7 @@ export const submitLead = async (
     priceLabel: result.rangeLabel,
     priceLow: lead.type.base + lead.extras.reduce((sum, extra) => sum + extra.price, 0),
   });
-  const promo = data.get(PROMO_PARAM) === PROMO_PARAM_VALUE;
+  const promo = data.get(PROMO_PARAM) === PROMO_PARAM_VALUE && (await getSiteSettings()).promoEnabled;
   const { customerSent } = await sendLeadEmails({ ...lead, result, promo });
   if (!stored && !customerSent) {
     return formFailed(

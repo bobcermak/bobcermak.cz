@@ -4,6 +4,7 @@ const centerOf = (element: HTMLElement) => {
   const box = element.getBoundingClientRect();
   return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
 };
+const CLOSE_DELAY = 0.24;
 const circle = (radius: number, { x, y }: { x: number; y: number }) => `circle(${radius}px at ${x}px ${y}px)`;
 // Opens the layers as circles growing from the button one after another and closes them back into it
 export const createRings = (layers: HTMLElement[]) => {
@@ -40,7 +41,7 @@ export const createRings = (layers: HTMLElement[]) => {
       gsap.to(layer, {
         clipPath: circle(0, centerOf(button)),
         duration: 0.52,
-        delay: index * 0.07,
+        delay: CLOSE_DELAY + index * 0.07,
         ease: "studio",
         onComplete: index === layers.length - 1 ? finish : undefined,
       });

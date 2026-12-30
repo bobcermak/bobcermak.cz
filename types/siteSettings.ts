@@ -18,7 +18,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   updatedAt: "",
   heroEyebrow: "K dispozici pro nové projekty",
   heroAvailable: true,
-  promoEnabled: true,
+  promoEnabled: false,
   promoEyebrow: "Prvních 5 zájemců",
   promoTitleBefore: "Dalších",
   promoTitleHighlight: "10 %",

@@ -111,7 +111,7 @@ const PriceCard: FC<PriceCardProps> = ({ result, selection }) => {
             </p>
           </div>
         ) : (
-          <form action={submit} className="mt-5 flex flex-col gap-2" noValidate>
+          <form data-clarity-mask="true" action={submit} className="mt-5 flex flex-col gap-2" noValidate>
             <PromoClaim/>
             <input
               type="text"

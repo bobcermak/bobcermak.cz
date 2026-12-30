@@ -27,7 +27,7 @@ Pracuje se odshora podle čísla. Nový úkol dostane číslo podle svého míst
 | T-019 | Navrhnout stránky a formuláře nového webu, z návrhu vzniknou úkoly na kód | agent | hotovo |
 | T-020 | Přechody mezi stránkami, kurzor a čára místo posuvníku | agent | hotovo |
 | T-021 | Připravit soubory loga a favicony a vyměnit je na webu | agent | hotovo |
-| T-022 | Okna, cookies, akce a potvrzení odeslání | agent | Sprint 1 |
+| T-022 | Okna, cookies, akce a potvrzení odeslání | agent | hotovo |
 | T-023 | Homepage: hero s lupou a skrytou slevou | agent | Sprint 1 |
 | T-024 | Homepage: ostatní sekce | agent | Sprint 1 |
 | T-025 | Stránky a formuláře nového webu, zastřešuje T-020, T-022 až T-024, T-026 až T-028 a T-033 až T-039 | agent | Sprint 1 |
@@ -503,14 +503,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Cíl: Všechna okna a potvrzení mají jeden společný základ v novém vzhledu.
 - Rodič: T-025
 - Vazby: AC-023.1, D-008.
-- Rozsah: `motion.md#okna-návrh`, `site-settings.md#akce-a-souhlas-na-novém-webu-návrh`. Stará okna, která používá kalkulačka, maže T-040.
+- Rozsah: `motion.md#okna`, `site-settings.md#jak-funguje`. Stará okna, která používá kalkulačka, maže T-040.
 - Závislosti: T-020.
 - Riziko: Potvrzení se ukáže, i když se nic neodeslalo.
 - Hotovo když: Kritéria z `Vazby` jsou ověřená.
 - Ověření:
   - Plán: Průchod úspěchu a výpadku, klávesnice, zkouška výpadku databáze u akce.
-  - Výsledek:
-- Stav: nezahajeno
+  - Výsledek: 2026-12-29. AC-023.1 hlídá `tests/e2e/windows.spec.ts`: úspěch, výpadek e-mailu, ztracené spojení, nový pokus, klávesnice a návrat fokusu. Vypnutou akci v záložních textech a nárok jen při zapnuté akci hlídá `tests/unit/actions.test.ts`, samotný výpadek databáze při zobrazení stránky se nezkoušel. Jednotkové testy 361 z 361, e2e 169 prošlo a 27 přeskočeno (testy, které patří druhému zařízení), typy, lint i build bez chyb. Cestou opraveno: formulář po odeslání odškrtl souhlas, takže nový pokus neprošel. `/code-review`: opraveno 7 nálezů, ceny ve staré kalkulačce a její tykání nahradí T-040. `ui-critic`: opraven křížek kurzoru přes text okna, ostatní výtky se týkají starého vzhledu nebo schváleného prototypu. Po Bobově připomínce navíc: logo na tmavé ploše už není limetkové na bílé a logo i položky menu mají animaci při otevření i zavření, logo v menu je stejně velké jako v hlavičce a odkazy mají větší klikací plochu. Neověřeno: skutečný telefon, Safari, Firefox a čtečka obrazovky.
+- Stav: dokonceno
 - Poznámky: Návrh schválil Bob 2026-12-29 (T-019).
 
 ### T-023
@@ -1172,7 +1172,7 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
   - Plán: Kontrola živého webu hned a po dni.
   - Výsledek:
 - Stav: nezahajeno
-- Poznámky: Živý web se nasazuje z větve `production` (zjištěno 2026-12-27). Je na ní dočasná stránka o rekonstrukci, před sloučením nového webu se její commit vrátí (`git revert`). Původně T-020.
+- Poznámky: Živý web se nasazuje z větve `production` (zjištěno 2026-12-27). Je na ní dočasná stránka o rekonstrukci, před sloučením nového webu se její commit vrátí (`git revert`). Nový web čte stejný řádek `site_settings` jako živý: před spuštěním Bob vypne akci 10 %, nebo ji nahradí skutečnou nabídkou (D-008). Původně T-020.
 
 ## Backlog
 

@@ -10,10 +10,10 @@ export const metadata: Metadata = pageMetadata({
   path: "/cookies",
 });
 const CookiesPage = () => (
-  <LegalPage title="Cookies" updated="13. 8. 2026" path="/cookies">
+  <LegalPage title="Cookies" updated="29. 12. 2026" path="/cookies">
     <p>
       Krátká verze: <strong>bez vašeho souhlasu se tu nic neměří.</strong> Nezbytné věci web
-      potřebuje k provozu, všechno ostatní se načte, až když kliknete na „Přijmout vše“.
+      potřebuje k provozu, všechno ostatní se načte, až když kliknete na „Ano, můžete“.
     </p>
     <ConsentControls/>
     <h2>Co je nezbytné</h2>
@@ -27,7 +27,7 @@ const CookiesPage = () => (
         localStorage prohlížeče, ne do cookie, a neodchází nikam na server.
       </li>
       <li>
-        <strong>Zavření nabídky slevy</strong> se drží jen po dobu jedné návštěvy
+        <strong>Zavření okna s akcí</strong> se drží jen po dobu jedné návštěvy
         (sessionStorage).
       </li>
       <li>

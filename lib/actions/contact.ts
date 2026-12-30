@@ -7,6 +7,7 @@ import { lastSendError } from "@/lib/services/resend/send";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_TOPICS, DEFAULT_TOPIC, MESSAGE_MAX, type ContactTopic } from "@/types/contact";
 import { MIN_FILL_MS } from "@/types/lead";
 import { PROMO_PARAM, PROMO_PARAM_VALUE } from "@/types/promo";
+import { getSiteSettings } from "@/lib/services/supabase/queries/siteSettings";
 import { formFailed, formSent, type FormState } from "@/types/formState";
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -30,7 +31,7 @@ export const submitContact = async (_prev: FormState, data: FormData): Promise<F
   const ip = await clientIp();
   if (isTracked(ip) && (await isFlooding(ip))) {
     console.warn(`[contact] ZAHOZENO — příliš mnoho pokusů z ${ip}`);
-    return formFailed("send", "Moc pokusů po sobě. Zkus to prosím za chvíli.");
+    return formFailed("send", "Moc pokusů po sobě. Zkuste to prosím za chvíli.");
   }
   const rawTopic = String(data.get("topic") ?? "");
   const contact = {
@@ -47,7 +48,7 @@ export const submitContact = async (_prev: FormState, data: FormData): Promise<F
     return formFailed("form", "Potřebuju souhlas se zpracováním údajů.");
   }
   if (isTracked(ip)) await recordAttempt(ip);
-  const promo = data.get(PROMO_PARAM) === PROMO_PARAM_VALUE;
+  const promo = data.get(PROMO_PARAM) === PROMO_PARAM_VALUE && (await getSiteSettings()).promoEnabled;
   console.info(`[contact] Přijato od ${contact.email}${promo ? " — nárok na slevu" : ""}`);
   await insertMessage(contact);
   const { ownerSent, confirmationSent } = await sendContactEmail({ ...contact, promo });

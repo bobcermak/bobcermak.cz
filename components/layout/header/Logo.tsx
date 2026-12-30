@@ -9,13 +9,13 @@ import { BC_PATH, BC_STROKE, BC_VIEWBOX, BRAND_NAME, BRAND_SUFFIX } from "@/type
 const DROPS = Array.from({ length: 9 }, (_, index) => 5 + ((index * 7) % 6));
 const LOGO = "group/logo isolate flex items-center font-heading font-semibold tracking-[-0.03em] whitespace-nowrap select-none [--paint:var(--color-lime)]";
 const IN_MENU = [
-  "relative min-h-11 gap-2.5 text-[20px]/[1.02] text-paper [transition:color_0.25s]",
-  "hover:text-lime hover:[--paint:var(--color-paper)]",
+  "relative min-h-14.5 gap-3.5 text-[22px]/[1.02] text-paper [transition:color_0.25s]",
+  "hover:text-lime",
 ].join(" ");
 const FIXED = [
   "fixed top-4.5 left-side z-50 min-h-14.5 gap-3.5 text-[22px]/[1.02] text-ink max-mid:top-3.5",
   "[transition:color_0.3s,opacity_0.25s,visibility_0.25s] motion-reduce:transition-none data-hidden:invisible data-hidden:opacity-0",
-  "over-lime:[--paint:var(--color-paper)] over-dark:text-paper over-dark:[--paint:var(--color-paper)]",
+  "over-lime:[--paint:var(--color-paper)] over-dark:text-paper",
 ].join(" ");
 const NAME = [
   "[clip-path:inset(-10px)] motion-reduce:transition-none",
@@ -32,6 +32,7 @@ const INTRO = {
   suffix: { className: "animate-slide motion-reduce:animate-none", start: 0.8 },
 };
 const LETTER_GAP = 0.055;
+const SIZE = "size-12.5 max-mid:size-11";
 const introStyle = (part: keyof typeof INTRO, index: number) =>
   ({ animationDelay: `${INTRO[part].start + index * LETTER_GAP}s`, "--tilt": `${((index * 37) % 60) - 30}deg` }) as CSSProperties;
 type LettersProps = { text: string; part: keyof typeof INTRO; animated: boolean };
@@ -53,7 +54,6 @@ type LogoProps = {
 };
 const Logo: FC<LogoProps> = ({ inMenu = false, compact = false, hidden = false }) => {
   const rootRef = useRef<HTMLAnchorElement>(null);
-  const size = inMenu ? "size-9.5" : "size-12.5 max-mid:size-11";
 
   useGSAP(() => {
     if (rootRef.current) return attachLogoSpin(rootRef.current, !inMenu);
@@ -76,18 +76,18 @@ const Logo: FC<LogoProps> = ({ inMenu = false, compact = false, hidden = false }
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
-        className={`flex-none overflow-visible ${size} ${inMenu ? "" : "over-dark:text-lime"}`}
+        className={`flex-none overflow-visible ${SIZE} ${inMenu ? "" : "text-ink over-dark:text-lime"}`}
       >
         {!inMenu && (
           <path
             d={BC_PATH}
             strokeWidth={BC_STROKE + 18}
-            className="stroke-paper opacity-0 [transition:opacity_0.25s,stroke_0.3s] group-data-compact/logo:opacity-100 over-dark:stroke-ink motion-reduce:transition-none"
+            className="stroke-paper opacity-0 [transition:opacity_0.25s] group-data-compact/logo:opacity-100 over-dark:stroke-ink motion-reduce:transition-none"
           />
         )}
         <path d={BC_PATH} pathLength={1} data-logo="line" className={inMenu ? undefined : DRAWN}/>
       </svg>
-      <span aria-hidden="true" className={`absolute top-1/2 left-0 -z-1 -translate-y-1/2 ${size}`}>
+      <span aria-hidden="true" className={`absolute top-1/2 left-0 -z-1 -translate-y-1/2 ${SIZE}`}>
         <svg viewBox={BC_VIEWBOX} fill="none" strokeLinecap="round" strokeLinejoin="round" className="size-full overflow-visible">
           <path d={BC_PATH} pathLength={1} strokeWidth={34} data-logo="paint" className="stroke-(--paint) opacity-0"/>
         </svg>

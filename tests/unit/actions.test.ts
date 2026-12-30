@@ -95,3 +95,25 @@ describe("submitContact", () => {
     expect(await sent("/rest/v1/messages")).toHaveLength(0);
   });
 });
+
+describe("promo claim", () => {
+  const owner = async () => String((await sent("/emails"))[0].body.subject);
+
+  it("is accepted while the offer is on", async () => {
+    await submitContact(FORM_IDLE, form({ message: "Potřebuju web.", sleva: "5" }));
+    expect(await owner()).toContain("sleva 10 %");
+  });
+
+  it("is ignored when the offer is off, whatever the address says", async () => {
+    await fake.setMode({ promoOff: true });
+    await submitContact(FORM_IDLE, form({ message: "Potřebuju web.", sleva: "5" }));
+    await submitLead(selection, FORM_IDLE, form({ sleva: "5" }));
+    const subjects = (await sent("/emails")).map((item: { body: { subject: string } }) => item.body.subject);
+    expect(subjects.join(" ")).not.toContain("sleva");
+  });
+
+  it("stays off in the fallback texts used when the database is down", async () => {
+    const { DEFAULT_SITE_SETTINGS } = await import("@/types/siteSettings");
+    expect(DEFAULT_SITE_SETTINGS.promoEnabled).toBe(false);
+  });
+});

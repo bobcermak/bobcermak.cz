@@ -17,7 +17,7 @@ Kód: `lib/motion/`, `components/layout/header/`, `components/layout/menu/`, `co
 - **Úvodní logo:** značka v hlavičce se při načtení webu nakreslí a jméno naskočí po písmenech. Při přechodu mezi stránkami se to neopakuje.
 - **Start úvodních animací:** jsou v CSS a skript v hlavičce je podrží (`data-intro`), dokud se stránka nenačte a prohlížeč není volný, nejdéle 2 s. Bez toho by část proběhla během načítání a obraz by jen problikl. Bez JavaScriptu jdou hned. Spouští je `lib/motion/intro.ts`, za 0,45 s po nich žížala vyplivne odkazy hlavičky.
 - **Stránka 404 a chyba:** plochu zalije limetková spirála, přes ni přejede bílý tah, nakreslí se číslice, spadnou písmena nadpisu a přijede text s tlačítky. Zalití kreslí `PaintFlood`.
-- **Logo podruhé:** pod myší se značka přetře barvou, nakreslí znovu a poskočí. Bez myši a do 900 px se to přehraje samo 2,6 s po načtení a po každém návratu na začátek stránky.
+- **Logo podruhé:** pod myší se značka přetře barvou, nakreslí znovu a poskočí. Na tmavé ploše i v menu je barva limetková a značka po dobu přetření černá, limetková na bílé se nepoužívá. Bez myši a do 900 px se to přehraje samo 2,6 s po načtení a po každém návratu na začátek stránky.
 - **Číslice 404:** na myš nereagují, rozhodl Bob 2026-12-29. Nula se kutálí sama a vždy odjede celá za okraj obrazovky, na širším monitoru jede déle (prototyp ji nechal zmizet uprostřed).
 - **Čím se hýbe:** úvodní animace jsou v CSS. Logo podruhé a kresby v patičce jsou Web Animations s hodnotami z prototypu, časové osy a scroll dělá GSAP (D-064).
 - **Výkon:** animace musí být plynulé i bez grafické akcelerace. Za obsahem nesmí běžet velké rozmazané vrstvy (`filter: blur`), na 404 to hlídá test.
@@ -37,7 +37,8 @@ Při omezeném pohybu (`prefers-reduced-motion`) se obsah sekcí ukáže hned. H
 Chování a vzhled popisuje FR-017 a [vzhled.md](vzhled.md#kurzor-logo-a-navigace).
 
 - Odkazy jsou v `types/navigation.ts`: Projekty, Ceník, Lupa na web, Vouchery, O mně a Kontakt. Stránka, která ještě není hotová, je v `UNFINISHED_PAGES` a její odkaz není v menu ani v hlavičce vidět. Úkol, který stránku postaví, ji z toho seznamu smaže.
-- Menu je `<dialog>` přes celou obrazovku s telefonem, e-mailem, sítěmi a „Spočítat cenu“. Zavře ho Escape, klepnutí mimo, odkaz i tlačítko Zpět v prohlížeči. Odkaz jde kliknout, i když se menu teprve otevírá.
+- Menu je `<dialog>` přes celou obrazovku s telefonem, e-mailem, sítěmi a „Spočítat cenu“. Zavře ho Escape, klepnutí mimo, odkaz i tlačítko Zpět v prohlížeči. Odkaz jde kliknout, i když se menu teprve otevírá. Po Zpět a Vpřed zůstane zavřené.
+- Logo v menu se po otevření nakreslí a při zavření smaže. Velké odkazy po otevření naskočí po písmenech, telefon, e-mail, sítě a „Spočítat cenu“ vyplivne žížala z tlačítka. Při zavření všechno zase spolkne, od nejvzdálenějších odkazů (`lib/motion/menuItems.ts`).
 - Odkazy v hlavičce stojí na celých pixelech (`lib/motion/wholePixels.ts`), jinak se tahy písmen rozmažou a text působí tenčí.
 - Odkazy v hlavičce, které spolkla žížala, nejdou vybrat klávesou Tab, hamburger obsahuje všechny.
 - „Spočítat cenu“ vede na `/#kalkulacka`. Panel s rychlou kalkulačkou dodá T-040. Blog přidá jeho vlastní návrh.
@@ -66,17 +67,20 @@ Kreslí je `PageFrame` v layoutu, vzhled popisuje [vzhled.md](vzhled.md#kurzor-l
 - Po přechodu je fokus na začátku obsahu a čtečka oznámí název stránky.
 - Při omezeném pohybu se stránka vymění hned.
 
+## Okna
+
+- Vyskakovací okna nového webu stojí na jednom základu `components/overlays/Dialog.tsx` nad prvkem `<dialog>`: otevření podle druhu (srolovaný plakát pro akci, papírová koule pro chybu), limetková linka kolem okna, zámek scrollu, Escape, klepnutí mimo a návrat fokusu.
+- Zavírá se kopií okna, která odletí, zatímco skutečné okno je hned pryč. Plakát s akcí se sroluje a odletí nahoru, ostatní okna střídají pět způsobů (`lib/motion/popup.ts`). Další druhy otevření přidají úkoly, které je použijí.
+- Okno s akcí se otevírá samo, proto čeká na odpověď o cookies a nevyskočí přes jiné okno, menu, pole s fokusem ani rozepsaný formulář. Zkusí to znovu po vteřině. Pozvánka k Lupě zatím není, v pořadí bude po akci.
+- **Potvrzení odeslání** (`ConfirmSent.tsx`) se ukáže až po úspěchu ze serveru: obrazovku přemaluje černá, bílá a limetková, fokus jde na nadpis, „Zpět na web“ i Escape vrátí návštěvníka zpět.
+- **Chyba odeslání** (`SendError.tsx`) nabídne nový pokus, telefon a e-mail. Po zavření zůstane hláška ve formuláři a vyplněná pole se nemažou. Stejně se chová ztracené spojení.
+- Lišta cookies není okno: neblokuje stránku. Sušenka jde ukousnout, po „Ano“ ji lišta sní, po „Ne“ odletí.
+- Při omezeném pohybu se vše jen ukáže a zmizí.
+- Stará okna `Modal`, `FormSuccessModal` a `FormErrorModal` používá už jen stará kalkulačka a detail projektu, smaže je T-040.
+
 ## Společný základ nového webu (návrh)
 
 Nahradí ještě `ScrollStage`, `SoftBackground` i `stagePin`. Podobu a časy animací určuje [vzhled.md](vzhled.md#pohyb).
 
-Do layoutu přibude místo pro okna a potvrzení odeslání.
-
 - **Náročné věci:** lupa v hero, magnetická tlačítka a kresby mimo obrazovku začnou až po načtení. Animace mimo obrazovku a na skryté kartě stojí.
 
-### Okna (návrh)
-
-- Jeden základ `Dialog` nad prvkem `<dialog>`: otevření podle druhu, pět zavíracích animací, zámek scrollu, Escape, klepnutí mimo a návrat fokusu. Nahradí `Modal`, `FormErrorModal` a `FormSuccessModal`, které používá ještě stará kalkulačka a smaže je s ní T-040.
-- Okna, která se otevřou sama (akce, pozvánka k Lupě), jdou po jednom a nikdy přes jiné okno, menu ani rozepsané pole. Pořadí: cookies, akce, Lupa.
-- **Potvrzení odeslání** překryje celou obrazovku až po úspěchu ze serveru, fokus jde na nadpis a tlačítko vrátí návštěvníka zpět. Při omezeném pohybu se jen ukáže.
-- **Chyba odeslání** je okno papírové koule s novým pokusem, telefonem a e-mailem. Po zavření zůstane hláška u tlačítka.

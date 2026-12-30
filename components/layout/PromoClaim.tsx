@@ -8,10 +8,10 @@ import { PROMO_PARAM, PROMO_PARAM_VALUE } from "@/types/promo";
 
 const PromoClaimInner: FC = () => {
   //Hooks
-  const { promoClaimLabel, promoClaimNote } = useSiteSettings();
+  const { promoEnabled, promoClaimLabel, promoClaimNote } = useSiteSettings();
   const promo = useSearchParams().get(PROMO_PARAM) === PROMO_PARAM_VALUE;
 
-  if (!promo) return null;
+  if (!promo || !promoEnabled) return null;
   return (
     <>
       <p className="flex items-start gap-2.5 rounded-[10px] border border-accent-blue-strong/40 bg-accent-blue/12 px-3.5 py-3 text-[13px] font-medium leading-[1.45] text-ink">

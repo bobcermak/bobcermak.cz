@@ -14,7 +14,7 @@ const readBody = async (request) => {
 
 // Local stand-in for Supabase and Resend: records every request, keeps row and idempotency keys unique, rejects, delays or never answers on demand
 export const startFakeServer = async (port = 0) => {
-  const defaults = { rejectDb: false, rejectEmail: false, flooding: false, hangDb: false, hangEmail: false, loseReplies: false, emailDelay: 0, rejectMark: false, leadAge: 0 };
+  const defaults = { rejectDb: false, rejectEmail: false, flooding: false, hangDb: false, hangEmail: false, loseReplies: false, emailDelay: 0, rejectMark: false, leadAge: 0, promoOff: false };
   let mode = { ...defaults };
   let log = [];
   let rowIds = new Set();
@@ -69,7 +69,7 @@ export const startFakeServer = async (port = 0) => {
       const answer = storeRow(entry);
       return mode.loseReplies ? null : answer;
     }
-    if (path === "/rest/v1/site_settings") return [200, [SETTINGS]];
+    if (path === "/rest/v1/site_settings") return [200, [{ ...SETTINGS, promo_enabled: !mode.promoOff }]];
     if (path === "/rest/v1/github_snapshot") return [200, []];
     if (path === "/rest/v1/rpc/rate_limit_check") return [200, mode.flooding];
     if (path.startsWith("/rest/v1/rpc/lead_retry_")) return answerRetry(path.split("_").at(-1), entry.body);

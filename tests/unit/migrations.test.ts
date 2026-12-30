@@ -182,7 +182,7 @@ describe("test schema after the first migration", () => {
   it("has one row of site settings with the texts of the web", async () => {
     const { rows } = await db.query<Record<string, unknown>>("select * from test.site_settings");
     expect(rows).toHaveLength(1);
-    const texts = Object.entries(DEFAULT_SITE_SETTINGS).filter(([key]) => key !== "updatedAt" && key !== "heroAvailable");
+    const texts = Object.entries(DEFAULT_SITE_SETTINGS).filter(([key]) => !["updatedAt", "heroAvailable", "promoEnabled"].includes(key));
     for (const [key, value] of texts) {
       expect(rows[0][key.replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`)]).toBe(value);
     }

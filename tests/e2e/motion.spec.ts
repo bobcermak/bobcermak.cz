@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { quiet } from "../support/forms";
 
 const LIME = "rgb(198, 255, 26)";
 const INK = "rgb(11, 12, 10)";
@@ -11,14 +12,6 @@ const line = (page: Page) => page.locator("[data-scroll-line]");
 const cursor = (page: Page) => page.locator("[data-cursor]");
 const footerLink = (page: Page, name: string) => page.getByRole("contentinfo").getByRole("link", { name });
 const scrollY = (page: Page) => page.evaluate(() => Math.round(window.scrollY));
-const quiet = async (page: Page) => {
-  await page.addInitScript(() => localStorage.setItem("bc-consent-v1", JSON.stringify({ analytics: "denied" })));
-  await page.addInitScript(() => addEventListener("DOMContentLoaded", () => {
-    const style = document.createElement("style");
-    style.textContent = 'aside[aria-label="Nabídka slevy"] { display: none !important }';
-    document.head.append(style);
-  }));
-};
 const visit = async (page: Page, path: string) => {
   await quiet(page);
   await page.goto(path);

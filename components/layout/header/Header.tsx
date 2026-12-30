@@ -45,6 +45,7 @@ const Header: FC = () => {
   const pathname = usePathname();
   const [openedAt, setOpenedAt] = useState<string | null>(null);
   const menuOpen = openedAt === pathname;
+  if (openedAt !== null && !menuOpen) setOpenedAt(null);
   const [ready, setReady] = useState(false);
   const [linksOut, setLinksOut] = useState(false);
   const [look, setLook] = useState<HeaderLook>({

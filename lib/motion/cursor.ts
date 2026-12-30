@@ -66,7 +66,7 @@ export const startCursor = ({ root, corners, dot, pencil, cross }: CursorParts) 
     root.toggleAttribute("data-dark", liesOnDark(next, held));
   };
   const step = (_time: number, delta: number) => {
-    if (stale || (target && !target.isConnected)) look(document.elementFromPoint(mouse.x, mouse.y));
+    if (stale || (target && (!target.isConnected || target.matches("dialog")))) look(document.elementFromPoint(mouse.x, mouse.y));
     const goal = { x: mouse.x, y: mouse.y, width: SIZE, height: SIZE };
     if (held) {
       const size = held.getBoundingClientRect();

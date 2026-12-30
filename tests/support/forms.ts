@@ -1,10 +1,15 @@
 import type { Locator, Page } from "@playwright/test";
 
-// Opens the home page with analytics refused and the promo window hidden, then waits past the bot time limit
+// Answers the cookie bar and marks the offer as seen, so neither covers the page
+export const quiet = (page: Page) =>
+  page.addInitScript(() => {
+    localStorage.setItem("bc-consent-v1", JSON.stringify({ analytics: "denied" }));
+    sessionStorage.setItem("bc-promo-first-five-v1", "1");
+  });
+// Opens the home page with nothing over it, then waits past the bot time limit
 export const open = async (page: Page, region: string) => {
-  await page.addInitScript(() => localStorage.setItem("bc-consent-v1", JSON.stringify({ analytics: "denied" })));
+  await quiet(page);
   await page.goto("/");
-  await page.addStyleTag({ content: 'aside[aria-label="Nabídka slevy"] { display: none !important }' });
   const section = page.getByRole("region", { name: region });
   await section.scrollIntoViewIfNeeded();
   await page.waitForTimeout(1000);

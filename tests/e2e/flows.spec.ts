@@ -13,8 +13,8 @@ const sent = async (path: string) => {
 const recipients = async () => (await sent("/emails")).map((item) => item.body.to);
 
 const forms = [
-  { name: "calculation", fill: fillCalculator, button: sendCalculation, table: "/rest/v1/leads" },
-  { name: "question", fill: fillQuestion, button: sendQuestion, table: "/rest/v1/messages" },
+  { name: "calculation", fill: fillCalculator, button: sendCalculation, table: "/rest/v1/leads", heading: "Díky, Test!", copy: "letí na", failed: "Tohle se nepovedlo" },
+  { name: "question", fill: fillQuestion, button: sendQuestion, table: "/rest/v1/messages", heading: "Mám to.", copy: "Kopii máte na", failed: "Nepodařilo se to odeslat" },
 ];
 
 test.beforeEach(() => setMode());
@@ -31,8 +31,8 @@ for (const form of forms) {
       const section = await form.fill(page);
       await form.button(section).click();
       const dialog = page.getByRole("dialog");
-      await expect(dialog.getByRole("heading", { name: "Díky, Test!" })).toBeVisible();
-      await expect(dialog).toContainText("letí na");
+      await expect(dialog.getByRole("heading", { name: form.heading })).toBeVisible();
+      await expect(dialog).toContainText(form.copy);
       const [row, ...others] = await sent(form.table);
       expect(others).toHaveLength(0);
       expect(row.body.email).toBe("zakaznik@example.com");
@@ -56,7 +56,7 @@ for (const form of forms) {
       await setMode({ rejectDb: true });
       const section = await form.fill(page);
       await form.button(section).click();
-      await expect(page.getByRole("dialog")).toContainText("letí na");
+      await expect(page.getByRole("dialog")).toContainText(form.copy);
       expect(await recipients()).toContain("majitel@example.com");
     });
 
@@ -74,7 +74,7 @@ for (const form of forms) {
         const section = await form.fill(page);
         await form.button(section).click();
         const dialog = page.getByRole("dialog");
-        await expect(dialog).toContainText("Dotaz se nepodařilo doručit");
+        await expect(dialog).toContainText("Nepodařilo se to odeslat");
         await expect(section.getByRole("textbox", { name: "Zpráva" })).toHaveValue("Potřebuju web.");
         expect(await sent(form.table)).toHaveLength(1);
         expect(await sent("/emails")).toHaveLength(1);
@@ -85,7 +85,7 @@ for (const form of forms) {
       await setMode({ rejectDb: true, rejectEmail: true });
       const section = await form.fill(page);
       await form.button(section).click();
-      await expect(page.getByRole("dialog").getByRole("heading", { name: "Tohle se nepovedlo" })).toBeVisible();
+      await expect(page.getByRole("dialog").getByRole("heading", { name: form.failed })).toBeVisible();
     });
 
     test("is sent once on a double click", async ({ page }) => {

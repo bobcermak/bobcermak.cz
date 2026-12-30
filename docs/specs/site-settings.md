@@ -8,13 +8,13 @@ Kód: `contexts/`, `components/overlays/`, `components/analytics/`, `lib/service
 ## Jak funguje
 
 - **Nastavení:** layout načte řádek `id = 1` z tabulky `site_settings` ve schématu podle prostředí ([testing.md](testing.md#prostředí)) (štítek v hero a texty akce) a uloží ho do paměti na 5 minut.
-- **Akce:** okno se ukáže až po rozhodnutí o cookies a po nastavené prodlevě. Zavření platí do zavření karty, nebo dokud se nastavení nezmění. Odkaz z okna přidá do adresy `?sleva=5` a formuláře pak pošlou nárok na akci.
-- **Souhlas:** volba je v `localStorage` pod `bc-consent-v1`. Dokud návštěvník nerozhodne, nic se neměří. Odpověď platí hned i ve všech otevřených kartách.
-- **Analytika:** Microsoft Clarity se načte jen se souhlasem a po první interakci. Po odvolání dostane Clarity pokyn k ukončení souhlasu, skript ale zůstane načtený do obnovení stránky.
+- **Akce:** okno se srolovaným plakátem se ukáže až po rozhodnutí o cookies a po nastavené prodlevě ([motion.md](motion.md#okna)). Zavření platí do zavření karty, nebo dokud se nastavení nezmění. Odkaz z okna přidá do adresy `?sleva=5` a formuláře pak pošlou nárok na akci. Server ho přijme, jen když je akce zapnutá, a jinak ho ignoruje. Bob akci zapíná jen se skutečnou nabídkou.
+- **Souhlas:** volba je v `localStorage` pod `bc-consent-v1`. Dokud návštěvník nerozhodne, nic se neměří. Odpověď platí hned i ve všech otevřených kartách. Lišta vlevo dole se ukáže po první interakci, volbu jde změnit na stránce `/cookies`.
+- **Analytika:** Microsoft Clarity se načte jen se souhlasem a po první interakci. Po odvolání dostane Clarity pokyn k ukončení souhlasu, skript ale zůstane načtený do obnovení stránky. Formuláře a potvrzení odeslání mají v kódu `data-clarity-mask`, takže se jejich obsah nenahrává.
 
 ## Chyby a výpadky
 
-Když databáze neodpoví nebo chybí klíče, použijí se výchozí texty z `types/siteSettings.ts`. Akce je v nich zapnutá se slevou 10 %, takže se při výpadku ukáže, i když ji Bob v databázi vypnul.
+Když databáze neodpoví nebo chybí klíče, použijí se výchozí texty z `types/siteSettings.ts`. Akce je v nich vypnutá, při výpadku se tedy neukáže (D-008). Zkušební databáze ji má zapnutou, aby šla vidět na náhledu.
 
 ## Konfigurace
 
@@ -22,8 +22,5 @@ Když databáze neodpoví nebo chybí klíče, použijí se výchozí texty z `t
 
 ## Akce a souhlas na novém webu (návrh)
 
-- **Akce:** okno se srolovaným plakátem má stejná pole v `site_settings` jako dnes. V záložních textech je vypnutá, při výpadku databáze se tedy neukáže (D-008). Bob ji zapíná jen se skutečnou nabídkou.
-- **Nárok na akci** se z adresy přijme, jen když je akce zapnutá. Dnes ho server věří komukoli.
 - **Štítek v hero** nový web neukazuje, sloupce v databázi zůstávají kvůli živému webu.
-- **Souhlas:** klíč `bc-consent-v1` a chování zůstávají, mění se vzhled lišty. Kdo už odpověděl, nedostane otázku znovu. Souhlas jde změnit na stránce `/cookies`.
-- **Clarity** nesmí nahrávat obsah polí. Formuláře a stránka objednávky voucheru mají skrytí zapsané přímo v kódu, stránka objednávky Clarity vůbec nenačte.
+- **Clarity** na stránce objednávky voucheru se vůbec nenačte a její formulář má skrytí zapsané v kódu.

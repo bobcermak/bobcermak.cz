@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const banner = (page: Page) => page.getByRole("dialog", { name: "Cookies" });
+const banner = (page: Page) => page.getByRole("region", { name: "Cookies" });
 const wake = (page: Page) => page.evaluate(() => window.dispatchEvent(new Event("scroll")));
 
 test("an answer in one tab holds in every other open tab and page", async ({ page, context }) => {
@@ -11,7 +11,7 @@ test("an answer in one tab holds in every other open tab and page", async ({ pag
     await wake(tab);
     await expect(banner(tab)).toBeVisible();
   }
-  await banner(page).getByRole("button", { name: "Přijmout vše" }).click();
+  await banner(page).getByRole("button", { name: "Ano, můžete" }).click();
   await expect(banner(page)).toHaveCount(0);
   await expect(banner(shown)).toHaveCount(0);
   await wake(waiting);

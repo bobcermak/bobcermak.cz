@@ -6,6 +6,7 @@ const NO_HOVER = "(hover: none), (max-width: 900px)";
 const FIRST_PLAY_MS = 2600;
 const RETURN_PLAY_MS = 250;
 const JUMP_MS = 760;
+const INK = "#0b0c0a";
 const WRITE = "cubic-bezier(.4,0,.3,1)";
 const RISE = "cubic-bezier(.2,.6,.4,1)";
 const DROP = "cubic-bezier(.6,0,.8,.4)";
@@ -21,7 +22,7 @@ const wave = (letters: HTMLElement[], height: number, angle: number, start: numb
       { duration: 620, delay: start + index * 38, easing: "cubic-bezier(.35,0,.35,1)" }
     )
   );
-// The mark runs out, is drawn again over a paint stroke, jumps with a spin and the paint flies off
+// The mark runs out, is drawn again in ink over a paint stroke, jumps with a spin and the paint flies off
 const spin = (logo: HTMLElement) => {
   const [mark] = pick<SVGSVGElement>(logo, "mark");
   const [line] = pick<SVGPathElement>(logo, "line");
@@ -30,6 +31,7 @@ const spin = (logo: HTMLElement) => {
   return [
     line.animate([dash(0), dash(-1)], { duration: 200, easing: "ease-in" }),
     line.animate([dash(1), dash(0)], { duration: 620, delay: 200, easing: WRITE }),
+    line.animate([{ stroke: INK }, { stroke: INK, offset: 0.86 }, { stroke: "currentColor" }], { duration: 900, delay: 200 }),
     paint.animate([{ opacity: 1 }, { opacity: 1 }], { duration: 1120, delay: 130 }),
     paint.animate([dash(1), dash(0)], { duration: 600, delay: 130, easing: WRITE }),
     paint.animate([{ strokeWidth: 34 }, { strokeWidth: 44, offset: 0.3 }, { strokeWidth: 0 }], {

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { quiet } from "../support/forms";
 
 const HOME_PRICE = "/#kalkulacka";
 const UNFINISHED = ["/cenik", "/lupa", "/vouchery"];
@@ -9,7 +10,7 @@ const footer = (page: Page) => page.getByRole("contentinfo");
 const scrollY = (page: Page) => page.evaluate(() => Math.round(window.scrollY));
 const isPhone = (page: Page) => (page.viewportSize()?.width ?? 0) < 900;
 const visit = async (page: Page, path: string) => {
-  await page.addInitScript(() => localStorage.setItem("bc-consent-v1", JSON.stringify({ analytics: "denied" })));
+  await quiet(page);
   await page.addInitScript(() => addEventListener("DOMContentLoaded", () => {
     const style = document.createElement("style");
     style.textContent = 'aside[aria-label="Nabídka slevy"] { display: none !important }';
@@ -131,7 +132,8 @@ test.describe("menu while it moves", () => {
   test("AC-017.2 a click outside the panel closes the menu", async ({ page }) => {
     await visit(page, "/");
     await menuButton(page).click();
-    await page.mouse.click(5, 300);
+    await page.mouse.click(5, page.viewportSize()!.height - 5);
+    await expect(page).toHaveURL(/\/$/);
     await expect(menu(page)).toBeHidden();
     await expect(menuButton(page)).toBeFocused();
   });
@@ -258,7 +260,7 @@ test("D-043 the header links return even when the page scrolls up slowly", async
 });
 
 test("an unknown address says there is nothing and offers a way out", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("bc-consent-v1", JSON.stringify({ analytics: "denied" })));
+  await quiet(page);
   const response = await page.goto("/tohle-neexistuje");
   expect(response?.status()).toBe(404);
   await expect(page).toHaveTitle(/Stránka nenalezena/);
@@ -344,6 +346,64 @@ test.describe("drawn lines", () => {
     await watchLine(page, '[data-logo="line"]');
     await page.locator("header > a").hover();
     await expect.poll(() => steps(page)).toBeGreaterThan(5);
+  });
+
+  test("the logo on a dark surface is written in ink over lime, never lime over white", async ({ page }) => {
+    test.skip(isPhone(page), "needs a mouse");
+    await visit(page, "/");
+    await menuButton(page).click();
+    await page.waitForTimeout(1600);
+    const logo = menu(page).locator("[data-logo=mark]").locator("..");
+    await logo.hover();
+    await page.waitForTimeout(600);
+    const colours = await logo.evaluate((element) =>
+      ["line", "paint"].map((part) => getComputedStyle(element.querySelector(`[data-logo="${part}"]`)!).stroke)
+    );
+    expect(colours).toEqual(["rgb(11, 12, 10)", "rgb(198, 255, 26)"]);
+  });
+
+  test("the menu items arrive with the menu and leave with it", async ({ page }) => {
+    await visit(page, "/");
+    const moving = () =>
+      page.locator("[data-items] > *").evaluateAll((items) => items.filter((item) => item.getAnimations({ subtree: true }).some((run) => run.playState === "running" && !(run instanceof CSSTransition))).length);
+    const drawn = () =>
+      menu(page).locator('[data-logo="line"], [data-logo="name"]').evaluateAll((parts) => parts.filter((part) => part.getAnimations().length > 0).length);
+    await menuButton(page).click();
+    await expect.poll(drawn).toBeGreaterThan(5);
+    await expect.poll(moving).toBeGreaterThan(5);
+    await expect.poll(moving).toBe(0);
+    await expect(menu(page).getByRole("link", { name: "Projekty" })).toHaveCSS("opacity", "1");
+    await page.keyboard.press("Escape");
+    expect(await moving()).toBeGreaterThan(5);
+    await expect(page.locator("dialog[data-closing]")).toHaveCount(0);
+    await menuButton(page).click();
+    await page.waitForTimeout(1500);
+    await expect(menu(page).getByRole("link", { name: "Projekty" })).toHaveCSS("opacity", "1");
+  });
+
+  test("the logo keeps its size in the menu and the links are easy to hit", async ({ page }) => {
+    await visit(page, "/projekty");
+    await page.waitForTimeout(1500);
+    const size = await page.locator("header > a [data-logo=mark]").boundingBox();
+    await menuButton(page).click();
+    await page.waitForTimeout(1600);
+    expect(await menu(page).locator("[data-logo=mark]").boundingBox()).toEqual(size);
+    const link = await menu(page).getByRole("link", { name: "Kontakt" }).boundingBox();
+    expect(link!.height).toBeGreaterThan(52);
+  });
+
+  test("the menu stays closed after going back and forward", async ({ page }) => {
+    await visit(page, "/projekty");
+    await page.locator("header > a").click();
+    await expect(page).toHaveURL(/\/$/);
+    await menuButton(page).click();
+    await expect(menu(page)).toBeVisible();
+    await page.goBack();
+    await expect(page).toHaveURL(/projekty/);
+    await page.goForward();
+    await expect(page).toHaveURL(/\/$/);
+    await page.waitForTimeout(1000);
+    await expect(menu(page)).toBeHidden();
   });
 
   test("the zero of 404 leaves a wide screen whole and the digits ignore the mouse", async ({ page }) => {

@@ -9,6 +9,7 @@ import Icon from "@/components/icons/Icon";
 import Logo from "@/components/layout/header/Logo";
 import WormMark, { WORM_BUTTON } from "@/components/layout/header/WormMark";
 import { lockScroll, unlockScroll } from "@/lib/lenis";
+import { createMenuItems } from "@/lib/motion/menuItems";
 import { createRings } from "@/lib/motion/rings";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, SOCIAL_LINKS } from "@/types/contact";
 import { MENU_LINKS, PRICE_HREF, PRICE_LABEL } from "@/types/navigation";
@@ -26,9 +27,9 @@ const CONTENT = [
 ].join(" ");
 const LINK = [
   "[--hold-color:var(--color-lime)] [--hold-corner:max(9px,0.21em)] [--hold-inset:0.02em_-0.24em_0] [--hold-line:max(3px,0.06em)]",
-  "block w-max max-w-full py-[0.04em] font-heading font-semibold tracking-heading max-mid:py-[0.14em] short:py-0",
-  "text-[length:min(6vw,calc((100vh-150px)/8.2),150px)]/[1.18]",
-  "max-mid:text-[length:min(8vw,calc((100svh-360px)/8.4),60px)] short:text-[length:min(6vw,calc((100svh-96px)/8))]",
+  "-ml-[0.5em] block w-max max-w-[calc(100%+0.5em)] py-[0.1em] pr-[1.4em] pl-[0.5em] font-heading font-semibold tracking-heading max-mid:py-[0.32em] short:py-[0.05em]",
+  "text-[length:min(6vw,calc((100vh-150px)/8.6),150px)]/[1.18]",
+  "max-mid:text-[length:min(8vw,calc((100svh-330px)/10.9),60px)] short:text-[length:min(6vw,calc((100svh-96px)/8))]",
 ].join(" ");
 const CONTACTS = [
   "grid justify-items-start gap-3 text-[19px]/[1.5] max-mid:gap-1 max-mid:text-[17px] short:gap-0.5 short:text-[15px]",
@@ -66,12 +67,19 @@ const Menu: FC<MenuProps> = ({ open, onClose, buttonRef, crossRef }) => {
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const ringsRef = useRef<ReturnType<typeof createRings> | null>(null);
+  const itemsRef = useRef<ReturnType<typeof createMenuItems> | null>(null);
 
   useGSAP(() => {
     const layers = dialogRef.current?.querySelectorAll<HTMLElement>("[data-layer]");
-    if (!layers) return;
+    if (!layers || !panelRef.current || !closeRef.current) return;
+    const items = createMenuItems(panelRef.current, closeRef.current);
+    itemsRef.current = items;
     ringsRef.current = createRings([...layers]);
-    return ringsRef.current.destroy;
+    const { destroy } = ringsRef.current;
+    return () => {
+      items.stop();
+      destroy();
+    };
   }, []);
   useGSAP(() => {
     const dialog = dialogRef.current;
@@ -83,6 +91,7 @@ const Menu: FC<MenuProps> = ({ open, onClose, buttonRef, crossRef }) => {
     dialog.showModal();
     lockScroll();
     rings.open(button);
+    itemsRef.current?.enter();
     closeRef.current?.focus({ preventScroll: true });
     return () => {
       dialog.setAttribute("data-closing", "");
@@ -90,7 +99,11 @@ const Menu: FC<MenuProps> = ({ open, onClose, buttonRef, crossRef }) => {
       dialog.inert = true;
       unlockScroll();
       button.focus({ preventScroll: true });
-      rings.close(button, () => dialog.removeAttribute("data-closing"));
+      itemsRef.current?.leave();
+      rings.close(button, () => {
+        dialog.removeAttribute("data-closing");
+        itemsRef.current?.stop();
+      });
     };
   }, { dependencies: [open], revertOnUpdate: true });
   const handleClick = (event: MouseEvent<HTMLDialogElement>) => {
@@ -145,21 +158,25 @@ const Menu: FC<MenuProps> = ({ open, onClose, buttonRef, crossRef }) => {
           <Logo inMenu/>
         </div>
         <div className={CONTENT}>
-          <nav aria-label="Menu" className="max-mid:self-center">
+          <nav aria-label="Menu" data-items className="max-mid:self-center">
             {MENU_LINKS.map((link) => (
-              <NavLink key={link.href} href={link.href} className={LINK}>
-                {link.label}
+              <NavLink key={link.href} href={link.href} aria-label={link.label} className={LINK}>
+                {[...link.label].map((letter, index) => (
+                  <span key={index} data-letter className="inline-block whitespace-pre">
+                    {letter}
+                  </span>
+                ))}
               </NavLink>
             ))}
           </nav>
-          <div className={CONTACTS}>
+          <div data-items className={CONTACTS}>
             <SiteLink href={CONTACT_PHONE_HREF} className={CONTACT}>
               {CONTACT_PHONE}
             </SiteLink>
             <SiteLink href={`mailto:${CONTACT_EMAIL}`} className={CONTACT}>
               {CONTACT_EMAIL}
             </SiteLink>
-            <div className="flex gap-2.5">
+            <div data-items className="flex gap-2.5">
               {SOCIAL_LINKS.map((link) => (
                 <SiteLink key={link.icon} href={link.href} aria-label={link.label} className={SOCIAL}>
                   <Icon name={link.icon} stroke={2} className="size-6.5 group-hover/social:animate-hop motion-reduce:group-hover/social:animate-none"/>

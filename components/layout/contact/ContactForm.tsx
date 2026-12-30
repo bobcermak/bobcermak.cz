@@ -1,41 +1,57 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent } from "react";
 import { CheckIcon, WarningIcon } from "@phosphor-icons/react";
 import Button from "@/components/buttons/Button";
-import FormSuccessModal from "@/components/overlays/FormSuccessModal";
-import FormErrorModal from "@/components/overlays/FormErrorModal";
+import ConfirmSent from "@/components/overlays/ConfirmSent";
+import SendError from "@/components/overlays/SendError";
 import PromoClaim from "@/components/layout/PromoClaim";
 import { submitContact } from "@/lib/actions/contact";
-import { CONTACT_TOPICS, DEFAULT_TOPIC, MESSAGE_MAX, type ContactTopic } from "@/types/contact";
-import { FORM_IDLE, type FormState } from "@/types/formState";
+import { REPLY_WITHIN_HOURS } from "@/types/lead";
+import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_TOPICS, DEFAULT_TOPIC, MESSAGE_MAX, type ContactTopic } from "@/types/contact";
+import { FORM_IDLE, formFailed, type FormState } from "@/types/formState";
 
 const FIELD = "w-full rounded-[10px] border border-border-mid bg-white px-4 py-3 text-[15px] text-ink outline-none transition-colors duration-250 placeholder:text-placeholder focus:border-ink";
 const LABEL = "mb-1.5 block text-[13px] font-medium text-text-2";
+// A lost connection counts as a failure, so the form keeps its data
+const send = async (previous: FormState, data: FormData): Promise<FormState> => {
+  try {
+    return await submitContact(previous, data);
+  } catch {
+    return formFailed("send", `Dotaz se nepodařilo odeslat. Zkuste to prosím znovu, zavolejte na ${CONTACT_PHONE}, nebo napište na ${CONTACT_EMAIL}.`);
+  }
+};
 const ContactForm = () => {
   //Hooks
-  const [state, formAction, sending] = useActionState(submitContact, FORM_IDLE);
+  const [state, formAction, sending] = useActionState(send, FORM_IDLE);
   const [name, setName] = useState<string>("");
   const [email, setEmail] = useState<string>("");
   const [topic, setTopic] = useState<ContactTopic>(DEFAULT_TOPIC);
   const [message, setMessage] = useState<string>("");
   const [gdpr, setGdpr] = useState<boolean>(false);
   const [dismissedState, setDismissedState] = useState<FormState | null>(null);
+  const [windowState, setWindowState] = useState<FormState | null>(null);
   const openedAt = useRef<number>(0);
+  const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
     openedAt.current = Date.now();
   }, []);
-  const submit = (data: FormData) => {
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (sending) return;
+    const data = new FormData(event.currentTarget);
     data.set("elapsedMs", String(Date.now() - openedAt.current));
-    formAction(data);
+    startTransition(() => formAction(data));
   };
+  const refocus = () =>
+    requestAnimationFrame(() => formRef.current?.querySelector<HTMLButtonElement>("[type=submit]")?.focus({ preventScroll: true }));
   const clearResult = () => setDismissedState(state);
   const shown = state !== dismissedState;
   const failure = state.status === "failed" && shown ? state : null;
   return (
     <>
-      <form action={submit} className="flex flex-col gap-4" noValidate>
+      <form ref={formRef} onSubmit={submit} data-clarity-mask="true" className="flex flex-col gap-4" noValidate>
         <input
           type="text"
           name="company"
@@ -168,20 +184,29 @@ const ContactForm = () => {
           {sending ? "Odesílám..." : "Odeslat zprávu"}
         </Button>
       </form>
-      <FormSuccessModal
-        open={state.status === "sent" && shown}
-        onClose={clearResult}
-        name={name}
-        email={email.trim()}
-        what="Kopie zprávy"
-        confirmationSent={state.status === "sent" ? state.confirmationSent : true}
-      />
-      <FormErrorModal
-        open={failure?.kind === "send"}
-        onClose={clearResult}
-        kind="send"
-        message={failure?.message ?? ""}
-      />
+      {state.status === "sent" && shown && (
+        <ConfirmSent
+          onClose={() => {
+            clearResult();
+            refocus();
+          }}
+          lines={[
+            `Vaše zpráva dorazila. Ozvu se do ${REPLY_WITHIN_HOURS} hodin.`,
+            state.confirmationSent
+              ? `Kopii máte na ${email.trim()}.`
+              : "Potvrzovací e-mail se nepodařilo odeslat, ozvu se i tak.",
+          ]}
+        />
+      )}
+      {failure?.kind === "send" && windowState !== state && (
+        <SendError
+          onClose={() => {
+            setWindowState(state);
+            refocus();
+          }}
+          onRetry={() => formRef.current?.requestSubmit()}
+        />
+      )}
     </>
   );
 };

@@ -13,9 +13,15 @@ export type ConsentValue = {
 };
 export const CONSENT_TEXTS = {
   title: "Cookies",
-  lead: "Nezbytné cookies web potřebuje k provozu. Rád bych navíc měřil, jak se tu lidem prochází. Pomáhá mi to web zlepšovat.",
-  detail: "Analytika neukládá jméno ani e-mail a data se nikomu neprodávají.",
-  accept: "Přijmout vše",
-  reject: "Jen nezbytné",
+  question: "Můžu měřit, jak se tu lidem prochází?",
+  lead: "Pomáhá mi to web zlepšovat. Jméno ani e-mail se neukládá a data nikomu neprodávám.",
+  necessary: "vaše volba v téhle liště a ochrana formulářů. Vždy zapnuté.",
+  analytics: "Microsoft Clarity, kam lidé klikají a kde se zaseknou. Jen se souhlasem.",
+  all: "Všechno o cookies",
+  accept: "Ano, můžete",
+  reject: "Ne, jen nezbytné",
   more: "Co se ukládá",
+  less: "Skrýt podrobnosti",
+  accepted: "Díky, měření je zapnuté.",
+  rejected: "Dobře, nic neměřím.",
 } as const;
