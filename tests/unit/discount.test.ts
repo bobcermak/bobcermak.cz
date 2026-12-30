@@ -18,7 +18,7 @@ const bundle: Selection = { ...web, items: ["menu", "print-menu", "qr-stand"] };
 
 let fake: Awaited<ReturnType<typeof startFakeServer>>;
 let submitCalculation: typeof import("@/lib/actions/calculation").submitCalculation;
-let findDiscount: typeof import("@/lib/actions/discount").findDiscount;
+let findDiscount: () => Promise<string | null>;
 
 const entries = async (path: string) => (await fake.requests()).filter((entry: Entry) => entry.path === path) as Entry[];
 const row = async () => (await entries(LEADS))[0].body;
@@ -42,7 +42,8 @@ beforeAll(async () => {
   assertLocal(env);
   Object.entries({ ...env, APP_ENV: "production" }).forEach(([name, value]) => vi.stubEnv(name, value));
   ({ submitCalculation } = await import("@/lib/actions/calculation"));
-  ({ findDiscount } = await import("@/lib/actions/discount"));
+  const { POST } = await import("@/app/api/discount/route");
+  findDiscount = async () => (await (await POST()).json()).code;
 });
 
 beforeEach(async () => {

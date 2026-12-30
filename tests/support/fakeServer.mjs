@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
 
-const SETTINGS = { id: 1, promo_enabled: true, promo_delay_ms: 0, hero_eyebrow: "Test" };
+const SETTINGS = { id: 1, promo_enabled: true, promo_delay_ms: 0, promo_eyebrow: "Test" };
 const DB_PATHS = ["/rest/v1/leads", "/rest/v1/messages"];
 const RETRY_KEY = "test-retry-key";
 const MINUTE_MS = 60_000;

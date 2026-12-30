@@ -3,7 +3,7 @@
 Pokrývá plynulý scroll, animace sekcí, loader a chování při omezeném pohybu. Vzhled jednotlivých sekcí sem nepatří.
 
 Stav: platí. Vazby: T-025.
-Kód: `lib/motion/`, `components/layout/header/`, `components/layout/menu/`, `components/layout/frame/`, `components/layout/PageReady.tsx`, `components/animations/`, `components/layout/wrappers/`, `components/three/`, `lib/lenis.ts`, `lib/stagePin.ts`, `lib/firstInteraction.ts`, `lib/visitedRoutes.ts`. Požadavky: FR-009, FR-013, FR-017, NFR-001 (zatím nesplněné).
+Kód: `lib/motion/`, `components/layout/header/`, `components/layout/menu/`, `components/layout/frame/`, `components/layout/PageReady.tsx`, `components/animations/`, `components/layout/wrappers/`, `components/layout/hero/`, `components/layout/scene/`, `lib/lenis.ts`, `lib/stagePin.ts`, `lib/firstInteraction.ts`, `lib/visitedRoutes.ts`. Požadavky: FR-009, FR-013, FR-017, NFR-001 (zatím nesplněné).
 
 ## Jak funguje
 
@@ -22,7 +22,7 @@ Kód: `lib/motion/`, `components/layout/header/`, `components/layout/menu/`, `co
 - **Čím se hýbe:** úvodní animace jsou v CSS. Logo podruhé a kresby v patičce jsou Web Animations s hodnotami z prototypu, časové osy a scroll dělá GSAP (D-064).
 - **Výkon:** animace musí být plynulé i bez grafické akcelerace. Za obsahem nesmí běžet velké rozmazané vrstvy (`filter: blur`), na 404 to hlídá test.
 
-Náročné věci (3D visačka, animace `ScrollStage`, analytika) začínají až po první interakci, aby nebrzdily načtení. Při otevření s kotvou nebo na posunuté stránce začnou hned.
+Náročné věci (animace `ScrollStage`, analytika) začínají až po první interakci, aby nebrzdily načtení. Při otevření s kotvou nebo na posunuté stránce začnou hned.
 
 ## Stavy
 
@@ -30,7 +30,17 @@ Navštívené adresy se pamatují do obnovení stránky. Při návratu se obsah 
 
 ## Chyby a výpadky
 
-Při omezeném pohybu (`prefers-reduced-motion`) se obsah sekcí ukáže hned. Hlavička, menu, patička a scroll jsou bez pohybu, stránky se vymění hned a kreslený kurzor se nespustí. Pohyb ale zůstává u 3D visačky a tečky u aktivity z GitHubu.
+Při omezeném pohybu (`prefers-reduced-motion`) se obsah sekcí ukáže hned. Hlavička, menu, patička a scroll jsou bez pohybu, stránky se vymění hned a kreslený kurzor se nespustí. Lupa v hero stojí nad slevou. Pohyb ale zůstává u tečky u aktivity z GitHubu.
+
+## Hero a lupa
+
+- Text a kresby v hero mají jen lehkou animaci v CSS, barva je vždy pod textem a tlačítka jdou stisknout hned. Při návratu na homepage se úvod neopakuje.
+- Lupa (`lib/motion/heroLens.ts`) se načte až po stránce. V klidu se pohupuje nad oknem tak, aby nezakryla text ani tlačítka, v nízkém okně se proto zmenší.
+- Na počítači jde za myší a nahrazuje kurzor. Nad službou nebo tlačítkem uhne stranou, aby byl vidět hover.
+- Na telefonu se přesune na místo klepnutí a jde táhnout do stran, svislý tah posouvá stránku.
+- Pod sklem je samostatná čistá kopie s nákresem, ne zvětšený text stránky.
+- Když hero zakryje další sekce, lupa stojí. Při otevřeném okně nebo menu se schová.
+- Okno se slevou přijede a odjede jako cedulka na šňůře.
 
 ## Menu
 

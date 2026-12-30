@@ -24,9 +24,9 @@ const rememberDismissed = (version: string) => {
   } catch {
   }
 };
-// Never over another window, the menu or a half filled form
+// Never over another window, the menu, a half filled form or a discount on its way
 const isBusy = () =>
-  !!document.querySelector("dialog[open], [role=dialog]") ||
+  !!document.querySelector("dialog[open], [role=dialog], [data-ghost], [aria-busy=true]") ||
   !!document.activeElement?.matches("input, textarea, select") ||
   [...document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(FIELDS)].some((field) => field.value.trim());
 const PromoPopup: FC = () => {

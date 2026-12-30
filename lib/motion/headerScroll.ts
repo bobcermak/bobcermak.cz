@@ -34,11 +34,11 @@ export const watchHeader = (nav: HTMLElement, onChange: (update: (look: HeaderLo
     if (step) travelled = Math.sign(step) === Math.sign(travelled) ? travelled + step : step;
     const atTop = y <= TOP_ZONE;
     const inUse = nav.matches(":hover, :focus-within");
-    const hero = document.querySelector("[data-hero]");
+    const cover = document.querySelector("[data-hero-cover]");
     const measured = {
       surface: surfaceUnderHeader(),
       compact: !atTop,
-      priceShown: !hero || hero.getBoundingClientRect().bottom < 120,
+      priceShown: !cover || cover.getBoundingClientRect().top < 120,
       logoHidden: logoIsCovered(),
     };
     const hide = travelled > 24 && y > 120 && !inUse;

@@ -1,6 +1,6 @@
 import { motionAllowed } from "./setup";
 
-export type Opening = "roll" | "ball";
+export type Opening = "roll" | "ball" | "swing";
 export type Closing = "crumple" | "fold" | "roll" | "drop" | "paint" | "stroke" | "swing";
 const LIME = "#c6ff1a";
 const INK = "#0b0c0a";
@@ -105,9 +105,37 @@ const uncrumple = (box: HTMLElement) => {
   rise(box, 860);
   return 1000;
 };
+// A tag on a string swings in, then the string leaves
+const swingIn = (box: HTMLElement) => {
+  const rect = box.getBoundingClientRect();
+  const { innerHeight: height } = window;
+  const string = layer(`position:absolute;left:50%;bottom:100%;width:8px;margin-left:-4px;height:${height}px;background:${LIME};transform-origin:50% 0;pointer-events:none`);
+  string.dataset.enter = "";
+  box.append(string);
+  box.style.transformOrigin = `50% ${-rect.top}px`;
+  box.animate(
+    [
+      { transform: `translateY(${-rect.bottom - 40}px) rotate(16deg)`, easing: "cubic-bezier(.3,.8,.4,1)" },
+      { transform: "translateY(22px) rotate(-9deg)", offset: 0.32, easing: "ease-in-out" },
+      { transform: "translateY(-6px) rotate(6deg)", offset: 0.52, easing: "ease-in-out" },
+      { transform: "rotate(-3.4deg)", offset: 0.7, easing: "ease-in-out" },
+      { transform: "rotate(1.4deg)", offset: 0.86, easing: "ease-in-out" },
+      { transform: "none" },
+    ],
+    { duration: 1400 }
+  );
+  string.animate([{ transform: "none" }, { transform: `translateY(${-height}px)` }], {
+    duration: 380,
+    delay: 1330,
+    easing: "cubic-bezier(.6,0,.8,.4)",
+    fill: "forwards",
+  }).onfinish = () => string.remove();
+  return 700;
+};
+const OPENINGS: Record<Opening, (box: HTMLElement) => number> = { roll: unroll, ball: uncrumple, swing: swingIn };
 export const openWindow = (box: HTMLElement, kind: Opening) => {
   if (!motionAllowed()) return traceWindow(box);
-  const settled = kind === "roll" ? unroll(box) : uncrumple(box);
+  const settled = OPENINGS[kind](box);
   let stop = () => {};
   const timer = window.setTimeout(() => {
     stop = traceWindow(box);

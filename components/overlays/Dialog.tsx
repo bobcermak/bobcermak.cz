@@ -39,7 +39,7 @@ const Dialog: FC<DialogProps> = ({ kind, labelledBy, onClose, children }) => {
   }, [kind]);
   const dismiss = ({ currentTarget }: { currentTarget: Element }) => {
     const dialog = currentTarget.closest("dialog");
-    if (dialog) closeWindow(dialog, kind === "roll" ? "roll" : undefined);
+    if (dialog) closeWindow(dialog, kind === "ball" ? undefined : kind);
     onClose();
   };
   const handleClick = (event: MouseEvent<HTMLDialogElement>) => {

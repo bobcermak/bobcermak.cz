@@ -15,7 +15,7 @@ export const CONSENT_TEXTS = {
   title: "Cookies",
   question: "Můžu měřit, jak se tu lidem prochází?",
   lead: "Pomáhá mi to web zlepšovat. Jméno ani e-mail se neukládá a data nikomu neprodávám.",
-  necessary: "vaše volba v téhle liště a ochrana formulářů. Vždy zapnuté.",
+  necessary: "vaše volba v téhle liště, nalezená sleva a ochrana formulářů. Vždy zapnuté.",
   analytics: "Microsoft Clarity, kam lidé klikají a kde se zaseknou. Jen se souhlasem.",
   all: "Všechno o cookies",
   accept: "Ano, můžete",

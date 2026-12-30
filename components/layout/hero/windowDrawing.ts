@@ -1,0 +1,11 @@
+const FLOOR = 396;
+const FIRST = 46;
+const STEP = 150;
+const WIDTH = 100;
+const TOPS = [306, 268, 284, 220, 172, 196, 132, 154, 112, 130, 106, 122, 102, 116, 98, 112, 96, 108];
+export const DRAWING_BOX = { width: 560, height: 400 };
+export const WINDOW_EDGE = "M2700 396H4V31A27 27 0 0 1 31 4H2700";
+export const WINDOW_BAR = "M4 50H2700";
+export const WINDOW_DOTS = "M31 28H31.1M53 28H53.1M75 28H75.1";
+export const BARS = TOPS.map((top, index) => `M${FIRST + index * STEP} ${FLOOR}V${top}H${FIRST + index * STEP + WIDTH}V${FLOOR}Z`).join("");
+export const GROWTH = `M${TOPS.map((top, index) => `${FIRST + index * STEP + WIDTH / 2} ${top - 26}`).join("L")}`;

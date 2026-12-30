@@ -9,7 +9,14 @@ const SPOTS = [
 const background = SPOTS.map(
   ({ rgb, alpha, radius, at }) => `radial-gradient(circle ${radius}vw at ${at}, rgb(${rgb} / ${alpha}), rgb(${rgb} / 0))`
 ).join(", ");
-const SoftBackground: FC = () => (
-  <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 bg-bg" style={{ backgroundImage: background }}/>
-);
+const HELD = "pointer-events-none absolute inset-0 -z-10 overflow-clip rounded-t-[clamp(28px,4.4vw,64px)] bg-bg";
+// Soft spots behind the page, the held ones stay inside the sheet that slides over the hero
+const SoftBackground: FC<{ held?: boolean }> = ({ held = false }) =>
+  held ? (
+    <div aria-hidden="true" data-surface="light" className={HELD}>
+      <div className="sticky top-0 h-lvh" style={{ backgroundImage: background }}/>
+    </div>
+  ) : (
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 bg-bg" style={{ backgroundImage: background }}/>
+  );
 export default SoftBackground;

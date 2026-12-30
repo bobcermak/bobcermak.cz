@@ -1,0 +1,50 @@
+import type { FC } from "react";
+import StudioButton from "@/components/buttons/StudioButton";
+import Headline, { type HeadlinePart } from "@/components/layout/scene/Headline";
+import { discountOffered } from "@/lib/discount";
+import { CONTACT_SECTION_ID } from "@/types/contact";
+import { PRICE_HREF, PRICE_LABEL } from "@/types/navigation";
+import HeroDrawing from "./HeroDrawing";
+import HeroPaint from "./HeroPaint";
+import HeroScene from "./HeroScene";
+import HeroSticker from "./HeroSticker";
+import ServiceList from "./ServiceList";
+import { HERO_ACTIONS, HERO_CALL, HERO_CALL_SHORT, HERO_DRAWING, HERO_FOOT, HERO_LEAD, HERO_LEAD_TEXT, HERO_TITLE } from "./heroLayout";
+
+const TITLE: HeadlinePart[][] = [
+  [{ text: "Postavím,", paintWidth: 5.95 }],
+  [{ text: "co vaší" }, { text: "firmě", paintWidth: 3.18 }],
+  [{ text: "online chybí." }],
+];
+const BUTTONS = "max-mid:[&>a:first-child]:flex-1 max-mid:[&>a:first-child>span:first-child]:flex-1 max-mid:[&>a>span:first-child]:px-[clamp(8px,25vw-82px,20px)]";
+const HeroSection: FC = () => {
+  const discount = discountOffered();
+  return (
+    <HeroScene
+      discount={discount}
+      opening={
+        <>
+          <HeroPaint/>
+          <Headline lines={TITLE} data-title data-parallax className={`isolate text-ink ${HERO_TITLE}`}/>
+          <div data-drawing data-parallax className={HERO_DRAWING}>
+            <HeroDrawing/>
+          </div>
+          {discount && <HeroSticker/>}
+        </>
+      }
+    >
+      <div data-foot className={HERO_FOOT}>
+        <p data-lead className={`text-ink ${HERO_LEAD_TEXT}`}>{HERO_LEAD}</p>
+        <div data-actions className={`${HERO_ACTIONS} ${BUTTONS}`}>
+          <StudioButton href={PRICE_HREF} icon="calculator">{PRICE_LABEL}</StudioButton>
+          <StudioButton href={`/#${CONTACT_SECTION_ID}`} variant="line">
+            <span className="max-mid:hidden">{HERO_CALL}</span>
+            <span className="mid:hidden">{HERO_CALL_SHORT}</span>
+          </StudioButton>
+        </div>
+      </div>
+      <ServiceList/>
+    </HeroScene>
+  );
+};
+export default HeroSection;

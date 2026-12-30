@@ -20,8 +20,9 @@ const forms = [
 test.beforeEach(() => setMode());
 
 test("builds the page from the local server, not the real database", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("bc-consent-v1", JSON.stringify({ analytics: "denied" })));
   await page.goto("/");
-  await expect(page.getByText("Test", { exact: true }).first()).toBeAttached();
+  await expect(page.getByRole("dialog", { name: /k ceně/ })).toContainText("Test");
   await expect(page.locator('meta[name="app-env"]')).toHaveAttribute("content", "test");
 });
 

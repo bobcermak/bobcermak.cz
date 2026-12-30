@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/cookies",
 });
 const CookiesPage = () => (
-  <LegalPage title="Cookies" updated="29. 12. 2026" path="/cookies">
+  <LegalPage title="Cookies" updated="30. 12. 2026" path="/cookies">
     <p>
       Krátká verze: <strong>bez vašeho souhlasu se tu nic neměří.</strong> Nezbytné věci web
       potřebuje k provozu, všechno ostatní se načte, až když kliknete na „Ano, můžete“.
@@ -29,6 +29,10 @@ const CookiesPage = () => (
       <li>
         <strong>Zavření okna s akcí</strong> se drží jen po dobu jedné návštěvy
         (sessionStorage).
+      </li>
+      <li>
+        <strong>Kód slevy</strong>, když ji na úvodní stránce najdete, abyste o ni nepřišli.
+        Ukládá se do localStorage prohlížeče a platí 30 dní.
       </li>
       <li>
         <strong>Technické údaje o požadavku</strong> (IP adresa, typ prohlížeče) zpracovává

@@ -7,7 +7,7 @@ import { gsap, MOTION_OK, MOUSE } from "@/lib/motion/setup";
 
 const ROOT = [
   "group/cursor pointer-events-none fixed top-0 left-0 m-0 size-0 overflow-visible border-0 bg-transparent p-0 opacity-0",
-  "[transition:opacity_0.15s] data-shown:opacity-100 data-dark:[--main:var(--color-lime)] data-dark:[--point:var(--color-paper)]",
+  "[transition:opacity_0.15s] data-shown:opacity-100 [:root[data-lens]_&]:opacity-0 data-dark:[--main:var(--color-lime)] data-dark:[--point:var(--color-paper)]",
   "[--main:var(--color-ink)] [--point:var(--color-lime)]",
 ].join(" ");
 const CORNER = [

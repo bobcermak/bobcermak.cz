@@ -34,7 +34,7 @@ Pro firmy z celého Česka, které potřebují web, systém, prodej online, apli
 - Interní údaje z Notionu uniknou do veřejného repa.
 
 ## Stack
-- Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, GSAP, Lenis, Three.js.
+- Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, GSAP, Lenis.
 - Supabase (poptávky, zprávy, nastavení webu), Resend a React Email.
 - npm, nasazení na Netlify.
 

@@ -28,7 +28,7 @@ Pracuje se odshora podle čísla. Nový úkol dostane číslo podle svého míst
 | T-020 | Přechody mezi stránkami, kurzor a čára místo posuvníku | agent | hotovo |
 | T-021 | Připravit soubory loga a favicony a vyměnit je na webu | agent | hotovo |
 | T-022 | Okna, cookies, akce a potvrzení odeslání | agent | hotovo |
-| T-023 | Homepage: hero s lupou a skrytou slevou | agent | Sprint 1 |
+| T-023 | Homepage: hero s lupou a skrytou slevou | agent | hotovo |
 | T-024 | Homepage: ostatní sekce | agent | Sprint 1 |
 | T-025 | Stránky a formuláře nového webu, zastřešuje T-020, T-022 až T-024, T-026 až T-028 a T-033 až T-039 | agent | Sprint 1 |
 | T-026 | Základ webu: barvy, písma, hlavička, menu a patička | agent | hotovo |
@@ -519,14 +519,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Cíl: Návštěvník vidí nové hero se službami a pod lupou najde slevu.
 - Rodič: T-025
 - Vazby: AC-004.1, AC-004.5, AC-018.1, AC-018.2, AC-027.1, AC-027.2, D-010, D-014, D-048.
-- Rozsah: `content-seo.md#sleva-pod-lupou-návrh`. Hero, seznam 12 služeb, lupa a nález slevy. Slevu v kalkulačce ukáže T-040. Smaže staré hero a 3D visačku včetně jejích balíčků. Základ animací hero použijí i další stránky.
+- Rozsah: `content-seo.md#sleva-pod-lupou`. Hero, seznam 12 služeb, lupa a nález slevy. Slevu v kalkulačce ukáže T-040. Smaže staré hero a 3D visačku včetně jejích balíčků. Základ animací hero použijí i další stránky.
 - Závislosti: T-022.
 - Riziko: Hero zpomalí načtení na telefonu nebo zakryje tlačítka.
 - Hotovo když: Kritéria z `Vazby` jsou ověřená.
 - Ověření:
   - Plán: Snímky v šesti rozměrech, průchod nálezu slevy i s výpadkem, LCP na mobilu.
-  - Výsledek:
-- Stav: nezahajeno
+  - Výsledek: 2026-12-30. `tests/e2e/hero.spec.ts` hlídá AC-004.5 a AC-018.2 v osmi rozměrech od 390 × 640 do 2560 × 1440, AC-018.1 (lupa jde za myší i u krajů, pod sklem je jedna čistá kopie), AC-027.1 a AC-027.2 na homepage a nález slevy myší, prstem i klávesnicí, s výpadkem, pod otevřeným menu a po 30 dnech. AC-004.1 je ověřené pro hero, tlačítko na kalkulačku a pořadí hero, kalkulačka, kontakt, zbytek sekcí doplní T-024. Chybějící `DISCOUNT_SECRET` hlídá jen jednotkový test. LCP na mobilu 948 ms, měřeno jednou místně se zpomaleným procesorem a sítí. Jednotkové testy 367 z 367, celý průchod 213 prošlo a 39 přeskočeno (testy, které patří druhému zařízení), typy, lint i build bez chyb. Po celém průchodu se změnila jen velikost a zarovnání textu o slevě pod sklem, potom znovu prošly testy hero. `/code-review`: opraveno 5 nálezů (opakovaný úvod při návratu, tažení lupy prstem, plné úložiště, hláška schovaná pod menu, zaseknutý požadavek na slevu). `ui-critic`: text o slevě se nově vejde celý pod sklo, ostatní výtky se týkají zkušebních dat nebo schváleného prototypu. Neověřeno: skutečný telefon, Safari, Firefox a čtečka obrazovky.
+- Stav: dokonceno
 - Poznámky: Návrh schválil Bob 2026-12-29 (T-019).
 
 ### T-024
@@ -783,7 +783,7 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Cíl: Návštěvník spočítá cenu a pošle poptávku na novém webu.
 - Rodič: T-009
 - Vazby: AC-001.5, AC-001.6, AC-001.7, AC-001.9, AC-001.10, AC-002.2, AC-002.5, AC-002.6, AC-017.1, AC-017.5, AC-021.1, D-049, D-050.
-- Rozsah: `pricing.md#kroky-kalkulačky-návrh`, `inquiries.md#poznámka-návrh` včetně migrace, odmítnutí spěchu u START na serveru. Kalkulačka na homepage i v panelu podle prototypu, předvolba z adresy, stavy odeslání. Poznámku přidá i do e-mailů kalkulace. Ověří předvolbu ze všech stránek služeb a ceníku (`content-seo.md#homepage-návrh`) a přidá volbu kontroly. Smaže starou kalkulačku, stará okna `Modal`, `FormErrorModal` a `FormSuccessModal`, její ceny, výpočet, akci a starý e-mail s jeho díly (`emails.md#stavba`) a převede na nový ceník i obchodní podmínky a sekci služeb.
+- Rozsah: `pricing.md#kroky-kalkulačky-návrh`, `pricing.md#v-prohlížeči-návrh`, `inquiries.md#poznámka-návrh` včetně migrace, odmítnutí spěchu u START na serveru. Kalkulačka na homepage i v panelu podle prototypu, předvolba z adresy, stavy odeslání. Poznámku přidá i do e-mailů kalkulace. Ověří předvolbu ze všech stránek služeb a ceníku (`content-seo.md#homepage-návrh`) a přidá volbu kontroly. Smaže starou kalkulačku, stará okna `Modal`, `FormErrorModal` a `FormSuccessModal`, její ceny, výpočet, akci a starý e-mail s jeho díly (`emails.md#stavba`) a převede na nový ceník i obchodní podmínky a sekci služeb.
 - Závislosti: T-010, T-011, T-012, T-013H, T-014, T-015, T-034.
 - Riziko: Animace zdrží cestu k ceně, nebo zůstane stará cena.
 - Hotovo když: Kritéria z `Vazby` jsou ověřená, ve starém kódu nezůstala žádná cena a T-009 jde uzavřít.
@@ -1560,4 +1560,4 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
   - Plán: Kritika návrhu a zkouška měření na několika webech.
   - Výsledek: kritika návrhu 2026-12-26 zapracovaná. Zkouška měření neproběhla, Google volání bez klíče odmítl, proto je v T-044.
 - Stav: dokonceno
-- Poznámky: Schválil Bob 2026-12-26. Programování je v T-029. Původně T-025.
+- Poznámky: Schválil Bob 2026-12-26. Programování je v T-029. Původně T-025.  

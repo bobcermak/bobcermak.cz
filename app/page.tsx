@@ -12,19 +12,21 @@ const HomePage = () => {
         <JsonLd data={profileSchema()}/>
         <JsonLd data={servicesSchema()}/>
       </section>
-      <SoftBackground/>
       <HeroSection/>
-      <ScrollStage>
-        <AboutSection/>
-        <ServicesSection/>
-      </ScrollStage>
-      <FeaturedProjects/>
-      {/* <SharedApis/> */}
-      <div className="pb-15 tablet:pb-20">
-        <ScrollStage direction="vertical">
-          <CalculatorSection/>
-          <ContactSection/>
+      <div data-hero-cover className="relative isolate z-2">
+        <SoftBackground held/>
+        <ScrollStage>
+          <AboutSection/>
+          <ServicesSection/>
         </ScrollStage>
+        <FeaturedProjects/>
+        {/* <SharedApis/> */}
+        <div className="pb-15 tablet:pb-20">
+          <ScrollStage direction="vertical">
+            <CalculatorSection/>
+            <ContactSection/>
+          </ScrollStage>
+        </div>
       </div>
       <PageReady/>
     </>

@@ -8,6 +8,7 @@ import SmoothScroll from "@/components/layout/wrappers/SmoothScroll";
 import PageFrame from "@/components/layout/frame/PageFrame";
 import CookieBanner from "@/components/overlays/CookieBanner";
 import PromoPopup from "@/components/overlays/PromoPopup";
+import Toast from "@/components/overlays/Toast";
 import Analytics from "@/components/analytics/Analytics";
 import JsonLd from "@/components/seo/JsonLd";
 import { INTRO_SCRIPT } from "@/lib/motion/intro";
@@ -134,6 +135,7 @@ export default function RootLayout({
             <PageFrame/>
             <PromoPopup/>
             <CookieBanner/>
+            <Toast/>
             <Analytics/>
           </ConsentProvider>
         </body>

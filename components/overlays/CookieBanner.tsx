@@ -10,10 +10,10 @@ import { fold } from "@/lib/motion/fold";
 import { closeWindow, traceWindow, type Closing } from "@/lib/motion/popup";
 import { motionAllowed } from "@/lib/motion/setup";
 import { attachSway } from "@/lib/motion/sway";
+import { showToast } from "@/lib/toast";
 import { CONSENT_DELAY_MS, CONSENT_TEXTS } from "@/types/consent";
 import Cookie from "./Cookie";
 
-const TOAST_MS = 2600;
 const PANEL = [
   "fixed bottom-6 left-6 isolate z-90 w-[min(480px,calc(100vw-24px))] rounded-window px-6.5 pt-6.5 pb-5",
   "font-text text-[17px]/[1.42] tracking-normal text-ink max-mid:bottom-3 max-mid:left-3 max-mid:px-4 max-mid:pt-4 max-mid:pb-2 max-mid:text-base/[1.35]",
@@ -31,7 +31,6 @@ const CookieBanner: FC = () => {
   const { state, accept, reject } = useConsent();
   const [visible, setVisible] = useState<boolean>(false);
   const [details, setDetails] = useState<boolean>(false);
-  const [toast, setToast] = useState<string>("");
   const panelRef = useRef<HTMLDivElement>(null);
   const detailsRef = useRef<HTMLDivElement>(null);
   const leavingRef = useRef<boolean>(false);
@@ -70,17 +69,12 @@ const CookieBanner: FC = () => {
       stopSway?.();
     };
   }, [visible]);
-  useEffect(() => {
-    if (!toast) return;
-    const timer = window.setTimeout(() => setToast(""), TOAST_MS);
-    return () => window.clearTimeout(timer);
-  }, [toast]);
   const answer = (yes: boolean) => {
     const panel = panelRef.current;
     if (!panel || leavingRef.current) return;
     leavingRef.current = true;
     panel.inert = true;
-    setToast(yes ? CONSENT_TEXTS.accepted : CONSENT_TEXTS.rejected);
+    showToast(yes ? CONSENT_TEXTS.accepted : CONSENT_TEXTS.rejected);
     if (yes) accept();
     else reject();
     if (!motionAllowed()) leave();
@@ -124,13 +118,6 @@ const CookieBanner: FC = () => {
           </svg>
         </div>
       )}
-      <div role="status" className="pointer-events-none fixed inset-x-4 bottom-6.5 z-100 flex justify-center max-mid:bottom-5">
-        {toast && (
-          <p className="rounded-option bg-ink px-5.5 py-3.75 font-text font-bold tracking-normal text-paper ring-3 ring-lime motion-safe:animate-toast">
-            {toast}
-          </p>
-        )}
-      </div>
     </>
   );
 };

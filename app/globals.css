@@ -78,6 +78,7 @@
   --ease-studio: cubic-bezier(0.45, 0, 0.15, 1);
   --ease-spring: cubic-bezier(0.3, 1.6, 0.5, 1);
   --ease-brush: cubic-bezier(0.5, 0, 0.15, 1);
+  --ease-stroke: cubic-bezier(0.455, 0.03, 0.515, 0.955);
   --animate-brush: brush 0.56s var(--ease-brush);
   --animate-toast: toast 0.62s cubic-bezier(0.3, 1.5, 0.5, 1);
   --animate-snap: snap 0.5s var(--ease-spring);
@@ -88,6 +89,9 @@
   --animate-pop: pop 0.55s linear(0, 0.251, 0.465, 0.646, 0.795, 0.916, 1.01, 1.08, 1.13, 1.16, 1.175, 1.176, 1.166, 1.148, 1.124, 1.097, 1.069, 1.043, 1.021, 1.006, 1) backwards;
   --animate-slide: slide 0.45s linear(0, 0.233, 0.433, 0.603, 0.744, 0.859, 0.951, 1.021, 1.072, 1.106, 1.125, 1.132, 1.128, 1.116, 1.099, 1.078, 1.056, 1.035, 1.017, 1.005, 1) backwards;
   --animate-rise: rise 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards;
+  --animate-letter: letter 0.55s linear(-0, 0.219, 0.409, 0.57, 0.706, 0.817, 0.907, 0.977, 1.029, 1.065, 1.087, 1.098, 1.099, 1.092, 1.08, 1.064, 1.046, 1.029, 1.014, 1.004, 1) backwards;
+  --animate-stick: stick 0.4s linear(-0, 0.219, 0.409, 0.57, 0.706, 0.817, 0.907, 0.977, 1.029, 1.065, 1.087, 1.098, 1.099, 1.092, 1.08, 1.064, 1.046, 1.029, 1.014, 1.004, 1) backwards;
+  --animate-appear: fadeIn 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards;
   --animate-clear: clear 1.12s step-end forwards;
   /*Page side*/
   --spacing-side: clamp(18px, 3.4vw, 52px);
@@ -199,7 +203,15 @@ body {
   color: var(--color-white, #ffffff);
 }
 
-:root[data-intro="wait"] :is(.animate-draw, .animate-pop, .animate-slide, .animate-fall, .animate-rise, .animate-clear) {
+:root[data-route-return] [data-hero] :is(.animate-draw, .animate-rise, .animate-clear, .animate-letter, .animate-stick, .animate-appear) {
+  animation: none;
+}
+
+:root[data-route-return] [data-hero] .animate-clear {
+  visibility: hidden;
+}
+
+:root[data-intro="wait"] :is(.animate-draw, .animate-pop, .animate-slide, .animate-fall, .animate-rise, .animate-clear, .animate-letter, .animate-stick, .animate-appear) {
   animation-play-state: paused;
 }
 
@@ -325,7 +337,22 @@ body {
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(40px);
+    transform: translateY(var(--rise, 40px));
+  }
+}
+
+@keyframes letter {
+  from {
+    opacity: 0;
+    transform: translateY(70%) rotate(var(--tilt, 0deg)) scaleY(0.5);
+  }
+}
+
+@keyframes stick {
+  from {
+    opacity: 0;
+    scale: 1.9;
+    rotate: -24deg;
   }
 }
 
@@ -356,15 +383,6 @@ body {
   }
   to {
     opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes riseUp {
-  from {
-    transform: translateY(20px);
-  }
-  to {
     transform: translateY(0);
   }
 }
@@ -460,24 +478,6 @@ body {
   }
 }
 
-@keyframes scrollDot {
-  0% {
-    opacity: 0;
-    transform: translateY(-2px);
-  }
-  35% {
-    opacity: 1;
-  }
-  70% {
-    opacity: 1;
-    transform: translateY(9px);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(9px);
-  }
-}
-
 @layer components {
   p {
     @apply text-body font-normal leading-relaxed text-text-2 text-left;
@@ -561,24 +561,6 @@ body {
     .hero-lines-anim.is-drawn path {
       animation: none;
       stroke-dashoffset: 0;
-    }
-  }
-
-  .hero-reveal {
-    animation: floatUp 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) var(--reveal-delay, 0s) both;
-  }
-
-  .hero-reveal--text {
-    animation-name: riseUp;
-  }
-
-  :root[data-route-return] .hero-reveal {
-    animation: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-reveal {
-      animation: none;
     }
   }
 

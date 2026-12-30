@@ -3,7 +3,7 @@
 Pokrývá ceny, jejich výpočet a výběr v kalkulačce. Odeslání výběru popisuje [inquiries.md](inquiries.md).
 
 Stav: platí. Vazby: T-025, T-040.
-Kód: nový ceník `types/pricing.ts` a výpočet `lib/pricing.ts`, kód slevy `lib/discount.ts` a `lib/actions/discount.ts`, stará kalkulačka `lib/calculator.ts`, `types/calculator.ts`, `components/layout/calculator/`. Požadavky: FR-001, FR-005 (zatím nesplněné, změní je návrh kalkulačky v2).
+Kód: nový ceník `types/pricing.ts` a výpočet `lib/pricing.ts`, kód slevy `lib/discount.ts` a `app/api/discount/route.ts`, stará kalkulačka `lib/calculator.ts`, `types/calculator.ts`, `components/layout/calculator/`. Požadavky: FR-001, FR-005 (zatím nesplněné, změní je návrh kalkulačky v2).
 
 ## Jak funguje
 
@@ -105,7 +105,7 @@ Vzhled všech kroků a stavů odpovídá prototypu ([vzhled.md](vzhled.md#kalkul
 
 ## Sleva 5 %
 
-Akce `findDiscount` vydá kód s časem nalezení podepsaný klíčem `DISCOUNT_SECRET` (`lib/discount.ts`). Kód platí 30 dní. Při odeslání ho server ověří a slevu započítá sám ([výpočet](#ceník-v-kódu-a-výpočet)).
+Adresa `POST /api/discount` vydá kód s časem nalezení podepsaný klíčem `DISCOUNT_SECRET` (`lib/discount.ts`). Kód platí 30 dní. Při odeslání ho server ověří a slevu započítá sám ([výpočet](#ceník-v-kódu-a-výpočet)).
 
 - Sleva se uvede v obou e-mailech s datem nalezení. Potvrzení zákazníkovi říká, že platí jednou na zákazníka. Jestli ji už měl, posoudí Bob (D-048).
 - Když je levnější oborový balíček nebo jednorázově není co platit, sleva se neuplatní a nikam se nezapíše.
@@ -115,4 +115,4 @@ Akce `findDiscount` vydá kód s časem nalezení podepsaný klíčem `DISCOUNT_
 
 ### V prohlížeči (návrh)
 
-Lupa v hero kód vyžádá, prohlížeč si ho uloží na 30 dní, kalkulačka s ním slevu ukáže a odešle ho s poptávkou. Bez `DISCOUNT_SECRET` hero slevu nenabízí. Lupu přidá T-023, kalkulačku T-040.
+Kód najde a uloží [lupa v hero](content-seo.md#sleva-pod-lupou). Kalkulačka si ho přečte přes `readSavedDiscount()`, slevu ukáže a kód odešle s poptávkou. Kalkulačku přidá T-040.

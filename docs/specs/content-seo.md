@@ -9,7 +9,7 @@ Kód: `app/`, `types/`, `lib/seo/`, `lib/projects.ts`. Požadavky: FR-004 až FR
 
 | Adresa | Obsah |
 |---|---|
-| `/` | hero, o mně, služby, vybrané projekty, kalkulačka, kontakt |
+| `/` | [hero s lupou a 12 službami](#hero), o mně, služby, vybrané projekty, kalkulačka, kontakt |
 | `/projekty` | všechny projekty s filtry a detailem v okně, aktivita z GitHubu |
 | `/cookies`, `/obchodni-podminky`, `/zasady-ochrany-osobnich-udaju` | právní texty |
 
@@ -23,12 +23,31 @@ Každá podstránka kromě 404 volá `pageMetadata()`, protože jinak by zdědil
 
 Strukturovaná data skládá `lib/seo/structuredData.ts`, textovou verzi webu pro AI `lib/seo/markdown.ts`. Ceny v obou jsou z nového ceníku ([pricing.md](pricing.md#ceník-v-kódu-a-výpočet)). Část textů je napsaná přímo v nich a `llms-full.txt` obsahuje i free API, která na webu nejsou.
 
+## Hero
+
+Limetková plocha s nadpisem, nakresleným oknem, větou, dvěma tlačítky a seznamem 12 služeb (`components/layout/hero/`). Další sekce přes ni přejede. Pohyb lupy popisuje [motion.md](motion.md#hero-a-lupa).
+
+- Služby jsou v `types/serviceLinks.ts`. Dokud nemají stránky, vedou všechny na kalkulačku. T-034 tam přepne `SERVICE_PAGES_READY` a povedou na `/sluzby/<slug>`.
+- „Nezávazný 20min hovor“ vede na kontakt, domluvení hovoru přidá T-028.
+- Nadpis a podmalovaná slova jsou v `components/layout/scene/`, aby je použily i další stránky.
+- Texty `heroEyebrow` a `heroAvailable` z nastavení webu nové hero neukazuje.
+
+### Sleva pod lupou
+
+Klepnutí na slevu pod sklem si od serveru vyžádá kód (`POST /api/discount`, [pricing.md](pricing.md#sleva-5-)) a prohlížeč si ho uloží na 30 dní (`lib/discountStore.ts`). Když je úložiště zablokované nebo plné, kód platí do zavření stránky.
+
+- Okno s nálezem se ukáže, až když kód přijde. Když je zrovna otevřené menu nebo jiné okno, počká na jeho zavření. Okno s akcí přes slevu nevyskočí.
+- Při výpadku nebo po 10 s bez odpovědi toast řekne, ať to návštěvník zkusí znovu. Kód vydává vlastní adresa a ne server action, protože ty jdou po jedné a zaseknutá by zdržela odeslání formulářů.
+- Kdo už slevu má, dostane jen toast.
+- Když `DISCOUNT_SECRET` chybí, stránka samolepku ani slevu nevykreslí. Homepage se generuje předem, klíč proto musí být nastavený už při buildu.
+- Na slevu dosáhne i klávesnice a čtečka skrytým tlačítkem.
+- Okno slibuje, že se sleva započítá v kalkulačce. To splní až T-040, do té doby se web se slevou nesmí nasadit.
+
 ## Značka
 
 Tvar značky, jméno a barva jsou na jednom místě v `types/brand.ts`. Vzhled popisuje [vzhled.md](vzhled.md#kurzor-logo-a-navigace). Značka je na těchto místech:
 
 - `components/layout/header/Logo.tsx` v hlavičce a v menu, `components/layout/footer/FooterMark.tsx` v patičce
-- `lib/helpers/drawBcLogo.ts` ji kreslí na 3D visačku
 - `public/images/brand/` má faviconu (`icon.svg`, `icon-96.png` pro Google, k tomu `public/favicon.ico` se 16, 32 a 48 px), ikony pro Android (`icon-192.png`, `icon-512.png` a `icon-maskable-512.png`, vypisuje je `app/manifest.ts`) a ikonu pro iPhone (`apple-touch-icon.png`, 180 × 180 px na bílé, protože iPhone průhledné místo vyplní černou). Soubory ke stažení a do grafik jsou `znak-*.svg` a `logo-*.svg` (se jménem) v černé, bílé a limetkové, text je převedený na křivky, totéž v PNG je ve složce `png/`. Limetková patří jen na tmavý podklad
 - `public/email/logo.png` je v e-mailech přes `components/emails/EmailLogo.tsx`, nové e-maily mají logo v obrázku hlavičky
 - `app/opengraph-image.tsx` logo zatím nemá (T-052)
@@ -65,10 +84,6 @@ Pořadí sekcí: hero se seznamem služeb, čtyři obory s velkými názvy a č�
 - Pozvánka k Lupě přenese zadanou adresu na `/lupa` přes paměť karty, ne v odkazu. Dokud `/lupa` není, sekce ani odkazy na ni nejsou vidět.
 - Do dokončení nové kalkulačky (T-040) zůstává na svém místě stará i se svými okny, aby testy odeslání běžely dál. Předvolbu z adresy umí až nová, do té doby odkazy vedou jen na kalkulačku.
 - Volba v „Kolik to stojí“ a tlačítka s cenou na jiných stránkách vedou na `/?chci=<volba>&polozky=<id,id>#kalkulacka`. `chci` je volba z prvního kroku kalkulačky, `polozky` jsou ID z [ceníku](pricing.md#ceník-v-kódu-a-výpočet). Neznámé hodnoty se vynechají. Předvolbu čte kalkulačka až v prohlížeči, stránka proto zůstává předem vygenerovaná.
-
-### Sleva pod lupou (návrh)
-
-Nález na serveru vydá kód přes `findDiscount` a prohlížeč si ho uloží na 30 dní. Okno s nálezem se ukáže, až když kód přijde. Při výpadku toast řekne, ať to návštěvník zkusí znovu. Když `DISCOUNT_SECRET` chybí, stránka samolepku ani slevu nevykreslí. Na slevu dosáhne i klávesnice a čtečka skrytým tlačítkem, jako v prototypu.
 
 ### Projekty (návrh)
 
@@ -118,5 +133,5 @@ Platí pro všechny nové stránky (D-057, D-063).
 - Animace jsou samostatné funkce v `lib/motion/`, dostanou prvek a vrátí úklid. Komponenta je spustí přes `useGSAP`, Web Animations přes `useEffect`. Co prototyp dělá přes `element.animate`, se převezme se stejnými časy a křivkami (D-064). Kód prototypu se nevkládá jako hotový skript a nehledá prvky po celé stránce.
 - Obsah je v HTML od začátku a viditelný i bez JavaScriptu. Skrýt ho smí až animace, která ho hned odkryje.
 - Text od návštěvníka se nikdy nevkládá jako HTML. Prototyp to na několika místech dělá.
-- Každý úkol smaže starý kód, který nahradil, včetně balíčků, které po něm nikdo nepoužívá (3D visačka, `embla-carousel-react`, `react-day-picker`, `@phosphor-icons/react`).
+- Každý úkol smaže starý kód, který nahradil, včetně balíčků, které po něm nikdo nepoužívá (`embla-carousel-react`, `react-day-picker`, `@phosphor-icons/react`).
 - Hotová část se porovná se snímky prototypu na 390, 768 a 1440 px.

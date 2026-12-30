@@ -1,7 +1,7 @@
 export { default as RevealSection } from "./layout/wrappers/RevealSection";
 export { default as ScrollStage } from "./layout/wrappers/ScrollStage";
 export { default as Button } from "./buttons/Button";
-export { default as HeroSection } from "./layout/HeroSection";
+export { default as HeroSection } from "./layout/hero/HeroSection";
 export { default as ServicesSection } from "./layout/services/ServicesSection";
 export { default as FeaturedProjects } from "./layout/projects/FeaturedProjects";
 export { default as CalculatorSection } from "./layout/calculator/CalculatorSection";
