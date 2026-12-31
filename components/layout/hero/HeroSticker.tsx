@@ -16,7 +16,7 @@ const FOLD = [
 const HeroSticker: FC = () => (
   <div data-sticker aria-hidden="true" className={`${PAPER} ${FOLD}`}>
     <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth={5} strokeLinecap="round" className="size-9.5 flex-none max-mid:size-6.25">
-      <path d="M20 6A14 14 0 1 0 20.1 6M30 30L43 43"/>
+      <path pathLength={1} className="animate-draw [animation-delay:calc(var(--scene)+1.3s)] motion-reduce:animate-none" d="M20 6A14 14 0 1 0 20.1 6M30 30L43 43"/>
     </svg>
     <span>Hledejte lupou,<br/>něco tu je</span>
   </div>

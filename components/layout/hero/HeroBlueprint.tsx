@@ -13,8 +13,13 @@ const SHEET = [
 const PLAN = "outline-1 outline-offset-3 outline-lime/60 outline-dashed";
 const PLAN_BUTTON = "flex min-h-14.5 items-center justify-center rounded-button border-2 border-dashed border-lime px-6.5 text-[17px]/[1.1] font-bold whitespace-nowrap text-lime max-mid:px-[clamp(8px,25vw-82px,20px)]";
 const DISCOUNT = "fill-lime font-heading text-[76px] font-semibold tracking-[-0.04em]";
+export type HeroResult = {
+  growth: number;
+  company?: string;
+  sample?: boolean;
+};
 // Plan of the web that shows under the glass, it repeats the places of the hero
-const HeroBlueprint: FC<{ ref: Ref<HTMLDivElement>; discount: boolean }> = ({ ref, discount }) => (
+const HeroBlueprint: FC<{ ref: Ref<HTMLDivElement>; discount: boolean; result?: HeroResult }> = ({ ref, discount, result }) => (
   <div ref={ref} className={`${SHEET} ${HERO_GRID}`}>
     <p data-parallax data-blueprint-title className={`text-paper outline-2 -outline-offset-2 outline-lime/55 outline-dashed ${HERO_TITLE}`}>
       Vy podnikáte,<br/>kód a servery<br/>jsou na mně
@@ -39,8 +44,12 @@ const HeroBlueprint: FC<{ ref: Ref<HTMLDivElement>; discount: boolean }> = ({ re
               <text x={150} y={224} className="text-[16px]">Našli jste slevu, klikněte</text>
             </g>
           )}
-          <text x={640} y={112} className="fill-lime font-heading text-[40px] font-semibold tracking-[-0.04em]">+2 000 %</text>
-          <text x={642} y={140} className="text-[17px]">CarElectronic</text>
+          {result && (
+            <g data-with-sample={result.sample || undefined}>
+              <text x={640} y={112} className="fill-lime font-heading text-[40px] font-semibold tracking-[-0.04em]">+{result.growth.toLocaleString("cs")} %</text>
+              <text x={642} y={140} data-sample={result.sample || undefined} className="text-[17px]">{result.company}{result.sample && ", ukázka"}</text>
+            </g>
+          )}
         </g>
       </svg>
     </div>

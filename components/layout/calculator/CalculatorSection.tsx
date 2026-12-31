@@ -13,7 +13,7 @@ const CalculatorSection = () => {
       reveal={{ y: 40, duration: 0.9, stagger: 0.12, start: "top 88%" }}
     >
       <BackdropLines/>
-      <div data-stage-depth className="relative mx-auto w-container laptop:w-content">
+      <div className="relative mx-auto w-container laptop:w-content">
         <header data-reveal className="mb-6">
           <p className="mb-3 text-eyebrow font-semibold uppercase tracking-[0.14em] text-text-3">
             Kalkulačka

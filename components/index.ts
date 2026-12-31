@@ -1,11 +1,6 @@
 export { default as RevealSection } from "./layout/wrappers/RevealSection";
-export { default as ScrollStage } from "./layout/wrappers/ScrollStage";
 export { default as Button } from "./buttons/Button";
 export { default as HeroSection } from "./layout/hero/HeroSection";
-export { default as ServicesSection } from "./layout/services/ServicesSection";
-export { default as FeaturedProjects } from "./layout/projects/FeaturedProjects";
 export { default as CalculatorSection } from "./layout/calculator/CalculatorSection";
-export { default as AboutSection } from "./layout/about/AboutSection";
 export { default as ContactSection } from "./layout/contact/ContactSection";
-export { default as SharedApis } from "./layout/apis/SharedApis";
 export { default as PromoPopup } from "./overlays/PromoPopup";

@@ -6,11 +6,12 @@ import { useGSAP } from "@gsap/react";
 import StudioButton from "@/components/buttons/StudioButton";
 import DiscountFound from "@/components/overlays/DiscountFound";
 import { findDiscount, readSavedDiscount, saveDiscount } from "@/lib/discountStore";
-import { driftWithScroll, holdHero } from "@/lib/motion/heroStage";
+import { driftWithScroll, holdHero, holdUnseen } from "@/lib/motion/heroStage";
 import { introStarted } from "@/lib/motion/intro";
 import { motionAllowed } from "@/lib/motion/setup";
 import { showToast } from "@/lib/toast";
 import { DISCOUNT_PERCENT } from "@/types/pricing";
+import type { HeroResult } from "./HeroBlueprint";
 import { HERO_GRID } from "./heroLayout";
 
 const LENS_WAIT_MS = 800;
@@ -44,10 +45,11 @@ const hitsDiscount = (hero: HTMLElement, x: number, y: number) => {
 };
 type HeroSceneProps = {
   discount: boolean;
+  result?: HeroResult;
   opening: ReactNode;
   children: ReactNode;
 };
-const HeroScene: FC<HeroSceneProps> = ({ discount, opening, children }) => {
+const HeroScene: FC<HeroSceneProps> = ({ discount, result, opening, children }) => {
   //Hooks
   const rootRef = useRef<HTMLElement>(null);
   const busyRef = useRef<boolean>(false);
@@ -58,7 +60,7 @@ const HeroScene: FC<HeroSceneProps> = ({ discount, opening, children }) => {
   useGSAP(() => {
     const hero = rootRef.current;
     if (!hero) return;
-    const stops = [holdHero(hero), driftWithScroll(hero, hero)];
+    const stops = [holdHero(hero), holdUnseen(hero), driftWithScroll(hero, hero)];
     return () => stops.forEach((stop) => stop());
   }, []);
   useEffect(() => {
@@ -99,7 +101,7 @@ const HeroScene: FC<HeroSceneProps> = ({ discount, opening, children }) => {
           </div>
         )}
         {children}
-        {lens && <HeroLens discount={discount}/>}
+        {lens && <HeroLens discount={discount} result={result}/>}
       </section>
       {found && <DiscountFound onClose={() => setFound(false)}/>}
     </>

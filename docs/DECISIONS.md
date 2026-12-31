@@ -494,3 +494,11 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 - **Rozhodnutí:** Co prototyp kreslí přes CSS nebo `element.animate`, se do webu převezme se stejnými časy a křivkami. GSAP zůstává na časové osy a scroll, Lenis na plynulý scroll.
 - **Důvod:** Chtěl Bob, aby animace seděly s prototypem 1:1. GSAP navíc zaokrouhloval délku čáry, takže se logo nekreslilo, jen probliklo.
 - **Zamítnuto:** Přepsat všechno do GSAP (jiné zaokrouhlování a křivky). Vložit celý skript prototypu (hledá prvky po celé stránce a hádal by se s Reactem).
+
+## D-065: Homepage má všechny sekce z návrhu, i když jejich cíle ještě nejsou
+- **Datum:** 2026-12-30
+- **Stav:** Platí
+- **Vazby:** T-024, T-025, T-062
+- **Rozhodnutí:** Na homepage je všechno z návrhu, i pozvánka k Lupě a vouchery. Jejich odkazy vedou na adresy, které vzniknou v dalších úkolech. Že všechny odkazy něco dělají, se zkontroluje na konci v T-062.
+- **Důvod:** Rozhodl Bob. Homepage jde vidět a posoudit celá.
+- **Zamítnuto:** Skrýt sekci, dokud nemá cíl. Vést ji zatím na dotaz.

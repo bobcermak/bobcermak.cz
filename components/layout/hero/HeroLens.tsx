@@ -5,10 +5,10 @@ import { useGSAP } from "@gsap/react";
 import { driftWithScroll } from "@/lib/motion/heroStage";
 import { startLens } from "@/lib/motion/heroLens";
 import { gsap, MOTION_OK } from "@/lib/motion/setup";
-import HeroBlueprint from "./HeroBlueprint";
+import HeroBlueprint, { type HeroResult } from "./HeroBlueprint";
 
 const PLACED = "pointer-events-none invisible absolute top-0 left-0";
-const HeroLens: FC<{ discount: boolean }> = ({ discount }) => {
+const HeroLens: FC<{ discount: boolean; result?: HeroResult }> = ({ discount, result }) => {
   const glassRef = useRef<HTMLDivElement>(null);
   const holderRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
@@ -33,7 +33,7 @@ const HeroLens: FC<{ discount: boolean }> = ({ discount }) => {
     <>
       <div ref={glassRef} data-glass aria-hidden="true" inert className={`${PLACED} z-2 overflow-hidden rounded-full`}>
         <div ref={holderRef} className="absolute top-0 left-0">
-          <HeroBlueprint ref={copyRef} discount={discount}/>
+          <HeroBlueprint ref={copyRef} discount={discount} result={result}/>
         </div>
       </div>
       <svg ref={rimRef} viewBox="-150 -150 330 330" fill="none" strokeLinecap="round" aria-hidden="true" className={`${PLACED} z-3 max-w-none`}>

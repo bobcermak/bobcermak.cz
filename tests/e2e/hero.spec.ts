@@ -122,6 +122,38 @@ for (const size of SIZES) {
 test.describe("with motion", () => {
   test.use({ contextOptions: { reducedMotion: "no-preference" } });
 
+  test("every part of the hero arrives with an animation", async ({ page }) => {
+    await quiet(page);
+    await page.addInitScript(() => {
+      const seen = new Set<string>();
+      Object.assign(window, { seen });
+      document.addEventListener("animationstart", ({ target }) => {
+        const part = (target as Element).closest("[data-title], [data-drawing], [data-lead], [data-actions], [data-sticker], [data-services]");
+        if (!part) return;
+        const place = part.matches("[data-actions]") ? [...part.children].findIndex((child) => child.contains(target as Element)) : "";
+        seen.add(`${Object.keys((part as HTMLElement).dataset).find((name) => name !== "parallax" && name !== "surface")}${place}`);
+        if (part.matches("[data-services]") && (target as Element).matches("[data-label]")) seen.add("label");
+        if (target === part && part.matches("[data-services]")) seen.add("rule");
+      });
+    });
+    await page.goto("/");
+    await page.waitForTimeout(3000);
+    await page.locator("[data-services] li").last().evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
+    await expect.poll(() => page.evaluate(() => [...(window as unknown as { seen: Set<string> }).seen].sort()), { timeout: 8000 })
+      .toEqual(["actions0", "actions1", "drawing", "label", "lead", "rule", "services", "sticker", "title"]);
+  });
+
+  test("services under the edge wait for the visitor", async ({ page }) => {
+    await visit(page);
+    await page.waitForTimeout(3500);
+    const last = page.locator("[data-services] li").last();
+    const offset = () => last.locator("svg path").first().evaluate((path) => Number.parseFloat(getComputedStyle(path).strokeDashoffset));
+    expect(await offset()).toBe(1);
+    await last.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
+    await expect.poll(offset, { timeout: 4000 }).toBe(0);
+    await expect(last.locator("[data-label]")).toBeInViewport();
+  });
+
   test("AC-018.1 the glass follows the mouse over the whole hero", async ({ page }) => {
     test.skip(isPhone(page), "needs a mouse");
     await visit(page);

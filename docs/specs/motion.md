@@ -3,15 +3,13 @@
 Pokrývá plynulý scroll, animace sekcí, loader a chování při omezeném pohybu. Vzhled jednotlivých sekcí sem nepatří.
 
 Stav: platí. Vazby: T-025.
-Kód: `lib/motion/`, `components/layout/header/`, `components/layout/menu/`, `components/layout/frame/`, `components/layout/PageReady.tsx`, `components/animations/`, `components/layout/wrappers/`, `components/layout/hero/`, `components/layout/scene/`, `lib/lenis.ts`, `lib/stagePin.ts`, `lib/firstInteraction.ts`, `lib/visitedRoutes.ts`. Požadavky: FR-009, FR-013, FR-017, NFR-001 (zatím nesplněné).
+Kód: `lib/motion/`, `components/layout/header/`, `components/layout/menu/`, `components/layout/frame/`, `components/layout/PageReady.tsx`, `components/animations/`, `components/layout/wrappers/`, `components/layout/hero/`, `components/layout/scene/`, `components/layout/home/`, `lib/lenis.ts`, `lib/firstInteraction.ts`, `lib/visitedRoutes.ts`. Požadavky: FR-009, FR-013, FR-017, NFR-001 (zatím nesplněné).
 
 ## Jak funguje
 
 - **Scroll:** `SmoothScroll` v layoutu spustí jednu Lenis pro celý web a napojí ji na ScrollTrigger. Při změně adresy běží dál, jen přepočítá výšku stránky. Prstem zůstává nativní posouvání, při omezeném pohybu se Lenis nespustí. Okna i menu ji zastaví přes `lockScroll()`.
 - **Hlavička a patička** jsou v layoutu jednou a mezi stránkami se nevytváří znovu, takže logo ani menu neproblikne. Barvu hlavičky určuje `data-surface` plochy pod ní.
-- **Sekce:** `RevealSection` animuje prvky s `data-reveal`, `data-scroll-out` a `data-drift`.
-- **Dvojice sekcí:** `ScrollStage` drží O mně a Služby na místě a posouvá je scrollem, když je okno vysoké aspoň 600 px a obsah se vejde. Jinak, a u dvojice Kalkulačka a Kontakt vždy, běží v toku stránky.
-- **Ztlumení:** v toku stránky první sekce při odjezdu zeslábne na 20 % a druhá z 20 % nabíhá. Týká se to i kalkulačky a kontaktního formuláře, což odporuje AC-009.2.
+- **Sekce:** `RevealSection` animuje prvky s `data-reveal` na stránkách a v sekcích se starým vzhledem.
 - **Pozadí a ukazatele:** linky za kalkulačkou a na stránkách se starým vzhledem barevné skvrny `SoftBackground`. Skvrny jsou nehybné přechody bez rozmazání a bez JavaScriptu, na stránky v novém vzhledu nepatří.
 - **Úvod homepage** se animuje v CSS, aby nečekal na JavaScript.
 - **Úvodní logo:** značka v hlavičce se při načtení webu nakreslí a jméno naskočí po písmenech. Při přechodu mezi stránkami se to neopakuje.
@@ -19,10 +17,10 @@ Kód: `lib/motion/`, `components/layout/header/`, `components/layout/menu/`, `co
 - **Stránka 404 a chyba:** plochu zalije limetková spirála, přes ni přejede bílý tah, nakreslí se číslice, spadnou písmena nadpisu a přijede text s tlačítky. Zalití kreslí `PaintFlood`.
 - **Logo podruhé:** pod myší se značka přetře barvou, nakreslí znovu a poskočí. Na tmavé ploše i v menu je barva limetková a značka po dobu přetření černá, limetková na bílé se nepoužívá. Bez myši a do 900 px se to přehraje samo 2,6 s po načtení a po každém návratu na začátek stránky.
 - **Číslice 404:** na myš nereagují, rozhodl Bob 2026-12-29. Nula se kutálí sama a vždy odjede celá za okraj obrazovky, na širším monitoru jede déle (prototyp ji nechal zmizet uprostřed).
-- **Čím se hýbe:** úvodní animace jsou v CSS. Logo podruhé a kresby v patičce jsou Web Animations s hodnotami z prototypu, časové osy a scroll dělá GSAP (D-064).
+- **Čím se hýbe:** úvodní animace jsou v CSS. Logo podruhé a kresby v patičce jsou Web Animations s hodnotami z prototypu, časové osy a scroll dělá GSAP (D-064). GSAP zaokrouhluje pixely na celá čísla, takže by čára s délkou 1 jen naskočila. Proto má v `lib/motion/setup.ts` `strokeDashoffset` bez jednotky.
 - **Výkon:** animace musí být plynulé i bez grafické akcelerace. Za obsahem nesmí běžet velké rozmazané vrstvy (`filter: blur`), na 404 to hlídá test.
 
-Náročné věci (animace `ScrollStage`, analytika) začínají až po první interakci, aby nebrzdily načtení. Při otevření s kotvou nebo na posunuté stránce začnou hned.
+Analytika začíná až po první interakci, aby nebrzdila načtení.
 
 ## Stavy
 
@@ -34,13 +32,26 @@ Při omezeném pohybu (`prefers-reduced-motion`) se obsah sekcí ukáže hned. H
 
 ## Hero a lupa
 
-- Text a kresby v hero mají jen lehkou animaci v CSS, barva je vždy pod textem a tlačítka jdou stisknout hned. Při návratu na homepage se úvod neopakuje.
+- V hero přijede všechno (Bob 2026-12-30): nadpis po písmenech, úvodní věta po slovech, tlačítka naskočí, okno a lupa na samolepce se nakreslí, čára nad službami se natáhne a služby se nakreslí i s popiskem. Animace jsou v CSS, barva je vždy pod textem a tlačítka jdou stisknout hned. Při návratu na homepage se úvod neopakuje.
+- Služby pod okrajem obrazovky počkají a nakreslí se, až k nim návštěvník doscrolluje (`holdUnseen` v `lib/motion/heroStage.ts`).
 - Lupa (`lib/motion/heroLens.ts`) se načte až po stránce. V klidu se pohupuje nad oknem tak, aby nezakryla text ani tlačítka, v nízkém okně se proto zmenší.
 - Na počítači jde za myší a nahrazuje kurzor. Nad službou nebo tlačítkem uhne stranou, aby byl vidět hover.
 - Na telefonu se přesune na místo klepnutí a jde táhnout do stran, svislý tah posouvá stránku.
 - Pod sklem je samostatná čistá kopie s nákresem, ne zvětšený text stránky.
 - Když hero zakryje další sekce, lupa stojí. Při otevřeném okně nebo menu se schová.
 - Okno se slevou přijede a odjede jako cedulka na šňůře.
+
+## Sekce homepage
+
+Scény spouštěné scrollem jsou v `lib/motion/scenes.ts`, na telefonu běží stejné jako na počítači.
+
+- **Přínosy:** tři obří řádky jedou při scrollu do strany, každý jinou rychlostí, a za nimi se kreslí vlna. Při omezeném pohybu stojí pod sebou.
+- **Jak to půjde:** tužka kreslí vlnu a rozsvítí krok, kterým projde. Na telefonu vede vlna shora dolů.
+- **Projekty:** obrázek se namaluje pod myší (`lib/motion/projectPreview.ts`). Obrázek otevřený klávesnicí jde při scrollu se svým řádkem a zmizí, když řádek odjede. Na telefonu se každý namaluje jednou.
+- **Jsem Bob:** nakreslí se jednou, až je sekce opravdu vidět, pak stojí.
+- **Rozbalování** otázek a cen je vždy plynulé. Když se změní výška stránky, scény se přeměří.
+- **Otevření s kotvou:** `lib/motion/holdAnchor.ts` drží cíl na místě první 3 s, dokud se návštěvník nepohne.
+- **Cena u Začínám / Rostu / Zrychluji** odpočítá od předchozí, čtečka dostane rovnou konečnou.
 
 ## Menu
 
@@ -90,7 +101,7 @@ Kreslí je `PageFrame` v layoutu, vzhled popisuje [vzhled.md](vzhled.md#kurzor-l
 
 ## Společný základ nového webu (návrh)
 
-Nahradí ještě `ScrollStage`, `SoftBackground` i `stagePin`. Podobu a časy animací určuje [vzhled.md](vzhled.md#pohyb).
+Nahradí ještě `SoftBackground`. Podobu a časy animací určuje [vzhled.md](vzhled.md#pohyb).
 
 - **Náročné věci:** lupa v hero, magnetická tlačítka a kresby mimo obrazovku začnou až po načtení. Animace mimo obrazovku a na skryté kartě stojí.
 

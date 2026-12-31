@@ -13,7 +13,7 @@ import Analytics from "@/components/analytics/Analytics";
 import JsonLd from "@/components/seo/JsonLd";
 import { INTRO_SCRIPT } from "@/lib/motion/intro";
 import { SCROLLBAR_SCRIPT } from "@/lib/scrollbar";
-import { STAGE_PIN_SCRIPT } from "@/lib/stagePin";
+import { FOLDS_SCRIPT } from "@/lib/folds";
 import { appEnv } from "@/lib/env";
 import { personSchema, websiteSchema } from "@/lib/seo/structuredData";
 import { SITE_DESCRIPTION, SITE_LANG, SITE_LOCALE, SITE_NAME, SITE_NAME_LEGAL, SITE_TAGLINE, SITE_URL } from "@/types/site";
@@ -119,7 +119,7 @@ export default function RootLayout({
       <html lang={SITE_LANG} suppressHydrationWarning className={`${montserrat.variable} ${orbitron.variable} ${outfit.variable} ${unbounded.variable} ${onest.variable}`}>
         <head>
           <meta name="app-env" content={appEnv()}/>
-          <script dangerouslySetInnerHTML={{ __html: STAGE_PIN_SCRIPT }}/>
+          <script dangerouslySetInnerHTML={{ __html: FOLDS_SCRIPT }}/>
           <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }}/>
           <script dangerouslySetInnerHTML={{ __html: SCROLLBAR_SCRIPT }}/>
           <JsonLd data={personSchema()}/>

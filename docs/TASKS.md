@@ -29,7 +29,7 @@ Pracuje se odshora podle čísla. Nový úkol dostane číslo podle svého míst
 | T-021 | Připravit soubory loga a favicony a vyměnit je na webu | agent | hotovo |
 | T-022 | Okna, cookies, akce a potvrzení odeslání | agent | hotovo |
 | T-023 | Homepage: hero s lupou a skrytou slevou | agent | hotovo |
-| T-024 | Homepage: ostatní sekce | agent | Sprint 1 |
+| T-024 | Homepage: ostatní sekce | agent | hotovo |
 | T-025 | Stránky a formuláře nového webu, zastřešuje T-020, T-022 až T-024, T-026 až T-028 a T-033 až T-039 | agent | Sprint 1 |
 | T-026 | Základ webu: barvy, písma, hlavička, menu a patička | agent | hotovo |
 | T-027 | Dotaz z webu | agent | Sprint 1 |
@@ -541,9 +541,9 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Hotovo když: Kritéria z `Vazby` jsou ověřená.
 - Ověření:
   - Plán: Test buildu pro živý web, průchod bez JavaScriptu, snímky proti prototypu.
-  - Výsledek:
-- Stav: nezahajeno
-- Poznámky: Návrh schválil Bob 2026-12-29 (T-019).
+  - Výsledek: 2026-12-30. Pořadí sekcí (AC-004.1), odkazy a tlačítka i klávesnicí (AC-004.4), stránku bez JavaScriptu a se spadlým skriptem (AC-004.7), náhledy projektů myší, klávesnicí a na telefonu (AC-013.1, AC-013.2) a recenzi bez videa (AC-014.1) hlídá `tests/e2e/homepage.spec.ts`. Video po kliknutí je ověřené jednotkovým testem a jednou ručně s dočasným videem. AC-004.2, AC-004.6 a AC-014.2 hlídá `tests/production/pages.spec.ts` nad stránkami i skripty buildu pro živý web. Celý průchod: 251 prošlo, 45 přeskočeno (testy, které patří druhému zařízení), ostrý build 4 ze 4. Jednotkové testy 384 z 384, typy, lint i build bez chyb. Jeden běh jednotkových testů souběžně s typy a lintem měl 3 pády, příčina není zjištěná, další čtyři běhy prošly, tři z nich pod stejnou nebo vyšší zátěží. `/code-review`: opraveny 4 nálezy, každý nejdřív s padajícím testem (ukázková data ve skriptech živého webu, pád stránky na chybné kotvě, obrázek projektu přes jiné sekce, čtení mezicen čtečkou). Pátý, odkaz na `/cenik` v e-mailu, vyřeší T-035. Snímky na 390 a 1440 px sedí s prototypem, na 768 px se porovnaly jen výšky sekcí. `ui-critic`: nešablonovité, výtky se týkají ukázkových dat nebo schváleného prototypu. Po připomínce Boba 2026-12-30 opraveno kreslení: GSAP zaokrouhloval délku čáry na celé pixely, takže kresby jen naskočily. V hero se nově animuje všechno. Oboje hlídají nové testy, které na staré verzi selhaly, celý průchod potom: 257 prošlo, 45 přeskočeno. Neověřeno: skutečný telefon, Safari, Firefox, čtečka obrazovky a rychlost.
+- Stav: dokonceno
+- Poznámky: Návrh schválil Bob 2026-12-29 (T-019). Vouchery a Lupu ukázat hned rozhodl 2026-12-30 (D-065). Výběr Začínám / Rostu / Zrychluji je z prototypu, spec ho dřív v pořadí neuváděl.
 
 ### T-025
 
@@ -1148,7 +1148,7 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Cíl: Všechny testy prošly na stejné verzi, která půjde ven.
 - Rodič: žádný.
 - Vazby: AC-002.1 až AC-002.4, AC-003.1, AC-004.4, AC-004.5, AC-009.1 až AC-009.3, AC-031.1, NFR-001.
-- Rozsah: Opravy nálezů z testů, e-maily v běžných schránkách, ceny proti ceníku v Notionu a zopakování celé sady. Zapnutí Branch deploys na Netlify, zkušební `LEAD_RETRY_KEY`, `DISCOUNT_SECRET`, `VOUCHER_DB_KEY` a `VOUCHER_LINK_SECRET` jen pro náhledy a zkušební odeslání z náhledu (`npm run test:preview`) včetně objednávky voucheru s PDF.
+- Rozsah: Kontrola, že každý odkaz na homepage někam vede, hlavně na vouchery a Lupu (D-065). Opravy nálezů z testů, e-maily v běžných schránkách, ceny proti ceníku v Notionu a zopakování celé sady. Zapnutí Branch deploys na Netlify, zkušební `LEAD_RETRY_KEY`, `DISCOUNT_SECRET`, `VOUCHER_DB_KEY` a `VOUCHER_LINK_SECRET` jen pro náhledy a zkušební odeslání z náhledu (`npm run test:preview`) včetně objednávky voucheru s PDF.
 - Závislosti: T-052, T-056, T-057, T-058, T-059, T-060, T-061H.
 - Riziko: Oprava jedné chyby rozbije něco, co už prošlo.
 - Hotovo když: Kritéria z `Vazby` jsou ověřená.

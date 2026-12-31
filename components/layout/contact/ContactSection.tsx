@@ -11,7 +11,6 @@ const ContactSection = () => {
       className="flex w-full items-center pt-14"
     >
       <div
-        data-stage-depth
         className="mx-auto grid w-container grid-cols-1 overflow-hidden rounded-[28px] bg-white shadow-card mlaptop:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] laptop:w-section"
       >
         <div className="flex flex-col gap-10 p-7 xphone:p-9 mlaptop:justify-between laptop:p-10 desktop:p-11">

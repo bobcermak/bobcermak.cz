@@ -9,13 +9,13 @@ Kód: `app/`, `types/`, `lib/seo/`, `lib/projects.ts`. Požadavky: FR-004 až FR
 
 | Adresa | Obsah |
 |---|---|
-| `/` | [hero s lupou a 12 službami](#hero), o mně, služby, vybrané projekty, kalkulačka, kontakt |
+| `/` | [hero s lupou a 12 službami](#hero) a [sekce níže](#homepage) |
 | `/projekty` | všechny projekty s filtry a detailem v okně, aktivita z GitHubu |
 | `/cookies`, `/obchodni-podminky`, `/zasady-ochrany-osobnich-udaju` | právní texty |
 
 Stránky se obnovují nejdřív po 5 minutách, protože layout čte nastavení webu s touto platností.
 
-Texty jsou v `types/` a v komponentách. Projekty jsou na dvou místech: vybrané v `types/projects.ts`, všechny v `types/projectCatalog.ts`.
+Texty jsou v `types/` a v komponentách. Projekty jsou na dvou místech: ty na homepage v `types/projects.ts`, všechny v `types/projectCatalog.ts`. Sloučí je T-033.
 
 Neznámá adresa ukáže „Tady nic není“ (`app/not-found.tsx`). Když stránka spadne, `app/error.tsx` ukáže tlačítko na nový pokus, telefon a e-mail. Chybu v samotném layoutu nezachytí.
 
@@ -43,6 +43,31 @@ Klepnutí na slevu pod sklem si od serveru vyžádá kód (`POST /api/discount`,
 - Na slevu dosáhne i klávesnice a čtečka skrytým tlačítkem.
 - Okno slibuje, že se sleva započítá v kalkulačce. To splní až T-040, do té doby se web se slevou nesmí nasadit.
 
+## Homepage
+
+Sekce jsou v `components/layout/home/`, texty v `types/homepage.ts`, `needs.ts`, `questions.ts`, `reviews.ts` a `caseStudy.ts`. Pořadí: hero se seznamem služeb, čtyři obory s velkými názvy a čísla, vybrané projekty s recenzemi, vlastní a soutěžní projekty, výběr Začínám / Rostu / Zrychluji s cenou, tři přínosy, jak to půjde, případová studie, pozvánka k Lupě, kolik to stojí, kalkulačka, vouchery, časté otázky, Jsem Bob, dotaz.
+
+- Kotvy: `#sluzby`, `#projekty`, `#postup`, `#lupa`, `#ceny`, `#kalkulacka`, `#voucher`, `#otazky`, `#bob`, `#kontakt`. Starší `#napis-mi` vede na dotaz.
+- Na počítači jde obrázek projektu za myší nebo se ukáže u řádku vybraného klávesnicí. Na telefonu je u každého řádku.
+- Vybrané projekty a „Celý příběh“ vedou na `/projekty`, na stránku projektu je přepne T-033.
+- Pozvánka k Lupě přenese zadanou adresu na `/lupa` přes paměť karty (`bc-lupa-v1`), ne v odkazu. Vouchery vedou na `/vouchery` a `/vouchery/darovat`. Sekce jsou vidět, i když tyhle stránky zatím nejsou (D-065).
+- Tlačítko videa je jen u recenze, která video má. Video se načte až po kliknutí.
+- Otázky a ceny se rozbalují po jedné. Bez JavaScriptu, nebo když se skript do 5 s nenačte, jsou rozbalené všechny.
+- Kalkulačka a dotaz mají do T-040 a T-027 starý vzhled. Stará kalkulačka ukazuje staré ceny, které nesedí se sekcí nad ní, a tyká. Web se s ní nesmí nasadit.
+
+### Odkaz s předvolbou
+
+Ceny v sekcích se počítají z `types/pricing.ts` (`lib/needs.ts`). Volba v „Kolik to stojí“ a tlačítka s cenou vedou na `/?chci=<volba>&polozky=<id,id>#kalkulacka`. `chci` je `byt-videt`, `system`, `prodavat`, `aplikace`, `znacka`, `zlepsit-web`, `ai` nebo `kontrola`. `polozky` jsou ID z [ceníku](pricing.md#ceník-v-kódu-a-výpočet) včetně balíčku `start`, `byznys` nebo `app`.
+
+Předvolbu zatím nikdo nečte, umí ji až nová kalkulačka (T-040). Ta ji přečte v prohlížeči, aby stránka zůstala předem vygenerovaná, a neznámé hodnoty vynechá.
+
+## Ukázková data
+
+- Recenze, citát, video, čísla a výsledky, které Bob ještě nedodal, mají v datech příznak `sample: true`. Sekce bez skutečných dat se na živém webu nevykreslí vůbec, včetně nadpisu. Dnes jsou to „5+ let praxe“, recenze u DPF Renovace, celá případová studie a její číslo pod lupou.
+- Rozhoduje `lib/sample.ts` na serveru při buildu podle prostředí ([testing.md](testing.md#prostředí)). Klientská komponenta ukázková data nesmí importovat, dostane je jako vlastnost. Jinak by šla na živém webu stáhnout ve skriptu.
+- Mimo živý web má každý ukázkový údaj viditelný štítek „Ukázka“ s atributem `data-sample`.
+- `tests/production/pages.spec.ts` projde stránky buildu pro živý web a selže, když najde tento atribut, `[DOPLNIT]` nebo ukázkový text. Ukázkové texty hledá i ve skriptech. Samotné slovo „Ukázka“ nevadí, web tak označuje odkazy na projekty a zkušební nákup voucheru.
+
 ## Značka
 
 Tvar značky, jméno a barva jsou na jednom místě v `types/brand.ts`. Vzhled popisuje [vzhled.md](vzhled.md#kurzor-logo-a-navigace). Značka je na těchto místech:
@@ -64,7 +89,7 @@ Vzhled a texty určuje [prototyp](vzhled.md), tady je, co stránka je, odkud ber
 
 | Adresa | Obsah | Předloha |
 |---|---|---|
-| `/` | sekce níže | `homepage.html` |
+| `/` | [hotová](#homepage) | `homepage.html` |
 | `/projekty` | přehled všech projektů s filtry | `projekty.html` |
 | `/projekty/[slug]` | stránka projektu v jeho barvách a písmu (D-058) | `projekt.html` |
 | `/sluzby/[slug]` | 12 služeb | `sluzba.html` |
@@ -75,15 +100,6 @@ Vzhled a texty určuje [prototyp](vzhled.md), tady je, co stránka je, odkud ber
 `/lupa` popisuje [web-check.md](web-check.md). Adresa `/sluzby` přesměruje na `/#sluzby`. Neznámý projekt nebo služba vrátí 404.
 
 Když stránka spadne, rozepsaný dotaz (T-027) a výběr v kalkulačce (T-040) zůstanou.
-
-### Homepage (návrh)
-
-Pořadí sekcí: hero se seznamem služeb, čtyři obory s velkými názvy a čísla, vybrané projekty s recenzemi, vlastní a soutěžní projekty, tři přínosy, jak to půjde, případová studie, pozvánka k Lupě, kolik to stojí, kalkulačka, vouchery, časté otázky, Jsem Bob, dotaz.
-
-- Kotvy: `#sluzby`, `#projekty`, `#postup`, `#lupa`, `#ceny`, `#kalkulacka`, `#voucher`, `#otazky`, `#bob`, `#kontakt`. Dnešní `#napis-mi` vede dál na dotaz.
-- Pozvánka k Lupě přenese zadanou adresu na `/lupa` přes paměť karty, ne v odkazu. Dokud `/lupa` není, sekce ani odkazy na ni nejsou vidět.
-- Do dokončení nové kalkulačky (T-040) zůstává na svém místě stará i se svými okny, aby testy odeslání běžely dál. Předvolbu z adresy umí až nová, do té doby odkazy vedou jen na kalkulačku.
-- Volba v „Kolik to stojí“ a tlačítka s cenou na jiných stránkách vedou na `/?chci=<volba>&polozky=<id,id>#kalkulacka`. `chci` je volba z prvního kroku kalkulačky, `polozky` jsou ID z [ceníku](pricing.md#ceník-v-kódu-a-výpočet). Neznámé hodnoty se vynechají. Předvolbu čte kalkulačka až v prohlížeči, stránka proto zůstává předem vygenerovaná.
 
 ### Projekty (návrh)
 
@@ -111,12 +127,6 @@ Adresy: `weby`, `e-shopy`, `systemy`, `aplikace`, `ai`, `ai-chatboti`, `zakaznic
 Texty se převezmou z prototypu. Částky, telefon, e-mail a údaje o podnikateli berou z `types/pricing.ts`, `types/contact.ts` a `types/legal.ts`. Každá stránka má shrnutí, řadu odkazů a obsah bez bočního panelu (D-026). Na stránce cookies je tlačítko „Změnit souhlas“ a seznam všeho, co si web v prohlížeči ukládá. Texty zkontroluje Bob v T-050H.
 
 Co si web ukládá v prohlížeči: souhlas s cookies, rozepsaný dotaz (7 dní), kód slevy (30 dní) a do zavření karty výběr v kalkulačce, vyplněné jméno, e-mail a telefon, předvolba, adresa pro Lupu a zavřená okna.
-
-### Ukázková data (návrh)
-
-- Recenze, citát, video, čísla a výsledky, které Bob ještě nedodal, mají v datech příznak `sample: true`. Sekce bez skutečných dat se na živém webu nevykreslí vůbec, včetně nadpisu.
-- Rozhoduje se při buildu podle prostředí ([testing.md](testing.md#prostředí)). Mimo živý web má každý ukázkový údaj viditelný štítek „Ukázka“.
-- Štítek ukázkového údaje nese atribut `data-sample`. Test buildu pro živý web projde vygenerované stránky a selže, když najde tento atribut, `[DOPLNIT]` nebo text ze záznamu se `sample: true`. Samotné slovo „Ukázka“ nevadí, web tak označuje odkazy na projekty a zkušební nákup voucheru.
 
 ### Metadata nových stránek (návrh)
 

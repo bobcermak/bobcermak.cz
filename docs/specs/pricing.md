@@ -14,7 +14,7 @@ Kalkulačka na webu, její e-maily a obchodní podmínky zatím používají sta
 3. Výsledek obsahuje rozmezí do +18 %, cenu před slevou dopočítanou ze `discount` a rozpad položek.
 4. Stejná funkce počítá cenu v prohlížeči i na serveru.
 
-Jiná část webu předvybere typ přes `openCalculator(type)`, který vyvolá událost `calculator:select` v okně. Kalkulačka ji zachytí, jen když už je na stránce načtená.
+Jiná část webu předvybere typ přes `openCalculator(type)`, který vyvolá událost `calculator:select` v okně. Kalkulačka ji zachytí, jen když už je na stránce načtená. Od nové homepage ji nic nevolá, smaže ji T-040.
 
 ## Data
 

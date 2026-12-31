@@ -22,13 +22,13 @@ const roller = (size: number) =>
 const rollStyle = (height: number) =>
   `height:${height}px;background:${LIME};border:4px solid ${INK};border-radius:${height / 2}px;box-sizing:border-box;pointer-events:none`;
 // Lime line that draws itself around a window with three round corners and one sharp
-export const traceWindow = (box: HTMLElement) => {
+export const traceWindow = (box: HTMLElement, radius = RADIUS, duration = 1100) => {
   const svg = box.querySelector<SVGSVGElement>(":scope > [data-trace]");
   const path = svg?.querySelector("path");
   if (!svg || !path) return () => {};
   const fit = () => {
     const { offsetWidth: w, offsetHeight: h } = box;
-    const r = RADIUS;
+    const r = radius;
     path.setAttribute("d", `M0 ${h}V${r}A${r} ${r} 0 0 1 ${r} 0H${w - r}A${r} ${r} 0 0 1 ${w} ${r}V${h - r}A${r} ${r} 0 0 1 ${w - r} ${h}H0`);
   };
   fit();
@@ -36,13 +36,30 @@ export const traceWindow = (box: HTMLElement) => {
   sizes.observe(box);
   if (motionAllowed()) {
     path.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], {
-      duration: 1100,
+      duration,
       delay: 250,
       easing: "cubic-bezier(.5,0,.2,1)",
       fill: "forwards",
     });
   } else path.style.strokeDashoffset = "0";
   return () => sizes.disconnect();
+};
+// Draws the same line once the box is on the screen
+export const traceOnView = (box: HTMLElement, radius: number, duration: number) => {
+  let stop = () => {};
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      stop = traceWindow(box, radius, duration);
+    },
+    { threshold: 0.3 }
+  );
+  observer.observe(box);
+  return () => {
+    observer.disconnect();
+    stop();
+  };
 };
 const rise = (box: HTMLElement, delay: number) =>
   [...(box.querySelector(":scope > [data-content]") ?? box).children]
