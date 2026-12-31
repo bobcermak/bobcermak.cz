@@ -51,7 +51,7 @@ Sekce jsou v `components/layout/home/`, texty v `types/homepage.ts`, `needs.ts`,
 - Na počítači jde obrázek projektu za myší nebo se ukáže u řádku vybraného klávesnicí. Na telefonu je u každého řádku.
 - Vybrané projekty a „Celý příběh“ vedou na `/projekty`, na stránku projektu je přepne T-033.
 - Pozvánka k Lupě přenese zadanou adresu na `/lupa` přes paměť karty (`bc-lupa-v1`), ne v odkazu. Vouchery vedou na `/vouchery` a `/vouchery/darovat`. Sekce jsou vidět, i když tyhle stránky zatím nejsou (D-065).
-- Tlačítko videa je jen u recenze, která video má. Video se načte až po kliknutí.
+- Tlačítko videa je jen u recenze, která video má. Výjimka je ukázková případová studie mimo živý web: tlačítko tam je podle návrhu a po kliknutí řekne, že video ještě není. Video se načte až po kliknutí.
 - Otázky a ceny se rozbalují po jedné. Bez JavaScriptu, nebo když se skript do 5 s nenačte, jsou rozbalené všechny.
 - Kalkulačka a dotaz mají do T-040 a T-027 starý vzhled. Stará kalkulačka ukazuje staré ceny, které nesedí se sekcí nad ní, a tyká. Web se s ní nesmí nasadit.
 
@@ -65,8 +65,8 @@ Předvolbu zatím nikdo nečte, umí ji až nová kalkulačka (T-040). Ta ji př
 
 - Recenze, citát, video, čísla a výsledky, které Bob ještě nedodal, mají v datech příznak `sample: true`. Sekce bez skutečných dat se na živém webu nevykreslí vůbec, včetně nadpisu. Dnes jsou to „5+ let praxe“, recenze u DPF Renovace, celá případová studie a její číslo pod lupou.
 - Rozhoduje `lib/sample.ts` na serveru při buildu podle prostředí ([testing.md](testing.md#prostředí)). Klientská komponenta ukázková data nesmí importovat, dostane je jako vlastnost. Jinak by šla na živém webu stáhnout ve skriptu.
-- Mimo živý web má každý ukázkový údaj viditelný štítek „Ukázka“ s atributem `data-sample`.
-- `tests/production/pages.spec.ts` projde stránky buildu pro živý web a selže, když najde tento atribut, `[DOPLNIT]` nebo ukázkový text. Ukázkové texty hledá i ve skriptech. Samotné slovo „Ukázka“ nevadí, web tak označuje odkazy na projekty a zkušební nákup voucheru.
+- Mimo živý web je každý ukázkový údaj označený jen v kódu atributem `data-sample`. Viditelný popisek nemá ([D-066](../DECISIONS.md)).
+- `tests/production/pages.spec.ts` projde stránky buildu pro živý web a selže, když najde tento atribut, `[DOPLNIT]` nebo ukázkový text. Ukázkové texty hledá i ve skriptech.
 
 ## Značka
 

@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState, type FC } from "react";
 import { traceOnView } from "@/lib/motion/popup";
+import { showToast } from "@/lib/toast";
 import type { Review } from "@/types/reviews";
 import { MISSING } from "@/types/contact";
 import PlayButton from "./PlayButton";
-import SampleTag from "./SampleTag";
 
 const CARD = "relative m-0 mt-[clamp(40px,5vw,80px)] grid items-center gap-[clamp(24px,4vw,64px)] rounded-card bg-fog p-[clamp(20px,2.4vw,34px)]";
 const WITH_VIDEO = "grid-cols-[minmax(0,330px)_minmax(0,1fr)] max-mid:grid-cols-1";
@@ -19,10 +19,10 @@ const ClientVoice: FC<{ review: Review }> = ({ review: { quote, name, company, v
     if (ref.current) return traceOnView(ref.current, RADIUS, 1600);
   }, []);
   return (
-    <figure ref={ref} className={`${CARD} ${video || sample ? WITH_VIDEO : ""}`}>
+    <figure ref={ref} data-sample={sample || undefined} className={`${CARD} ${video || sample ? WITH_VIDEO : ""}`}>
       {(video || sample) && (
         <div data-surface="dark" className={SCREEN}>
-          {video && !playing && <PlayButton label={`Přehrát video: ${name}`} onClick={() => setPlaying(true)}/>}
+          {!playing && <PlayButton label={`Přehrát video: ${name}`} onClick={() => (video ? setPlaying(true) : showToast("Video klienta tu ještě není."))}/>}
           {video && playing && <video src={video} controls autoPlay playsInline className="absolute inset-0 size-full object-contain"/>}
           {!playing && <span className="absolute bottom-4 left-5 text-[16px]/[1.5] font-semibold">Video klienta{!video && ` ${MISSING}`}</span>}
         </div>
@@ -32,7 +32,6 @@ const ClientVoice: FC<{ review: Review }> = ({ review: { quote, name, company, v
         <figcaption className="mt-6.5 text-[18px]/[1.5]">
           <b className="block">{name}</b>
           {company}
-          {sample && <SampleTag className="mt-3.5 block!"/>}
         </figcaption>
       </div>
       <svg data-trace aria-hidden="true" className="pointer-events-none absolute inset-0 size-full max-w-none overflow-visible">

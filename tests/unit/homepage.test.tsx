@@ -28,13 +28,13 @@ const REVIEW: Review = { after: "carelectronic", quote: "Věta klienta.", name: 
 afterEach(() => vi.unstubAllEnvs());
 
 describe("AC-004.2 AC-004.6 sample data", () => {
-  it("is labelled outside the live web", () => {
+  it("is marked in the code outside the live web, without a visible label", () => {
     const html = renderFor("test", <><FiguresRow/><ProjectsSection/><CaseStudySection/></>);
     expect(html).toContain("let praxe");
     expect(html).toContain(REVIEWS[0].quote);
     expect(html).toContain(CASE_STUDY.review.quote);
     expect(html.match(/data-sample/g)?.length).toBeGreaterThanOrEqual(3);
-    expect(html).toMatch(/data-sample[^>]*>Ukázka</);
+    expect(html).not.toMatch(/ukázka/i);
   });
 
   it("is not on the live web, not even the heading of its section", () => {

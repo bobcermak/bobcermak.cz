@@ -4,6 +4,7 @@ import { CONTACT_SECTION_ID } from "@/types/contact";
 import { QUESTIONS } from "@/types/questions";
 import FoldGroup from "./FoldGroup";
 import Highlight from "./Highlight";
+import SceneSection from "./SceneSection";
 
 const PLACE = [
   "relative grid grid-cols-[auto_minmax(0,min(46vw,760px))] items-start justify-center gap-x-[clamp(28px,4vw,72px)] gap-y-7.5 px-side",
@@ -16,11 +17,11 @@ const QUESTION = [
   "hover:rounded-[26px_26px_0_26px] hover:bg-lime unfolded:bg-ink unfolded:text-paper",
 ].join(" ");
 const ANSWER = [
-  "mt-2 mb-5.5 ml-[clamp(18px,3vw,48px)] w-max max-w-[min(100%,29em)] rounded-[0_26px_26px_26px] bg-lime px-6.5 py-5 text-[21px]/[1.45] font-medium text-ink",
+  "mt-2 mb-5.5 ml-[clamp(18px,3vw,48px)] w-max max-w-[min(100%,29em)] cursor-pointer rounded-[0_26px_26px_26px] bg-lime px-6.5 py-5 text-[21px]/[1.45] font-medium text-ink",
   "max-mid:max-w-[calc(100%-18px)] max-mid:px-5 max-mid:py-4.5 max-mid:text-[19px]",
 ].join(" ");
 const QuestionsSection: FC = () => (
-  <section id="otazky" data-surface="light" className={PLACE}>
+  <SceneSection scene="questions" id="otazky" data-surface="light" className={PLACE}>
     <div className="sticky top-27.5 max-mid:static">
       <h2 className="font-heading text-[clamp(46px,6.6vw,118px)]/[1.04] font-semibold tracking-heading max-mid:text-[min(14vw,72px)]">
         Časté <br/><Highlight>otázky</Highlight>
@@ -30,7 +31,7 @@ const QuestionsSection: FC = () => (
     </div>
     <FoldGroup open={340} close={260} className="grid grid-cols-[minmax(0,1fr)] gap-1.5">
       {QUESTIONS.map(({ question, answer }, index) => (
-        <details key={question} data-fold open={index === 0} className="unscripted:[&::details-content]:[content-visibility:visible]">
+        <details key={question} data-fold="whole" open={index === 0} className="unscripted:[&::details-content]:[content-visibility:visible]">
           <summary data-row className={QUESTION}>
             {question}
             <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth={3} aria-hidden="true" className="size-5.5 flex-none transition-[rotate] duration-350 ease-studio unfolded:rotate-45 motion-reduce:transition-none">
@@ -41,6 +42,6 @@ const QuestionsSection: FC = () => (
         </details>
       ))}
     </FoldGroup>
-  </section>
+  </SceneSection>
 );
 export default QuestionsSection;

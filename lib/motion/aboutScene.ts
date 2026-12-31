@@ -1,6 +1,7 @@
-import { gsap, motionAllowed } from "./setup";
+import { gsap, MOTION_OK, motionAllowed, MOUSE } from "./setup";
 
 export const ABOUT_ZIGZAG = "M20 60L560 20L40 190L590 130L20 320L590 260L30 450L590 390L20 580L590 520L30 700L580 650";
+const WIDE = { width: 1440, height: 860, from: 470 };
 const NAMESPACE = "http://www.w3.org/2000/svg";
 const CORNER = 44;
 const DECODE_WAIT_MS = 1500;
@@ -32,6 +33,22 @@ const partsOf = (section: HTMLElement): Parts | null => {
   };
   return Object.values(parts).every(Boolean) ? (parts as Parts) : null;
 };
+// The drawing grows with the width, so on a wide screen the line is flattened to stay inside the section all the way to the right
+export const layWideLine = (section: HTMLElement) => {
+  const line = section.querySelector<SVGPathElement>("[data-word=wide] > path");
+  if (!line) return () => {};
+  const lay = () => {
+    const { clientWidth: width, clientHeight: height } = section;
+    if (!width) return;
+    const seen = height / Math.max(width / WIDE.width, height / WIDE.height);
+    const share = (seen - WIDE.from) / (WIDE.height - WIDE.from);
+    const at = (y: number) => (WIDE.from + (y - WIDE.from) * share).toFixed(1);
+    line.setAttribute("d", `M109 470C96 ${at(640)} 150 ${at(806)} 400 ${at(790)}C660 ${at(774)} 700 ${at(716)} 930 ${at(742)}C1130 ${at(764)} 1230 ${at(850)} 1540 ${at(730)}`);
+  };
+  const size = new ResizeObserver(lay);
+  size.observe(section);
+  return () => size.disconnect();
+};
 // On a phone the line runs through the gap between the photo and the heading, so the paint never covers it
 export const layPhoneLine = (section: HTMLElement) => {
   const svg = section.querySelector<SVGSVGElement>("[data-word=phone]");
@@ -60,6 +77,38 @@ export const layPhoneLine = (section: HTMLElement) => {
   const size = new ResizeObserver(lay);
   size.observe(section);
   return () => size.disconnect();
+};
+// The photo leans after the mouse, on a phone it drifts with the scroll
+export const movePhoto = (section: HTMLElement) => {
+  const photo = section.querySelector<HTMLElement>("[data-photo]");
+  if (!photo) return () => {};
+  const media = gsap.matchMedia();
+  media.add({ mouse: `${MOTION_OK} and ${MOUSE}`, touch: `${MOTION_OK} and (max-width: 900px), ${MOTION_OK} and (hover: none)` }, ({ conditions }) => {
+    if (!conditions?.mouse) {
+      gsap.fromTo(photo, { y: 46 }, { y: -26, ease: "none", scrollTrigger: { trigger: photo, start: "top bottom", end: "bottom top", scrub: 0.4 } });
+      return;
+    }
+    const pace = { duration: 0.7, ease: "power3" };
+    gsap.set(photo, { transformPerspective: 1100 });
+    const turnY = gsap.quickTo(photo, "rotationY", pace);
+    const turnX = gsap.quickTo(photo, "rotationX", pace);
+    const lean = ({ clientX, clientY }: PointerEvent) => {
+      const { left, top, width, height } = photo.getBoundingClientRect();
+      turnY(gsap.utils.clamp(-11, 11, (clientX - left - width / 2) / 46));
+      turnX(gsap.utils.clamp(-9, 9, -(clientY - top - height / 2) / 52));
+    };
+    const rest = () => {
+      turnY(0);
+      turnX(0);
+    };
+    section.addEventListener("pointermove", lean);
+    section.addEventListener("pointerleave", rest);
+    return () => {
+      section.removeEventListener("pointermove", lean);
+      section.removeEventListener("pointerleave", rest);
+    };
+  });
+  return () => media.revert();
 };
 // A brush writes Liberec and runs on as a line, then the photo and the texts follow, all of it only once
 export const playAbout = (section: HTMLElement) => {
@@ -98,7 +147,7 @@ export const playAbout = (section: HTMLElement) => {
     running.splice(0).forEach((animation) => animation.cancel());
     strokes.forEach((path) => (path.style.cssText = ""));
     front.remove();
-    gsap.set([photo, image, signature, ...letters, ...texts], { clearProps: "all" });
+    gsap.set([image, signature, ...letters, ...texts], { clearProps: "all" });
     section.setAttribute("data-drawn", "");
   };
   const timeline = gsap
@@ -141,6 +190,7 @@ export const playAbout = (section: HTMLElement) => {
     window.clearTimeout(timer);
     timeline.kill();
     finish();
+    gsap.set(photo, { clearProps: "transform" });
     section.removeAttribute("data-drawn");
   };
 };

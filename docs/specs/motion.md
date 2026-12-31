@@ -48,10 +48,11 @@ Scény spouštěné scrollem jsou v `lib/motion/scenes.ts`, na telefonu běží 
 - **Přínosy:** tři obří řádky jedou při scrollu do strany, každý jinou rychlostí, a za nimi se kreslí vlna. Při omezeném pohybu stojí pod sebou.
 - **Jak to půjde:** tužka kreslí vlnu a rozsvítí krok, kterým projde. Na telefonu vede vlna shora dolů.
 - **Projekty:** obrázek se namaluje pod myší (`lib/motion/projectPreview.ts`). Obrázek otevřený klávesnicí jde při scrollu se svým řádkem a zmizí, když řádek odjede. Na telefonu se každý namaluje jednou.
-- **Jsem Bob:** nakreslí se jednou, až je sekce opravdu vidět, pak stojí.
-- **Rozbalování** otázek a cen je vždy plynulé. Když se změní výška stránky, scény se přeměří.
+- **Zvýrazněné slovo v nadpisu** (projekty, případová studie, otázky) se vybarví podle scrollu.
+- **Jsem Bob:** nakreslí se jednou, až je sekce opravdu vidět. Čára od nápisu Liberec se na širokém okně zploští, aby došla až k pravému okraji (`layWideLine`). Fotka se pak naklání za myší, na telefonu se při scrollu lehce posouvá (`movePhoto` v `lib/motion/aboutScene.ts`).
+- **Rozbalování** otázek a cen je vždy plynulé. Otázku zavře i klepnutí na její odpověď, označení textu myší ne. Když se změní výška stránky, scény se přeměří.
 - **Otevření s kotvou:** `lib/motion/holdAnchor.ts` drží cíl na místě první 3 s, dokud se návštěvník nepohne.
-- **Cena u Začínám / Rostu / Zrychluji** odpočítá od předchozí, čtečka dostane rovnou konečnou.
+- **Cena u Začínám / Rostu / Zrychluji** odpočítá od předchozí a text pod ní vyjede po slovech (`RisingText`), čtečka dostane rovnou konečnou.
 
 ## Menu
 
@@ -60,6 +61,8 @@ Chování a vzhled popisuje FR-017 a [vzhled.md](vzhled.md#kurzor-logo-a-navigac
 - Odkazy jsou v `types/navigation.ts`: Projekty, Ceník, Lupa na web, Vouchery, O mně a Kontakt. Stránka, která ještě není hotová, je v `UNFINISHED_PAGES` a její odkaz není v menu ani v hlavičce vidět. Úkol, který stránku postaví, ji z toho seznamu smaže.
 - Menu je `<dialog>` přes celou obrazovku s telefonem, e-mailem, sítěmi a „Spočítat cenu“. Zavře ho Escape, klepnutí mimo, odkaz i tlačítko Zpět v prohlížeči. Odkaz jde kliknout, i když se menu teprve otevírá. Po Zpět a Vpřed zůstane zavřené.
 - Logo v menu se po otevření nakreslí a při zavření smaže. Velké odkazy po otevření naskočí po písmenech, telefon, e-mail, sítě a „Spočítat cenu“ vyplivne žížala z tlačítka. Při zavření všechno zase spolkne, od nejvzdálenějších odkazů (`lib/motion/menuItems.ts`).
+- Zauzlení je vždy limetkové na tmavém tlačítku, i když na něm stojí myš. Teprve hotový křížek se pod myší přebarví (`lib/motion/knotColors.ts`).
+- Symbol bc se všude kreslí a maže přes `lib/motion/markStroke.ts` (úvod hlavičky má stejný průběh v `@keyframes mark`). Přeskočí cestu, kterou čára jede po sobě zpátky, jinak by se kresba u nohy „b“ zastavila.
 - Odkazy v hlavičce stojí na celých pixelech (`lib/motion/wholePixels.ts`), jinak se tahy písmen rozmažou a text působí tenčí.
 - Odkazy v hlavičce, které spolkla žížala, nejdou vybrat klávesou Tab, hamburger obsahuje všechny.
 - „Spočítat cenu“ vede na `/#kalkulacka`. Panel s rychlou kalkulačkou dodá T-040. Blog přidá jeho vlastní návrh.
@@ -72,7 +75,7 @@ Kreslí je `PageFrame` v layoutu, vzhled popisuje [vzhled.md](vzhled.md#kurzor-l
 - **Místo posuvníku:** systémový posuvník skryje krátký skript ještě před prvním vykreslením, jinak by stránka poskočila. Bez JavaScriptu zůstane běžný a vrátí se i tehdy, když se čára do 10 s neobjeví. Klávesy, kolečko i dotyk fungují dál, čára je pro čtečku skrytá.
 - **Čára:** myš i prst reagují jen na tužku na jejím konci, zbytek čáry ani prázdný okraj ne. Za tužku jde stránka posouvat levým tlačítkem nebo prstem a popisek ukáže název sekce. Popisek zůstává pod hlavičkou, aby se neschoval za její tlačítka. Barvu bere z ploch pod sebou. Na telefonu je vidět jen při posouvání a barvy čte v každém druhém snímku, aby nezdržovala.
 - **Kurzor:** jen s myší a oknem od 901 px, bez omezeného pohybu. U pera, dotyku a bez skriptu zůstane systémový, v textových polích textový.
-- **Co kurzor pozná:** `data-brush` na textu ukáže tužku, `data-cursor-hold` nechá závorky obejmout i velký prvek, `data-closes` ukáže křížek.
+- **Co kurzor pozná:** `data-brush` na textu ukáže tužku, `data-cursor-hold` nechá závorky obejmout i velký prvek, `data-closes` ukáže křížek. Křížek je i na otevřené otázce a její odpovědi.
 
 ## Přechod mezi stránkami
 

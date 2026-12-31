@@ -8,6 +8,10 @@ const scrub = (target: gsap.TweenTarget, from: gsap.TweenVars, to: gsap.TweenVar
   gsap.fromTo(target, from, { ...to, ease: "none", scrollTrigger: { scrub: 0.4, ...scrollTrigger } });
 const drawnByScroll = (path: Element | null, trigger: Element, start: string, end: string) =>
   path && scrub(path, { strokeDasharray: "1 2", strokeDashoffset: 1 }, { strokeDashoffset: 0 }, { trigger, start, end });
+const paintHighlight = (section: Element) => {
+  const word = section.querySelector("[data-highlight]");
+  if (word) scrub(word, { "--drawn": 0 }, { "--drawn": 1 }, { trigger: word, start: "top 88%", end: "top 52%" });
+};
 const withMotion = (scene: () => void) => {
   const media = gsap.matchMedia();
   media.add(MOTION_OK, scene);
@@ -21,7 +25,11 @@ const fields: Scene = (section) =>
     });
   });
 const projects: Scene = (section) =>
-  withMotion(() => void drawnByScroll(section.querySelector("[data-worm] path"), section, "top 85%", "top 30%"));
+  withMotion(() => {
+    paintHighlight(section);
+    drawnByScroll(section.querySelector("[data-worm] path"), section, "top 85%", "top 30%");
+  });
+const questions: Scene = (section) => withMotion(() => paintHighlight(section));
 // Scrolling down moves three huge lines sideways, each at its own speed, and draws a wave behind them
 const benefits: Scene = (section) =>
   withMotion(() => {
@@ -149,12 +157,11 @@ const caseStudy: Scene = (section) =>
   withMotion(() => {
     const picture = section.querySelector<HTMLElement>("[data-case-picture]");
     const number = section.querySelector<HTMLElement>("[data-count]");
-    const highlight = section.querySelector("[data-highlight]");
     if (picture) {
       drawnByScroll(picture.querySelector("path"), picture, "top 85%", "top 22%");
       gsap.from(picture.querySelector("img"), { y: 70, rotation: -3, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: picture, start: "top 72%" } });
     }
-    if (highlight) scrub(highlight, { "--drawn": 0 }, { "--drawn": 1 }, { trigger: highlight, start: "top 88%", end: "top 52%" });
+    paintHighlight(section);
     if (!number) return;
     const final = number.textContent ?? "";
     const goal = Number(number.dataset.count);
@@ -173,5 +180,5 @@ const caseStudy: Scene = (section) =>
       number.textContent = final;
     };
   });
-export const SCENES = { fields, projects, benefits, steps, caseStudy };
+export const SCENES = { fields, projects, benefits, steps, caseStudy, questions };
 export type SceneName = keyof typeof SCENES;

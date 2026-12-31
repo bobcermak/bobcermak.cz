@@ -113,7 +113,7 @@ Co projekt musí umět.
   - AC-004.3: Podmínky: patička. Výsledek: obsahuje jen položky z D-018, tlačítko Nahoru vrátí stránku na začátek. Sídlo, zápis v rejstříku a informace o DPH jsou v obchodních podmínkách. Ověření: ruční kontrola.
   - AC-004.4: Podmínky: každé tlačítko a odkaz na stránce. Výsledek: něco udělá, nikde není tlačítko bez akce. Ověření: průchod všech prvků myší a klávesnicí.
   - AC-004.5: Podmínky: šířka 390 až 2560 px, výška od 640 px. Výsledek: okno v hero sahá na desktopu k pravému kraji, nic se nepřekrývá ani neposouvá do strany. Ověření: snímky v šesti rozměrech.
-  - AC-004.6: Podmínky: build pro živý web s nedodanými recenzemi, čísly a citátem. Výsledek: na žádné stránce není ukázkový údaj ani `[DOPLNIT]`, mimo živý web má každý ukázkový údaj štítek „Ukázka“. Ověření: test vygenerovaných stránek.
+  - AC-004.6: Podmínky: build pro živý web s nedodanými recenzemi, čísly a citátem. Výsledek: na žádné stránce není ukázkový údaj ani `[DOPLNIT]`, mimo živý web je každý ukázkový údaj označený v kódu, bez viditelného popisku. Ověření: test vygenerovaných stránek.
   - AC-004.7: Podmínky: vypnutý JavaScript, nebo skript stránky selže. Výsledek: celý text, ceny, telefon a e-mail jsou vidět a odkazy fungují. Ověření: průchod s vypnutým JavaScriptem.
 
 ## FR-005
@@ -235,7 +235,7 @@ Co projekt musí umět.
 - Stav: schváleno
 - Schváleno: 2026-12-25, Bob.
 - AC:
-  - AC-014.1: Podmínky: recenze bez videa a s videem. Výsledek: tlačítko videa je jen tam, kde video existuje, a video se načte až po kliknutí. Ověření: ruční kontrola a síťové požadavky.
+  - AC-014.1: Podmínky: recenze bez videa a s videem. Výsledek: na živém webu je tlačítko videa jen tam, kde video existuje, a video se načte až po kliknutí. Ověření: ruční kontrola a síťové požadavky.
   - AC-014.2: Podmínky: klient nedal souhlas nebo recenze není skutečná. Výsledek: recenze na webu není. Ověření: kontrola proti souhlasům před spuštěním.
 
 ## FR-015

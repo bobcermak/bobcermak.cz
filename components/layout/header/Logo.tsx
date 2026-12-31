@@ -25,8 +25,7 @@ const NAME = [
   "group-[[data-compact]:not(:hover)]/logo:pointer-events-none group-[[data-compact]:not(:hover)]/logo:-translate-x-6.5",
   "group-[[data-compact]:not(:hover)]/logo:opacity-0 group-[[data-compact]:not(:hover)]/logo:[clip-path:inset(-10px_100%_-10px_-10px)]",
 ].join(" ");
-const DRAWN = 
-  "animate-draw [animation-timing-function:cubic-bezier(0.65,0,0.35,1)] [animation-duration:1s] max-mid:[animation-duration:0.7s] motion-reduce:animate-none";
+const DRAWN = "animate-mark max-mid:[animation-duration:0.7s] motion-reduce:animate-none";
 const INTRO = {
   name: { className: "animate-pop motion-reduce:animate-none", start: 0.2 },
   suffix: { className: "animate-slide motion-reduce:animate-none", start: 0.8 },

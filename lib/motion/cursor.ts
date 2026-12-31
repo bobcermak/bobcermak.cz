@@ -11,6 +11,7 @@ type CursorParts = {
 type Look = "free" | "lock" | "pen" | "cross" | "off";
 const CONTROL = "a, button, label, summary, select";
 const ALWAYS_HELD = "[data-cursor-hold], summary";
+const OPEN_FOLD = "details[open] > summary, [data-fold=whole][open] > [data-fold-body]";
 const TEXT_FIELD = "input:not([type=radio], [type=checkbox], [type=range], [type=color], [type=file], [type=submit]), textarea";
 const WINDOW = "[data-closes], dialog, [role=dialog]";
 const SIZE = 38;
@@ -24,7 +25,9 @@ const place = (element: HTMLElement | SVGElement, x: number, y: number) => {
 };
 // The header is fixed, so what lies behind it is told by its own mark and not by its parents
 const liesOnDark = (target: Element, held: Element | null) => {
-  const header = target.closest("dialog") ? null : target.closest<HTMLElement>("header[data-surface]");
+  const dialog = target.closest("dialog");
+  if (dialog?.dataset.surface && held?.parentElement === dialog) return dialog.dataset.surface === "dark";
+  const header = dialog ? null : target.closest<HTMLElement>("header[data-surface]");
   if (!header) return isDark(backgroundOf(held?.parentElement ?? target));
   const dark = header.dataset.surface === "dark";
   return target.closest("nav[data-solid]") ? !dark : dark;
@@ -61,7 +64,7 @@ export const startCursor = ({ root, corners, dot, pencil, cross }: CursorParts) 
     let state: Look = held ? "lock" : "free";
     if (control?.querySelector("[data-brush]")) state = "pen";
     if (next.closest(TEXT_FIELD)) state = "off";
-    if (next.closest("details[open] > summary") || next.closest(WINDOW)?.matches("[data-closes]") || isBackdrop(next, mouse.x, mouse.y)) state = "cross";
+    if (next.closest(OPEN_FOLD) || next.closest(WINDOW)?.matches("[data-closes]") || isBackdrop(next, mouse.x, mouse.y)) state = "cross";
     root.dataset.cursor = state;
     root.toggleAttribute("data-dark", liesOnDark(next, held));
   };

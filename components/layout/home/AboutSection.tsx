@@ -3,7 +3,7 @@
 import { useRef, type FC } from "react";
 import Image from "next/image";
 import { useGSAP } from "@gsap/react";
-import { ABOUT_ZIGZAG, layPhoneLine, playAbout } from "@/lib/motion/aboutScene";
+import { ABOUT_ZIGZAG, layPhoneLine, layWideLine, movePhoto, playAbout } from "@/lib/motion/aboutScene";
 import { ABOUT_PHOTO, ABOUT_SECTION_ID, ABOUT_SIGNATURE } from "@/types/about";
 import { ABOUT_TEXTS } from "@/types/homepage";
 
@@ -21,9 +21,13 @@ const AboutSection: FC = () => {
   useGSAP(() => {
     if (!ref.current) return;
     const stopLine = layPhoneLine(ref.current);
+    const stopWideLine = layWideLine(ref.current);
     const stopScene = playAbout(ref.current);
+    const stopPhoto = movePhoto(ref.current);
     return () => {
       stopLine();
+      stopWideLine();
+      stopPhoto();
       stopScene();
     };
   }, []);

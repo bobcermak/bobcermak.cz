@@ -8,7 +8,7 @@ Architektura projektu: viz @docs/ARCHITECTURE.md
 Pro firmy z celého Česka, které potřebují web, systém, prodej online, aplikaci nebo grafiku. Hlavní akce návštěvníka je spočítat si cenu a poslat poptávku.
 
 ## Principy
-- Texty vykají, jsou krátké a konkrétní, jen s krátkými pomlčkami. Nic se nevymýšlí (čísla, slevy, reference, tým). Chybějící údaj je označený `[DOPLNIT]`. Ukázková data smí být jen ve vývoji, musí být označená jako ukázková a nesmí se dostat na živý web.
+- Texty vykají, jsou krátké a konkrétní, jen s krátkými pomlčkami. Nic se nevymýšlí (čísla, slevy, reference, tým). Chybějící údaj je označený `[DOPLNIT]`. Ukázková data smí být jen ve vývoji, musí být označená v kódu (viditelný popisek nemají) a nesmí se dostat na živý web.
 - Animace nesmí zdržet čtení ani CTA. Respektují `prefers-reduced-motion` a na mobilu mají odlehčenou verzi.
 - Repo je veřejné. Interní údaje z Notionu (fakturace, leady, kontakty, hodinové odhady a sazby) do gitu nepatří.
 

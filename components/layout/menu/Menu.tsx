@@ -9,6 +9,7 @@ import Icon from "@/components/icons/Icon";
 import Logo from "@/components/layout/header/Logo";
 import WormMark, { WORM_BUTTON } from "@/components/layout/header/WormMark";
 import { lockScroll, unlockScroll } from "@/lib/lenis";
+import { createKnotColors } from "@/lib/motion/knotColors";
 import { createMenuItems } from "@/lib/motion/menuItems";
 import { createRings } from "@/lib/motion/rings";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, SOCIAL_LINKS } from "@/types/contact";
@@ -68,6 +69,7 @@ const Menu: FC<MenuProps> = ({ open, onClose, buttonRef, crossRef }) => {
   const closeRef = useRef<HTMLButtonElement>(null);
   const ringsRef = useRef<ReturnType<typeof createRings> | null>(null);
   const itemsRef = useRef<ReturnType<typeof createMenuItems> | null>(null);
+  const knotRef = useRef<ReturnType<typeof createKnotColors> | null>(null);
 
   useGSAP(() => {
     const layers = dialogRef.current?.querySelectorAll<HTMLElement>("[data-layer]");
@@ -85,15 +87,19 @@ const Menu: FC<MenuProps> = ({ open, onClose, buttonRef, crossRef }) => {
     const dialog = dialogRef.current;
     const button = buttonRef.current;
     const rings = ringsRef.current;
-    if (!open || !dialog || !button || !rings) return;
+    if (!open || !dialog || !button || !rings || !closeRef.current) return;
+    knotRef.current ??= createKnotColors(closeRef.current, button);
+    const knot = knotRef.current;
     dialog.inert = false;
     dialog.removeAttribute("data-closing");
     dialog.showModal();
     lockScroll();
     rings.open(button);
+    knot.tie();
     itemsRef.current?.enter();
     closeRef.current?.focus({ preventScroll: true });
     return () => {
+      knot.loosen();
       dialog.setAttribute("data-closing", "");
       dialog.close();
       dialog.inert = true;
@@ -102,6 +108,7 @@ const Menu: FC<MenuProps> = ({ open, onClose, buttonRef, crossRef }) => {
       itemsRef.current?.leave();
       rings.close(button, () => {
         dialog.removeAttribute("data-closing");
+        knot.stop();
         itemsRef.current?.stop();
       });
     };

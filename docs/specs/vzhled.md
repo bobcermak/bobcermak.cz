@@ -53,7 +53,7 @@ Výška 58 px (v liště cookies 50 px), text Onest 700 17 px. Ikona je ve vlast
 | `line` | obrys 2 px | černá výplň, na tmavé bílá |
 
 - Najetí: výplň vyjede zdola za 320 ms, ostrý roh se přesune doprava dole (400 ms) a ikona odletí šikmo a přiletí znovu (380 ms).
-- Stisk: všechny rohy 20 px. Na počítači se tlačítko přitahuje ke kurzoru do 46 px od okraje.
+- Stisk myší: všechny rohy 20 px. Na počítači se tlačítko přitahuje ke kurzoru do 46 px od okraje.
 - Čekání: blokované, v bloku ikony spinner. Úspěch: ikona fajfky a „Odesláno“. Zablokované tlačítko má text s důvodem.
 - Tlačítko u projektu má stejný tvar a chování v barvách projektu.
 - Fokus: obrys 3 px s odsazením 3 px a limetkový prstenec, na tmavé bílý obrys.
@@ -115,7 +115,7 @@ Schválil Bob 2026-12-29 (T-015). Co jde vybrat a jak se počítá, popisuje [pr
 - **Aktuální stránka** v hlavičce, menu i patičce drží čtyři rohové závorky jako u kurzoru, na světlé ploše černé, na tmavé limetkové. Při najetí se rozskočí a cvaknou zpět a pod slovem se nakreslí štětec. Vybral Bob 2026-12-29, kreslí je `NavLink`.
 - Hover má jen to, co po kliknutí něco udělá. Obrázky, výčty a řádky bez odkazu na myš nereagují. Každá klikatelná karta má zřetelný hover. Návrat z hoveru má taky plynulý přechod.
 - **Karta Web, Systém, AI, Aplikace** (pod velkými názvy služeb): najetí na název rovnou překreslí obrázek a černý blok k němu přejede a cestou se natáhne. Obrázek pod myší ožije podle obsahu: kurzor klikne na tlačítko, systémem projdou data, AI píše odpověď, telefon zazvoní. Po odjetí myši se pohyb dokončí. Na telefonu se přehraje jednou po každém nakreslení.
-- **Dotyk:** stav hoveru přijde s prstem a zůstane viditelný. Řádky se rozsvítí, když procházejí středem obrazovky.
+- **Dotyk:** klepnutí prstem prvek nepřebarví a prohlížeč přes něj neukáže svůj obdélník, vidět je až výsledek akce (Bob 2026-12-31). Řádky se rozsvítí, když procházejí středem obrazovky.
 
 ## Kurzor, logo a navigace
 
@@ -153,7 +153,7 @@ Schválil Bob 2026-12-29 (T-015). Co jde vybrat a jak se počítá, popisuje [pr
 - Společná křivka `cubic-bezier(.45, 0, .15, 1)`, pružné dosedy `cubic-bezier(.3, 1.6, .5, 1)`.
 - Text a tlačítka jdou použít hned, animace je nezdržují.
 - **Úvod:** logo se nakreslí za 1 s (mobil 0,7 s). Během kreslení vyskočí po písmenech „Bob Čermák“ a za ním se od značky přisune „Studio“. Každá stránka má v hero vlastní animaci, homepage jen lehkou. Barva nikdy nepřekryje text.
-- **Scroll:** čáry, zvýraznění a tužka v postupu se kreslí podle rolování. Kresby u projektů a část „Jsem Bob“ se přehrají jednou a zůstanou.
+- **Scroll:** čáry, zvýraznění a tužka v postupu se kreslí podle rolování. Kresby u projektů a část „Jsem Bob“ se přehrají jednou a zůstanou, fotka Boba se dál naklání za myší.
 - **Ceník:** v hero tiskárna po řádcích vytiskne účtenku se 4 cenami. Po 4 s nebo po kliknutí se účtenka utrhne a vytiskne se další. Položka se šipkou vede celým řádkem na projekt, kde je použitá. Ke správě vede černá karta s kresbami, na hover se zalije limetkovou a kresby se překreslí jedna po druhé.
 - **Správa a péče:** stránka služby má seznam všeho, co je v roční správě, a vedle něj limetkový panel s velkou kresbou a vysvětlením. Na počítači ho přepíná myš a klávesnice, na mobilu posouvání. Pod ním jsou dva volitelné měsíční plány s odškrtávacím seznamem a co se platí zvlášť. Obsah odpovídá ceníku v Notionu, ceník na webu na ni odkazuje.
 - **Projekty:** karty se skládají přes sebe a zastaví se pod hlavičkou (120 až 168 px od horního okraje podle výšky okna, na telefonu 104 až 140 px), takže logo a menu nikdy neleží na kartě. Karta vyplní zbytek výšky.

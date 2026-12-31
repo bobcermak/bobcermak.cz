@@ -45,9 +45,9 @@ const HeroBlueprint: FC<{ ref: Ref<HTMLDivElement>; discount: boolean; result?: 
             </g>
           )}
           {result && (
-            <g data-with-sample={result.sample || undefined}>
+            <g data-sample={result.sample || undefined}>
               <text x={640} y={112} className="fill-lime font-heading text-[40px] font-semibold tracking-[-0.04em]">+{result.growth.toLocaleString("cs")} %</text>
-              <text x={642} y={140} data-sample={result.sample || undefined} className="text-[17px]">{result.company}{result.sample && ", ukázka"}</text>
+              <text x={642} y={140} className="text-[17px]">{result.company}</text>
             </g>
           )}
         </g>

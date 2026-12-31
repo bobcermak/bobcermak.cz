@@ -1,4 +1,5 @@
 import { introStarted } from "./intro";
+import { MARK_DRAWN, MARK_WIPED } from "./markStroke";
 import { motionAllowed } from "./setup";
 
 const pick = <T extends Element>(root: Element, name: string) => [...root.querySelectorAll<T>(`[data-logo="${name}"]`)];
@@ -10,7 +11,6 @@ const INK = "#0b0c0a";
 const WRITE = "cubic-bezier(.4,0,.3,1)";
 const RISE = "cubic-bezier(.2,.6,.4,1)";
 const DROP = "cubic-bezier(.6,0,.8,.4)";
-const dash = (strokeDashoffset: number) => ({ strokeDasharray: "1 2", strokeDashoffset });
 const wave = (letters: HTMLElement[], height: number, angle: number, start: number) =>
   letters.map((letter, index) =>
     letter.animate(
@@ -29,11 +29,11 @@ const spin = (logo: HTMLElement) => {
   const [paint] = pick<SVGPathElement>(logo, "paint");
   const jump = { duration: 780, delay: JUMP_MS };
   return [
-    line.animate([dash(0), dash(-1)], { duration: 200, easing: "ease-in" }),
-    line.animate([dash(1), dash(0)], { duration: 620, delay: 200, easing: WRITE }),
+    line.animate(MARK_WIPED, { duration: 200, easing: "ease-in" }),
+    line.animate(MARK_DRAWN, { duration: 620, delay: 200, easing: WRITE }),
     line.animate([{ stroke: INK }, { stroke: INK, offset: 0.86 }, { stroke: "currentColor" }], { duration: 900, delay: 200 }),
     paint.animate([{ opacity: 1 }, { opacity: 1 }], { duration: 1120, delay: 130 }),
-    paint.animate([dash(1), dash(0)], { duration: 600, delay: 130, easing: WRITE }),
+    paint.animate(MARK_DRAWN, { duration: 600, delay: 130, easing: WRITE }),
     paint.animate([{ strokeWidth: 34 }, { strokeWidth: 44, offset: 0.3 }, { strokeWidth: 0 }], {
       duration: 460,
       delay: 790,

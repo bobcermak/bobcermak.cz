@@ -1,6 +1,7 @@
 import type { FC } from "react";
 import BrushText from "@/components/buttons/BrushText";
 import StudioButton from "@/components/buttons/StudioButton";
+import RisingText from "@/components/layout/scene/RisingText";
 import { formatCzk } from "@/lib/calculator";
 import { calculatorHref, optionPrice } from "@/lib/needs";
 import { PLANS } from "@/types/homepage";
@@ -38,7 +39,7 @@ const PlansSection: FC = () => {
       <div aria-live="polite">
         {plans.map(({ id, text, href, price }, index) => (
           <div key={id} data-panel className={`hidden unscripted:mb-10 unscripted:block ${PANELS[index]}`}>
-            <p className="mb-3.5 max-w-[26em] text-[20px]/[1.5] text-ink">{text}</p>
+            <p className="mb-3.5 max-w-[26em] text-[20px]/[1.5] text-ink"><RisingText text={text}/></p>
             <p className="mb-10 font-heading text-[clamp(33.4px,4.14vw,64.2px)]/none font-semibold tracking-heading whitespace-nowrap text-ink tabular-nums">
               <span aria-hidden="true">{price.from && "od "}<span data-price={price.amount}>{formatCzk(price.amount)}</span> Kč</span>
               <span className="sr-only">{price.from && "od "}{formatCzk(price.amount)} Kč</span>

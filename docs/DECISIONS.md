@@ -502,3 +502,11 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 - **Rozhodnutí:** Na homepage je všechno z návrhu, i pozvánka k Lupě a vouchery. Jejich odkazy vedou na adresy, které vzniknou v dalších úkolech. Že všechny odkazy něco dělají, se zkontroluje na konci v T-062.
 - **Důvod:** Rozhodl Bob. Homepage jde vidět a posoudit celá.
 - **Zamítnuto:** Skrýt sekci, dokud nemá cíl. Vést ji zatím na dotaz.
+
+## D-066: Ukázková data nemají viditelný popisek
+- **Datum:** 2026-12-31
+- **Stav:** Platí
+- **Vazby:** T-024, FR-004
+- **Rozhodnutí:** Ukázkový údaj je označený jen v kódu příznakem `sample` a atributem `data-sample`. Slovo „Ukázka“ se na webu neukazuje.
+- **Důvod:** Rozhodl Bob, popisek se k webu nehodí. Na živý web se ukázková data dál nedostanou, hlídá to test ostrého buildu.
+- **Zamítnuto:** Zelený štítek. Šedý popisek bez podkladu.

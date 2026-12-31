@@ -4,6 +4,7 @@ export type FoldTiming = { open: number; close: number };
 const OPEN = "cubic-bezier(.3,1.1,.4,1)";
 const CLOSE = "cubic-bezier(.45,0,.2,1)";
 const FOLD = "details[data-fold]";
+const HANDLE = "summary, [data-fold=whole] > [data-fold-body]";
 const FOLDED: Keyframe = { height: "0px", opacity: 0, marginTop: "0px", marginBottom: "0px", paddingTop: "0px", paddingBottom: "0px", overflow: "hidden" };
 const settle = () => ScrollTrigger.refresh(true);
 // Opens and closes native details with movement and keeps at most one of the group open
@@ -38,8 +39,11 @@ export const foldDetails = (root: HTMLElement, { open: openMs, close: closeMs }:
     };
   };
   const toggle = (event: MouseEvent) => {
-    const fold = (event.target as Element).closest("summary")?.closest<HTMLDetailsElement>(FOLD);
-    if (!fold || !root.contains(fold)) return;
+    const target = event.target as Element;
+    const handle = target.closest(HANDLE);
+    const fold = handle?.closest<HTMLDetailsElement>(FOLD);
+    if (!handle || !fold || !root.contains(fold)) return;
+    if (!handle.matches("summary") && (target.closest("a, button") || !window.getSelection()?.isCollapsed)) return;
     event.preventDefault();
     const open = !isOpen(fold);
     if (open) [...root.querySelectorAll<HTMLDetailsElement>(FOLD)].filter((other) => other !== fold && isOpen(other)).forEach((other) => animate(other, false));

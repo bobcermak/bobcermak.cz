@@ -60,7 +60,7 @@ Navrhni i samotný voucher: tři šablony (penzion, restaurace, salon) a jeden v
 
 ## Texty a data
 - Vykat, krátké věty, jen krátké pomlčky.
-- Recenze, čísla a fotky jsou zatím ukázkové a musí tak být viditelně označené. Nic nevydávej za skutečné.
+- Recenze, čísla a fotky jsou zatím ukázkové. Označené jsou v kódu, bez viditelného popisku (D-066), a na živý web se nedostanou.
 
 ## Co odevzdat
 - Mobil 390 px a desktop 1440 px.

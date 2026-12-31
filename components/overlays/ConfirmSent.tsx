@@ -4,6 +4,7 @@ import { useEffect, useRef, type FC } from "react";
 import StudioButton from "@/components/buttons/StudioButton";
 import { lockScroll, unlockScroll } from "@/lib/lenis";
 import { paintCover } from "@/lib/motion/cover";
+import { MARK_DRAWN, MARK_WIPED } from "@/lib/motion/markStroke";
 import { motionAllowed } from "@/lib/motion/setup";
 import { BC_PATH } from "@/types/brand";
 
@@ -28,8 +29,8 @@ const play = (screen: HTMLElement) => {
   const easing = "cubic-bezier(.5,0,.2,1)";
   mark.style.strokeDasharray = tick.style.strokeDasharray = "1 2";
   tick.style.opacity = "0";
-  mark.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 900, easing, fill: "both" });
-  mark.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -1 }], { duration: 450, delay: 1150, easing: "ease-in", fill: "forwards" }).onfinish = () => {
+  mark.animate(MARK_DRAWN, { duration: 900, easing, fill: "both" });
+  mark.animate(MARK_WIPED, { duration: 450, delay: 1150, easing: "ease-in", fill: "forwards" }).onfinish = () => {
     mark.style.display = "none";
   };
   tick.animate(

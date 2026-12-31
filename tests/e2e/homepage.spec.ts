@@ -109,7 +109,7 @@ test("AC-004.4 every button of the new sections does something with the keyboard
     await expect(page.locator(`${id} details[open]`)).toHaveCount(0);
   }
   const buttons = await page.locator(NEW_SECTIONS.map((section) => `${section} button`).join(", ")).allTextContents();
-  expect(buttons.map((text) => text.trim())).toEqual(["Web", "Systém", "AI", "Aplikace", "Podívat se"]);
+  expect(buttons.map((text) => text.trim())).toEqual(["Web", "Systém", "AI", "Aplikace", "", "Podívat se"]);
 });
 
 test("a need opens the calculator and carries the choice in the address", async ({ page }) => {
@@ -137,17 +137,57 @@ test("the invitation carries the typed address outside the link", async ({ page 
   expect(await page.evaluate(() => sessionStorage.getItem("bc-lupa-v1"))).toBe("www.firma.cz");
 });
 
-test("AC-004.6 every sample outside the live web is labelled", async ({ page }) => {
+test("the line of Jsem Bob reaches the right edge on a wide screen", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "wide screens only");
+  await page.setViewportSize({ width: 1920, height: 1000 });
   await visit(page);
-  const labels = page.locator("[data-sample]");
-  expect(await labels.count()).toBeGreaterThanOrEqual(3);
-  for (const label of await labels.all()) await expect(label).toHaveText("Ukázka");
+  const place = () =>
+    page.locator("#bob").evaluate((section) => {
+      const line = section.querySelector<SVGPathElement>("[data-word=wide] > path")!;
+      const lowest = Array.from({ length: 100 }, (_, step) => line.getPointAtLength((line.getTotalLength() * step) / 99).y);
+      const scale = section.clientWidth / 1440;
+      return Math.max(...lowest) * scale - section.clientHeight;
+    });
+  await expect.poll(place).toBeLessThan(0);
+});
+
+test("a click on the answer closes it, selecting its text does not", async ({ page }) => {
+  await visit(page);
+  const fold = page.locator("#otazky details").nth(1);
+  const answer = fold.locator("[data-fold-body]");
+  await fold.locator("summary").click();
+  await expect(fold).toHaveAttribute("open", "");
+  await answer.evaluate((text) => {
+    window.getSelection()!.selectAllChildren(text);
+    (text as HTMLElement).click();
+  });
+  await expect(fold).toHaveAttribute("open", "");
+  await page.evaluate(() => window.getSelection()!.removeAllRanges());
+  if (isPhone(page)) return void (await answer.click());
+  await answer.hover();
+  const cross = page.locator("[data-cursor=cross]");
+  if (await page.evaluate(() => matchMedia("(prefers-reduced-motion: no-preference)").matches)) await expect(cross).toHaveCount(1);
+  await answer.click();
+  await expect(fold).not.toHaveAttribute("open");
+});
+
+test("the missing video of a client keeps its button and says why it does not play", async ({ page }) => {
+  await visit(page);
+  await page.locator("[data-case]").getByRole("button", { name: /Přehrát video/ }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Video klienta tu ještě není." })).toBeVisible();
+  await expect(page.locator("[data-case] video")).toHaveCount(0);
+});
+
+test("AC-004.6 every sample outside the live web is marked in the code, not in the text", async ({ page }) => {
+  await visit(page);
+  expect(await page.locator("[data-sample]").count()).toBeGreaterThanOrEqual(3);
+  expect(await page.locator("body").innerText()).not.toMatch(/ukázka/i);
   const bare = await page.evaluate(() => {
     const texts = document.createTreeWalker(document.querySelector("main")!, NodeFilter.SHOW_TEXT);
     const missing: string[] = [];
     while (texts.nextNode()) {
       const { nodeValue, parentElement } = texts.currentNode;
-      if (nodeValue?.includes("[DOPLNIT]") && !parentElement?.closest("[data-with-sample]")?.querySelector("[data-sample]")) missing.push(nodeValue);
+      if (nodeValue?.includes("[DOPLNIT]") && !parentElement?.closest("[data-sample]")) missing.push(nodeValue);
     }
     return missing;
   });
@@ -176,7 +216,7 @@ test("AC-004.7 everything is readable when the script of the page fails", async 
 
 test("AC-014.1 a review without a video has no play button", async ({ page }) => {
   await visit(page);
-  await expect(page.getByRole("button", { name: /Přehrát video/ })).toHaveCount(0);
+  await expect(page.locator("#projekty").getByRole("button", { name: /Přehrát video/ })).toHaveCount(0);
   await expect(page.locator("main video")).toHaveCount(0);
 });
 
@@ -275,6 +315,26 @@ test.describe("with motion", () => {
     expect(read[0]).toMatch(/\d Kč/);
   });
 
+  test("highlighted words of headings are painted by scrolling", async ({ page }) => {
+    await visit(page);
+    for (const section of ["#projekty", "[data-case]", "#otazky"]) {
+      const seen = await page.evaluate(async (path) => {
+        const word = document.querySelector(`${path} [data-highlight]`)!;
+        const goal = scrollY + word.getBoundingClientRect().top - innerHeight * 0.35;
+        const places: number[] = [];
+        for (let frame = 0, top = Math.max(0, goal - innerHeight); frame < 160; frame += 1) {
+          top = Math.min(goal, top + 14);
+          scrollTo({ top, behavior: "instant" });
+          await new Promise((resolve) => requestAnimationFrame(resolve));
+          places.push(Number(getComputedStyle(word).getPropertyValue("--drawn")));
+        }
+        return { between: new Set(places.filter((place) => place > 0.01 && place < 0.99)).size, last: places.at(-1) };
+      }, section);
+      expect(seen.between, section).toBeGreaterThan(8);
+      expect(seen.last, section).toBeCloseTo(1, 1);
+    }
+  });
+
   test("drawings are drawn stroke by stroke and never pop in", async ({ page }) => {
     test.setTimeout(60_000);
     await visit(page);
@@ -303,6 +363,22 @@ test.describe("with motion", () => {
     }
   });
 
+  test("the text of a plan rises word by word on every change", async ({ page }) => {
+    await visit(page);
+    const plans = page.locator("[data-plans]");
+    await center(page, plans);
+    await page.waitForTimeout(1500);
+    for (const place of [2, 1, 0]) {
+      const moving = await plans.evaluate(async (section, index) => {
+        section.querySelectorAll<HTMLInputElement>("input")[index].click();
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+        const text = [...section.querySelectorAll<HTMLElement>("[data-panel]")][index].querySelector("p")!;
+        return text.getAnimations({ subtree: true }).filter(({ playState }) => playState === "running").length;
+      }, place);
+      expect(moving, String(place)).toBeGreaterThan(8);
+    }
+  });
+
   test("answers unfold with movement and one stays open", async ({ page }) => {
     await visit(page);
     const folds = page.locator("#otazky details");
@@ -320,7 +396,7 @@ test.describe("with motion", () => {
     await expect(page.locator("#otazky details[open]")).toHaveCount(1);
   });
 
-  test("Jsem Bob is drawn once on the screen and then stays still", async ({ page }) => {
+  test("Jsem Bob is drawn only once", async ({ page }) => {
     await visit(page);
     const about = page.locator("#bob");
     await center(page, about);
@@ -332,6 +408,29 @@ test.describe("with motion", () => {
     await center(page, about);
     const moving = await about.evaluate((node) => node.getAnimations({ subtree: true }).filter(({ playState }) => playState === "running").length);
     expect(moving).toBe(0);
+  });
+
+  test("the photo of Bob leans after the mouse or drifts with the scroll", async ({ page }, info) => {
+    await visit(page);
+    const photo = page.locator("#bob [data-photo]");
+    await center(page, page.locator("#bob"));
+    await expect(page.locator("#bob")).toHaveAttribute("data-drawn", "", { timeout: 8000 });
+    const look = () => photo.evaluate((node) => getComputedStyle(node).transform);
+    if (info.project.name === "desktop") {
+      const { x, y, width } = (await photo.boundingBox())!;
+      await page.mouse.move(x + width + 250, y + 20);
+      await page.waitForTimeout(900);
+      const right = await look();
+      expect(right).toContain("matrix3d");
+      await page.mouse.move(x - 60, y + 20, { steps: 4 });
+      await page.waitForTimeout(900);
+      expect(await look()).not.toBe(right);
+      return;
+    }
+    const before = await look();
+    await page.evaluate(() => scrollBy({ top: 200, behavior: "instant" }));
+    await page.waitForTimeout(900);
+    expect(await look()).not.toBe(before);
   });
 
   test("a fixed address lets the error fall apart", async ({ page }) => {

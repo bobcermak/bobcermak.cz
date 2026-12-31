@@ -1,3 +1,4 @@
+import { MARK_DRAWN, MARK_WIPED } from "./markStroke";
 import { motionAllowed } from "./setup";
 
 const LETTERS_AT_MS = 400;
@@ -25,12 +26,11 @@ export const createMenuItems = (panel: HTMLElement, mouth: HTMLElement) => {
     running = [];
   };
   const logo = (part: string) => [...panel.querySelectorAll(`[data-logo="${part}"]`)];
-  const dash = (strokeDashoffset: number) => ({ strokeDasharray: "1 2", strokeDashoffset });
   const writeLogo = () => {
     logo("line").forEach((line) =>
       running.push(
         line.animate([{ opacity: 0 }, { opacity: 0 }], { duration: LOGO_AT_MS }),
-        line.animate([dash(1), dash(0)], { duration: 760, delay: LOGO_AT_MS, easing: "cubic-bezier(.65,0,.35,1)", fill: "backwards" })
+        line.animate(MARK_DRAWN, { duration: 760, delay: LOGO_AT_MS, easing: "cubic-bezier(.65,0,.35,1)", fill: "backwards" })
       )
     );
     logo("name").forEach((letter, index) =>
@@ -59,7 +59,7 @@ export const createMenuItems = (panel: HTMLElement, mouth: HTMLElement) => {
   const wipeLogo = () => {
     logo("line").forEach((line) =>
       running.push(
-        line.animate([dash(0), dash(-1)], { duration: 300, easing: "ease-in", fill: "forwards" }),
+        line.animate(MARK_WIPED, { duration: 300, easing: "ease-in", fill: "forwards" }),
         line.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 40, delay: 280, fill: "forwards" })
       )
     );
@@ -75,8 +75,6 @@ export const createMenuItems = (panel: HTMLElement, mouth: HTMLElement) => {
       )
     );
   };
-  const gulp = (delay: number) =>
-    mouth.animate([{ scale: "1 1" }, { scale: "1.18 0.88" }, { scale: "0.93 1.09" }, { scale: "1 1" }], { duration: 240, delay, easing: "ease-out" });
   const enter = () => {
     stop();
     if (!motionAllowed()) return;
@@ -104,7 +102,6 @@ export const createMenuItems = (panel: HTMLElement, mouth: HTMLElement) => {
       const { x, y } = wayTo(mouth, item);
       const delay = FLIGHT_AT_MS + index * FLIGHT_GAP_MS;
       running.push(
-        gulp(delay),
         item.animate(
           [
             { opacity: 0, transform: `translate(${x}px,${y}px) rotate(30deg) scale(0.08)`, easing: "ease-out" },
@@ -133,8 +130,7 @@ export const createMenuItems = (panel: HTMLElement, mouth: HTMLElement) => {
             { opacity: 0, transform: `translate(${x}px,${y}px) rotate(30deg) scale(0.06)` },
           ],
           { duration: SWALLOW_MS, delay, fill: "both" }
-        ),
-        gulp(delay + SWALLOW_MS - 60)
+        )
       );
     });
   };

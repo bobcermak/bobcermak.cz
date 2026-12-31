@@ -1,6 +1,7 @@
-import { Fragment, type FC } from "react";
+import type { FC } from "react";
 import StudioButton from "@/components/buttons/StudioButton";
 import Headline, { type HeadlinePart } from "@/components/layout/scene/Headline";
+import RisingText from "@/components/layout/scene/RisingText";
 import { discountOffered } from "@/lib/discount";
 import { isShown } from "@/lib/sample";
 import { CASE_STUDY } from "@/types/caseStudy";
@@ -41,14 +42,7 @@ const HeroSection: FC = () => {
     >
       <div data-foot className={HERO_FOOT}>
         <p data-lead className={`text-ink ${HERO_LEAD_TEXT}`}>
-          {HERO_LEAD.split(" ").map((word, index) => (
-            <Fragment key={index}>
-              {index > 0 && " "}
-              <span className="inline-block [clip-path:inset(-0.1em_-0.2em_-0.2em)]">
-                <span style={{ animationDelay: `calc(var(--scene) * 0.4 + ${(index * 0.03).toFixed(2)}s)` }} className="inline-block animate-lift motion-reduce:animate-none">{word}</span>
-              </span>
-            </Fragment>
-          ))}
+          <RisingText text={HERO_LEAD} start="var(--scene) * 0.4"/>
         </p>
         <div data-actions className={`${HERO_ACTIONS} ${BUTTONS}`}>
           <span className={`${BUTTON} [animation-delay:calc(var(--scene)*0.5)]`}>

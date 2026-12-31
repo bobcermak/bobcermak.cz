@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type FC } from "react";
+import { MARK_DRAWN } from "@/lib/motion/markStroke";
 import { playOnView } from "@/lib/motion/playOnView";
 import { BC_PATH, BC_STROKE } from "@/types/brand";
 
@@ -13,11 +14,7 @@ const FooterMark: FC = () => {
     return playOnView(rootRef.current, {
       element: pathRef.current,
       threshold: 0.35,
-      keyframes: [
-        { strokeDasharray: "1 2", strokeDashoffset: 1, opacity: 0 },
-        { opacity: 1, offset: 0.004 },
-        { strokeDasharray: "1 2", strokeDashoffset: 0, opacity: 1 },
-      ],
+      keyframes: [{ ...MARK_DRAWN[0], opacity: 0 }, { opacity: 1, offset: 0.0001 }, ...MARK_DRAWN.slice(1, -1), { ...MARK_DRAWN[3], opacity: 1 }],
       timing: { duration: 2300, easing: "cubic-bezier(.5,0,.2,1)" },
     });
   }, []);

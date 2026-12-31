@@ -53,7 +53,7 @@ const PricesSection: FC = () => (
             <div className="flex flex-wrap items-center gap-x-7.5 gap-y-4 pt-3 pb-8.5 text-[18px]/[1.5]">
               <StudioButton href={calculatorHref(need)} icon="calculator">{need.action ?? "Spočítat přesně"}</StudioButton>
               <span>{yearlyText(need)}</span>
-              <SiteLink href={PROJECTS_HREF} className="py-2 font-bold"><BrushText>Ukázka: {projectBySlug(need.example.project).name}</BrushText></SiteLink>
+              <SiteLink href={PROJECTS_HREF} className="py-2 font-bold"><BrushText>Příklad: {projectBySlug(need.example.project).name}</BrushText></SiteLink>
             </div>
             <PaintedPicture preview={previewFor(need)} className="mt-2 -mr-[calc(var(--spacing-side)*0.45)] mb-6 -ml-[calc(var(--spacing-side)*0.45)]"/>
           </div>

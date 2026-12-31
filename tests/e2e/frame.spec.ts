@@ -381,6 +381,25 @@ test.describe("drawn lines", () => {
     await expect(menu(page).getByRole("link", { name: "Projekty" })).toHaveCSS("opacity", "1");
   });
 
+  test("the knot is tied in calm colours and the cursor is visible on the cross", async ({ page }, info) => {
+    test.skip(info.project.name !== "desktop", "needs a mouse");
+    await visit(page, "/");
+    await page.waitForTimeout(1500);
+    const box = (await menuButton(page).boundingBox())!;
+    await page.mouse.move(box.x + 20, box.y + 90);
+    await page.mouse.move(box.x + 25, box.y + 25, { steps: 4 });
+    await page.mouse.down();
+    await page.mouse.up();
+    await page.waitForTimeout(500);
+    const cross = menu(page).getByRole("button", { name: "Zavřít menu" });
+    await expect(cross).toHaveCSS("color", "rgb(198, 255, 26)");
+    await expect(cross).toHaveCSS("scale", "none");
+    await page.waitForTimeout(1300);
+    await expect(cross).toHaveCSS("background-color", "rgb(198, 255, 26)");
+    await page.mouse.move(box.x + 30, box.y + 30, { steps: 3 });
+    await expect(page.locator('[data-cursor="lock"]')).toHaveAttribute("data-dark", "");
+  });
+
   test("the logo keeps its size in the menu and the links are easy to hit", async ({ page }) => {
     await visit(page, "/projekty");
     await page.waitForTimeout(1500);

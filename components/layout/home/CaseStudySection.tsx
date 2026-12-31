@@ -6,7 +6,6 @@ import { CASE_STUDY } from "@/types/caseStudy";
 import { projectBySlug } from "@/types/projects";
 import ClientVoice from "./ClientVoice";
 import Highlight from "./Highlight";
-import SampleTag from "./SampleTag";
 import SceneSection from "./SceneSection";
 
 const SCRIBBLE = [
@@ -23,7 +22,7 @@ const CaseStudySection: FC = () => {
     <SceneSection
       scene="caseStudy"
       data-case
-      data-with-sample={sample || undefined}
+      data-sample={sample || undefined}
       className="relative overflow-hidden px-side py-[clamp(80px,10vw,150px)] font-text tracking-normal text-ink"
     >
       <h2 className="font-heading text-h2/[1.02] font-semibold tracking-heading">{title} <Highlight>{highlight}</Highlight></h2>
@@ -38,7 +37,7 @@ const CaseStudySection: FC = () => {
           <div className={FACT}><dt className={TERM}>Problém</dt><dd className="m-0">{problem}</dd></div>
           <div className={FACT}><dt className={TERM}>Řešení</dt><dd className="m-0">{solution}</dd></div>
           <div className={FACT}>
-            <dt className={TERM}>Výsledek{sample && <SampleTag className="ml-3 align-middle"/>}</dt>
+            <dt className={TERM}>Výsledek</dt>
             <dd className="m-0">
               <b data-count={growth} className="mt-1 mb-2 block font-heading text-[clamp(44px,5.6vw,92px)]/none font-semibold tracking-heading whitespace-nowrap">
                 +{growth.toLocaleString("cs")} %
