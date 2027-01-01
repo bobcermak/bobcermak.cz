@@ -3,6 +3,7 @@
 import { Fragment, useEffect, useRef, type FC } from "react";
 import { jumbleLetters, MARK_DRAWN } from "@/lib/motion/jumble";
 import { playOnView } from "@/lib/motion/playOnView";
+import { useTextSwap } from "./useTextSwap";
 
 const WORD = [
   "relative isolate inline-block font-bold leading-[1.3]",
@@ -21,6 +22,7 @@ const BAR = [
 const MarkedText: FC<{ children: string }> = ({ children }) => {
   const word = useRef<HTMLSpanElement>(null);
   const bar = useRef<HTMLElement>(null);
+  const letters = useTextSwap(children);
 
   useEffect(() => {
     const control = word.current!.closest("a, button")!;
@@ -39,15 +41,17 @@ const MarkedText: FC<{ children: string }> = ({ children }) => {
     <span ref={word} data-brush className={WORD}>
       <i ref={bar} data-bar aria-hidden="true" className={BAR}/>
       <span className="sr-only">{children}</span>
-      <span aria-hidden="true" className="select-none">
-        {children.split(" ").map((part, place) => (
-          <Fragment key={place}>
-            {place > 0 && " "}
-            <span className="whitespace-nowrap">
-              {[...part].map((letter, index) => <span key={index} data-letter className="inline-block">{letter}</span>)}
-            </span>
-          </Fragment>
-        ))}
+      <span ref={letters} aria-hidden="true" className="relative inline-block select-none">
+        <span className="inline-block">
+          {children.split(" ").map((part, place) => (
+            <Fragment key={place}>
+              {place > 0 && " "}
+              <span className="whitespace-nowrap">
+                {[...part].map((letter, index) => <span key={index} data-letter className="inline-block">{letter}</span>)}
+              </span>
+            </Fragment>
+          ))}
+        </span>
       </span>
     </span>
   );

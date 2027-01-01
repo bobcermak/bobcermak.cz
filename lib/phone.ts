@@ -52,6 +52,13 @@ export const phoneError = (countryId: string, otherCode: string, digits: string)
     ? `Za předvolbou +${country.code} má být ${country.min} číslic, teď jich je ${count}.`
     : `Zkontrolujte číslo, za +${country.code} má být ${country.min} až ${country.max} číslic.`;
 };
+// Cuts the digits to the longest number of the country and takes off its own code typed without a plus
+export const fitDigits = (digits: string, countryId: string, otherCode: string) => {
+  const { id, code, min, max } = countryOf(countryId);
+  if (id === OTHER_COUNTRY) return digits.slice(0, Math.min(max, 15 - otherCode.length));
+  if (min !== max || !digits.startsWith(code)) return digits.slice(0, max);
+  return digits.length < code.length + max ? digits : digits.slice(code.length, code.length + max);
+};
 const split = (international: string) => {
   const digits = international.slice(1);
   const known = PHONE_COUNTRIES.find((item) => item.code && digits.startsWith(item.code));

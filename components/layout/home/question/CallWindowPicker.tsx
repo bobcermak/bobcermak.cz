@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type FC } from "react";
+import { memo, useEffect, useRef, type FC } from "react";
 import { motionAllowed } from "@/lib/motion/setup";
 import { CALL_WINDOWS, type CallWindow } from "@/types/inquiry";
 
@@ -68,4 +68,4 @@ const CallWindowPicker: FC<{ open: boolean; value: CallWindow; onChange: (next: 
     </div>
   );
 };
-export default CallWindowPicker;
+export default memo(CallWindowPicker);

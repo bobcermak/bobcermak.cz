@@ -15,7 +15,7 @@ Kód: `app/`, `types/`, `lib/seo/`, `lib/projects.ts`. Požadavky: FR-004 až FR
 
 Stránky se obnovují nejdřív po 5 minutách, protože layout čte nastavení webu s touto platností.
 
-Texty jsou v `types/` a v komponentách. Projekty jsou na dvou místech: ty na homepage v `types/projects.ts`, všechny v `types/projectCatalog.ts`. Sloučí je T-033.
+Texty jsou v `types/` a v komponentách. Projekty jsou na dvou místech: ty na homepage v `types/projects.ts`, všechny v `types/projectCatalog.ts`. Sloučí je T-034.
 
 Neznámá adresa ukáže „Tady nic není“ (`app/not-found.tsx`). Když stránka spadne, `app/error.tsx` ukáže tlačítko na nový pokus, telefon a e-mail. Chybu v samotném layoutu nezachytí.
 
@@ -27,7 +27,7 @@ Strukturovaná data skládá `lib/seo/structuredData.ts`, textovou verzi webu pr
 
 Limetková plocha s nadpisem, nakresleným oknem, větou, dvěma tlačítky a seznamem 12 služeb (`components/layout/hero/`). Další sekce přes ni přejede. Pohyb lupy popisuje [motion.md](motion.md#hero-a-lupa).
 
-- Služby jsou v `types/serviceLinks.ts`. Dokud nemají stránky, vedou všechny na kalkulačku. T-034 tam přepne `SERVICE_PAGES_READY` a povedou na `/sluzby/<slug>`.
+- Služby jsou v `types/serviceLinks.ts`. Dokud nemají stránky, vedou všechny na kalkulačku. T-035 tam přepne `SERVICE_PAGES_READY` a povedou na `/sluzby/<slug>`.
 - „Nezávazný 20min hovor“ vede na kontakt, domluvení hovoru přidá T-028.
 - Nadpis a podmalovaná slova jsou v `components/layout/scene/`, aby je použily i další stránky.
 - Texty `heroEyebrow` a `heroAvailable` z nastavení webu nové hero neukazuje.
@@ -41,7 +41,7 @@ Klepnutí na slevu pod sklem si od serveru vyžádá kód (`POST /api/discount`,
 - Kdo už slevu má, dostane jen toast.
 - Když `DISCOUNT_SECRET` chybí, stránka samolepku ani slevu nevykreslí. Homepage se generuje předem, klíč proto musí být nastavený už při buildu.
 - Na slevu dosáhne i klávesnice a čtečka skrytým tlačítkem.
-- Okno slibuje, že se sleva započítá v kalkulačce. To splní až T-040, do té doby se web se slevou nesmí nasadit.
+- Okno slibuje, že se sleva započítá v kalkulačce. To splní až T-029, do té doby se web se slevou nesmí nasadit.
 
 ## Homepage
 
@@ -49,17 +49,17 @@ Sekce jsou v `components/layout/home/`, texty v `types/homepage.ts`, `needs.ts`,
 
 - Kotvy: `#sluzby`, `#projekty`, `#postup`, `#lupa`, `#ceny`, `#kalkulacka`, `#voucher`, `#otazky`, `#bob`, `#kontakt`. Starší `#napis-mi` vede na dotaz.
 - Na počítači jde obrázek projektu za myší nebo se ukáže u řádku vybraného klávesnicí. Na telefonu je u každého řádku.
-- Vybrané projekty a „Celý příběh“ vedou na `/projekty`, na stránku projektu je přepne T-033.
+- Vybrané projekty a „Celý příběh“ vedou na `/projekty`, na stránku projektu je přepne T-034.
 - Pozvánka k Lupě přenese zadanou adresu na `/lupa` přes paměť karty (`bc-lupa-v1`), ne v odkazu. Vouchery vedou na `/vouchery` a `/vouchery/darovat`. Sekce jsou vidět, i když tyhle stránky zatím nejsou (D-065).
 - Tlačítko videa je jen u recenze, která video má. Výjimka je ukázková případová studie mimo živý web: tlačítko tam je podle návrhu a po kliknutí řekne, že video ještě není. Video se načte až po kliknutí.
 - Otázky a ceny se rozbalují po jedné. Bez JavaScriptu, nebo když se skript do 5 s nenačte, jsou rozbalené všechny.
-- Kalkulačka má do T-040 starý vzhled. Stará ukazuje staré ceny, které nesedí se sekcí nad ní, a tyká. Web se s ní nesmí nasadit.
+- Kalkulačka má do T-029 starý vzhled. Stará ukazuje staré ceny, které nesedí se sekcí nad ní, a tyká. Web se s ní nesmí nasadit.
 
 ### Odkaz s předvolbou
 
 Ceny v sekcích se počítají z `types/pricing.ts` (`lib/needs.ts`). Volba v „Kolik to stojí“ a tlačítka s cenou vedou na `/?chci=<volba>&polozky=<id,id>#kalkulacka`. `chci` je `byt-videt`, `system`, `prodavat`, `aplikace`, `znacka`, `zlepsit-web`, `ai` nebo `kontrola`. `polozky` jsou ID z [ceníku](pricing.md#ceník-v-kódu-a-výpočet) včetně balíčku `start`, `byznys` nebo `app`.
 
-Předvolbu zatím nikdo nečte, umí ji až nová kalkulačka (T-040). Ta ji přečte v prohlížeči, aby stránka zůstala předem vygenerovaná, a neznámé hodnoty vynechá.
+Předvolbu zatím nikdo nečte, umí ji až nová kalkulačka (T-029). Ta ji přečte v prohlížeči, aby stránka zůstala předem vygenerovaná, a neznámé hodnoty vynechá.
 
 ## Ukázková data
 
@@ -99,7 +99,7 @@ Vzhled a texty určuje [prototyp](vzhled.md), tady je, co stránka je, odkud ber
 
 `/lupa` popisuje [web-check.md](web-check.md). Adresa `/sluzby` přesměruje na `/#sluzby`. Neznámý projekt nebo služba vrátí 404.
 
-Když stránka spadne, rozepsaný dotaz zůstane, výběr v kalkulačce doplní T-040.
+Když stránka spadne, rozepsaný dotaz zůstane, výběr v kalkulačce doplní T-029.
 
 ### Projekty (návrh)
 

@@ -39,7 +39,7 @@ const send = async (input: InquiryInput): Promise<InquiryState> => {
 const confirmation = ({ email, phone, callWindow }: InquiryInput, copied: boolean) => {
   if (phone) {
     const { when, between } = callWindowOf(callWindow);
-    return [`Zavolám vám na ${showPhone(phone)}${when}, ve všední den mezi ${between}.`];
+    return [`Zavolám vám na ${showPhone(phone)}${when}, ve všední den mezi ${between}.`, "Předtím vám napíšu zprávu, jestli se den a hodina hodí."];
   }
   return [
     `Odpovím do ${REPLY_WITHIN_HOURS} hodin na ${email}.`,
@@ -73,6 +73,7 @@ const QuestionForm: FC = () => {
     setMessage(next);
     setFailure("");
   }, []);
+  const checkContact = useCallback(() => setErrors((current) => (current.contact ? current : { ...current, contact: true })), []);
   const submit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (busy.current) return;
@@ -125,6 +126,7 @@ const QuestionForm: FC = () => {
           <div className="relative mt-1.75">
             <input
               id="question-name"
+              name="name"
               type="text"
               autoComplete="name"
               maxLength={NAME_MAX}
@@ -139,7 +141,7 @@ const QuestionForm: FC = () => {
           </div>
         </div>
         <div>
-          <ContactField readOnly={sending} contact={contact} error={contactError} inputRef={contactRef}/>
+          <ContactField readOnly={sending} contact={contact} error={contactError} onCheck={checkContact} inputRef={contactRef}/>
           <CallWindowPicker open={contact.isPhone} value={callWindow} onChange={setCallWindow}/>
         </div>
         <MessageField readOnly={sending} value={message} onChange={edit} error={messageError} sentCount={sentCount} fieldRef={messageRef}/>

@@ -33,7 +33,7 @@ Předloha je v [prototypu](https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf) ve
 
 - Předmět kalkulace používá název základu a cenu z `summarize`, ne přepsaný text.
 - Neuložená kalkulace je e-mail Bobovi s limetkovým rámečkem „Neuložená poptávka“ nad rozpisem. Opožděná má na stejném místě rámeček „Opožděná kalkulace“ s časem odeslání a informací, jestli první e-mail možná už dorazil.
-- `summarize` a `summarizeStored` vrací hlavní a měsíční částku zvlášť a u řádků příznak součtu. Rozpis ukáže všechny řádky, všechny součty jsou výraznější. Pod ním je věta, že cena je orientační a Bob není plátce DPH. Se slevou přibude „Sleva 5 % platí jednou na zákazníka.“ Poznámku zákazníka přidá T-040, do té doby se její blok nevykreslí.
+- `summarize` a `summarizeStored` vrací hlavní a měsíční částku zvlášť a u řádků příznak součtu. Rozpis ukáže všechny řádky, všechny součty jsou výraznější. Pod ním je věta, že cena je orientační a Bob není plátce DPH. Se slevou přibude „Sleva 5 % platí jednou na zákazníka.“ Poznámku zákazníka přidá T-029, do té doby se její blok nevykreslí.
 - Dotaz zákazníkovi opíše jeho zprávu. Bob v tom svém vidí kontakt, jméno, téma a zprávu. Kdo přišel přes akci, má ji v rámečku s textem z nastavení webu a Bob u něj uvidí, že má na akci nárok, i v předmětu. Ostatním se rámeček neukáže. Výchozí text akce v kódu vyká, text v živé databázi upraví T-049.
 - Text od návštěvníka je vždy prostý text se zachovanými řádky, dlouhé slovo nebo adresa se zalomí. Jméno se neoslovuje, e-mail začíná „Dobrý den“.
 - U Lupy je číslo výsledku text, protože se mění a kontrol může proběhnout míň než 8. Chyby jsou první a mají obrys s vykřičníkem, splněné body limetkovou fajfku. Kontrola, která neproběhla nebo by se dala zlepšit, má vlastní znak a stav slovy, nakreslí je T-042.
@@ -45,7 +45,7 @@ Předloha je v [prototypu](https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf) ve
 
 ## Stavba
 
-- Nové díly jsou v `components/emails/mail/` vedle starých. Staré (`EmailShell`, `EmailLogo`, `emailTheme`, `PriceBreakdown`, `ProcessSteps`) používá ještě `LeadCustomerEmail` a smaže je s ním T-040. Logo v nich už je nové (`logo.png`).
+- Nové díly jsou v `components/emails/mail/` vedle starých. Staré (`EmailShell`, `EmailLogo`, `emailTheme`, `PriceBreakdown`, `ProcessSteps`) používá ještě `LeadCustomerEmail` a smaže je s ním T-029. Logo v nich už je nové (`logo.png`).
 - Rozložení je z tabulek a stylů přímo na prvcích, přes React Email. Styl v hlavičce jen vylepšuje: telefon, Gmail na iPhonu a písma. E-mail musí být čitelný i bez něj.
 - Každý pás má barvu pozadí i textu na stejné buňce, aby text nezmizel, když aplikace jednu z nich změní.
 - Písma jsou Unbounded a Onest s náhradou Google Sans, Roboto a Arial. Gmail a Outlook vlastní písma nenačtou, proto jsou nadpisy, názvy kroků a popisky tlačítek obrázky (Bob, 2026-12-29). Hlavní i měsíční částka se skládá z obrázků číslic, stejná částka je v rozpisu i textem. Jména, adresy, názvy položek a delší text zůstávají textem a v Gmailu mají náhradní písmo.
@@ -63,7 +63,7 @@ Obrázky jsou v `public/email/` a e-mail je načítá z `https://bobcermak.cz/em
 
 - Texty kreslí `node scripts/draw-email-texts.mjs` (potřebuje Chrome) a zapíše jejich rozměry do `components/emails/mail/textImages.ts`. Existující obrázek přeskočí.
 - Soubor, který už v nějakém e-mailu odešel, se nepřepisuje ani nemaže. Změněný obrázek dostane nové jméno.
-- Adresu jde změnit přes `EMAIL_ASSETS_URL`. Do spuštění nového webu obrázky na živém webu nejsou, zkoušky je proto berou z veřejného repa z větve `redesign`, kam se musí nejdřív nahrát. Skript ověří každý soubor z `public/email/`, a když jediný chybí, skončí chybou a nic nepošle.
+- Adresu jde změnit přes `EMAIL_ASSETS_URL`. Do spuštění nového webu obrázky na živém webu nejsou, zkušební prostředí (místní vývoj i náhled) a zkušební skript je proto berou z veřejného repa z větve `redesign`, kam se musí nejdřív nahrát. Skript ověří každý soubor z `public/email/`, a když jediný chybí, skončí chybou a nic nepošle.
 
 ## Zkouška ve schránkách
 
@@ -81,7 +81,7 @@ Zkouší se Gmail na počítači a v telefonu, Seznam a Outlook (web i program p
 
 ## Konfigurace
 
-`EMAIL_ASSETS_URL`: nepovinná adresa složky s obrázky, výchozí `https://bobcermak.cz/email`. Na živém webu se nenastavuje.
+`EMAIL_ASSETS_URL`: nepovinná adresa složky s obrázky, výchozí je na produkci `https://bobcermak.cz/email`, jinde veřejné repo. Na živém webu se nenastavuje.
 
 ## Dotaz s telefonem
 
@@ -89,6 +89,7 @@ Jde jen Bobovi a používá stejné díly jako dotaz Bobovi. Předmět je „Nov
 
 - Zavolat je odkaz `tel:`. Číslo je i v textu velkým písmem, protože na počítači odkaz nemusí nic otevřít.
 - V rámečku je, kdy se zákazníkovi hodí zavolat.
+- Nad ním je hotová zpráva zákazníkovi ke zkopírování (Bob 2027-01-01): návrh nejbližšího pracovního dne bez svátků a hodiny podle zvolené doby (`lib/callProposal.ts`). Kopírovací tlačítko v e-mailu nejde, pod textem je odkaz, který zprávu otevře jako SMS. Potvrzení na webu zákazníkovi řekne, že zpráva přijde.
 
 ## Žádost o hovor (návrh)
 

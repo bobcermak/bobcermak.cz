@@ -7,7 +7,7 @@ import NoticeBox from "./mail/NoticeBox";
 import OwnerFooter from "./mail/OwnerFooter";
 import QuietLink from "./mail/QuietLink";
 import VisitorText from "./mail/VisitorText";
-import { mailtoHref, WHITE } from "./mail/theme";
+import { LIME, mailtoHref, WHITE } from "./mail/theme";
 import { showPhone } from "@/lib/phone";
 import { INQUIRY_TOPIC } from "@/types/inquiry";
 
@@ -16,11 +16,12 @@ type ContactOwnerEmailProps = {
   customer: string;
   phone?: string;
   callTime?: string;
+  proposal?: string;
   name: string;
   message: string;
   promoLabel?: string;
 };
-const ContactOwnerEmail: FC<ContactOwnerEmailProps> = ({ subject, customer, phone, callTime, name, message, promoLabel }) => {
+const ContactOwnerEmail: FC<ContactOwnerEmailProps> = ({ subject, customer, phone, callTime, proposal, name, message, promoLabel }) => {
   const contactHref = phone ? `tel:${phone}` : mailtoHref(customer);
   return (
     <MailLayout subject={subject} preview={message.slice(0, 120)} image="h-bob-dotaz-2.png" headline="Nový dotaz." dark>
@@ -38,6 +39,18 @@ const ContactOwnerEmail: FC<ContactOwnerEmailProps> = ({ subject, customer, phon
           <NoticeBox label="Má nárok na akci">
             {promoLabel}
           </NoticeBox>
+        </Band>
+      )}
+      {phone && proposal && (
+        <Band padding="28px 36px 0">
+          <NoticeBox label="Nejdřív poslat zprávu, text ke zkopírování">
+            <span style={{ userSelect: "all" }}>{proposal}</span>
+          </NoticeBox>
+          <MailText bold={600} margin="12px 0 0">
+            <a href={`sms:${phone}?&body=${encodeURIComponent(proposal)}`} style={{ color: LIME }}>
+              <span style={{ color: LIME }}>Otevřít v telefonu jako SMS</span>
+            </a>
+          </MailText>
         </Band>
       )}
       {callTime && (

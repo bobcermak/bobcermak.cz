@@ -2,13 +2,14 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { keepKnown, readKnown } from "@/lib/knownContact";
-import { codeLength, countryOf, groupDigits, normalizePhone, OTHER_COUNTRY, PHONE_COUNTRIES, phoneError, showPhone, type PhoneCountry } from "@/lib/phone";
+import { codeLength, countryOf, fitDigits, groupDigits, normalizePhone, OTHER_COUNTRY, PHONE_COUNTRIES, phoneError, showPhone, type PhoneCountry } from "@/lib/phone";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 type Contact = { value: string; isPhone: boolean; chosen: boolean; country: string; code: string };
 export const EMPTY: Contact = { value: "", isPhone: false, chosen: false, country: "cz", code: "" };
+export const countDigits = (value: string) => value.replace(/\D/g, "").length;
 // One field for both, digits turn it into a phone number with a country code and letters turn it back
-export const readTyped = (previous: Contact, typed: string, atEnd: boolean): Contact => {
+export const readTyped = (previous: Contact, typed: string): Contact => {
   let value = typed.trim() ? typed : typed.trim();
   const short = value.trim();
   const isPhone = short
@@ -28,10 +29,15 @@ export const readTyped = (previous: Contact, typed: string, atEnd: boolean): Con
     value = digits.slice(length);
   }
   if (country !== OTHER_COUNTRY && !["cz", "pl"].includes(country)) value = value.replace(/^\s*0/, "");
-  if (atEnd && /^[\d\s]+$/.test(value)) value = groupDigits(value.replace(/\D/g, ""), countryOf(country).groups);
+  if (/[^\d\s]/.test(value)) return { ...previous, isPhone, country, code, value };
+  const digits = value.replace(/\D/g, "");
+  const fitting = fitDigits(digits, country, code);
+  const full = previous.isPhone && country === previous.country && countDigits(previous.value) === fitting.length;
+  const oneTooMany = full && digits.length === fitting.length + 1 && digits.startsWith(fitting);
+  value = oneTooMany ? previous.value : groupDigits(fitting, countryOf(country).groups);
   return { ...previous, isPhone, country, code, value };
 };
-const fromInternational = (phone: string): Contact => readTyped({ ...EMPTY, isPhone: true }, showPhone(phone), true);
+const fromInternational = (phone: string): Contact => readTyped({ ...EMPTY, isPhone: true }, showPhone(phone));
 const international = ({ value, country, code }: Contact) => `+${countryOf(country).code || code}${value.replace(/\D/g, "")}`;
 
 export const useContactField = () => {
@@ -49,7 +55,7 @@ export const useContactField = () => {
     window.addEventListener("bc-known", fill);
     return () => window.removeEventListener("bc-known", fill);
   }, []);
-  const type = useCallback((typed: string, atEnd = true) => setContact((current) => readTyped(current, typed, atEnd)), []);
+  const type = useCallback((typed: string) => setContact((current) => readTyped(current, typed)), []);
   const typeCode = useCallback((typed: string) => {
     const digits = typed.replace(/\D/g, "").replace(/^0+/, "");
     const length = codeLength(digits);
@@ -65,6 +71,7 @@ export const useContactField = () => {
   }, []);
   const error = () => {
     const typed = contact.value.trim();
+    if (typed.startsWith("+")) return `Předvolba ${typed} není celá.`;
     if (contact.isPhone) return phoneError(contact.country, contact.code, typed.replace(/\D/g, ""));
     if (!typed) return "Doplňte e-mail nebo telefon, ať mám kam odpovědět.";
     if (EMAIL.test(typed)) return "";

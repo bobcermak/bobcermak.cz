@@ -130,7 +130,7 @@
 }
 
 @custom-variant over-lime ([data-surface="lime"] &);
-@custom-variant over-dark ([data-surface="dark"] &);
+@custom-variant over-dark ([data-surface="dark"] &:not(:where([data-surface="dark"] dialog:not([data-surface="dark"]) *)));
 @custom-variant short (@media (max-height: 560px));
 @custom-variant active {
   &:active {
@@ -260,7 +260,7 @@ body {
   box-shadow: 0 0 0 3px var(--color-lime);
 }
 
-[data-surface="dark"] :focus-visible {
+[data-surface="dark"] :focus-visible:not(:where([data-surface="dark"] dialog:not([data-surface="dark"]) *)) {
   outline-color: var(--color-paper);
 }
 

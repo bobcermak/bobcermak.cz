@@ -15,7 +15,7 @@ const CORNER = [
   "group-data-[cursor=pen]/cursor:opacity-0 group-data-[cursor=cross]/cursor:opacity-0 group-data-[cursor=off]/cursor:opacity-0",
 ].join(" ");
 const CORNERS = ["border-t-3 border-l-3", "border-t-3 border-r-3", "border-r-3 border-b-3", "border-b-3 border-l-3"];
-const DOT = "absolute top-0 left-0 size-2 bg-(--main) opacity-0 group-data-[cursor=free]/cursor:opacity-100";
+const DOT = "absolute top-0 left-0 size-2 bg-(--main) opacity-0 group-data-[cursor=free]/cursor:opacity-100 group-data-point/cursor:bg-paper group-data-point/cursor:outline-3 group-data-point/cursor:outline-ink group-data-point/cursor:opacity-100";
 const PENCIL = [
   "absolute top-0 left-0 size-8.5 max-w-none overflow-visible opacity-0 group-data-[cursor=pen]/cursor:opacity-100",
   "group-data-dark/cursor:[--main:var(--color-ink)]",

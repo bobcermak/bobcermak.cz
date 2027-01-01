@@ -50,7 +50,8 @@ Scény spouštěné scrollem jsou v `lib/motion/scenes.ts`, na telefonu běží 
 - **Jak to půjde:** tužka kreslí vlnu a rozsvítí krok, kterým projde. Na telefonu vede vlna shora dolů.
 - **Projekty:** obrázek se namaluje pod myší (`lib/motion/projectPreview.ts`). Obrázek otevřený klávesnicí jde při scrollu se svým řádkem a zmizí, když řádek odjede. Na telefonu se každý namaluje jednou.
 - **Zvýrazněné slovo v nadpisu** (projekty, případová studie, otázky) se vybarví podle scrollu.
-- **Máte dotaz?:** pole po kliknutí obtáhne čára a lehce zapruží, předvolba se k číslu vkutálí a při změně země se vlajka otočí, ikony volby hovoru se nakreslí. Ciferník, návrh opravy e-mailu i chyba mají i odchod: React prvek odebere a `lib/motion/leave.ts` ho na tu chvíli vrátí, skrytý pro čtečku. Odkazy ve větě a textové akce na celém webu kreslí `MarkedText` (odkaz `DrawnLink`): čára se při prvním zobrazení natáhne zleva, při najetí vyskočí do bloku a písmena udělají přemet (`lib/motion/jumble.ts`). Rozběhnutá vlna písmen se nikdy neutne.
+- **Potvrzení „Mám to.“:** po dokreslení se fajfka vymění za dvě rovné čáry. Lomenou čáru vyhlazuje Chrome hrubě a její hrany vypadají rozmazaně. Po 10 s se návštěvník sám vrátí na web na stejné místo, odpočet je pod tlačítkem, „Zůstat tady“ ho vypne a ve skryté kartě stojí (`ReturnCountdown`, Bob 2027-01-01).
+- **Máte dotaz?:** pole po kliknutí obtáhne čára a lehce zapruží, předvolba se k číslu vkutálí a při změně země se vlajka otočí, ikony volby hovoru se nakreslí. Ciferník, návrh opravy e-mailu i chyba mají i odchod: React prvek odebere a `lib/motion/leave.ts` ho na tu chvíli vrátí, skrytý pro čtečku. Odkazy ve větě a textové akce na celém webu kreslí `MarkedText` (odkaz `DrawnLink`): čára se při prvním zobrazení natáhne zleva, při najetí vyskočí do bloku a písmena udělají přemet (`lib/motion/jumble.ts`). Rozběhnutá vlna písmen se nikdy neutne. Text, který se mění na místě (Kopírovat, Uloženo, Smazat, popisky tlačítek), vymění `SwapText`: starý vyjede nahoru, nový vjede zespodu a šířka se plynule dorovná.
 - **Jsem Bob:** nakreslí se jednou, až je sekce opravdu vidět. Čára od nápisu Liberec se pod fotkou stočí doprava, obloukem klesá a v 62 % šířky zajede za další sekci (`layWideLine`). Na telefonu vyjede mezerou mezi fotkou a nadpisem ven, vrátí se vedle podpisu a zajede za další sekci na stejném místě (`layPhoneLine`). Kreslí se podle scrollu, celá je ve chvíli, kdy je vidět spodní okraj sekce, a zpátky už nemizí (`drawLine`). Fotka se pak naklání za myší, na telefonu se při scrollu lehce posouvá (`movePhoto` v `lib/motion/aboutScene.ts`).
 - **Rozbalování** otázek a cen je vždy plynulé. Otázku zavře i klepnutí na její odpověď, označení textu myší ne. Když se změní výška stránky, scény se přeměří.
 - **Otevření s kotvou:** `lib/motion/holdAnchor.ts` drží cíl na místě první 3 s, dokud se návštěvník nepohne.
@@ -67,7 +68,7 @@ Chování a vzhled popisuje FR-017 a [vzhled.md](vzhled.md#kurzor-logo-a-navigac
 - Symbol bc se všude kreslí a maže přes `lib/motion/markStroke.ts` (úvod hlavičky má stejný průběh v `@keyframes mark`). Přeskočí cestu, kterou čára jede po sobě zpátky, jinak by se kresba u nohy „b“ zastavila.
 - Odkazy v hlavičce stojí na celých pixelech (`lib/motion/wholePixels.ts`), jinak se tahy písmen rozmažou a text působí tenčí.
 - Odkazy v hlavičce, které spolkla žížala, nejdou vybrat klávesou Tab, hamburger obsahuje všechny.
-- „Spočítat cenu“ vede na `/#kalkulacka`. Panel s rychlou kalkulačkou dodá T-040. Blog přidá jeho vlastní návrh.
+- „Spočítat cenu“ vede na `/#kalkulacka`. Panel s rychlou kalkulačkou dodá T-029. Blog přidá jeho vlastní návrh.
 - Bez JavaScriptu se menu na telefonu neotevře, obsah stránky a patička fungují dál.
 
 ## Kurzor a čára místo posuvníku
@@ -102,7 +103,7 @@ Kreslí je `PageFrame` v layoutu, vzhled popisuje [vzhled.md](vzhled.md#kurzor-l
 - **Chyba odeslání** (`SendError.tsx`) nabídne nový pokus, telefon a e-mail. Po zavření zůstane hláška ve formuláři a vyplněná pole se nemažou. Stejně se chová ztracené spojení.
 - Lišta cookies není okno: neblokuje stránku. Sušenka jde ukousnout, po „Ano“ ji lišta sní, po „Ne“ odletí.
 - Při omezeném pohybu se vše jen ukáže a zmizí.
-- Stará okna `Modal`, `FormSuccessModal` a `FormErrorModal` používá už jen stará kalkulačka a detail projektu, smaže je T-040.
+- Stará okna `Modal`, `FormSuccessModal` a `FormErrorModal` používá už jen stará kalkulačka a detail projektu. `Modal` smaže T-034, zbylá dvě T-029.
 
 ## Společný základ nového webu (návrh)
 

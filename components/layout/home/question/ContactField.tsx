@@ -1,22 +1,53 @@
 "use client";
 
-import { useCallback, useId, useRef, useState, type FC, type RefObject } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type FC, type RefObject } from "react";
 import ErrorBubble from "@/components/forms/ErrorBubble";
 import MailHint from "@/components/forms/MailHint";
 import { drawFieldOutline } from "@/lib/motion/fieldOutline";
 import { codeLength, countryOf, OTHER_COUNTRY, type PhoneCountry } from "@/lib/phone";
 import PhoneDial from "./PhoneDial";
 import PrefixButton from "./PrefixButton";
+import DrawnCheck from "./DrawnCheck";
 import { FIELD, LABEL } from "./styles";
-import type { ContactState } from "./useContactField";
+import { countDigits, type ContactState } from "./useContactField";
 
-type ContactFieldProps = { readOnly: boolean; contact: ContactState; error: string; inputRef: RefObject<HTMLInputElement | null> };
-const ContactField: FC<ContactFieldProps> = ({ readOnly, contact, error, inputRef }) => {
+const CHECK_MS = 900;
+
+type ContactFieldProps = { readOnly: boolean; contact: ContactState; error: string; onCheck: () => void; inputRef: RefObject<HTMLInputElement | null> };
+const ContactField: FC<ContactFieldProps> = ({ readOnly, contact, error, onCheck, inputRef }) => {
   const id = useId();
   const button = useRef<HTMLButtonElement>(null);
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const country = countryOf(contact.country);
   const other = contact.country === OTHER_COUNTRY;
+  const digitsAfter = useRef<number | null>(null);
+  const { value, isPhone } = contact;
+  const count = countDigits(value);
+  const complete = isPhone && !contact.error();
+
+  useEffect(() => {
+    if (!isPhone || !value) return;
+    const timer = setTimeout(onCheck, CHECK_MS);
+    return () => clearTimeout(timer);
+  }, [value, isPhone, onCheck]);
+  useLayoutEffect(() => {
+    const input = inputRef.current;
+    const after = digitsAfter.current;
+    digitsAfter.current = null;
+    if (!input || !isPhone || after === null) return;
+    let place = input.value.length;
+    for (let left = after; left > 0 && place > 0; ) if (/\d/.test(input.value[--place])) left--;
+    while (after && input.value[place - 1] === " ") place--;
+    input.setSelectionRange(place, place);
+  });
+  const change = (input: HTMLInputElement, deletesForward: boolean) => {
+    const caret = input.selectionStart ?? input.value.length;
+    const before = input.value.slice(0, caret);
+    let after = input.value.slice(caret);
+    if (deletesForward && isPhone && countDigits(before + after) === count) after = after.replace(/\d/, "");
+    digitsAfter.current = countDigits(after);
+    contact.type(before + after);
+  };
   const close = useCallback(
     (refocus: boolean) => {
       setAnchor(null);
@@ -35,7 +66,11 @@ const ContactField: FC<ContactFieldProps> = ({ readOnly, contact, error, inputRe
     if (digits && digits.length >= codeLength(digits)) requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }));
   };
   return (
-    <div>
+    <div
+      onBlur={(event) => {
+        if (value.trim() && !event.currentTarget.contains(event.relatedTarget)) onCheck();
+      }}
+    >
       <label htmlFor={id} className={LABEL}>E-mail nebo telefon</label>
       <div className={`mt-1.75 flex ${other ? "gap-1.25" : "gap-1.5"}`}>
         {contact.isPhone && (
@@ -66,21 +101,27 @@ const ContactField: FC<ContactFieldProps> = ({ readOnly, contact, error, inputRe
           <input
             ref={inputRef}
             id={id}
+            name={isPhone || /^[\d+]/.test(value) ? "tel" : "email"}
             type="text"
             inputMode="email"
-            autoComplete="email"
+            autoComplete={isPhone || /^[\d+]/.test(value) ? "tel" : "email"}
             autoCapitalize="none"
             spellCheck={false}
             placeholder={contact.isPhone ? country.example : "jan@firma.cz nebo 777 123 456"}
             value={contact.value}
             readOnly={readOnly}
-            onChange={(event) => contact.type(event.target.value, event.target.selectionStart === event.target.value.length)}
+            onChange={(event) => change(event.target, (event.nativeEvent as InputEvent).inputType === "deleteContentForward")}
             onFocus={(event) => drawFieldOutline(event.currentTarget)}
             onBlur={contact.keep}
             aria-invalid={!!error || undefined}
             aria-describedby={`${id}-error`}
-            className={FIELD}
+            className={`${FIELD} ${isPhone ? "pr-16!" : ""}`}
           />
+          {isPhone && count > 0 && (
+            <span aria-hidden="true" className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-[15px] font-bold text-on-dark-soft tabular-nums">
+              {complete ? <DrawnCheck/> : country.min === country.max && !value.startsWith("+") && `${count}/${country.max}`}
+            </span>
+          )}
         </div>
       </div>
       <MailHint

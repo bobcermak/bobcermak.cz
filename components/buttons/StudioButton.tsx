@@ -6,6 +6,7 @@ import Icon from "@/components/icons/Icon";
 import type { IconName } from "@/components/icons/paths";
 import { attachMagnet } from "@/lib/motion/magnet";
 import SiteLink from "./SiteLink";
+import SwapText from "./SwapText";
 
 const ROOT = "relative inline-flex min-h-14.5 gap-1 font-text text-[17px]/[1.1] font-bold tracking-normal whitespace-nowrap select-none";
 const ROOT_LIVE = "group/button cursor-pointer hover:text-(--hover-text) active:text-(--hover-text)";
@@ -45,7 +46,7 @@ const StudioButton: FC<LinkProps | NativeProps> = (props) => {
   const className = `${ROOT} ${VARIANTS[variant]} ${blocked ? "cursor-default" : ROOT_LIVE}`;
   const content = (
     <>
-      <span className={`${BLOCK} px-6.5 ${variant === "line" ? "inset-ring-2 inset-ring-(--hover-fill)" : ""}`}>{children}</span>
+      <span className={`${BLOCK} px-6.5 ${variant === "line" ? "inset-ring-2 inset-ring-(--hover-fill)" : ""}`}>{typeof children === "string" ? <SwapText>{children}</SwapText> : children}</span>
       {(shownIcon || busy) && (
         <span ref={iconRef} className={`${BLOCK} relative w-14.5 flex-none overflow-hidden`}>
           {busy && <span className="size-5 animate-spin rounded-full border-3 border-current border-r-transparent [animation-duration:0.8s] motion-reduce:[animation-duration:3s]"/>}

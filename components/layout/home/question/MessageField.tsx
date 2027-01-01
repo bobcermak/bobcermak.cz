@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState, type FC, type RefObject } from "react";
+import { memo, useEffect, useRef, useState, type FC, type RefObject } from "react";
 import MarkedText from "@/components/buttons/MarkedText";
+import SwapText from "@/components/buttons/SwapText";
 import ErrorBubble from "@/components/forms/ErrorBubble";
 import { readDraft, saveDraft } from "@/lib/draft";
 import { drawFieldOutline } from "@/lib/motion/fieldOutline";
 import { motionAllowed } from "@/lib/motion/setup";
 import { MESSAGE_MAX, QUESTION_EXAMPLES, QUESTION_STARTERS } from "@/types/contact";
+import DrawnCheck from "./DrawnCheck";
 import { FIELD, LABEL } from "./styles";
 
 const SAVE_MS = 500;
@@ -18,19 +20,6 @@ const CHIP = [
   "focus-visible:border-lime focus-visible:text-ink focus-visible:before:[clip-path:inset(0)]",
 ].join(" ");
 type Note = { kind: "saved" | "old" | "removed"; removed?: string; round: number };
-const Check: FC = () => {
-  const ref = useRef<SVGPathElement>(null);
-
-  useEffect(() => {
-    if (!motionAllowed()) return;
-    ref.current?.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 420, easing: "ease-in-out", fill: "backwards" });
-  }, []);
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="size-5 overflow-visible max-[420px]:hidden">
-      <path ref={ref} pathLength={1} d="M4 13L10 19L21 5" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" strokeDasharray="1 2" className="stroke-lime"/>
-    </svg>
-  );
-};
 const NOTES = { saved: "Uloženo", old: "Z minula", removed: "Smazáno" };
 
 type MessageFieldProps = {
@@ -178,8 +167,8 @@ const MessageField: FC<MessageFieldProps> = ({ readOnly, value, onChange, error,
         <span role="status" className="flex items-center gap-x-2.5 font-medium text-on-dark-soft">
           {note && (
             <>
-              <Check key={note.kind}/>
-              <span>{NOTES[note.kind]}</span>
+              <DrawnCheck key={note.kind} className="max-[420px]:hidden"/>
+              <SwapText>{NOTES[note.kind]}</SwapText>
               <button type="button" onClick={act} className="relative cursor-pointer text-paper after:absolute after:-inset-x-2 after:-inset-y-2.75">
                 <MarkedText>{note.kind === "removed" ? "Zpět" : "Smazat"}</MarkedText>
               </button>
@@ -195,4 +184,4 @@ const MessageField: FC<MessageFieldProps> = ({ readOnly, value, onChange, error,
     </div>
   );
 };
-export default MessageField;
+export default memo(MessageField);

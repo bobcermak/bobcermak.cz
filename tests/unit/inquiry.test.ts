@@ -2,6 +2,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 import { assertLocal, testEnv } from "../support/env.mjs";
 import { startFakeServer } from "../support/fakeServer.mjs";
 import { readDraft, saveDraft } from "@/lib/draft";
+import { proposalText, proposeCall } from "@/lib/callProposal";
 import { fixMail } from "@/lib/mailTypo";
 import { normalizePhone, phoneError, showPhone } from "@/lib/phone";
 import { EMPTY, readTyped } from "@/components/layout/home/question/useContactField";
@@ -37,14 +38,35 @@ describe("phone", () => {
 });
 
 describe("one field for e-mail and phone", () => {
-  const type = (text: string) => [...text].reduce((contact, key) => readTyped(contact, contact.value + key, true), EMPTY);
+  const type = (text: string) => [...text].reduce((contact, key) => readTyped(contact, contact.value + key), EMPTY);
 
   it.each(["123.novak@firma.cz", "777-info@firma.cz", "12.jan@seznam.cz"])("keeps every character of %s", (address) => {
     expect(type(address)).toMatchObject({ value: address, isPhone: false });
   });
 
+  it.each([["420777123456", "777 123 456"], ["7771234567", "777 123 456"], ["+420777123456", "777 123 456"]])("reads %s as %s", (typed, value) => {
+    expect(type(typed)).toMatchObject({ value, country: "cz", isPhone: true });
+  });
+
+  it("groups the number again after a change in the middle", () => {
+    expect(readTyped(type("777123456"), "777 1 456")).toMatchObject({ value: "777 145 6" });
+  });
+
   it("groups a number while it is typed", () => {
     expect(type("777123456")).toMatchObject({ value: "777 123 456", isPhone: true });
+  });
+});
+
+describe("message with a proposed call", () => {
+  it.each([
+    ["2027-01-01T22:30:00Z", "vecer", "v pondělí 4. 1. v 18:00"],
+    ["2027-01-04T10:00:00Z", "odpoledne", "v úterý 5. 1. v 16:00"],
+    ["2027-03-25T10:00:00Z", "kdykoliv", "v úterý 30. 3. v 17:00"],
+    ["2026-12-23T10:00:00Z", "kdykoliv", "v pondělí 28. 12. v 17:00"],
+    ["2027-07-01T22:30:00Z", "vecer", "ve středu 7. 7. v 18:00"],
+  ] as const)("sent at %s offers the next workday", (now, callWindow, when) => {
+    expect(proposeCall(callWindow, new Date(now))).toBe(when);
+    expect(proposalText(callWindow, new Date(now))).toContain(`Můžu vám zavolat ${when}?`);
   });
 });
 
@@ -131,6 +153,8 @@ describe("submitContact", () => {
     expect(owner.body.reply_to).toBeUndefined();
     expect(owner.body.html).toContain(`href="tel:+421901123456"`);
     expect(owner.body.text).toContain("večer");
+    expect(owner.body.text).toContain("Můžu vám zavolat v");
+    expect(owner.body.html).toContain(`href="sms:+421901123456?&amp;body=`);
   });
 
   it("AC-016.6 refuses a wrong number and stores nothing", async () => {

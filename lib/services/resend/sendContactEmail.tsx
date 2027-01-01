@@ -4,6 +4,7 @@ import { contactFrom, getResend, ownerEmail } from "./client";
 import { sendEmail } from "./send";
 import { ownerQuestionSubject, QUESTION_SUBJECT } from "./subjects";
 import { getSiteSettings } from "@/lib/services/supabase/queries/siteSettings";
+import { proposalText } from "@/lib/callProposal";
 import { showPhone } from "@/lib/phone";
 import { callWindowOf, type CallWindow } from "@/types/inquiry";
 
@@ -37,6 +38,7 @@ export const sendContactEmail = async ({ id, name, email, phone, callWindow, mes
       customer={email}
       phone={phone}
       callTime={phone ? `${callWindowOf(callWindow).label.toLowerCase()}, mezi ${callWindowOf(callWindow).between}` : undefined}
+      proposal={phone ? proposalText(callWindowOf(callWindow).id) : undefined}
       name={name}
       message={message}
       promoLabel={settings?.promoClaimLabel}

@@ -66,6 +66,7 @@ export const startCursor = ({ root, corners, dot, pencil, cross }: CursorParts) 
     if (next.closest(TEXT_FIELD)) state = "off";
     if (next.closest(OPEN_FOLD) || next.closest(WINDOW)?.matches("[data-closes]") || isBackdrop(next, mouse.x, mouse.y)) state = "cross";
     root.dataset.cursor = state;
+    root.toggleAttribute("data-point", state === "lock" && control!.matches("[data-cursor-point]"));
     root.toggleAttribute("data-dark", liesOnDark(next, held));
   };
   const step = (_time: number, delta: number) => {
@@ -126,6 +127,11 @@ export const startCursor = ({ root, corners, dot, pencil, cross }: CursorParts) 
   const press = (event: PointerEvent) => {
     pressed = event.type === "pointerdown";
   };
+  const overlaid = (event: Event) => {
+    if (event.target === root || (event as ToggleEvent).newState !== "open" || !(event.target as Element).matches("[popover]")) return;
+    if (shown) raise();
+    recheck();
+  };
   const dialogs = new MutationObserver((changes) => {
     if (shown && changes.some((change) => (change.target as Element).matches("dialog[open]"))) raise();
     recheck();
@@ -136,6 +142,7 @@ export const startCursor = ({ root, corners, dot, pencil, cross }: CursorParts) 
   window.addEventListener("scroll", recheck, { passive: true, signal });
   window.addEventListener("click", recheckSoon, { signal });
   ["pointerdown", "pointerup", "pointercancel"].forEach((name) => window.addEventListener(name, press as EventListener, { signal }));
+  document.addEventListener("toggle", overlaid, { capture: true, signal });
   page.addEventListener("pointerleave", hide, { signal });
   dialogs.observe(document, { subtree: true, attributes: true, attributeFilter: ["open"] });
   return () => {

@@ -1,3 +1,5 @@
+import { isProduction } from "@/lib/env";
+
 // The brand black has a green tint that shows when a client lightens it, e-mails use a neutral one
 export const INK = "#0a0a0a";
 export const PANEL = "#1c1c1c";
@@ -8,8 +10,9 @@ export const MUTED = "#bdbdbd";
 export const HEADING_FONT = "Unbounded,'Google Sans',Arial,Helvetica,sans-serif";
 export const BODY_FONT = "Onest,'Google Sans',Roboto,-apple-system,'Segoe UI',Arial,Helvetica,sans-serif";
 export const SITE_URL = "https://bobcermak.cz";
-const DEFAULT_ASSETS = `${SITE_URL}/email`;
-export const assetUrl = (file: string) => `${process.env.EMAIL_ASSETS_URL || DEFAULT_ASSETS}/${file}`;
+const LIVE_ASSETS = `${SITE_URL}/email`;
+const TEST_ASSETS = "https://raw.githubusercontent.com/bobcermak/bobcermak.cz/redesign/public/email";
+export const assetUrl = (file: string) => `${process.env.EMAIL_ASSETS_URL || (isProduction() ? LIVE_ASSETS : TEST_ASSETS)}/${file}`;
 // Encodes the address so nothing in it can add a hidden copy or a text to the new e-mail
 export const mailtoHref = (email: string) => `mailto:${encodeURIComponent(email).replace("%40", "@")}`;
 // Background attribute for clients that ignore the style, React types do not know it

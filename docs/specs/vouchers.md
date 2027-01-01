@@ -2,7 +2,7 @@
 
 Pokrývá konfigurátor voucheru pro podniky a prodej voucherů na Bobovy služby: objednávku, platbu, kód, fakturu a uplatnění. Vzhled popisuje [vzhled.md](vzhled.md), e-maily [emails.md](emails.md#platba-a-objednávka-voucheru-návrh). Nepatří sem prodej voucherů na webech klientů.
 
-Stav: schváleno. Vazby: T-040, D-053, D-060, D-061, D-062.
+Stav: schváleno. Vazby: T-029, D-053, D-060, D-061, D-062.
 Kód: zatím není. Požadavky: FR-010, FR-012.
 
 ## Konfigurátor pro podniky

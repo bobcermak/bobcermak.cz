@@ -2,7 +2,7 @@
 
 Pokrývá odeslání kalkulace a dotazu, ochranu proti spamu, uložení a e-maily. Výpočet ceny popisuje [pricing.md](pricing.md).
 
-Stav: platí. Vazby: T-025, T-040.
+Stav: platí. Vazby: T-025, T-029.
 Kód: `lib/actions/`, `lib/calculationInput.ts`, `lib/calculationSummary.ts`, `lib/deadline.ts`, `lib/antiSpam.ts`, `lib/leadRetry.ts`, `netlify/functions/lead-retry.mts`, `app/api/health/leads/`, `lib/services/supabase/`, `lib/services/resend/`, `components/emails/`. Požadavky: FR-002, FR-003, FR-016 (zatím nesplněné).
 
 ## Jak funguje
@@ -33,7 +33,7 @@ Web přistupuje do databáze s veřejným klíčem (`SUPABASE_ANON_KEY`) jen ze 
 
 Zápis pokusu zároveň smaže IP adresy starší než 1 den.
 
-Web slibuje smazání poptávek nejdéle do 3 let, v repu ale žádné mazání není. E-maily a IP adresy se zapisují i do logů. Souhlas a zásady zmiňují jen e-mail, jméno a parametry, takže telefon v dotazu a název podniku vyžadují jejich úpravu (T-036).
+Web slibuje smazání poptávek nejdéle do 3 let, v repu ale žádné mazání není. E-maily a IP adresy se zapisují i do logů. Souhlas a zásady zmiňují jen e-mail, jméno a parametry, takže telefon v dotazu a název podniku vyžadují jejich úpravu (T-037).
 
 ## Chyby a výpadky
 
@@ -59,7 +59,7 @@ Případy, kdy se poptávka ztratí nebo o ní Bob neví, vyřeší návrh kalku
 
 ## Odeslání kalkulace
 
-Serverová akce `submitCalculation` pro nový výběr. Stránka ji zatím nevolá, nahradí s ní `submitLead` v T-040, a to včetně části pro prohlížeč. Dotaz popisuje [sekce níže](#dotaz-a-hovor).
+Serverová akce `submitCalculation` pro nový výběr. Stránka ji zatím nevolá, nahradí s ní `submitLead` v T-029, a to včetně části pro prohlížeč. Dotaz popisuje [sekce níže](#dotaz-a-hovor).
 
 Prohlížeč pošle e-mail, souhlas, výběr, cenu, kterou návštěvník viděl, a `id` odeslání (UUID). Stejné `id` použije i při opakování a drží ho v kartě spolu s výběrem a e-mailem, takže přežije i obnovení stránky. Nové vznikne po úspěchu, po změně výběru či e-mailu a po potvrzení nové ceny ze serveru. Když první pokus prošel a jen se ztratila odpověď, vznikne tak druhý řádek a další e-maily s novou cenou, platí ten poslední. Server:
 
@@ -129,7 +129,8 @@ Dotaz posílá formulář „Máte dotaz?“ (`components/layout/home/question/`
 
 Formulář má jméno (nepovinné), jedno pole na e-mail nebo telefon a text do 2000 znaků. Téma se nevybírá, ukládá se „Dotaz“. U telefonu se ptá, kdy zavolat: `odpoledne`, `vecer`, nebo `kdykoliv`.
 
-- **Souhlas:** zaškrtávací políčko není, u tlačítka je věta „Údaje použiju jen k odpovědi“ s odkazem na osobní údaje (D-059). Kalkulačka souhlas má dál. Stránka o osobních údajích zatím popisuje starý formulář, upraví ji T-036. Nový formulář se do té doby nesmí nasadit.
+- **Souhlas:** zaškrtávací políčko není, u tlačítka je věta „Údaje použiju jen k odpovědi“ s odkazem na osobní údaje (D-059). Kalkulačka souhlas má dál. Stránka o osobních údajích zatím popisuje starý formulář, upraví ji T-037. Nový formulář se do té doby nesmí nasadit.
+- **Psaní telefonu:** mezery se srovnají po každé změně, i uprostřed čísla, a kurzor zůstane u své číslice. Číslice nad délku země pole nepustí a vlastní předvolbu napsanou bez plusu pozná. V poli je počet číslic a po dopsání fajfka, chyba se ukáže po krátké pauze nebo odchodu z pole a počítá dál. Od první číslice prohlížeč napovídá telefony místo e-mailů.
 - **Telefon** se ukládá v mezinárodním tvaru. Server si předvolbu a počet číslic ověří sám stejnou funkcí jako prohlížeč (`lib/phone.ts`).
 - **Opakování:** prohlížeč pošle `id` (UUID) a drží ho, dokud se kterékoli pole nezmění nebo formulář neodejde. Server pod ním uloží řádek a použije ho v klíči e-mailu `message-<id>-owner`, takže dvojí kliknutí ani nový pokus Bobovi nic nezdvojí. Limity a termíny jsou stejné jako u [kalkulace](#odeslání-kalkulace).
 - **Pořadí e-mailů:** nejdřív Bobovi, zákazníkovi až po jeho úspěchu. Když Resend odmítne adresu pro odpověď, e-mail Bobovi odejde znovu bez ní. Kdo nechal telefon, e-mail nedostane.

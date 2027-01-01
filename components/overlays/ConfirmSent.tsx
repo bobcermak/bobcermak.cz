@@ -7,6 +7,7 @@ import { paintCover } from "@/lib/motion/cover";
 import { MARK_DRAWN, MARK_WIPED } from "@/lib/motion/markStroke";
 import { motionAllowed } from "@/lib/motion/setup";
 import { BC_PATH } from "@/types/brand";
+import ReturnCountdown from "./ReturnCountdown";
 
 const TITLE = "Mám to.";
 const SCREEN = [
@@ -21,11 +22,12 @@ type ConfirmSentProps = {
 };
 // Draws the mark, turns it into a tick and lets the text rise
 const play = (screen: HTMLElement) => {
-  const [mark, tick] = screen.querySelectorAll<SVGPathElement>("[data-mark] path");
+  const [mark, tick, ...lines] = screen.querySelectorAll<SVGPathElement>("[data-mark] path");
   if (!motionAllowed()) {
-    mark.style.display = "none";
+    mark.style.display = tick.style.display = "none";
     return;
   }
+  lines.forEach((line) => (line.style.display = "none"));
   const easing = "cubic-bezier(.5,0,.2,1)";
   mark.style.strokeDasharray = tick.style.strokeDasharray = "1 2";
   tick.style.opacity = "0";
@@ -39,7 +41,10 @@ const play = (screen: HTMLElement) => {
       { strokeDashoffset: 0, opacity: 1 },
     ],
     { duration: 520, delay: 1450, easing, fill: "forwards" }
-  );
+  ).onfinish = () => {
+    lines.forEach((line) => (line.style.display = ""));
+    tick.style.display = "none";
+  };
   screen.querySelectorAll("[data-rise]").forEach((element, index) =>
     element.animate(
       [
@@ -104,6 +109,8 @@ const ConfirmSent: FC<ConfirmSentProps> = ({ lines, onClose }) => {
         <svg data-mark viewBox="2 7 96 90" fill="none" stroke="currentColor" strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={MARK}>
           <path pathLength={1} d={BC_PATH}/>
           <path pathLength={1} d="M20 54L43 78L88 24"/>
+          <path d="M20 54L43 78"/>
+          <path d="M43 78L88 24"/>
         </svg>
         <div>
           <h2 tabIndex={-1} data-rise className="font-heading text-[length:clamp(56px,10.5vw,170px)]/[0.98] font-semibold tracking-heading outline-0">
@@ -119,6 +126,7 @@ const ConfirmSent: FC<ConfirmSentProps> = ({ lines, onClose }) => {
               Zpět na web
             </StudioButton>
           </div>
+          <div data-rise className="mt-3"><ReturnCountdown onEnd={onClose}/></div>
         </div>
       </div>
     </dialog>

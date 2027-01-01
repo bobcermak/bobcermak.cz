@@ -155,6 +155,64 @@ test("copying shows its icon and turns it into a tick", async ({ page, context }
   await expect(icon).toHaveAttribute("d", /^M4 12\.5/);
 });
 
+test("a changed text is swapped with an animation and leaves nothing behind", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const { section } = await start(page);
+  const words = section.locator("button [aria-live]").first();
+  await section.getByRole("button", { name: "Kopírovat" }).first().click();
+  const ghost = words.locator("[aria-hidden=true]");
+  await expect(ghost).toHaveText("Kopírovat");
+  await expect(ghost).toHaveCount(0);
+  await expect(words).toHaveText("Zkopírováno");
+  await expect(words).toHaveText("Kopírovat");
+});
+
+test("the browser can offer the name and the e-mail", async ({ page }) => {
+  const { section } = await start(page);
+  await expect(section.getByLabel("Jméno")).toHaveAttribute("name", "name");
+  await expect(section.getByLabel("Jméno")).toHaveAttribute("autocomplete", "name");
+  await expect(section.getByLabel("E-mail nebo telefon")).toHaveAttribute("name", "email");
+});
+
+test("AC-016.6 the number is checked while it is typed and keeps its groups and caret", async ({ page }) => {
+  const form = await start(page);
+  const caret = () => form.contact.evaluate((input: HTMLInputElement) => `${input.value.slice(0, input.selectionStart!)}|${input.value.slice(input.selectionStart!)}`);
+  await form.contact.pressSequentially("77712345");
+  await expect(form.contact).toHaveAttribute("autocomplete", "tel");
+  await expect(form.section.getByText("8/9")).toBeVisible();
+  await expect(form.error).toContainText("má být 9 číslic, teď jich je 8");
+  await form.contact.press("Backspace");
+  await expect(form.error).toContainText("teď jich je 7");
+  await form.contact.pressSequentially("56789");
+  await expect(form.contact).toHaveValue("777 123 456");
+  await expect(form.error).toHaveCount(0);
+  for (const key of ["ArrowLeft", "ArrowLeft", "ArrowLeft", "ArrowLeft", "Backspace"]) await form.contact.press(key);
+  expect(await caret()).toBe("777 12|4 56");
+  await form.contact.press("Delete");
+  await form.contact.press("3");
+  expect(await caret()).toBe("777 123| 56");
+  await form.contact.press("Delete");
+  expect(await caret()).toBe("777 123| 6");
+});
+
+test("the drawn cursor stays above the dial with country codes", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "needs a mouse");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const form = await start(page);
+  await form.contact.pressSequentially("777");
+  await form.section.getByRole("button", { name: /Předvolba Česko/ }).click();
+  await expect(page.getByRole("dialog", { name: "Předvolba země" })).toBeVisible();
+  const order = () => page.evaluate(() => {
+    const [cursor, dial] = [document.querySelector<HTMLElement>("[data-cursor-corner]")!, document.querySelector<HTMLElement>("[role=dialog][popover]")!];
+    cursor.style.pointerEvents = "auto";
+    const box = cursor.getBoundingClientRect();
+    const stack = document.elementsFromPoint(box.left + 2, box.top + 2);
+    return [stack.indexOf(cursor) >= 0, dial.contains(stack[0])];
+  });
+  await expect.poll(order).toEqual([true, false]);
+});
+
 test("the links and choices answer the mouse", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop", "needs a mouse");
   const form = await start(page);

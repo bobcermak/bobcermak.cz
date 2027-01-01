@@ -35,12 +35,13 @@ const PrefixButton: FC<PrefixButtonProps> = ({ ref, country, otherCode, open, on
     const width = `${button.offsetWidth}px`;
     button.animate(
       [
-        { width: "0px", paddingInline: "0px", opacity: 0, transform: "rotate(-40deg) scale(.4)" },
-        { width, opacity: 1, transform: "rotate(5deg) scale(1.08)", offset: 0.7 },
-        { width, transform: "none" },
+        { opacity: 0, transform: "rotate(-40deg) scale(.4)" },
+        { opacity: 1, transform: "rotate(5deg) scale(1.08)", offset: 0.7 },
+        { transform: "none" },
       ],
       { duration: 460, easing: "cubic-bezier(.3,.8,.4,1)" }
     );
+    button.animate([{ width: "0px", paddingInline: "0px" }, { width }], { duration: 180, easing: "cubic-bezier(.2,.8,.3,1)" });
   }, [ref]);
   useEffect(() => {
     if (last.current === look) return;
@@ -63,6 +64,7 @@ const PrefixButton: FC<PrefixButtonProps> = ({ ref, country, otherCode, open, on
     <button
       ref={ref}
       type="button"
+      data-cursor-point
       aria-haspopup="dialog"
       aria-expanded={open}
       aria-label={`Předvolba ${named?.name ?? country.name}${code ? ` +${code}` : ""}, změnit`}

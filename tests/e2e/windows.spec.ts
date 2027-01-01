@@ -24,6 +24,25 @@ test("shows the confirmation only after the server accepted the message", async 
   await expect(sendQuestion(section)).toBeFocused();
 });
 
+test("takes the visitor back after ten seconds unless they want to stay", async ({ page }) => {
+  await page.clock.install();
+  const send = async () => {
+    const section = await fillQuestion(page);
+    await page.clock.runFor(1000);
+    await sendQuestion(section).click();
+    await expect(confirmation(page)).toContainText("Za 10 s vás vrátím na web.");
+  };
+  await send();
+  await page.clock.runFor(8000);
+  await expect(confirmation(page)).toBeVisible();
+  await page.clock.runFor(6000);
+  await expect(confirmation(page)).toHaveCount(0);
+  await send();
+  await confirmation(page).getByRole("button", { name: "Zůstat tady" }).click();
+  await page.clock.runFor(30_000);
+  await expect(confirmation(page)).toBeVisible();
+});
+
 test("keeps the form and offers a retry when the e-mail service is down", async ({ page }) => {
   await setMode({ rejectEmail: true });
   const section = await fillQuestion(page);
