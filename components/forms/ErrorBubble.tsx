@@ -3,8 +3,8 @@
 import { useLayoutEffect, useRef, type FC } from "react";
 import { dropBubble, showBubble } from "@/lib/motion/bubble";
 
-const BUBBLE = "mt-3 inline-flex origin-top-left items-center gap-2.75 rounded-[0_18px_18px_18px] bg-ink py-2.25 pr-4 pl-2.25 font-text text-[17px]/[1.3] font-bold tracking-normal text-paper";
-const MARK = "grid size-8 flex-none origin-bottom place-items-center rounded-[11px_11px_11px_0] bg-lime font-heading text-[21px]/none font-semibold text-ink";
+const BUBBLE = "mt-3 inline-flex origin-top-left items-center gap-2.75 rounded-[0_18px_18px_18px] bg-ink py-2.25 pr-4 pl-2.25 font-text text-[17px]/[1.3] font-bold tracking-normal text-paper over-dark:bg-lime over-dark:text-ink";
+const MARK = "grid size-8 flex-none origin-bottom place-items-center rounded-[11px_11px_11px_0] bg-lime font-heading text-[21px]/none font-semibold text-ink over-dark:bg-ink over-dark:text-lime";
 // It tumbles in, and falls apart when the mistake is gone
 const Bubble: FC<{ text: string }> = ({ text }) => {
   const ref = useRef<HTMLSpanElement>(null);

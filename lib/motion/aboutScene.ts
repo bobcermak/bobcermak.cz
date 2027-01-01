@@ -1,7 +1,10 @@
-import { gsap, MOTION_OK, motionAllowed, MOUSE } from "./setup";
+import { gsap, MOTION_OK, motionAllowed, MOUSE, ScrollTrigger } from "./setup";
 
 export const ABOUT_ZIGZAG = "M20 60L560 20L40 190L590 130L20 320L590 260L30 450L590 390L20 580L590 520L30 700L580 650";
-const WIDE = { width: 1440, height: 860, from: 470 };
+const WIDE = { width: 1440, height: 860, from: 470, half: 38, line: 109, left: 49, edge: 42 };
+const EXIT = 0.62;
+const PHONE_SHIFT = -21;
+const SCRIBBLE = { left: 0.216, bottom: 1.126, gap: 34 };
 const NAMESPACE = "http://www.w3.org/2000/svg";
 const CORNER = 44;
 const DECODE_WAIT_MS = 1500;
@@ -33,45 +36,68 @@ const partsOf = (section: HTMLElement): Parts | null => {
   };
   return Object.values(parts).every(Boolean) ? (parts as Parts) : null;
 };
-// The drawing grows with the width, so on a wide screen the line is flattened to stay inside the section all the way to the right
+// The word and its line keep clear of the scribble behind the photo, pass under it and slip behind the next section at 62 % of the width
 export const layWideLine = (section: HTMLElement) => {
   const line = section.querySelector<SVGPathElement>("[data-word=wide] > path");
-  if (!line) return () => {};
+  const word = section.querySelector("[data-word=wide] > [data-word-text]");
+  const photo = section.querySelector<HTMLElement>("[data-photo]");
+  if (!line || !word || !photo) return () => {};
   const lay = () => {
     const { clientWidth: width, clientHeight: height } = section;
     if (!width) return;
-    const seen = height / Math.max(width / WIDE.width, height / WIDE.height);
-    const share = (seen - WIDE.from) / (WIDE.height - WIDE.from);
-    const at = (y: number) => (WIDE.from + (y - WIDE.from) * share).toFixed(1);
-    line.setAttribute("d", `M109 470C96 ${at(640)} 150 ${at(806)} 400 ${at(790)}C660 ${at(774)} 700 ${at(716)} 930 ${at(742)}C1130 ${at(764)} 1230 ${at(850)} 1540 ${at(730)}`);
+    const scale = Math.max(width / WIDE.width, height / WIDE.height);
+    const right = width / scale;
+    const floor = height / scale;
+    const scribbleLeft = photo.offsetLeft - photo.offsetWidth * SCRIBBLE.left;
+    const scribbleBottom = photo.offsetTop + photo.offsetHeight * SCRIBBLE.bottom;
+    const x = Math.max(WIDE.edge, Math.min(WIDE.left, (scribbleLeft - SCRIBBLE.gap) / scale - WIDE.half));
+    const bend = (scribbleBottom + SCRIBBLE.gap) / scale + WIDE.half;
+    const exit = right * EXIT;
+    const turn = x + 221;
+    const run = exit - turn;
+    word.setAttribute("transform", `translate(${(x - WIDE.line).toFixed(1)} 0)`);
+    const at = (x: number, y: number) => `${x.toFixed(1)} ${y.toFixed(1)}`;
+    line.setAttribute("d", [
+      `M${at(x, WIDE.from)}C${at(x - 2, WIDE.from + (bend - WIDE.from) * 0.9)} ${at(x + 26, bend - 8)} ${at(turn, bend)}`,
+      `C${at(turn + run * 0.45, bend + 14)} ${at(exit - run * 0.2, bend + (floor - bend) * 0.35)} ${at(exit, floor)}`,
+      `L${at(exit + (run * 0.2 * 74) / ((floor - bend) * 0.65), floor + 74)}`,
+    ].join(""));
   };
   const size = new ResizeObserver(lay);
   size.observe(section);
   return () => size.disconnect();
 };
-// On a phone the line runs through the gap between the photo and the heading, so the paint never covers it
+// On a phone the line leaves through the gap above the heading, comes back beside the signature and slips behind the next section
 export const layPhoneLine = (section: HTMLElement) => {
   const svg = section.querySelector<SVGSVGElement>("[data-word=phone]");
   const line = svg?.querySelector<SVGPathElement>(":scope > path");
   const word = svg?.querySelector("[data-word-text]");
   const photo = section.querySelector<HTMLElement>("[data-photo]");
   const title = section.querySelector("h2");
-  if (!svg || !line || !word || !photo || !title) return () => {};
+  const signature = section.querySelector("[data-signature]");
+  if (!svg || !line || !word || !photo || !title || !signature) return () => {};
   const lay = () => {
     const { clientWidth: width, clientHeight: height } = section;
     if (!window.matchMedia(NARROW).matches || !width) return;
     const from = section.getBoundingClientRect().top;
     const scale = Math.min(Math.max(width / 390, height / 900), photo.offsetLeft / 90);
-    const above = photo.offsetTop + photo.offsetHeight * 1.1;
-    const below = title.getBoundingClientRect().top - from;
+    const above = photo.offsetTop + photo.offsetHeight * SCRIBBLE.bottom;
+    const { top, bottom } = title.getBoundingClientRect();
+    const below = top - from;
     const y = (above + below) / 2 + 4;
-    const [x, start] = [55 * scale, 308 * scale];
+    const [x, start] = [(55 + PHONE_SHIFT) * scale, 308 * scale];
     svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-    word.setAttribute("transform", `scale(${scale})`);
-    line.setAttribute("stroke-width", Math.max(8, Math.min(40 * scale, (below - above) * 0.62)).toFixed(1));
+    word.setAttribute("transform", `scale(${scale}) translate(${PHONE_SHIFT} 0)`);
+    const thick = Math.max(8, Math.min(40 * scale, (below - above) * 0.62));
+    const end = Math.max(y, bottom - from - thick / 2);
+    const out = width + thick;
+    const back = signature.getBoundingClientRect().top - from;
+    line.setAttribute("stroke-width", thick.toFixed(1));
     line.setAttribute("d", [
-      `M${x} ${start}C${x - 14 * scale} ${(start + y) / 2} ${x - 26 * scale} ${y + 4} ${x + 46 * scale} ${y + 4}`,
-      `C${width * 0.5} ${y + 4} ${width * 0.62} ${y - 10} ${width * 0.76} ${y - 6}S${width} ${y + 8} ${width + 50} ${y - 4}`,
+      `M${x} ${start}C${x - 14 * scale} ${(start + y) / 2} ${x - 10 * scale} ${y - 6} ${x + 46 * scale} ${y - 4}`,
+      `C${width * 0.52} ${y} ${width * 0.72} ${y + (end - y) * 0.45} ${out} ${end}`,
+      `C${out + 60} ${end + 60} ${out} ${back - 90} ${out} ${back}`,
+      `C${out} ${back + (height - back) * 0.6} ${width * EXIT} ${height - (height - back) * 0.45} ${width * EXIT} ${height}V${height + thick}`,
     ].join(""));
   };
   const size = new ResizeObserver(lay);
@@ -110,6 +136,38 @@ export const movePhoto = (section: HTMLElement) => {
   });
   return () => media.revert();
 };
+// The brush follows the scroll down to the next section and never goes back
+const drawLine = (section: HTMLElement, line: SVGPathElement) => {
+  line.style.cssText = "stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0";
+  let reached = 0;
+  let written = false;
+  const follow = () => {
+    if (!written || !reached) return;
+    gsap.set(line, { opacity: 1 });
+    gsap.to(line, { strokeDashoffset: 1 - reached, duration: 0.7, ease: "power2.out", overwrite: "auto", onComplete: reached === 1 ? stop : undefined });
+  };
+  const trigger = ScrollTrigger.create({
+    trigger: section,
+    start: "top 55%",
+    end: "bottom bottom",
+    onUpdate: ({ progress }) => {
+      if (progress <= reached) return;
+      reached = progress;
+      follow();
+    },
+  });
+  const stop = () => {
+    trigger.kill();
+    gsap.killTweensOf(line);
+    line.style.cssText = "";
+  };
+  const write = () => {
+    written = true;
+    reached = Math.max(reached, trigger.progress);
+    follow();
+  };
+  return { write, stop };
+};
 // A brush writes Liberec and runs on as a line, then the photo and the texts follow, all of it only once
 export const playAbout = (section: HTMLElement) => {
   const parts = motionAllowed() ? partsOf(section) : null;
@@ -130,7 +188,8 @@ export const playAbout = (section: HTMLElement) => {
     node("g", { mask: "url(#about-photo-paint)" }, [picture]),
   ]);
   photo.append(front);
-  const strokes = [word, line, under];
+  const strokes = [word, under];
+  const brush = drawLine(section, line);
   strokes.forEach((path) => (path.style.cssText = "stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0"));
   const letters = title.querySelectorAll("[data-letter]");
   const running: Animation[] = [];
@@ -168,9 +227,10 @@ export const playAbout = (section: HTMLElement) => {
     .to(front, { opacity: 0, duration: 0.2 }, 1.62);
   let alive = true;
   let timer = 0;
+  let lineTimer = 0;
   const start = () => {
     draw(word, 650, 0, "cubic-bezier(.5,0,.8,.6)");
-    draw(line, 2100, 560, "cubic-bezier(.25,.4,.2,1)");
+    lineTimer = window.setTimeout(brush.write, 560);
     image.loading = "eager";
     const ready = Promise.race([image.decode(), after(DECODE_WAIT_MS)]).catch(() => {}).then(() => picture.setAttribute("href", image.currentSrc || image.src));
     timer = window.setTimeout(() => void ready.then(() => void (alive && timeline.play())), 420);
@@ -188,7 +248,9 @@ export const playAbout = (section: HTMLElement) => {
     alive = false;
     observer.disconnect();
     window.clearTimeout(timer);
+    window.clearTimeout(lineTimer);
     timeline.kill();
+    brush.stop();
     finish();
     gsap.set(photo, { clearProps: "transform" });
     section.removeAttribute("data-drawn");

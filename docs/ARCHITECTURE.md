@@ -13,7 +13,7 @@ flowchart LR
   S --> K[Kalkulačka]
   C[Ceny a výpočet] --> K
   K --> A[Server actions]
-  S --> F[Kontaktní formulář] --> A
+  S --> F[Dotaz] --> A
   C --> A
   A --> DB[(Supabase)]
   A --> R[Resend: zákazník a Bob]

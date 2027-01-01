@@ -3,6 +3,7 @@
 import type { FC } from "react";
 import Modal from "./Modal";
 import Button from "@/components/buttons/Button";
+import DrawnLink from "@/components/buttons/DrawnLink";
 import { FALLBACK_CONTACT } from "@/types/lead";
 import type { FormErrorKind } from "@/types/formState";
 
@@ -32,12 +33,7 @@ const FormErrorModal: FC<FormErrorModalProps> = ({ open, onClose, kind, message 
         <p className="text-center text-[13px] leading-normal text-text-2">
           Zpráva se ke mně nedostala. Zkuste to prosím znovu, a kdyby to zlobilo dál, napište mi
           rovnou na{" "}
-          <a
-            href={`mailto:${FALLBACK_CONTACT}`}
-            className="font-semibold text-ink underline transition-colors duration-250 hover:text-text-2 active:text-text-2"
-          >
-            {FALLBACK_CONTACT}
-          </a>
+          <DrawnLink href={`mailto:${FALLBACK_CONTACT}`}>{FALLBACK_CONTACT}</DrawnLink>
           .
         </p>
       )}

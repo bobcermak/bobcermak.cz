@@ -98,4 +98,4 @@ Příkazy: `npm test` (výpočty, akce a migrace), `npm run test:e2e` (ostrý bu
 
 ## Konfigurace
 
-Náhled větve `redesign` vyžaduje zapnuté Branch deploys na Netlify. Bob ho zatím nechce, zapne a ověří se v T-062. Do té doby se zkouší z počítače: `npm run build`, `npm start` a `npm run test:preview` s `PREVIEW_URL` na místní adresu. Tahle zkouška zapisuje do skutečného schématu `test` a posílá e-maily Bobovi. V Supabase musí být `test` mezi zpřístupněnými schématy až za `public` (Data API → Exposed schemas). Po změně se zkontroluje, že živý web dál ukazuje své texty. Proměnné popisuje [inquiries.md](inquiries.md#konfigurace).
+Náhled větve `redesign` vyžaduje zapnuté Branch deploys na Netlify. Bob ho zatím nechce, zapne a ověří se v T-063. Do té doby se zkouší z počítače: `npm run build`, `npm start` a `npm run test:preview` s `PREVIEW_URL` na místní adresu. Tahle zkouška zapisuje do skutečného schématu `test` a posílá e-maily Bobovi. V Supabase musí být `test` mezi zpřístupněnými schématy až za `public` (Data API → Exposed schemas). Po změně se zkontroluje, že živý web dál ukazuje své texty. Proměnné popisuje [inquiries.md](inquiries.md#konfigurace).

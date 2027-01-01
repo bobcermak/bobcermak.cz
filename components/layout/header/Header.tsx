@@ -118,7 +118,7 @@ const Header: FC = () => {
   useGSAP(() => wormMotion.current?.setOpen(menuOpen), [menuOpen]);
   return (
     <header data-surface={look.surface} data-ready={ready || undefined}>
-      <Logo compact={look.compact} hidden={look.logoHidden}/>
+      <Logo surface={look.surface} compact={look.compact} hidden={look.logoHidden}/>
       <div data-price={look.priceShown || undefined} className="group/bar fixed top-4.5 right-[round(var(--spacing-side),1px)] isolate z-50 flex gap-2.5 tracking-normal max-mid:top-3.5">
         <nav
           ref={navRef}

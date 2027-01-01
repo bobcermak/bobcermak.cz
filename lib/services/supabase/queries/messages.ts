@@ -1,26 +1,33 @@
 import { getServerSupabase } from "../server";
+import { INQUIRY_TOPIC, type CallWindow } from "@/types/inquiry";
 
 export type MessageRow = {
+  id: string;
   name: string;
   email: string;
-  topic: string;
+  phone?: string;
+  callWindow?: CallWindow;
   message: string;
 };
-export const insertMessage = async (row: MessageRow): Promise<boolean> => {
+const DUPLICATE_KEY = "23505";
+// The same id never makes a second row
+export const insertMessage = async (row: MessageRow, signal: AbortSignal): Promise<boolean> => {
   const supabase = getServerSupabase();
   if (!supabase) return false;
-  const { error } = await supabase.from("messages").insert({
-    source: "dotazy",
-    name: row.name || null,
-    email: row.email,
-    topic: row.topic,
-    message: row.message,
-    status: "new",
-  });
-  if (error) {
-    console.error("[messages] Zápis selhal:", error.message);
-    return false;
-  }
-  console.info("[messages] Uloženo");
-  return true;
+  const { error } = await supabase
+    .from("messages")
+    .insert({
+      id: row.id,
+      source: "dotazy",
+      name: row.name || null,
+      email: row.email || null,
+      ...(row.phone && { phone: row.phone, call_window: row.callWindow }),
+      topic: INQUIRY_TOPIC,
+      message: row.message,
+      status: "new",
+    })
+    .abortSignal(signal);
+  if (!error || error.code === DUPLICATE_KEY) return true;
+  console.error("[messages] Zápis selhal:", error.message);
+  return false;
 };

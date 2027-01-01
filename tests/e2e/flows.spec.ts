@@ -14,7 +14,7 @@ const recipients = async () => (await sent("/emails")).map((item) => item.body.t
 
 const forms = [
   { name: "calculation", fill: fillCalculator, button: sendCalculation, table: "/rest/v1/leads", heading: "Díky, Test!", copy: "letí na", failed: "Tohle se nepovedlo" },
-  { name: "question", fill: fillQuestion, button: sendQuestion, table: "/rest/v1/messages", heading: "Mám to.", copy: "Kopii máte na", failed: "Nepodařilo se to odeslat" },
+  { name: "question", fill: fillQuestion, button: sendQuestion, table: "/rest/v1/messages", heading: "Mám to.", copy: "Kopii dotazu máte", failed: "Nepodařilo se to odeslat" },
 ];
 
 test.beforeEach(() => setMode());
@@ -48,7 +48,7 @@ for (const form of forms) {
     test("points at an invalid e-mail and sends nothing", async ({ page }) => {
       const section = await form.fill(page, "neplatny");
       await form.button(section).click();
-      await expect(section.getByRole("alert")).toBeVisible();
+      await expect(section.getByRole("alert").filter({ hasText: /\S/ })).toBeVisible();
       expect(await sent(form.table)).toHaveLength(0);
       expect(await recipients()).toEqual([]);
     });
@@ -76,7 +76,7 @@ for (const form of forms) {
         await form.button(section).click();
         const dialog = page.getByRole("dialog");
         await expect(dialog).toContainText("Nepodařilo se to odeslat");
-        await expect(section.getByRole("textbox", { name: "Zpráva" })).toHaveValue("Potřebuju web.");
+        await expect(section.getByRole("textbox", { name: "Na co se chcete zeptat" })).toHaveValue("Potřebuju web.");
         expect(await sent(form.table)).toHaveLength(1);
         expect(await sent("/emails")).toHaveLength(1);
       });

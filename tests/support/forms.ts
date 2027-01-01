@@ -24,13 +24,12 @@ export const fillCalculator = async (page: Page, email = "zakaznik@example.com")
   return section;
 };
 export const fillQuestion = async (page: Page, email = "zakaznik@example.com") => {
-  const section = await open(page, "Spolupráce a dotazy");
+  const section = await open(page, "Máte dotaz?");
   await section.getByRole("textbox", { name: "Jméno" }).fill("Test");
-  await section.getByRole("textbox", { name: "E-mail" }).fill(email);
-  await section.getByRole("textbox", { name: "Zpráva" }).fill("Potřebuju web.");
-  await section.getByText("Souhlasím se zpracováním").click();
+  await section.getByRole("textbox", { name: "E-mail nebo telefon" }).fill(email);
+  await section.getByRole("textbox", { name: "Na co se chcete zeptat" }).fill("Potřebuju web.");
   return section;
 };
 export const sendCalculation = (section: Locator) =>
   section.getByRole("button", { name: "Odeslat poptávku a zobrazit rozpad ceny" });
-export const sendQuestion = (section: Locator) => section.getByRole("button", { name: "Odeslat zprávu" });
+export const sendQuestion = (section: Locator) => section.getByRole("button", { name: "Poslat dotaz" });

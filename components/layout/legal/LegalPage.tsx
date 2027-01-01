@@ -32,7 +32,7 @@ const LegalPage: FC<LegalPageProps> = ({ title, updated, path, children }) => (
         </p>
         <div
           data-reveal
-          className="flex flex-col gap-6 [&_a]:font-medium [&_a]:text-ink [&_a]:underline [&_h2]:mb-1 [&_h2]:mt-4 [&_h2]:text-sub [&_li]:list-disc [&_li]:text-text-2 [&_ul]:flex [&_ul]:list-outside [&_ul]:flex-col [&_ul]:gap-2 [&_ul]:pl-5"
+          className="flex flex-col gap-6 [&_h2]:mb-1 [&_h2]:mt-4 [&_h2]:text-sub [&_li]:list-disc [&_li]:text-text-2 [&_ul]:flex [&_ul]:list-outside [&_ul]:flex-col [&_ul]:gap-2 [&_ul]:pl-5"
         >
           {children}
         </div>

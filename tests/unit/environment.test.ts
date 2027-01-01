@@ -58,7 +58,7 @@ describe("database schema", () => {
     const { insertMessage } = await import("@/lib/services/supabase/queries/messages");
     const { isFlooding } = await import("@/lib/services/supabase/queries/rateLimit");
     const { getSiteSettings } = await import("@/lib/services/supabase/queries/siteSettings");
-    await insertMessage({ name: "Test", email: "zakaznik@example.com", topic: "Dotaz", message: "Text" });
+    await insertMessage({ id: "2f1c9d3e-8a4b-4c5d-9e6f-1a2b3c4d5e6f", name: "Test", email: "zakaznik@example.com", message: "Text" }, AbortSignal.timeout(4000));
     await isFlooding("203.0.113.7");
     await getSiteSettings();
     const [insert, rpc, settings] = await fake.requests();

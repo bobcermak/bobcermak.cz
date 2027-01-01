@@ -17,7 +17,7 @@ test.beforeEach(() => setMode());
 test("shows the confirmation only after the server accepted the message", async ({ page }) => {
   const section = await fillQuestion(page);
   await sendQuestion(section).click();
-  await expect(confirmation(page)).toContainText("Kopii máte na zakaznik@example.com");
+  await expect(confirmation(page)).toContainText(/na zakaznik@example\.com\..*Kopii dotazu máte v e-mailu/);
   await expect(confirmation(page).getByRole("heading")).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(confirmation(page)).toHaveCount(0);
@@ -33,9 +33,8 @@ test("keeps the form and offers a retry when the e-mail service is down", async 
   await expect(confirmation(page)).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(failure(page)).toHaveCount(0);
-  await expect(section.getByRole("alert")).toContainText("nepodařilo");
-  await expect(section.getByRole("textbox", { name: "Zpráva" })).toHaveValue("Potřebuju web.");
-  await expect(section.getByRole("checkbox")).toBeChecked();
+  await expect(section.getByRole("alert").filter({ hasText: /\S/ })).toContainText("nepodařilo");
+  await expect(section.getByRole("textbox", { name: "Na co se chcete zeptat" })).toHaveValue("Potřebuju web.");
   await sendQuestion(section).click();
   await expect(failure(page)).toBeVisible();
   await setMode();
@@ -49,7 +48,7 @@ test("treats a lost connection as a failure, not as sent", async ({ page }) => {
   await sendQuestion(section).click();
   await expect(failure(page)).toBeVisible();
   await expect(confirmation(page)).toHaveCount(0);
-  await expect(section.getByRole("textbox", { name: "Zpráva" })).toHaveValue("Potřebuju web.");
+  await expect(section.getByRole("textbox", { name: "Na co se chcete zeptat" })).toHaveValue("Potřebuju web.");
 });
 
 test("keeps the offer back until cookies are answered, then shows it once a visit", async ({ page }) => {
@@ -69,7 +68,7 @@ test("keeps the offer back until cookies are answered, then shows it once a visi
 
 test("does not put the offer over a half filled form", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("region", { name: "Spolupráce a dotazy" }).getByRole("textbox", { name: "Jméno" }).fill("Test");
+  await page.getByRole("region", { name: "Máte dotaz?" }).getByRole("textbox", { name: "Jméno" }).fill("Test");
   await cookies(page).getByRole("button", { name: "Ano, můžete" }).click();
   await page.waitForTimeout(2500);
   await expect(offer(page)).toHaveCount(0);

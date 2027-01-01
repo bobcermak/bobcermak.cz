@@ -25,7 +25,7 @@ Předloha je v [prototypu](https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf) ve
 | dotaz zákazníkovi | Dotaz dorazil, odpovím do 24 hodin | „Dotaz dorazil.“, černá | dole Spočítat cenu | hotovo |
 | kalkulace Bobovi | Nová kalkulace: BYZNYS, 35 800 Kč | „Nová kalkulace.“, černá | Odpovědět zákazníkovi | hotovo |
 | opožděná kalkulace Bobovi | Opožděná kalkulace: BYZNYS, 35 800 Kč, po 24 hodinách i „(možná už dorazilo)“ | stejná jako u nové kalkulace | Odpovědět zákazníkovi | hotovo |
-| dotaz Bobovi | Nový dotaz od jan@vasefirma.cz | „Nový dotaz.“, černá | Odpovědět zákazníkovi | hotovo |
+| dotaz Bobovi | Nový dotaz od jan@vasefirma.cz | „Nový dotaz.“, černá | Odpovědět zákazníkovi, u telefonu Zavolat | hotovo |
 | výsledek Lupy | Lupa: 6 z 8 na vasefirma.cz | „Výsledek je tady.“, černá | Chci to opravit, dole Objednat kontrolu | T-042 |
 | platba voucheru | Zbývá zaplatit voucher, 3 000 Kč | „Skoro hotovo.“, limetková | žádné, QR kód | s návrhem FR-012 |
 | doručení voucheru | Váš voucher je tady | „Dárek je tady.“, limetková, voucher pod ní na černém pásu | žádné | s návrhem FR-012 |
@@ -34,14 +34,12 @@ Předloha je v [prototypu](https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf) ve
 - Předmět kalkulace používá název základu a cenu z `summarize`, ne přepsaný text.
 - Neuložená kalkulace je e-mail Bobovi s limetkovým rámečkem „Neuložená poptávka“ nad rozpisem. Opožděná má na stejném místě rámeček „Opožděná kalkulace“ s časem odeslání a informací, jestli první e-mail možná už dorazil.
 - `summarize` a `summarizeStored` vrací hlavní a měsíční částku zvlášť a u řádků příznak součtu. Rozpis ukáže všechny řádky, všechny součty jsou výraznější. Pod ním je věta, že cena je orientační a Bob není plátce DPH. Se slevou přibude „Sleva 5 % platí jednou na zákazníka.“ Poznámku zákazníka přidá T-040, do té doby se její blok nevykreslí.
-- Dotaz zákazníkovi opíše jeho zprávu. Bob v tom svém vidí e-mail, jméno, téma a zprávu. Kdo přišel přes akci, má ji v rámečku s textem z nastavení webu a Bob u něj uvidí, že má na akci nárok, i v předmětu. Ostatním se rámeček neukáže. Výchozí text akce v kódu vyká, text v živé databázi upraví T-049.
+- Dotaz zákazníkovi opíše jeho zprávu. Bob v tom svém vidí kontakt, jméno, téma a zprávu. Kdo přišel přes akci, má ji v rámečku s textem z nastavení webu a Bob u něj uvidí, že má na akci nárok, i v předmětu. Ostatním se rámeček neukáže. Výchozí text akce v kódu vyká, text v živé databázi upraví T-049.
 - Text od návštěvníka je vždy prostý text se zachovanými řádky, dlouhé slovo nebo adresa se zalomí. Jméno se neoslovuje, e-mail začíná „Dobrý den“.
 - U Lupy je číslo výsledku text, protože se mění a kontrol může proběhnout míň než 8. Chyby jsou první a mají obrys s vykřičníkem, splněné body limetkovou fajfku. Kontrola, která neproběhla nebo by se dala zlepšit, má vlastní znak a stav slovy, nakreslí je T-042.
 - Upřesnit zadání, Chci to opravit a Odpovědět zákazníkovi otevřou nový e-mail. Adresa se v odkazu kóduje, aby do něj zákazník nepropašoval skrytou kopii ani text.
 - Spočítat cenu a Objednat kontrolu vedou na `/cenik`, Moje projekty na `/projekty`. Adresa z odeslaného e-mailu musí fungovat napořád nebo mít přesměrování.
-- Dotaz s telefonem místo e-mailu (FR-016) web zatím nepřijímá.
-
-> **návrh:** viz [Dotaz s telefonem](#dotaz-s-telefonem-návrh).
+- Kdo nechal v dotazu telefon, e-mail nedostane. Bobovi přijde [varianta s telefonem](#dotaz-s-telefonem).
 
 - Odkaz Zaplaceno musí vést na stránku s potvrzením, ne potvrdit platbu sám. Poštovní ochrana odkazy v e-mailech otevírá předem. Podrobnosti určí návrh FR-012.
 
@@ -71,7 +69,7 @@ Obrázky jsou v `public/email/` a e-mail je načítá z `https://bobcermak.cz/em
 
 Skript `node scripts/send-test-emails.mjs` vykreslí všech pět e-mailů včetně neuložené a opožděné kalkulace, akce a předplatného s pevnými ukázkovými údaji a pošle je přes `sendEmail`. Běží jen mimo živý web, takže předmět má `[ZKOUŠKA]`. Příjemce je `LEAD_TO_EMAIL`, pro každou schránku se nastaví zvlášť. Odesílatel musí být z domény ověřené v Resendu, zkušební adresa Resendu do cizích schránek neposílá.
 
-Zkouší se Gmail na počítači a v telefonu, Seznam a Outlook (web i program pro Windows, pokud je po ruce). U každého se zapíše, jestli e-mail přišel do doručené pošty a prošel SPF, DKIM a DMARC. Po spuštění webu se zkouška zopakuje s obrázky z bobcermak.cz (T-063).
+Zkouší se Gmail na počítači a v telefonu, Seznam a Outlook (web i program pro Windows, pokud je po ruce). U každého se zapíše, jestli e-mail přišel do doručené pošty a prošel SPF, DKIM a DMARC. Po spuštění webu se zkouška zopakuje s obrázky z bobcermak.cz (T-064).
 
 ## Chyby a výpadky
 
@@ -85,13 +83,12 @@ Zkouší se Gmail na počítači a v telefonu, Seznam a Outlook (web i program p
 
 `EMAIL_ASSETS_URL`: nepovinná adresa složky s obrázky, výchozí `https://bobcermak.cz/email`. Na živém webu se nenastavuje.
 
-## Dotaz s telefonem (návrh)
+## Dotaz s telefonem
 
 Jde jen Bobovi a používá stejné díly jako dotaz Bobovi. Předmět je „Nový dotaz od +420 777 123 456“, hlavička stávající „Nový dotaz.“ a tlačítko „Zavolat“.
 
 - Zavolat je odkaz `tel:`. Číslo je i v textu velkým písmem, protože na počítači odkaz nemusí nic otevřít.
 - V rámečku je, kdy se zákazníkovi hodí zavolat.
-- Nové obrázky textů vzniknou stejným postupem jako ostatní.
 
 ## Žádost o hovor (návrh)
 

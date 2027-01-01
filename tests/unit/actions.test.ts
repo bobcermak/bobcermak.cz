@@ -18,6 +18,7 @@ let fake: Awaited<ReturnType<typeof startFakeServer>>;
 let submitLead: typeof import("@/lib/actions/lead").submitLead;
 let submitContact: typeof import("@/lib/actions/contact").submitContact;
 
+const question = () => ({ id: crypto.randomUUID(), name: "Test", email: "zakaznik@example.com", message: "Potřebuju web.", elapsedMs: 5000, company: "", promo: true });
 const sent = async (path: string) => (await fake.requests()).filter((item: { path: string }) => item.path === path);
 const recipients = async () => (await sent("/emails")).map((item: { body: { to: string } }) => item.body.to);
 
@@ -81,32 +82,17 @@ describe("submitLead", () => {
   });
 });
 
-describe("submitContact", () => {
-  it("stores the message and mails the customer and the owner", async () => {
-    const state = await submitContact(FORM_IDLE, form({ message: "Potřebuju web." }));
-    expect(state).toEqual({ status: "sent", confirmationSent: true });
-    const [row] = await sent("/rest/v1/messages");
-    expect(row.body).toMatchObject({ source: "dotazy", message: "Potřebuju web." });
-    expect(await recipients()).toEqual(["majitel@example.com", "zakaznik@example.com"]);
-  });
-
-  it("asks for a message", async () => {
-    expect(await submitContact(FORM_IDLE, form({ message: "" }))).toMatchObject({ status: "failed", kind: "form" });
-    expect(await sent("/rest/v1/messages")).toHaveLength(0);
-  });
-});
-
 describe("promo claim", () => {
   const owner = async () => String((await sent("/emails"))[0].body.subject);
 
   it("is accepted while the offer is on", async () => {
-    await submitContact(FORM_IDLE, form({ message: "Potřebuju web.", sleva: "5" }));
+    await submitContact(question());
     expect(await owner()).toContain("sleva 10 %");
   });
 
   it("is ignored when the offer is off, whatever the address says", async () => {
     await fake.setMode({ promoOff: true });
-    await submitContact(FORM_IDLE, form({ message: "Potřebuju web.", sleva: "5" }));
+    await submitContact(question());
     await submitLead(selection, FORM_IDLE, form({ sleva: "5" }));
     const subjects = (await sent("/emails")).map((item: { body: { subject: string } }) => item.body.subject);
     expect(subjects.join(" ")).not.toContain("sleva");

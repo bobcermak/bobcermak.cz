@@ -22,24 +22,29 @@ const wave = (letters: HTMLElement[], height: number, angle: number, start: numb
       { duration: 620, delay: start + index * 38, easing: "cubic-bezier(.35,0,.35,1)" }
     )
   );
+// On black the ink would vanish once the mark leaves the paint, so there it turns back to lime before the jump
+const inkOff = (dark: boolean) => (dark ? { ink: 620, paint: { duration: 300, delay: 720 } } : { ink: 900, paint: { duration: 460, delay: 790 } });
 // The mark runs out, is drawn again in ink over a paint stroke, jumps with a spin and the paint flies off
 const spin = (logo: HTMLElement) => {
   const [mark] = pick<SVGSVGElement>(logo, "mark");
   const [line] = pick<SVGPathElement>(logo, "line");
   const [paint] = pick<SVGPathElement>(logo, "paint");
+  pick(logo, "old").forEach((old) => old.remove());
+  const [halo] = pick<SVGPathElement>(logo, "halo");
+  const off = inkOff(!!logo.closest("[data-surface=dark]"));
   const jump = { duration: 780, delay: JUMP_MS };
   return [
     line.animate(MARK_WIPED, { duration: 200, easing: "ease-in" }),
     line.animate(MARK_DRAWN, { duration: 620, delay: 200, easing: WRITE }),
-    line.animate([{ stroke: INK }, { stroke: INK, offset: 0.86 }, { stroke: "currentColor" }], { duration: 900, delay: 200 }),
+    line.animate([{ stroke: INK }, { stroke: INK, offset: 0.86 }, { stroke: "currentColor" }], { duration: off.ink, delay: 200 }),
     paint.animate([{ opacity: 1 }, { opacity: 1 }], { duration: 1120, delay: 130 }),
     paint.animate(MARK_DRAWN, { duration: 600, delay: 130, easing: WRITE }),
     paint.animate([{ strokeWidth: 34 }, { strokeWidth: 44, offset: 0.3 }, { strokeWidth: 0 }], {
-      duration: 460,
-      delay: 790,
+      ...off.paint,
       easing: "ease-in-out",
       fill: "forwards",
     }),
+    ...(halo ? [halo.animate([{ opacity: 0, offset: 0.12 }, { opacity: 0, offset: 0.78 }], { duration: 1250 })] : []),
     mark.animate([{ rotate: "0deg" }, { rotate: "-360deg" }], { ...jump, easing: "cubic-bezier(.45,.05,.25,1)" }),
     mark.animate(
       [

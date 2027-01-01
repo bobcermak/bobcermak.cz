@@ -2,9 +2,18 @@ import { motionAllowed } from "./setup";
 
 const SPRING = "cubic-bezier(.3,1.7,.5,1)";
 const WORD = "[data-word-part]";
+const MARK = "[data-bubble-mark]";
 // The bubble jumps out, an exclamation mark falls into it and the words tumble in
 export const showBubble = (bubble: HTMLElement) => {
   if (!motionAllowed()) return;
+  const home = bubble.parentElement;
+  if (home) {
+    const height = home.offsetHeight;
+    bubble.style.display = "none";
+    const before = home.offsetHeight;
+    bubble.style.display = "";
+    if (height > before) home.animate([{ height: `${before}px` }, { height: `${height}px` }], { duration: 260, easing: "ease-out" });
+  }
   bubble.animate(
     [
       { transform: "scale(.1,.3) rotate(-14deg)" },
@@ -14,7 +23,7 @@ export const showBubble = (bubble: HTMLElement) => {
     ],
     { duration: 560, easing: "ease-out" }
   );
-  bubble.querySelector("[data-bubble-mark]")?.animate(
+  bubble.querySelector(MARK)?.animate(
     [
       { transform: "translateY(-120px) rotate(-200deg)", opacity: 0, easing: "cubic-bezier(.5,0,.9,.6)" },
       { transform: "translateY(0) scale(1.35,.6)", opacity: 1, offset: 0.42, easing: "ease-out" },
@@ -34,16 +43,16 @@ export const showBubble = (bubble: HTMLElement) => {
     )
   );
 };
-// A fixed error falls apart word by word inside a copy, so the real one can go at once
-export const dropBubble = (bubble: HTMLElement) => {
-  const box = bubble.getBoundingClientRect();
-  if (!motionAllowed() || !box.width) return;
-  const copy = bubble.cloneNode(true) as HTMLElement;
+const keepColors = (from: Element, to: HTMLElement) => {
+  const { backgroundColor, color } = getComputedStyle(from);
+  Object.assign(to.style, { backgroundColor, color });
+};
+const fallApart = (copy: HTMLElement, box: DOMRect) => {
   copy.setAttribute("aria-hidden", "true");
-  copy.style.cssText = `position:fixed;left:${box.left}px;top:${box.top}px;width:${box.width}px;height:${box.height}px;margin:0;overflow:hidden;z-index:45;pointer-events:none`;
+  copy.style.cssText += `;position:fixed;left:${box.left}px;top:${box.top}px;width:${box.width}px;height:${box.height}px;margin:0;overflow:hidden;z-index:45;pointer-events:none`;
   document.body.append(copy);
   copy.animate([{ opacity: 1 }, { opacity: 1, offset: 0.7 }, { opacity: 0 }], { duration: 680, fill: "forwards" }).onfinish = () => copy.remove();
-  copy.querySelectorAll(`${WORD}, [data-bubble-mark]`).forEach((part, index) =>
+  copy.querySelectorAll(`${WORD}, ${MARK}`).forEach((part, index) =>
     part.animate(
       [
         { transform: "none", opacity: 1, easing: "cubic-bezier(.3,0,.8,.5)" },
@@ -55,6 +64,24 @@ export const dropBubble = (bubble: HTMLElement) => {
       { duration: 560, delay: index * 22, fill: "both" }
     )
   );
+};
+// A fixed error falls apart word by word inside a copy, so the real one can go at once
+export const dropBubble = (bubble: HTMLElement) => {
+  const box = bubble.getBoundingClientRect();
+  const home = bubble.parentElement;
+  if (!motionAllowed() || !box.width || !home) return;
+  const height = home.offsetHeight;
+  const copy = bubble.cloneNode(true) as HTMLElement;
+  const mark = bubble.querySelector(MARK);
+  keepColors(bubble, copy);
+  if (mark) keepColors(mark, copy.querySelector<HTMLElement>(MARK)!);
+  queueMicrotask(() => {
+    if (bubble.isConnected || !home.isConnected) return;
+    fallApart(copy, box);
+    const now = home.offsetHeight;
+    if (home.childElementCount || height <= now) return;
+    home.animate([{ height: `${height}px` }, { height: `${now}px` }], { duration: 300, delay: 160, easing: "ease-in-out", fill: "backwards" });
+  });
 };
 export const shakeField = (field: HTMLElement) => {
   if (!motionAllowed()) return;

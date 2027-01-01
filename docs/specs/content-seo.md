@@ -53,7 +53,7 @@ Sekce jsou v `components/layout/home/`, texty v `types/homepage.ts`, `needs.ts`,
 - Pozvánka k Lupě přenese zadanou adresu na `/lupa` přes paměť karty (`bc-lupa-v1`), ne v odkazu. Vouchery vedou na `/vouchery` a `/vouchery/darovat`. Sekce jsou vidět, i když tyhle stránky zatím nejsou (D-065).
 - Tlačítko videa je jen u recenze, která video má. Výjimka je ukázková případová studie mimo živý web: tlačítko tam je podle návrhu a po kliknutí řekne, že video ještě není. Video se načte až po kliknutí.
 - Otázky a ceny se rozbalují po jedné. Bez JavaScriptu, nebo když se skript do 5 s nenačte, jsou rozbalené všechny.
-- Kalkulačka a dotaz mají do T-040 a T-027 starý vzhled. Stará kalkulačka ukazuje staré ceny, které nesedí se sekcí nad ní, a tyká. Web se s ní nesmí nasadit.
+- Kalkulačka má do T-040 starý vzhled. Stará ukazuje staré ceny, které nesedí se sekcí nad ní, a tyká. Web se s ní nesmí nasadit.
 
 ### Odkaz s předvolbou
 
@@ -99,7 +99,7 @@ Vzhled a texty určuje [prototyp](vzhled.md), tady je, co stránka je, odkud ber
 
 `/lupa` popisuje [web-check.md](web-check.md). Adresa `/sluzby` přesměruje na `/#sluzby`. Neznámý projekt nebo služba vrátí 404.
 
-Když stránka spadne, rozepsaný dotaz (T-027) a výběr v kalkulačce (T-040) zůstanou.
+Když stránka spadne, rozepsaný dotaz zůstane, výběr v kalkulačce doplní T-040.
 
 ### Projekty (návrh)
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/metadata";
+import DrawnLink from "@/components/buttons/DrawnLink";
 import LegalPage from "@/components/layout/legal/LegalPage";
 import { formatCzk } from "@/lib/calculator";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF } from "@/types/contact";
@@ -20,9 +21,9 @@ const TermsPage = () => (
     <h2>Kdo je dodavatel</h2>
     <p>
       {BUSINESS_NAME}, IČO{" "}
-      <a href={ARES_URL} target="_blank" rel="noopener noreferrer">{BUSINESS_ICO}</a>, se sídlem {BUSINESS_ADDRESS}. {BUSINESS_REGISTRY}.
-      Kontakt <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, telefon{" "}
-      <a href={CONTACT_PHONE_HREF}>{CONTACT_PHONE}</a>.
+      <DrawnLink href={ARES_URL}>{BUSINESS_ICO}</DrawnLink>, se sídlem {BUSINESS_ADDRESS}. {BUSINESS_REGISTRY}.
+      Kontakt <DrawnLink href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</DrawnLink>, telefon{" "}
+      <DrawnLink href={CONTACT_PHONE_HREF}>{CONTACT_PHONE}</DrawnLink>.
     </p>
     <p>
       <strong>Nejsem plátce DPH.</strong> Všechny ceny, které ode mě dostanete, jsou konečné a
@@ -88,15 +89,13 @@ const TermsPage = () => (
     <h2>Reklamace</h2>
     <p>
       Když po předání narazíte na chybu proti odsouhlasenému zadání, opravím ji zdarma. Napište
-      na <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> a ozvu se do 24 hodin.
+      na <DrawnLink href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</DrawnLink> a ozvu se do 24 hodin.
     </p>
     <h2>Spory a dozor</h2>
     <p>
       Kdyby se něco nepovedlo vyřešit domluvou a jste spotřebitel, můžete se obrátit na
       mimosoudní řešení sporů u{" "}
-      <a href="https://adr.coi.cz" target="_blank" rel="noopener noreferrer">
-        České obchodní inspekce
-      </a>
+      <DrawnLink href="https://adr.coi.cz">České obchodní inspekce</DrawnLink>
       , Gorazdova 1969/24, 120 00 Praha 2.
     </p>
     <p>

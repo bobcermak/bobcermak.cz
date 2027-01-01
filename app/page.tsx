@@ -1,4 +1,4 @@
-import { CalculatorSection, ContactSection, HeroSection } from "@/components";
+import { CalculatorSection, HeroSection, QuestionSection } from "@/components";
 import PageReady from "@/components/layout/PageReady";
 import AboutSection from "@/components/layout/home/AboutSection";
 import BenefitsSection from "@/components/layout/home/BenefitsSection";
@@ -39,9 +39,7 @@ const HomePage = () => {
         <VouchersSection/>
         <QuestionsSection/>
         <AboutSection/>
-        <div id="kontakt" className="pb-15 tablet:pb-20">
-          <ContactSection/>
-        </div>
+        <QuestionSection/>
       </HomeStage>
       <PageReady/>
     </>

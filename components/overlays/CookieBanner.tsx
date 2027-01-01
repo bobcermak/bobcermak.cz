@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type FC } from "react";
-import Link from "next/link";
+import DrawnLink from "@/components/buttons/DrawnLink";
+import MarkedText from "@/components/buttons/MarkedText";
 import StudioButton from "@/components/buttons/StudioButton";
 import { useConsent } from "@/contexts/ConsentContext";
 import { onFirstInteraction } from "@/lib/firstInteraction";
@@ -24,7 +25,7 @@ const BUTTONS = [
   "max-mid:[&>button>span:nth-child(2)]:hidden",
 ].join(" ");
 const TEXT = "text-[length:inherit] leading-[inherit] text-ink";
-const MORE = "min-h-11 cursor-pointer font-bold underline underline-offset-3";
+const MORE = "min-h-11 cursor-pointer";
 
 const CookieBanner: FC = () => {
   //Hooks
@@ -98,7 +99,7 @@ const CookieBanner: FC = () => {
             <p className={TEXT}><b>Nezbytné:</b> {CONSENT_TEXTS.necessary}</p>
             <p className={`mt-2 ${TEXT}`}><b>Měření:</b> {CONSENT_TEXTS.analytics}</p>
             <p className={`mt-2 ${TEXT}`}>
-              <Link href="/cookies" className="font-bold underline underline-offset-3">{CONSENT_TEXTS.all}</Link>
+              <DrawnLink href="/cookies">{CONSENT_TEXTS.all}</DrawnLink>
             </p>
           </div>
           <div data-rise className={BUTTONS}>
@@ -110,7 +111,7 @@ const CookieBanner: FC = () => {
             </StudioButton>
           </div>
           <button data-rise type="button" aria-expanded={details} aria-controls="cookie-details" onClick={toggle} className={MORE}>
-            {details ? CONSENT_TEXTS.less : CONSENT_TEXTS.more}
+            <MarkedText>{details ? CONSENT_TEXTS.less : CONSENT_TEXTS.more}</MarkedText>
           </button>
           <Cookie onClick={() => panelRef.current && biteCookie(panelRef.current)}/>
           <svg data-trace aria-hidden="true" className="pointer-events-none absolute inset-0 size-full max-w-none overflow-visible">

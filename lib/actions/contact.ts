@@ -1,60 +1,57 @@
 "use server";
 
 import { clientIp, isFlooding, isTracked, recordAttempt } from "@/lib/antiSpam";
-import { insertMessage } from "@/lib/services/supabase/queries/messages";
-import { sendContactEmail } from "@/lib/services/resend/sendContactEmail";
+import { asRecord, isBot } from "@/lib/calculationInput";
+import { startDeadline } from "@/lib/deadline";
+import { normalizePhone } from "@/lib/phone";
 import { lastSendError } from "@/lib/services/resend/send";
-import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_TOPICS, DEFAULT_TOPIC, MESSAGE_MAX, type ContactTopic } from "@/types/contact";
-import { MIN_FILL_MS } from "@/types/lead";
-import { PROMO_PARAM, PROMO_PARAM_VALUE } from "@/types/promo";
+import { sendContactEmail } from "@/lib/services/resend/sendContactEmail";
+import { insertMessage } from "@/lib/services/supabase/queries/messages";
 import { getSiteSettings } from "@/lib/services/supabase/queries/siteSettings";
-import { formFailed, formSent, type FormState } from "@/types/formState";
+import { CONTACT_EMAIL, CONTACT_PHONE, MESSAGE_MAX } from "@/types/contact";
+import { formFailed, formSent } from "@/types/formState";
+import { callWindowOf, EMAIL_MAX, NAME_MAX, type InquiryInput, type InquiryState } from "@/types/inquiry";
 
+const TOTAL_MS = 14_000;
+const DB_MS = 4_000;
+const RATE_LIMIT_MS = 2_000;
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-const isDev = process.env.NODE_ENV !== "production";
-const text = (data: FormData, key: string, max: number) =>
-  String(data.get(key) ?? "").trim().slice(0, max);
-const dropAsBot = (reason: string, detail: string): FormState => {
-  console.warn(`[contact] ZAHOZENO — ${detail}`);
-  return isDev
-    ? formFailed("form", `Zahozeno jako spam — ${reason}. Tuhle hlášku vidíš jen ve vývoji.`)
-    : formSent(true);
-};
-export const submitContact = async (_prev: FormState, data: FormData): Promise<FormState> => {
-  if (data.get("company")) {
-    return dropAsBot("honeypot", `honeypot vyplněn: "${data.get("company")}"`);
-  }
-  const elapsedMs = Number(data.get("elapsedMs"));
-  if (Number.isFinite(elapsedMs) && elapsedMs < MIN_FILL_MS) {
-    return dropAsBot("čas vyplnění", `odesláno za ${elapsedMs} ms`);
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const OTHER_CONTACT = `zavolejte na ${CONTACT_PHONE} nebo napište na ${CONTACT_EMAIL}`;
+const NOT_SENT = `Dotaz se nepodařilo doručit. Zkuste to prosím znovu, nebo mi ${OTHER_CONTACT}.`;
+const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
+// Stores the question and mails it, it counts as sent only when the owner has the e-mail
+export const submitContact = async (input: InquiryInput): Promise<InquiryState> => {
+  const deadline = startDeadline(TOTAL_MS);
+  const raw = asRecord(input);
+  if (isBot(raw)) {
+    console.warn("[contact] ZAHOZENO - skryté pole nebo čas vyplnění");
+    return formFailed("send", NOT_SENT);
   }
   const ip = await clientIp();
-  if (isTracked(ip) && (await isFlooding(ip))) {
-    console.warn(`[contact] ZAHOZENO — příliš mnoho pokusů z ${ip}`);
-    return formFailed("send", "Moc pokusů po sobě. Zkuste to prosím za chvíli.");
+  if (isTracked(ip) && (await isFlooding(ip, deadline(RATE_LIMIT_MS)))) {
+    console.warn("[contact] ZAHOZENO - příliš mnoho pokusů");
+    return formFailed("send", `Moc pokusů po sobě. Zkuste to prosím za chvíli, nebo mi ${OTHER_CONTACT}.`);
   }
-  const rawTopic = String(data.get("topic") ?? "");
-  const contact = {
-    email: text(data, "email", 200),
-    name: text(data, "name", 100),
-    message: text(data, "message", MESSAGE_MAX),
-    topic: (CONTACT_TOPICS.find((item) => item === rawTopic) ?? DEFAULT_TOPIC) as ContactTopic,
-  };
-  if (!EMAIL.test(contact.email)) return formFailed("form", "Zadejte platný e-mail.");
-  if (!contact.message) {
-    return formFailed("form", "Napište prosím pár vět, s čím můžu pomoct.");
-  }
-  if (data.get("gdpr") !== "on") {
-    return formFailed("form", "Potřebuju souhlas se zpracováním údajů.");
-  }
-  if (isTracked(ip)) await recordAttempt(ip);
-  const promo = data.get(PROMO_PARAM) === PROMO_PARAM_VALUE && (await getSiteSettings()).promoEnabled;
-  console.info(`[contact] Přijato od ${contact.email}${promo ? " — nárok na slevu" : ""}`);
-  await insertMessage(contact);
-  const { ownerSent, confirmationSent } = await sendContactEmail({ ...contact, promo });
-  if (!ownerSent) {
-    return formFailed("send", `Dotaz se nepodařilo doručit. Zkuste to prosím znovu, zavolejte na ${CONTACT_PHONE}, nebo napište na ${CONTACT_EMAIL}.`);
-  }
-  if (!confirmationSent && isDev) console.warn("[contact] Potvrzení neodešlo:", lastSendError);
+  const id = text(raw.id);
+  const name = text(raw.name).slice(0, NAME_MAX);
+  const message = text(raw.message);
+  const typedPhone = text(raw.phone);
+  const email = typedPhone ? "" : text(raw.email);
+  const phone = typedPhone ? normalizePhone(typedPhone) : "";
+  if (!UUID.test(id)) return formFailed("form", "Obnovte prosím stránku a pošlete dotaz znovu.");
+  if (phone === null) return formFailed("form", "Zkontrolujte telefonní číslo.");
+  if (!phone && (!EMAIL.test(email) || email.length > EMAIL_MAX)) return formFailed("form", "Doplňte platný e-mail nebo telefon.");
+  if (!message) return formFailed("form", "Napište prosím pár vět, s čím můžu pomoct.");
+  if (message.length > MESSAGE_MAX) return formFailed("form", `Zkraťte prosím dotaz na ${MESSAGE_MAX} znaků.`);
+  const callWindow = phone ? callWindowOf(text(raw.callWindow)).id : undefined;
+  const promo = raw.promo === true && (await getSiteSettings()).promoEnabled;
+  await Promise.all([
+    insertMessage({ id, name, email, phone, callWindow, message }, deadline(DB_MS)),
+    isTracked(ip) ? recordAttempt(ip, deadline(RATE_LIMIT_MS)) : undefined,
+  ]);
+  const { ownerSent, confirmationSent } = await sendContactEmail({ id, name, email, phone, callWindow, message, promo });
+  if (!ownerSent) return formFailed("send", NOT_SENT);
+  if (email && !confirmationSent) console.warn("[contact] Potvrzení neodešlo:", lastSendError);
   return formSent(confirmationSent);
 };

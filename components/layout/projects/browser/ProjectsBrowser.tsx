@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState, type FC } from "react";
-import Link from "next/link";
+import DrawnLink from "@/components/buttons/DrawnLink";
 import ProjectsFilter from "./ProjectsFilter";
 import ProjectGroupSection from "./ProjectGroupSection";
 import ProjectDetailModal from "./ProjectDetailModal";
@@ -44,12 +44,7 @@ const ProjectsBrowser: FC<ProjectsBrowserProps> = ({ groups, index }) => {
       {!visible.size && (
         <p className="mt-12 rounded-[18px] border border-dashed border-border-mid bg-bg-soft px-6 py-10 text-center text-[15px] text-text-2">
           Na tohle nic nesedí. Zkus jiný filtr, nebo mi rovnou{" "}
-          <Link
-            href={`/#${CONTACT_SECTION_ID}`}
-            className="font-semibold text-ink underline underline-offset-[3px] transition-colors duration-250 hover:text-text-2 active:text-text-2"
-          >
-            napiš
-          </Link>
+          <DrawnLink href={`/#${CONTACT_SECTION_ID}`}>napiš</DrawnLink>
           .
         </p>
       )}

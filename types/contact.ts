@@ -1,13 +1,5 @@
-export const CONTACT_SECTION_ID = "napis-mi";
-export const CONTACT_TOPICS = [
-  "Spolupráce",
-  "Projekt na míru",
-  "Konzultace",
-  "Dotaz",
-  "Něco jiného",
-] as const;
-export type ContactTopic = (typeof CONTACT_TOPICS)[number];
-export const DEFAULT_TOPIC: ContactTopic = "Spolupráce";
+export const CONTACT_SECTION_ID = "kontakt";
+export const OLD_CONTACT_SECTION_ID = "napis-mi";
 export const MESSAGE_MAX = 2000;
 export const CONTACT_EMAIL = "bob.cermak.dev@gmail.com";
 export const CONTACT_PHONE = "+420 774 377 630";
@@ -23,18 +15,15 @@ export const SOCIAL_LINKS: { icon: SocialNetwork; label: string; href: string }[
   { icon: "github" as const, label: "GitHub", href: GITHUB_URL },
   { icon: "instagram" as const, label: "Instagram", href: INSTAGRAM_URL },
 ].filter((link) => link.href !== MISSING);
-export type ContactInfoIcon = "mail" | "phone" | "speed" | "place";
-export type ContactInfoItem = {
-  icon: ContactInfoIcon;
-  label: string;
-  href?: string;
-};
-export const CONTACT_INFO: ContactInfoItem[] = [
-  { icon: "mail", label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
-  { icon: "phone", label: CONTACT_PHONE, href: CONTACT_PHONE_HREF },
-  { icon: "speed", label: "odpověď do 24 h" },
-  { icon: "place", label: CONTACT_REACH },
+export const QUESTION_EXAMPLES = [
+  "Kolik by stál web pro autoservis se třemi pobočkami?",
+  "Máme e-shop, ale z telefonu skoro nikdo nenakoupí. Čím to je?",
+  "Poptávky nám chodí e-mailem i do zpráv. Jde to mít na jednom místě?",
+  "Potřebujeme nové logo a k němu vizitky. Do kdy to jde stihnout?",
 ];
-export const CONTACT_EYEBROW = "Spolupráce a dotazy";
-export const CONTACT_TITLE = "Napiš mi.";
-export const CONTACT_LEAD = "Chceš se domluvit na spolupráci, nebo se jen na něco zeptat? Napiš mi, ozvu se osobně do 24 hodin. K ničemu tě to nezavazuje.";
+export const QUESTION_STARTERS = [
+  { label: "Cena", text: "Kolik by stál " },
+  { label: "Termín", text: "Potřebujeme to spustit do " },
+  { label: "Mám starý web", text: "Náš současný web je na adrese " },
+  { label: "Nevím, co potřebuji", text: "Podnikáme v oboru " },
+];

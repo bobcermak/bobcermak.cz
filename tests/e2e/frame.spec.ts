@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { quiet } from "../support/forms";
 
 const HOME_PRICE = "/#kalkulacka";
@@ -316,7 +316,7 @@ for (const motion of ["reduce", "no-preference"] as const) {
       if (motion === "reduce") {
         await page.waitForTimeout(1500);
         expect(await ended()).toEqual([]);
-      } else await expect.poll(ended).toEqual(["draw", "pop", "slide"]);
+      } else await expect.poll(ended).toEqual(["mark", "pop", "slide"]);
       await expect(page.locator("header > a")).toContainText("Bob Čermák");
     });
   });
@@ -348,6 +348,22 @@ test.describe("drawn lines", () => {
     await expect.poll(() => steps(page)).toBeGreaterThan(5);
   });
 
+  const INK = "rgb(11, 12, 10)";
+  const LIME = "rgb(198, 255, 26)";
+  const lookAt = (logo: Locator, time: number) =>
+    logo.evaluate((element, currentTime) => {
+      element.getAnimations({ subtree: true }).forEach((run) => {
+        if (run instanceof CSSTransition) return;
+        run.pause();
+        run.currentTime = currentTime;
+      });
+      const style = (part: string) => {
+        const found = element.querySelector(`[data-logo="${part}"]`);
+        return found && getComputedStyle(found);
+      };
+      return { halo: style("halo")?.opacity, line: style("line")?.stroke, paint: style("paint")?.stroke };
+    }, time);
+
   test("the logo on a dark surface is written in ink over lime, never lime over white", async ({ page }) => {
     test.skip(isPhone(page), "needs a mouse");
     await visit(page, "/");
@@ -355,11 +371,36 @@ test.describe("drawn lines", () => {
     await page.waitForTimeout(1600);
     const logo = menu(page).locator("[data-logo=mark]").locator("..");
     await logo.hover();
-    await page.waitForTimeout(600);
-    const colours = await logo.evaluate((element) =>
-      ["line", "paint"].map((part) => getComputedStyle(element.querySelector(`[data-logo="${part}"]`)!).stroke)
-    );
-    expect(colours).toEqual(["rgb(11, 12, 10)", "rgb(198, 255, 26)"]);
+    expect(await lookAt(logo, 500)).toMatchObject({ line: INK, paint: LIME });
+  });
+
+  test("the logo is drawn over in its new colour when the surface changes", async ({ page }) => {
+    await visit(page, "/");
+    await page.waitForTimeout(2500);
+    await page.evaluate(() => {
+      const seen = window as unknown as { tinted: number };
+      seen.tinted = 0;
+      new MutationObserver((list) =>
+        list.forEach(({ addedNodes }) => addedNodes.forEach((node) => node instanceof Element && node.matches("[data-logo=old]") && seen.tinted++))
+      ).observe(document.querySelector("header > a")!, { childList: true, subtree: true });
+    });
+    await page.locator("#kontakt").evaluate((section) => window.scrollTo(0, section.getBoundingClientRect().top + window.scrollY + 20));
+    await expect.poll(() => page.evaluate(() => (window as unknown as { tinted: number }).tinted)).toBeGreaterThan(0);
+    await expect(page.locator("[data-logo=old]")).toHaveCount(0);
+    await expect(page.locator("header > a [data-logo=line]")).toHaveCSS("stroke", LIME);
+  });
+
+  test("the small logo on black never turns black on black", async ({ page }) => {
+    test.skip(isPhone(page), "needs a mouse");
+    await visit(page, "/");
+    await page.locator("#kontakt").evaluate((section) => window.scrollTo(0, section.getBoundingClientRect().top + window.scrollY + 20));
+    const logo = page.locator("header > a");
+    await expect(page.locator("header[data-surface]")).toHaveAttribute("data-surface", "dark");
+    await expect(logo).toHaveAttribute("data-compact");
+    await page.waitForTimeout(2000);
+    await logo.locator("[data-logo=mark]").hover();
+    expect(await lookAt(logo, 500)).toMatchObject({ halo: "0", line: INK });
+    expect(await lookAt(logo, 900)).toMatchObject({ line: LIME });
   });
 
   test("the menu items arrive with the menu and leave with it", async ({ page }) => {

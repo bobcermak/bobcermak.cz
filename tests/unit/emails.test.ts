@@ -4,10 +4,9 @@ import { startFakeServer } from "../support/fakeServer.mjs";
 import { startDeadline } from "@/lib/deadline";
 import { calculate, type Selection } from "@/lib/pricing";
 import { CONTACT_PHONE, MESSAGE_MAX } from "@/types/contact";
-import { FORM_IDLE } from "@/types/formState";
+import type { InquiryInput } from "@/types/inquiry";
 import { DEFAULT_SITE_SETTINGS } from "@/types/siteSettings";
 import { PRICE_ITEMS } from "@/types/pricing";
-import { PROMO_PARAM, PROMO_PARAM_VALUE } from "@/types/promo";
 
 vi.mock("next/headers", () => ({ headers: async () => new Headers({ "x-forwarded-for": "203.0.113.7" }) }));
 
@@ -27,12 +26,8 @@ const entries = async () =>
   (await fake.requests()).filter((item: { path: string }) => item.path === "/emails") as { body: Mail; headers: Record<string, string>; created?: boolean }[];
 const mails = async () => (await entries()).filter((entry) => entry.created).map((entry) => entry.body);
 const mailTo = async (to: string) => (await mails()).find((mail) => mail.to === to)!;
-const question = (fields: Record<string, string> = {}) => {
-  const data = new FormData();
-  Object.entries({ elapsedMs: "5000", gdpr: "on", name: "Jan", email: CUSTOMER, topic: "Dotaz", message: "Potřebujeme rezervace.\nJde to?", ...fields })
-    .forEach(([key, value]) => data.set(key, value));
-  return submitContact(FORM_IDLE, data);
-};
+const question = (fields: Partial<InquiryInput> = {}) =>
+  submitContact({ id: crypto.randomUUID(), name: "Jan", email: CUSTOMER, message: "Potřebujeme rezervace.\nJde to?", elapsedMs: 5000, company: "", ...fields });
 const calculation = (selection = byznys, stored = true, email = CUSTOMER) =>
   sendCalculationEmails({ id: ID, email, selection, price: calculate(selection), stored, deadline: startDeadline(10_000) });
 // Reads the big amount back from its pictures
@@ -220,7 +215,7 @@ describe("AC-032.6 question the owner does not get", () => {
 
 describe("AC-032.7 promo", () => {
   it("is shown only to someone who came through it", async () => {
-    await question({ [PROMO_PARAM]: PROMO_PARAM_VALUE });
+    await question({ promo: true });
     for (const mail of await mails()) expect(mail.text).toContain(DEFAULT_SITE_SETTINGS.promoClaimLabel);
     expect((await mailTo(OWNER)).subject).toContain(DEFAULT_SITE_SETTINGS.promoSubjectTag);
     expect((await mailTo(OWNER)).text).toContain("nárok");

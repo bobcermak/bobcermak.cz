@@ -4,6 +4,8 @@ import { useRef, type CSSProperties, type FC } from "react";
 import { useGSAP } from "@gsap/react";
 import SiteLink from "@/components/buttons/SiteLink";
 import { attachLogoSpin } from "@/lib/motion/logoSpin";
+import { tintLogo } from "@/lib/motion/logoTint";
+import type { HeaderLook } from "@/lib/motion/headerScroll";
 import { BC_PATH, BC_STROKE, BC_VIEWBOX, BRAND_NAME, BRAND_SUFFIX } from "@/types/brand";
 
 const DROPS = Array.from({ length: 9 }, (_, index) => 5 + ((index * 7) % 6));
@@ -14,12 +16,12 @@ const IN_MENU = [
 ].join(" ");
 const FIXED = [
   "fixed top-4.5 left-side z-50 min-h-14.5 gap-3.5 text-[22px]/[1.02] text-ink max-mid:top-3.5",
-  "[transition:color_0.3s,opacity_0.25s,visibility_0.25s] motion-reduce:transition-none data-hidden:invisible data-hidden:opacity-0",
+  "[transition:color_0.62s_var(--ease-studio),opacity_0.25s,visibility_0.25s] motion-reduce:transition-none data-hidden:invisible data-hidden:opacity-0",
   "over-lime:[--paint:var(--color-paper)] over-dark:text-paper",
 ].join(" ");
 const NAME = [
   "[clip-path:inset(-10px)] motion-reduce:transition-none",
-  "[transition:translate_0.45s_var(--ease-studio),opacity_0.25s,clip-path_0.45s_var(--ease-studio)]",
+  "[transition:translate_0.45s_var(--ease-studio),opacity_0.25s,clip-path_0.45s_var(--ease-studio),background-color_0.62s_var(--ease-studio)]",
   "group-data-compact/logo:rounded-[14px_14px_14px_0] group-data-compact/logo:bg-paper group-data-compact/logo:px-3.5 group-data-compact/logo:py-2",
   "over-dark:group-data-compact/logo:bg-ink",
   "group-[[data-compact]:not(:hover)]/logo:pointer-events-none group-[[data-compact]:not(:hover)]/logo:-translate-x-6.5",
@@ -48,15 +50,23 @@ const Letters: FC<LettersProps> = ({ text, part, animated }) =>
   ));
 type LogoProps = {
   inMenu?: boolean;
+  surface?: HeaderLook["surface"];
   compact?: boolean;
   hidden?: boolean;
 };
-const Logo: FC<LogoProps> = ({ inMenu = false, compact = false, hidden = false }) => {
+const Logo: FC<LogoProps> = ({ inMenu = false, surface = "light", compact = false, hidden = false }) => {
   const rootRef = useRef<HTMLAnchorElement>(null);
 
   useGSAP(() => {
     if (rootRef.current) return attachLogoSpin(rootRef.current, !inMenu);
   }, [inMenu]);
+  const dark = surface === "dark";
+  const shownDark = useRef(dark);
+  useGSAP(() => {
+    if (!rootRef.current || shownDark.current === dark) return;
+    shownDark.current = dark;
+    return tintLogo(rootRef.current, dark);
+  }, { dependencies: [dark], revertOnUpdate: true });
   return (
     <SiteLink
       ref={rootRef}
@@ -81,7 +91,8 @@ const Logo: FC<LogoProps> = ({ inMenu = false, compact = false, hidden = false }
           <path
             d={BC_PATH}
             strokeWidth={BC_STROKE + 18}
-            className="stroke-paper opacity-0 [transition:opacity_0.25s] group-data-compact/logo:opacity-100 over-dark:stroke-ink motion-reduce:transition-none"
+            data-logo="halo"
+            className="stroke-paper opacity-0 [transition:opacity_0.25s,stroke_0.62s] group-data-compact/logo:opacity-100 over-dark:stroke-ink motion-reduce:transition-none"
           />
         )}
         <path d={BC_PATH} pathLength={1} data-logo="line" className={inMenu ? undefined : DRAWN}/>

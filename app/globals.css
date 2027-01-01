@@ -36,6 +36,7 @@
   --color-dark-line: #32362d;
   --color-error-text: #b32508;
   --color-error-line: #c42a0b;
+  --color-error-dark: #ff7a62;
   /*Colors — neutrály (nesou ~95 % plochy)*/
   --color-ink-hover: #000000;
   --color-text-2: #5c5c5c;
@@ -77,6 +78,7 @@
   /*Motion*/
   --ease-studio: cubic-bezier(0.45, 0, 0.15, 1);
   --ease-spring: cubic-bezier(0.3, 1.6, 0.5, 1);
+  --ease-jump: cubic-bezier(0.3, 1.7, 0.5, 1);
   --ease-brush: cubic-bezier(0.5, 0, 0.15, 1);
   --ease-stroke: cubic-bezier(0.455, 0.03, 0.515, 0.955);
   --animate-brush: brush 0.56s var(--ease-brush);
@@ -145,6 +147,16 @@
 }
 @custom-variant unscripted (:root:not([data-folds]) &);
 @custom-variant unfolded (details[open]:not([data-closing]) &);
+@custom-variant marked {
+  @media (hover: hover) {
+    :is(a, button):hover & {
+      @slot;
+    }
+  }
+  :is(a, button):focus-visible & {
+    @slot;
+  }
+}
 @custom-variant link-hover {
   @media (hover: hover) {
     :is(a, button, summary, label):hover & {

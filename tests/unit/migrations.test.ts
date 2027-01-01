@@ -5,13 +5,13 @@ import { buildMigrationSql } from "../../scripts/migration-sql.mjs";
 import { calculate, type Selection } from "@/lib/pricing";
 import { calculationRow } from "@/lib/services/supabase/queries/leads";
 import { calculatorExtras, PAGES_MAX, PAGES_MIN, projectTypes } from "@/types/calculator";
-import { CONTACT_TOPICS, MESSAGE_MAX } from "@/types/contact";
+import { MESSAGE_MAX } from "@/types/contact";
 import { PRICE_ITEMS } from "@/types/pricing";
 import { DEFAULT_SITE_SETTINGS } from "@/types/siteSettings";
 import { asRole, insertAs, openDatabase, readContent, readStructure, runScript, type Role, type Schema } from "../support/migrationDb";
 
 const DIR = "supabase/migrations";
-const [BASE, SECOND, THIRD, FOURTH] = readdirSync(DIR).sort();
+const [BASE, SECOND, THIRD, FOURTH, FIFTH] = readdirSync(DIR).sort();
 const SEED = readFileSync("supabase/seed/test_site_settings.sql", "utf8");
 const SCHEMAS: Schema[] = ["test", "public"];
 const TIMEOUT = 60_000;
@@ -29,6 +29,7 @@ const lead = {
   price_low: 5000,
   status: "new",
 };
+const CONTACT_TOPICS = ["Spolupráce", "Projekt na míru", "Konzultace", "Dotaz", "Něco jiného"];
 const message = { source: "dotazy", name: null, email: "a@b.cz", topic: CONTACT_TOPICS[0], message: "x", status: "new" };
 const choice: Selection = { base: "byznys", pages: 12, items: [], langs: 0, care: "obsah", payment: "once", rush: true };
 const calculation = (part: Partial<Selection> = {}) => {
@@ -531,6 +532,111 @@ describe("both schemas after the fourth migration", () => {
       expect(await overdue(schema)).toBe(true);
       await mark(schema, id);
       expect(await overdue(schema)).toBe(false);
+    });
+  });
+});
+
+describe("both schemas after the fifth migration", () => {
+  const OLD_TOPICS = ["Spolupráce", "Projekt na míru", "Konzultace", "Dotaz", "Něco jiného"];
+  const inDays = (days: number) => new Date(Date.now() + days * 86_400_000).toISOString();
+  const question = { source: "dotazy", name: null, email: "a@b.cz", topic: "Dotaz", message: "x", status: "new" };
+  const phoneQuestion = { ...question, email: null, phone: "+420774377630", call_window: "vecer" };
+  const call = { ...question, source: "hovor", email: null, phone: "+420774377630", call_at: inDays(3), message: "Hovor v pondělí v 15:30" };
+  const leadsOnly = async (db: PGlite, schema: Schema) =>
+    Object.values(await readStructure(db, schema)).flat().filter((line) => /"(relname|tablename)":"leads"/.test(line));
+  let db: PGlite;
+  let leadsBefore: string[];
+
+  beforeAll(async () => {
+    db = await openDatabase();
+    await fillPublic(db);
+    await runScript(db, buildMigrationSql("test", BASE));
+    await runScript(db, buildMigrationSql("public", BASE, { record: true }));
+    for (const file of [SECOND, THIRD, FOURTH]) for (const schema of SCHEMAS) await runScript(db, buildMigrationSql(schema, file));
+    leadsBefore = await leadsOnly(db, "public");
+    await runScript(db, buildMigrationSql("test", FIFTH));
+  }, TIMEOUT);
+  afterAll(() => db.close());
+
+  it("changes test first and leaves public alone", async () => {
+    await insertAs(db, "anon", "test.messages", phoneQuestion);
+    await expect(insertAs(db, "anon", "public.messages", phoneQuestion)).rejects.toThrow("does not exist");
+  });
+
+  it("keeps the rows in public and leaves their new columns empty", async () => {
+    const old = "select id, created_at, source, name, email, topic, message, status from public.messages";
+    const before = [(await db.query(old)).rows, (await readContent(db, "public")).leads];
+    await runScript(db, buildMigrationSql("public", FIFTH));
+    expect([(await db.query(old)).rows, (await readContent(db, "public")).leads]).toEqual(before);
+    const { rows } = await db.query("select phone, call_window, call_at from public.messages");
+    expect(rows).toEqual([{ phone: null, call_window: null, call_at: null }]);
+  });
+
+  it("ends with the same structure in both schemas", async () => {
+    expect(await readStructure(db, "test")).toEqual(await readStructure(db, "public"));
+  });
+
+  describe.each(SCHEMAS)("in %s", (schema) => {
+    const table = `${schema}.messages`;
+
+    it("leaves leads as they were", async () => {
+      expect(leadsBefore.length).toBeGreaterThan(0);
+      expect(await leadsOnly(db, schema)).toEqual(leadsBefore);
+      await insertAs(db, "anon", `${schema}.leads`, lead);
+      await insertAs(db, "anon", `${schema}.leads`, calculation());
+    });
+
+    it("AC-016.8 still accepts everything the old web sends", async () => {
+      for (const topic of OLD_TOPICS) await insertAs(db, "anon", table, { ...question, topic });
+      await insertAs(db, "anon", table, { ...question, email: `${"a".repeat(195)}@b.cz`, name: "ž".repeat(100), message: "ž".repeat(2000) });
+    });
+
+    it("AC-016.8 refuses a row without an e-mail and a phone", async () => {
+      await expect(insertAs(db, "anon", table, { ...question, email: null })).rejects.toThrow("row-level security");
+      await expect(insertAs(db, "anon", table, { ...question, email: "" })).rejects.toThrow("row-level security");
+    });
+
+    it("accepts a question with only a phone, or with both contacts", async () => {
+      for (const call_window of ["odpoledne", "vecer", "kdykoliv", null]) await insertAs(db, "anon", table, { ...phoneQuestion, call_window });
+      await insertAs(db, "anon", table, { ...phoneQuestion, email: "a@b.cz", phone: "+123456789012345" });
+      await insertAs(db, "anon", table, { ...phoneQuestion, phone: "+712345" });
+    });
+
+    it("accepts a call up to 14 days ahead", async () => {
+      await insertAs(db, "anon", table, call);
+      await insertAs(db, "anon", table, { ...call, call_at: inDays(14.8) });
+    });
+
+    it.each([
+      { phone: null }, { phone: null, email: "a@b.cz" }, { call_at: null }, { call_at: inDays(-1) }, { call_at: inDays(16) },
+      { topic: "x" }, { message: "" }, { status: "done" },
+    ])("rejects a call with %o", async (part) => {
+      await expect(insertAs(db, "anon", table, { ...call, ...part })).rejects.toThrow("row-level security");
+    });
+
+    it.each([
+      { phone: "" }, { phone: "774377630" }, { phone: "+420 774 377 630" }, { phone: "+0774377630" }, { phone: "+420abc" }, { phone: "+42077\n" },
+      { phone: "+1234567890123456" }, { phone: "+12345" }, { call_window: "" }, { call_window: "rano" },
+      { email: "a@b" }, { email: "x" }, { email: "a b@c.cz" }, { email: `${"a".repeat(196)}@b.cz` },
+      { source: "x" }, { source: null }, { name: "a".repeat(101) }, { message: "a".repeat(2001) },
+    ])("rejects a question with %o", async (part) => {
+      await expect(insertAs(db, "anon", table, { ...phoneQuestion, ...part })).rejects.toThrow(/row-level security|not-null/);
+    });
+
+    it("AC-016.7 refuses a second row with the same id", async () => {
+      for (const row of [{ ...phoneQuestion, id: crypto.randomUUID() }, { ...call, id: crypto.randomUUID() }]) {
+        await insertAs(db, "anon", table, row);
+        await expect(insertAs(db, "anon", table, row)).rejects.toMatchObject({ code: "23505" });
+      }
+    });
+
+    it("still hides the rows from everyone on the web", async () => {
+      for (const role of ["anon", "authenticated"] as const) {
+        await expect(asRole(db, role, `select phone from ${table}`)).rejects.toThrow("permission denied");
+        await expect(asRole(db, role, `update ${table} set phone = null`)).rejects.toThrow("permission denied");
+        await expect(asRole(db, role, `delete from ${table}`)).rejects.toThrow("permission denied");
+      }
+      await expect(insertAs(db, "authenticated", table, question)).rejects.toThrow("permission denied");
     });
   });
 });

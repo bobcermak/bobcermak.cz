@@ -137,18 +137,21 @@ test("the invitation carries the typed address outside the link", async ({ page 
   expect(await page.evaluate(() => sessionStorage.getItem("bc-lupa-v1"))).toBe("www.firma.cz");
 });
 
-test("the line of Jsem Bob reaches the right edge on a wide screen", async ({ page }, info) => {
-  test.skip(info.project.name !== "desktop", "wide screens only");
-  await page.setViewportSize({ width: 1920, height: 1000 });
-  await visit(page);
-  const place = () =>
-    page.locator("#bob").evaluate((section) => {
-      const line = section.querySelector<SVGPathElement>("[data-word=wide] > path")!;
-      const lowest = Array.from({ length: 100 }, (_, step) => line.getPointAtLength((line.getTotalLength() * step) / 99).y);
-      const scale = section.clientWidth / 1440;
-      return Math.max(...lowest) * scale - section.clientHeight;
-    });
-  await expect.poll(place).toBeLessThan(0);
+test("the line of Jsem Bob falls behind the next section at 62 % of the width", async ({ page }, info) => {
+  for (const width of info.project.name === "desktop" ? [1000, 1440, 1920, 2560] : [360, 390, 768]) {
+    await page.setViewportSize({ width, height: 900 });
+    await visit(page);
+    const place = () =>
+      page.locator("#bob").evaluate((section) => {
+        const line = [...section.querySelectorAll<SVGPathElement>("[data-word] > path")].find((path) => path.getClientRects().length)!;
+        const box = section.getBoundingClientRect();
+        const points = Array.from({ length: 400 }, (_, step) => line.getPointAtLength((line.getTotalLength() * step) / 399).matrixTransform(line.getScreenCTM()!));
+        const exit = points.find(({ y }) => y >= box.bottom);
+        return exit ? Math.round(((exit.x - box.left) / box.width) * 100) : 0;
+      });
+    await expect.poll(place, String(width)).toBeGreaterThanOrEqual(60);
+    expect(await place(), String(width)).toBeLessThanOrEqual(64);
+  }
 });
 
 test("a click on the answer closes it, selecting its text does not", async ({ page }) => {
@@ -408,6 +411,33 @@ test.describe("with motion", () => {
     await center(page, about);
     const moving = await about.evaluate((node) => node.getAnimations({ subtree: true }).filter(({ playState }) => playState === "running").length);
     expect(moving).toBe(0);
+  });
+
+  test("the line of Jsem Bob is drawn by the scroll and stays drawn", async ({ page }) => {
+    await visit(page);
+    const about = page.locator("#bob");
+    const scrollToPart = (part: number) =>
+      about.evaluate((section, share) => {
+        const { top, height } = section.getBoundingClientRect();
+        const from = scrollY + top - innerHeight * 0.55;
+        const to = scrollY + top + height - innerHeight;
+        scrollTo({ top: from + (to - from) * share, behavior: "instant" });
+      }, part);
+    const left = () =>
+      about.evaluate((section) => {
+        const line = [...section.querySelectorAll<SVGPathElement>("[data-word] > path")].find((path) => path.getClientRects().length)!;
+        const { strokeDasharray, strokeDashoffset } = getComputedStyle(line);
+        return strokeDasharray === "none" ? 0 : Number.parseFloat(strokeDashoffset);
+      });
+    await scrollToPart(0.5);
+    await expect.poll(left).toBeLessThan(0.6);
+    await page.waitForTimeout(900);
+    expect(await left()).toBeGreaterThan(0.3);
+    await scrollToPart(1.02);
+    await expect.poll(left).toBe(0);
+    await scrollToPart(0.2);
+    await page.waitForTimeout(900);
+    expect(await left()).toBe(0);
   });
 
   test("the photo of Bob leans after the mouse or drifts with the scroll", async ({ page }, info) => {

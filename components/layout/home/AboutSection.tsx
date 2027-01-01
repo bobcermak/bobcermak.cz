@@ -8,8 +8,8 @@ import { ABOUT_PHOTO, ABOUT_SECTION_ID, ABOUT_SIGNATURE } from "@/types/about";
 import { ABOUT_TEXTS } from "@/types/homepage";
 
 const PLACE = [
-  "relative isolate grid min-h-[min(62vw,900px)] grid-cols-[auto_minmax(0,1fr)] content-center items-center gap-[clamp(24px,5vw,90px)] overflow-clip",
-  "px-side py-[clamp(60px,7vw,120px)] font-text tracking-normal text-ink max-mid:grid-cols-1 max-mid:pt-17.5",
+  "relative isolate grid min-h-[min(62vw,1040px)] grid-cols-[auto_minmax(0,1fr)] content-center items-center gap-[clamp(24px,5vw,90px)] overflow-clip",
+  "px-side pt-[clamp(60px,7vw,120px)] pb-[clamp(140px,13vw,250px)] font-text tracking-normal text-ink max-mid:grid-cols-1 max-mid:pt-17.5 max-mid:pb-15",
 ].join(" ");
 const PHOTO = "relative isolate m-0 ml-[clamp(0px,13vw,200px)] w-[clamp(240px,27vw,410px)] max-mid:ml-21.5 max-mid:w-[min(272px,calc(100%-96px))]";
 const UNDER = "absolute top-[-10.05%] left-[-14%] -z-1 h-[120.1%] w-[128%] max-w-none overflow-visible max-mid:left-[-8%] max-mid:w-[116%]";
@@ -37,8 +37,10 @@ const AboutSection: FC = () => {
         <mask id="about-word-wide" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="860">
           <path pathLength={1} d="M112 10V470" stroke="#fff" strokeWidth={150}/>
         </mask>
-        <g mask="url(#about-word-wide)"><text transform="translate(78 40) rotate(90)" className={`text-[86px] ${WORD}`}>Liberec</text></g>
-        <path pathLength={1} d="M109 470C96 640 150 806 400 790C660 774 700 716 930 742C1130 764 1230 850 1540 730" strokeWidth={76} className="stroke-lime"/>
+        <g data-word-text transform="translate(-60 0)">
+          <g mask="url(#about-word-wide)"><text transform="translate(78 40) rotate(90)" className={`text-[86px] ${WORD}`}>Liberec</text></g>
+        </g>
+        <path pathLength={1} d="M49 470C47 776 75 802 270 810C544 824 768 830 893 860L984 934" strokeWidth={76} className="stroke-lime"/>
       </svg>
       <svg data-word="phone" viewBox="0 0 390 900" fill="none" aria-hidden="true" className="absolute inset-0 -z-1 size-full max-w-none mid:hidden">
         <mask id="about-word-phone" maskUnits="userSpaceOnUse" x="0" y="0" width="390" height="900">

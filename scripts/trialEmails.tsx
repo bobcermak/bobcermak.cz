@@ -12,7 +12,7 @@ const subscription: Selection = { base: "start", pages: 3, items: [], langs: 0, 
 const calculation = (selection: Selection, stored: boolean) =>
   sendCalculationEmails({ id: crypto.randomUUID(), email, selection, price: calculate(selection), stored, deadline: startDeadline(15_000) });
 const question = (promo: boolean) =>
-  sendContactEmail({ name: "Ukázka", email, topic: "Dotaz", message: "Ukázková zpráva: potřebujeme rezervace na web.\nDá se to do jara?", promo });
+  sendContactEmail({ id: crypto.randomUUID(), name: "Ukázka", email, message: "Ukázková zpráva: potřebujeme rezervace na web.\nDá se to do jara?", promo });
 const late = () =>
   sendRetryEmail(
     {

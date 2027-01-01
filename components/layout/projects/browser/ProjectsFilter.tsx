@@ -2,6 +2,7 @@
 
 import type { FC } from "react";
 import { MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react";
+import MarkedText from "@/components/buttons/MarkedText";
 import FilterRow from "./FilterRow";
 import { hasActiveFilters } from "@/lib/projects";
 import { NO_FILTERS, PROJECT_CONTEXTS, PROJECT_TYPES, type ProjectFilters } from "@/types/projectFilters";
@@ -61,10 +62,10 @@ const ProjectsFilter: FC<ProjectsFilterProps> = ({ filters, onChange, shown, tot
           <button
             type="button"
             onClick={() => onChange(NO_FILTERS)}
-            className="inline-flex cursor-pointer items-center gap-1 text-[13px] font-medium text-ink underline underline-offset-[3px] transition-colors duration-250 hover:text-text-2 active:text-text-2"
+            className="inline-flex cursor-pointer items-center gap-1 text-[13px] text-ink"
           >
             <XIcon size={11} weight="bold" aria-hidden="true"/>
-            zrušit filtry
+            <MarkedText>zrušit filtry</MarkedText>
           </button>
         )}
       </div>

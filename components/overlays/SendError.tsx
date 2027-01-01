@@ -1,11 +1,11 @@
 "use client";
 
 import type { FC } from "react";
+import DrawnLink from "@/components/buttons/DrawnLink";
 import StudioButton from "@/components/buttons/StudioButton";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF } from "@/types/contact";
 import Dialog from "./Dialog";
 
-const LINK = "font-bold underline underline-offset-3 wrap-anywhere";
 type SendErrorProps = {
   onClose: () => void;
   onRetry: () => void;
@@ -19,8 +19,8 @@ const SendError: FC<SendErrorProps> = ({ onClose, onRetry }) => (
         </h2>
         <p className="mt-4.5 mb-6 text-[19px]/[1.42] text-ink">
           Nic se neztratilo, vaše údaje zůstaly vyplněné. Zkuste to znovu, zavolejte na{" "}
-          <a href={CONTACT_PHONE_HREF} className={`${LINK} whitespace-nowrap`}>{CONTACT_PHONE}</a>, nebo napište na{" "}
-          <a href={`mailto:${CONTACT_EMAIL}`} className={LINK}>{CONTACT_EMAIL}</a>.
+          <DrawnLink href={CONTACT_PHONE_HREF}>{CONTACT_PHONE}</DrawnLink>, nebo napište na{" "}
+          <DrawnLink href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</DrawnLink>.
         </p>
         <StudioButton
           type="button"

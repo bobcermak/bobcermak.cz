@@ -12,6 +12,7 @@ import { formatCzk, type CalculatorResult } from "@/lib/calculator";
 import { type LeadSelection } from "@/types/lead";
 import { FORM_IDLE, type FormState } from "@/types/formState";
 import { Button } from "@/components";
+import { useKnownField } from "@/lib/knownContact";
 
 const FIELD = "w-full rounded-xl border border-white/25 bg-white/15 px-4 py-3 text-[15px] text-white outline-none transition-colors duration-250 placeholder:text-white/65 focus:border-white focus:bg-white/25";
 type PriceCardProps = {
@@ -24,8 +25,8 @@ const PriceCard: FC<PriceCardProps> = ({ result, selection }) => {
     submitLead.bind(null, selection),
     FORM_IDLE
   );
-  const [email, setEmail] = useState<string>("");
-  const [name, setName] = useState<string>("");
+  const [email, setEmail, keepEmail] = useKnownField("email");
+  const [name, setName, keepName] = useKnownField("name");
   const [gdpr, setGdpr] = useState<boolean>(false);
   const [dismissedState, setDismissedState] = useState<FormState | null>(null);
   const openedAt = useRef<number>(0);
@@ -134,6 +135,7 @@ const PriceCard: FC<PriceCardProps> = ({ result, selection }) => {
               aria-label="Jméno"
               value={name}
               onChange={(event) => setName(event.target.value)}
+              onBlur={keepName}
               className={FIELD}
             />
             <input
@@ -148,6 +150,7 @@ const PriceCard: FC<PriceCardProps> = ({ result, selection }) => {
                 setEmail(event.target.value);
                 clearResult();
               }}
+              onBlur={keepEmail}
               className={FIELD}
             />
             <label className="group flex cursor-pointer items-start gap-2.5 text-[12.5px] leading-[1.45] text-white/75">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/metadata";
+import DrawnLink from "@/components/buttons/DrawnLink";
 import LegalPage from "@/components/layout/legal/LegalPage";
 import ConsentControls from "@/components/layout/legal/ConsentControls";
 import { CONTACT_EMAIL } from "@/types/contact";
@@ -73,7 +74,7 @@ const CookiesPage = () => (
       Do té doby platí, co je výše.
     </p>
     <p>
-      Otázky posílejte na <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+      Otázky posílejte na <DrawnLink href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</DrawnLink>.
     </p>
   </LegalPage>
 );

@@ -1,31 +1,27 @@
 # Poptávky a zprávy
 
-Pokrývá odeslání kalkulace a kontaktního formuláře, ochranu proti spamu, uložení a e-maily. Výpočet ceny popisuje [pricing.md](pricing.md).
+Pokrývá odeslání kalkulace a dotazu, ochranu proti spamu, uložení a e-maily. Výpočet ceny popisuje [pricing.md](pricing.md).
 
 Stav: platí. Vazby: T-025, T-040.
 Kód: `lib/actions/`, `lib/calculationInput.ts`, `lib/calculationSummary.ts`, `lib/deadline.ts`, `lib/antiSpam.ts`, `lib/leadRetry.ts`, `netlify/functions/lead-retry.mts`, `app/api/health/leads/`, `lib/services/supabase/`, `lib/services/resend/`, `components/emails/`. Požadavky: FR-002, FR-003, FR-016 (zatím nesplněné).
 
 ## Jak funguje
 
-Kalkulace jde přes `submitLead`, zpráva přes `submitContact`. Obě postupují stejně:
+Kalkulace jde přes `submitLead`, dotaz přes `submitContact` ([pravidla dotazu](#dotaz-a-hovor)). Obě postupují podobně:
 
-1. Vyplněné skryté pole `company`, odeslání do 800 ms nebo chybějící údaj o čase znamená robota. V produkci uvidí úspěch, ale nic se neuloží ani neodešle, zůstane jen záznam v logu.
+1. Vyplněné skryté pole `company`, odeslání do 800 ms nebo chybějící údaj o čase znamená robota. Nic se neuloží ani neodešle, zůstane jen záznam v logu. U kalkulace uvidí v produkci úspěch, u dotazu chybu.
 2. Příliš mnoho pokusů z jedné IP skončí hláškou, ať to zkusí později. Web posílá limit 10 za 10 minut, společný pro oba formuláře. Počítají se jen pokusy, které prošly ověřením, a bez zjištěné IP limit neplatí.
-3. Server ověří e-mail, souhlas a u zprávy i text. U kalkulace přijme jen známý typ a doplňky a cenu spočítá znovu sám.
+3. Server ověří kontakt, u kalkulace souhlas a u dotazu text. U kalkulace přijme jen známý typ a doplňky a cenu spočítá znovu sám.
 4. Zapíše řádek do Supabase a pošle e-maily. Mimo živý web se zapisuje do schématu `test` a oba e-maily jdou jen Bobovi ([testing.md](testing.md#zkušební-e-maily)).
 
 Vzhled a texty e-mailů popisuje [emails.md](emails.md). Kalkulace přes `submitLead` pošle Bobovi stejný e-mail jako zákazníkovi, s adresou zákazníka pro odpověď.
-
-U dotazu dostane Bob vlastní e-mail s adresou, jménem, tématem a zprávou zákazníka. Jde první, má limit 4 s a klíč opakování z UUID vytvořeného na serveru (`message-<UUID>-owner`). Když Resend odmítne adresu pro odpověď, odejde znovu bez ní jako u kalkulace. Potvrzení zákazníkovi odejde až po jeho úspěchu.
-
-Úspěch dotazu znamená, že e-mail Bobovi odešel, samotné uložení nestačí (D-055). Jinak návštěvník uvidí chybu s telefonem a e-mailem a text zůstane. Nový pokus může dotaz uložit podruhé, a když Resend jen neodpověděl včas, dostane ho Bob dvakrát.
 
 ## Data
 
 | Tabulka | Co obsahuje |
 |---|---|
 | `leads` | `source`, kontakt, typ projektu, stránky, doplňky, spěch, textová cena, `price_low`, `yearly`, stav `new` |
-| `messages` | `source`, kontakt, téma, text, stav `new` |
+| `messages` | `source`, e-mail nebo telefon, kdy zavolat, téma, text, stav `new` |
 
 - `price_low` je základ a doplňky bez rozsahu a spěchu, takže to není skutečná jednorázová cena.
 - `yearly` je vždy `true`.
@@ -37,20 +33,20 @@ Web přistupuje do databáze s veřejným klíčem (`SUPABASE_ANON_KEY`) jen ze 
 
 Zápis pokusu zároveň smaže IP adresy starší než 1 den.
 
-Web slibuje smazání poptávek nejdéle do 3 let, v repu ale žádné mazání není. E-maily a IP adresy se zapisují i do logů. Souhlas a zásady zmiňují jen e-mail, jméno a parametry, takže telefon a název podniku vyžadují jejich úpravu.
+Web slibuje smazání poptávek nejdéle do 3 let, v repu ale žádné mazání není. E-maily a IP adresy se zapisují i do logů. Souhlas a zásady zmiňují jen e-mail, jméno a parametry, takže telefon v dotazu a název podniku vyžadují jejich úpravu (T-036).
 
 ## Chyby a výpadky
+
+Výpadky dotazu jsou v [jeho sekci](#dotaz-a-hovor).
 
 | Situace | Co se stane |
 |---|---|
 | kalkulace: selže zápis i e-mail zákazníkovi | návštěvník uvidí chybu a e-mail na Boba, vyplněné údaje zůstanou; kopie Bobovi přitom mohla odejít |
 | kalkulace: zápis projde, e-mail Bobovi ne | návštěvník uvidí úspěch, Bob se o poptávce nedozví, dokud se nepodívá do databáze |
-| selže jen zápis | návštěvník uvidí úspěch, Bob má jen e-mail |
+| kalkulace: selže jen zápis | návštěvník uvidí úspěch, Bob má jen e-mail |
 | kalkulace: selže zápis i e-mail Bobovi, zákazníkovi dojde | návštěvník uvidí úspěch, ale Bob se o poptávce nedozví |
-| dotaz: e-mail Bobovi neodejde | návštěvník uvidí chybu s telefonem a e-mailem, text zůstane, potvrzení neodejde |
-| dotaz: neodejde jen potvrzení zákazníkovi | návštěvník uvidí úspěch a že potvrzení neodešlo |
-| skryté pole vyplní prohlížeč sám | návštěvník uvidí úspěch, poptávka je ztracená |
-| volání akce spadne (offline, vypršení, stará verze stránky) | formulář chybu nezachytí a web nemá vlastní chybovou stránku; podle kódu se ukáže obecná chyba a vyplněné údaje zmizí |
+| kalkulace: skryté pole vyplní prohlížeč sám | návštěvník uvidí úspěch, poptávka je ztracená |
+| kalkulace: volání akce spadne (offline, vypršení, stará verze stránky) | formulář chybu nezachytí a web nemá vlastní chybovou stránku; podle kódu se ukáže obecná chyba a vyplněné údaje zmizí |
 | selže limit pokusů | odeslání pokračuje bez limitu |
 
 Případy, kdy se poptávka ztratí nebo o ní Bob neví, vyřeší návrh kalkulačky v2 (FR-002).
@@ -63,7 +59,7 @@ Případy, kdy se poptávka ztratí nebo o ní Bob neví, vyřeší návrh kalku
 
 ## Odeslání kalkulace
 
-Serverová akce `submitCalculation` pro nový výběr. Stránka ji zatím nevolá, nahradí s ní `submitLead` v T-040, a to včetně části pro prohlížeč. Dotaz a hovor popisuje [návrh níže](#dotaz-a-hovor-na-novém-webu-návrh).
+Serverová akce `submitCalculation` pro nový výběr. Stránka ji zatím nevolá, nahradí s ní `submitLead` v T-040, a to včetně části pro prohlížeč. Dotaz popisuje [sekce níže](#dotaz-a-hovor).
 
 Prohlížeč pošle e-mail, souhlas, výběr, cenu, kterou návštěvník viděl, a `id` odeslání (UUID). Stejné `id` použije i při opakování a drží ho v kartě spolu s výběrem a e-mailem, takže přežije i obnovení stránky. Nové vznikne po úspěchu, po změně výběru či e-mailu a po potvrzení nové ceny ze serveru. Když první pokus prošel a jen se ztratila odpověď, vznikne tak druhý řádek a další e-maily s novou cenou, platí ten poslední. Server:
 
@@ -127,17 +123,18 @@ Databázová část je v migraci `0004_lead_retry.sql`, která přidává tabulk
 
 `DISCOUNT_SECRET` je tajný klíč pro [kód slevy](pricing.md#sleva-5-).
 
-## Dotaz a hovor na novém webu (návrh)
+## Dotaz a hovor
 
-Nahradí dnešní kontaktní formulář. Vzhled je v [vzhled.md](vzhled.md#okna-lišty-a-potvrzení), požadavky FR-016 a FR-028.
+Dotaz posílá formulář „Máte dotaz?“ (`components/layout/home/question/`) přes `submitContact`. Vzhled je v [vzhled.md](vzhled.md#okna-lišty-a-potvrzení), požadavky FR-016 a FR-028.
 
-**Dotaz** má jméno (nepovinné), jedno pole na e-mail nebo telefon a text do 2000 znaků. Téma se nevybírá, ukládá se „Dotaz“. U telefonu se ptá, kdy zavolat: `odpoledne`, `vecer`, nebo `kdykoliv`.
+Formulář má jméno (nepovinné), jedno pole na e-mail nebo telefon a text do 2000 znaků. Téma se nevybírá, ukládá se „Dotaz“. U telefonu se ptá, kdy zavolat: `odpoledne`, `vecer`, nebo `kdykoliv`.
 
-- **Souhlas:** zaškrtávací políčko není, u tlačítka je věta „Údaje použiju jen k odpovědi“ s odkazem na osobní údaje (D-059). Kalkulačka souhlas má dál.
+- **Souhlas:** zaškrtávací políčko není, u tlačítka je věta „Údaje použiju jen k odpovědi“ s odkazem na osobní údaje (D-059). Kalkulačka souhlas má dál. Stránka o osobních údajích zatím popisuje starý formulář, upraví ji T-036. Nový formulář se do té doby nesmí nasadit.
 - **Telefon** se ukládá v mezinárodním tvaru. Server si předvolbu a počet číslic ověří sám stejnou funkcí jako prohlížeč (`lib/phone.ts`).
-- **Opakování:** prohlížeč pošle `id` (UUID) a drží ho, dokud se kterékoli pole nezmění nebo formulář neodejde. Server pod ním uloží řádek a použije ho v klíči e-mailu `message-<id>-owner`, takže dvojí kliknutí ani nový pokus Bobovi nic nezdvojí. Jméno skrytého pole, limity a termíny jsou stejné jako u [kalkulace](#odeslání-kalkulace): databáze a Resend 4 s, prohlížeč čeká 20 s.
-- **Úspěch** znamená, že e-mail Bobovi odešel (D-055), i u hovoru. Robot nedostane falešný úspěch, ale chybu s telefonem a e-mailem.
-- **Potvrzení na obrazovce** řekne u e-mailu, že odpověď přijde do 24 hodin a jestli odešla kopie, u telefonu kdy Bob zavolá, u hovoru že čas ještě potvrdí. Kdo nechal telefon, e-mail nedostane.
+- **Opakování:** prohlížeč pošle `id` (UUID) a drží ho, dokud se kterékoli pole nezmění nebo formulář neodejde. Server pod ním uloží řádek a použije ho v klíči e-mailu `message-<id>-owner`, takže dvojí kliknutí ani nový pokus Bobovi nic nezdvojí. Limity a termíny jsou stejné jako u [kalkulace](#odeslání-kalkulace).
+- **Pořadí e-mailů:** nejdřív Bobovi, zákazníkovi až po jeho úspěchu. Když Resend odmítne adresu pro odpověď, e-mail Bobovi odejde znovu bez ní. Kdo nechal telefon, e-mail nedostane.
+- **Úspěch** znamená, že e-mail Bobovi odešel, samotné uložení nestačí (D-055). Robot nedostane falešný úspěch, ale chybu s telefonem a e-mailem.
+- **Potvrzení na obrazovce** řekne u e-mailu, že odpověď přijde do 24 hodin a jestli odešla kopie, u telefonu kdy Bob zavolá.
 
 | Situace | Co se stane |
 |---|---|
@@ -147,23 +144,23 @@ Nahradí dnešní kontaktní formulář. Vzhled je v [vzhled.md](vzhled.md#okna-
 
 ### Hovor (návrh)
 
-Platí pro něj stejná pravidla jako pro dotaz.
+Platí pro něj stejná pravidla jako pro dotaz. Potvrzení na obrazovce řekne, že čas Bob ještě potvrdí.
 
 - Má den, čas a telefon. Prohlížeč nabídne 5 nejbližších pracovních dnů od zítřka bez českých svátků a čas po půlhodinách od 15:00 do 20:00.
 - **Termín hovoru** počítá společná funkce `lib/callSlots.ts` v čase Europe/Prague. Server přijme jen pracovní den v příštích 14 dnech, který není svátek, a čas po půlhodině od 15:00 do 20:00. Když stránka zůstala otevřená přes noc a den už prošel, řekne to a nabídne nové dny.
 
-### Data dotazu a hovoru (návrh)
+### Data dotazu a hovoru
 
-Obojí jde do `messages`. Migrace jen přidává a uvolňuje, starý kód zapisuje dál, a musí proběhnout před nasazením kódu:
+Obojí jde do `messages`. Migrace `0005_inquiry_messages.sql` jen přidává a uvolňuje, starý kód zapisuje dál, a musí proběhnout před nasazením kódu:
 
-- nové nepovinné sloupce `phone`, `call_window` a `call_at` (čas hovoru s časovým pásmem),
+- přidává nepovinné sloupce `phone`, `call_window` a `call_at` (čas hovoru s časovým pásmem),
 - `email` smí být prázdný, pravidlo pro zápis ale chce platný e-mail, nebo telefon,
-- `source` přijme i `hovor`. U hovoru je povinný telefon a `call_at`, do `message` se zapíše přání slovy,
+- `source` přijme i `hovor`. U hovoru je povinný telefon a `call_at` v příštích 15 dnech, do `message` se zapíše přání slovy,
 - téma hovoru i dotazu je „Dotaz“, dnešní pravidlo jiné než své téma nepřijme,
 - délky nových sloupců omezí pravidlo pro zápis.
 
 Pravidlo pro zápis do `messages` mění i Lupa (zdroj `lupa`) a do `leads` poznámka a zadání voucheru. Každá migrace proto vychází z pravidla z poslední předchozí a test migrací po ní ověří všechny dosavadní zdroje a sloupce.
 
-### Rozepsaný dotaz (návrh)
+### Rozepsaný dotaz
 
 Text se ukládá v prohlížeči (`localStorage`) 7 dní od poslední změny, po odeslání nebo smazání zmizí a smazání jde vrátit. Jméno a kontakt se drží jen v kartě a předvyplní se ve všech formulářích. Když úložiště nejde použít, formulář funguje bez něj a stav „Uloženo“ se neukáže.

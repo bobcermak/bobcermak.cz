@@ -61,13 +61,13 @@ Výška 58 px (v liště cookies 50 px), text Onest 700 17 px. Ikona je ve vlast
 ## Pole formuláře
 
 - Text 18 až 19 px, výška aspoň 56 px, okraj 2 px černý, rohy 16 px.
-- Fokus obtáhne pole limetkovou čárou (na tmavé bílou), bez animace zůstane prstenec 4 px.
+- Fokus obtáhne pole limetkovou čárou (na limetkové ploše bílou) a pole u toho lehce pruží, bez animace zůstane prstenec. Chybné pole má čáru i okraj červené, na tmavé ploše korálové `#ff7a62`.
 - Chyba je pod polem tučně, pole se zatřese (320 ms) a chyba mizí při psaní.
 - Výběr barvy je vlastní, nikdy systémový.
 
 ## Grafika
 
-Stav k 2026-12-29. "Prototyp" je https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf. Ukládání do Supabase řeší T-068 (D-019).
+Stav k 2026-12-29. "Prototyp" je https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf. Ukládání do Supabase řeší T-069 (D-019).
 
 | Grafika | Stav | Rozměr (px) | Kde |
 |---|---|---|---|
@@ -75,14 +75,14 @@ Stav k 2026-12-29. "Prototyp" je https://claude.ai/artifact/NVka9489uwN5SaBmn4tJ
 | Favicona a ikona pro telefon | hotové | SVG, ICO 16 až 48, PNG 96, 180, 192, 512 | `public/images/brand`, `public/favicon.ico` |
 | Obrázek pro sdílení odkazu | návrh, web má starý (T-052) | 1200 × 630 | prototyp `identita/v-praxi` |
 | Profilovka | hotová | 1080 × 1080 | prototyp `prispevky/instagram/avatar.png` |
-| Příspěvky na Instagram | hotové, staré ceny opraví T-074 | 1080 × 1350 | prototyp `prispevky/instagram/prispevky` |
+| Příspěvky na Instagram | hotové, staré ceny opraví T-075 | 1080 × 1350 | prototyp `prispevky/instagram/prispevky` |
 | Story, výběry, reels s obálkami | hotové | 1080 × 1920 | prototyp `prispevky/instagram` |
 | LinkedIn banner a příspěvek | hotové | 1584 × 396, 1080 × 1350 | prototyp `prispevky/linkedin` |
 | Podpis e-mailu | hotový | 1120 × 340 | `public/email/podpis-3.gif`, podpis do pošty prototyp `e-mail` |
 | QR kód | hotový | SVG | prototyp `obrazky/qr.svg` |
-| Makety a náhledy projektů | hotové, nové udělá T-069 | různé | `public/images/content`, prototyp `obrazky` |
+| Makety a náhledy projektů | hotové, nové udělá T-070 | různé | `public/images/content`, prototyp `obrazky` |
 | E-maily | kalkulace a dotaz hotové, ostatní návrh, popisuje [emails.md](emails.md) | hlavičky 1200 × 480 | prototyp `e-maily`, `obrazky/mail` |
-| Vizitka, leták | návrh, tisková data chybí (T-067) | určí T-067 | prototyp `identita/v-praxi` |
+| Vizitka, leták | návrh, tisková data chybí (T-068) | určí T-068 | prototyp `identita/v-praxi` |
 | Voucher | hotový na obrazovce, QR kód má kulaté body a rohy ve tvaru tlačítek a nese kód voucheru, k tisku není potřeba | - | prototyp `identita/voucher` |
 | Šablona nabídky a faktury, QR stojánek | není potřeba (D-051) | - | - |
 | Ukázky prací k ceníku | chybí (T-047H) | - | - |
@@ -92,7 +92,7 @@ Stav k 2026-12-29. "Prototyp" je https://claude.ai/artifact/NVka9489uwN5SaBmn4tJ
 Schválil Bob 2026-12-29 (T-015). Co jde vybrat a jak se počítá, popisuje [pricing.md](pricing.md#kroky-kalkulačky-návrh). Stavy jsou v prototypu ve složce Web, část Okna a stavy.
 
 - **Hover:** volba, která jde vybrat, se přemaluje limetkovým štětcem, povyskočí a nakloní se. Vybraná na hover nereaguje a právě odškrtnutá počká, až kurzor odejde. U listů se zvednou i všechny před ním. Na telefonu totéž vyvolá dotyk.
-- **Podtržení:** textové akce mají kreslenou vlnku a při hoveru stejný tah štětcem jako odkazy na webu, vlnka se přitom [překreslí](#odkazy-a-hover). Rovné podtržení se nepoužívá.
+- **Podtržení:** textové akce mají stejnou rovnou čáru, která při hoveru vyskočí do bloku, jako [odkazy ve větě](#odkazy-a-hover). Vlnku z prototypu Bob 2027-01-01 zamítl.
 - **Pohyb při změně:** vybraná volba plynule dosedne z polohy, ve které byla při hoveru, a vystříknou z ní čárky, z předchozí štětec barvu setře, co mizí, odjede, listy se zalijí po jednom, cena poskočí, nové řádky rozpisu přijedou zprava a nová okénka se rozbalí. Obsah nikdy neposkočí: co zůstává, dojede na nové místo a výška formuláře se plynule změní, i u chybových hlášek. S omezeným pohybem se jen změní stav.
 - **Kroky:** 1. Základ, 2. Funkce, 3. Rozsah a péče (na telefonu „3. Rozsah“) a Odeslat. Ze druhého kroku jde rozsah přeskočit a poslat rovnou.
 - **Funkce:** skupiny Funkce systému, Doplňky webu a Grafika. Grafika je u webu sbalená za tlačítkem s čárkovaným okrajem. Další jazyk má po vybrání počítadlo.
@@ -110,8 +110,8 @@ Schválil Bob 2026-12-29 (T-015). Co jde vybrat a jak se počítá, popisuje [pr
 ## Odkazy a hover
 
 - Na klikatelných textech a řádcích přejede limetkový tah štětcem, text se lehce natočí a zvětší. Volby v kalkulačce a konfigurátoru mají jen limetkovou výplň.
-- Odkaz uvnitř věty je podtržený ručně kreslenou čárou.
-- **Podtržení se hýbe taky:** kde ho návrh má, zůstane, a při najetí se smaže a nakreslí znovu, i spolu se štětcem. Nikdy neleží bez reakce, i když to prototyp má jinak (Bob 2026-12-29). Při omezeném pohybu zůstane stát.
+- Odkaz uvnitř věty a textová akce (Smazat, Co se ukládá) jsou tučné s rovnou čárou, na tmavé ploše limetkovou, na světlé černou. Při najetí čára vyskočí do bloku přes celé slovo, slovo se nakloní a zvětší, písmena po jednom udělají přemet a text se přebarví (na limetkovém bloku černý, na černém limetkový). Platí všude, kreslí to `MarkedText`. Vlnka se nepoužívá (Bob 2027-01-01).
+- **Podtržení se hýbe taky:** nikdy neleží bez reakce, i když to prototyp má jinak (Bob 2026-12-29). Při omezeném pohybu se blok jen ukáže. Dotyk prstem barvu nemění, písmena jen poskočí.
 - **Aktuální stránka** v hlavičce, menu i patičce drží čtyři rohové závorky jako u kurzoru, na světlé ploše černé, na tmavé limetkové. Při najetí se rozskočí a cvaknou zpět a pod slovem se nakreslí štětec. Vybral Bob 2026-12-29, kreslí je `NavLink`.
 - Hover má jen to, co po kliknutí něco udělá. Obrázky, výčty a řádky bez odkazu na myš nereagují. Každá klikatelná karta má zřetelný hover. Návrat z hoveru má taky plynulý přechod.
 - **Karta Web, Systém, AI, Aplikace** (pod velkými názvy služeb): najetí na název rovnou překreslí obrázek a černý blok k němu přejede a cestou se natáhne. Obrázek pod myší ožije podle obsahu: kurzor klikne na tlačítko, systémem projdou data, AI píše odpověď, telefon zazvoní. Po odjetí myši se pohyb dokončí. Na telefonu se přehraje jednou po každém nakreslení.

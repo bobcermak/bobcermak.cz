@@ -24,6 +24,7 @@ const TEXTS = {
   "b-spocitat": { text: "Spočítat cenu", size: 17, ...BODY, ...on(INK, LIME) },
   "b-projekty": { text: "Moje projekty", size: 17, ...BODY, ...on(INK, LIME) },
   "b-odpovedet": { text: "Odpovědět zákazníkovi", size: 17, ...BODY, ...on(INK, LIME) },
+  "b-zavolat": { text: "Zavolat", size: 17, ...BODY, ...on(INK, LIME) },
   "b-web": { text: "bobcermak.cz", size: 15, ...BODY, ...on(INK, LIME) },
   "b-sipka": { text: "→", icon: "arrow", ...on(INK, LIME) },
   "k-zadani": { text: "Zadání", size: 17, ...BODY, ...on(WHITE, INK) },
