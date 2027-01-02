@@ -1,6 +1,6 @@
 import { motionAllowed } from "./setup";
 
-export type Opening = "roll" | "ball" | "swing";
+export type Opening = "roll" | "ball" | "swing" | "ring";
 export type Closing = "crumple" | "fold" | "roll" | "drop" | "paint" | "stroke" | "swing";
 const LIME = "#c6ff1a";
 const INK = "#0b0c0a";
@@ -149,7 +149,26 @@ const swingIn = (box: HTMLElement) => {
   }).onfinish = () => string.remove();
   return 700;
 };
-const OPENINGS: Record<Opening, (box: HTMLElement) => number> = { roll: unroll, ball: uncrumple, swing: swingIn };
+// A handset that rings its way onto the screen
+const ringIn = (box: HTMLElement) => {
+  box.style.transformOrigin = "50% 60%";
+  box.animate(
+    [
+      { transform: "scale(.04) rotate(-50deg)" },
+      { transform: "scale(1.05) rotate(5deg)", offset: 0.4 },
+      { transform: "rotate(-4.5deg)", offset: 0.5 },
+      { transform: "rotate(4deg)", offset: 0.59 },
+      { transform: "rotate(-3deg)", offset: 0.68 },
+      { transform: "rotate(2deg)", offset: 0.77 },
+      { transform: "rotate(-1deg)", offset: 0.87 },
+      { transform: "none" },
+    ],
+    { duration: 980, easing: "ease-in-out" }
+  );
+  rise(box, 500);
+  return 800;
+};
+const OPENINGS: Record<Opening, (box: HTMLElement) => number> = { roll: unroll, ball: uncrumple, swing: swingIn, ring: ringIn };
 export const openWindow = (box: HTMLElement, kind: Opening) => {
   if (!motionAllowed()) return traceWindow(box);
   const settled = OPENINGS[kind](box);
@@ -291,7 +310,7 @@ export const closeWindow = (box: HTMLElement, way?: Closing) => {
       ghost.animate(
         [
           { clipPath: "polygon(0 0,120% 0,100% 100%,0 100%)", transform: "none" },
-          { clipPath: "polygon(110% 0,120% 0,100% 100%,90% 100%)", transform: "translateX(30px)" },
+          { clipPath: "polygon(130% 0,140% 0,120% 100%,110% 100%)", transform: "translateX(30px)" },
         ],
         { duration: 380, delay: 540, easing: "cubic-bezier(.6,0,.4,1)", fill: "both" }
       )

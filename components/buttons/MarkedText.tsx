@@ -13,9 +13,9 @@ const WORD = [
   "motion-reduce:marked:rotate-none motion-reduce:marked:scale-none motion-reduce:marked:transition-none",
 ].join(" ");
 const BAR = [
-  "pointer-events-none absolute inset-x-0 bottom-[-0.08em] -z-1 h-[0.15em] bg-ink over-dark:bg-lime",
-  "[transition:height_0.32s_var(--ease-brush),left_0.32s,right_0.32s,border-radius_0.32s] motion-reduce:transition-none",
-  "marked:-inset-x-[0.2em] marked:h-[calc(100%+0.16em)] marked:rounded-[0.35em_0.35em_0.35em_0] marked:[transition:height_0.42s_var(--ease-jump),left_0.2s,right_0.2s,border-radius_0.2s]",
+  "pointer-events-none absolute -inset-x-[0.2em] bottom-[-0.08em] -z-1 h-[calc(100%+0.46em)] origin-[0.2em_100%] bg-ink over-dark:bg-lime",
+  "[clip-path:inset(calc(100%-0.15em)_0.2em_0_0.2em_round_0em)] [transition:clip-path_0.32s_var(--ease-brush)] motion-reduce:transition-none",
+  "marked:[clip-path:inset(0.3em_0em_0_0em_round_0.35em_0.35em_0.35em_0em)] marked:[transition:clip-path_0.42s_var(--ease-jump)]",
   "motion-reduce:marked:transition-none",
 ].join(" ");
 // The bar under a text link springs up into a block and the letters in it go wild

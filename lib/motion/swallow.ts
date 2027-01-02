@@ -2,6 +2,7 @@ import { gsap, motionAllowed } from "./setup";
 
 const BITE = 0.44;
 const STAGGER = 0.075;
+const FIRST_PACE = 0.55;
 type SwallowOptions = {
   nav: HTMLElement;
   mouth: HTMLElement;
@@ -14,6 +15,7 @@ export const createSwallow = ({ nav, mouth, shift, startHidden, onGulp }: Swallo
   const links = [...nav.children] as HTMLElement[];
   let timeline: gsap.core.Timeline | null = null;
   let hidden = startHidden;
+  let first = startHidden;
 
   const gulp = () => {
     onGulp();
@@ -56,6 +58,8 @@ export const createSwallow = ({ nav, mouth, shift, startHidden, onGulp }: Swallo
       return void (nav.style.visibility = value ? "hidden" : "");
     }
     nav.style.visibility = "";
+    timeline.timeScale(first ? FIRST_PACE : 1);
+    first = false;
     if (value) timeline.play();
     else timeline.reverse();
   };

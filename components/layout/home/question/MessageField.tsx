@@ -4,6 +4,8 @@ import { memo, useEffect, useRef, useState, type FC, type RefObject } from "reac
 import MarkedText from "@/components/buttons/MarkedText";
 import SwapText from "@/components/buttons/SwapText";
 import ErrorBubble from "@/components/forms/ErrorBubble";
+import Starters from "@/components/forms/Starters";
+import { useStarter } from "@/components/forms/useStarter";
 import { readDraft, saveDraft } from "@/lib/draft";
 import { drawFieldOutline } from "@/lib/motion/fieldOutline";
 import { motionAllowed } from "@/lib/motion/setup";
@@ -12,13 +14,6 @@ import DrawnCheck from "./DrawnCheck";
 import { FIELD, LABEL } from "./styles";
 
 const SAVE_MS = 500;
-const CHIP = [
-  "relative isolate min-h-11 cursor-pointer overflow-hidden rounded-[15px_15px_15px_0] border-2 border-[#8b9182] px-3.75 text-[16px] font-bold",
-  "[transition:color_0.2s,border-color_0.2s,rotate_0.4s_var(--ease-jump)] hover:-rotate-2 motion-reduce:transition-none",
-  "before:absolute before:inset-0 before:-z-1 before:bg-lime before:[clip-path:inset(0_100%_0_0)] before:[transition:clip-path_0.34s_cubic-bezier(0.5,0,0.2,1)] motion-reduce:before:transition-none",
-  "hover:border-lime hover:text-ink hover:before:[clip-path:inset(0)] active:border-lime active:text-ink active:before:[clip-path:inset(0)]",
-  "focus-visible:border-lime focus-visible:text-ink focus-visible:before:[clip-path:inset(0)]",
-].join(" ");
 type Note = { kind: "saved" | "old" | "removed"; removed?: string; round: number };
 const NOTES = { saved: "Uloženo", old: "Z minula", removed: "Smazáno" };
 
@@ -34,7 +29,6 @@ type MessageFieldProps = {
 const MessageField: FC<MessageFieldProps> = ({ readOnly, value, onChange, error, sentCount, fieldRef }) => {
   const [stored, setNote] = useState<Note | null>(null);
   const note = stored?.round === sentCount ? stored : null;
-  const typing = useRef<ReturnType<typeof setTimeout>>(undefined);
   const saving = useRef<ReturnType<typeof setTimeout>>(undefined);
   const latest = useRef(value);
 
@@ -51,7 +45,7 @@ const MessageField: FC<MessageFieldProps> = ({ readOnly, value, onChange, error,
     if (!next.trim()) return store(next);
     saving.current = setTimeout(() => store(next), SAVE_MS);
   };
-  const stopTyping = () => clearTimeout(typing.current);
+  const { write, stop: stopTyping } = useStarter({ fieldRef, starters: QUESTION_STARTERS, read: () => latest.current, onChange: change });
   useEffect(() => {
     const restore = requestAnimationFrame(() => {
       const old = readDraft();
@@ -68,18 +62,17 @@ const MessageField: FC<MessageFieldProps> = ({ readOnly, value, onChange, error,
       cancelAnimationFrame(restore);
       flush();
       removeEventListener("pagehide", flush);
-      clearTimeout(typing.current);
       clearTimeout(saving.current);
     };
   }, [onChange]);
   useEffect(() => {
     if (!sentCount) return;
-    clearTimeout(typing.current);
+    stopTyping();
     clearTimeout(saving.current);
     saving.current = undefined;
     latest.current = "";
     saveDraft("");
-  }, [sentCount]);
+  }, [sentCount, stopTyping]);
   useEffect(() => {
     const field = fieldRef.current;
     if (!field || !motionAllowed()) return;
@@ -114,22 +107,6 @@ const MessageField: FC<MessageFieldProps> = ({ readOnly, value, onChange, error,
       watcher.disconnect();
     };
   }, [fieldRef]);
-  const write = (starter: string) => {
-    if (readOnly) return;
-    const field = fieldRef.current!;
-    const current = latest.current.trim();
-    stopTyping();
-    field.focus({ preventScroll: true });
-    const fresh = !current || QUESTION_STARTERS.some((item) => item.text.startsWith(latest.current) || item.text.trim() === current);
-    if (!fresh) return change(`${current} ${starter}`);
-    if (!motionAllowed()) return change(starter);
-    let length = 0;
-    const next = () => {
-      change(starter.slice(0, ++length));
-      if (length < starter.length) typing.current = setTimeout(next, 22);
-    };
-    next();
-  };
   const act = () => {
     stopTyping();
     if (note?.kind === "removed") {
@@ -176,11 +153,7 @@ const MessageField: FC<MessageFieldProps> = ({ readOnly, value, onChange, error,
           )}
         </span>
       </div>
-      <div className="flex flex-wrap gap-2">
-        {QUESTION_STARTERS.map(({ label, text }) => (
-          <button key={label} type="button" onClick={() => write(text)} className={CHIP}>{label}</button>
-        ))}
-      </div>
+      <Starters starters={QUESTION_STARTERS} surface="dark" onPick={(text) => !readOnly && write(text)}/>
     </div>
   );
 };

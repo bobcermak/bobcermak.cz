@@ -18,7 +18,7 @@ import WormMark, { WORM_BUTTON } from "./WormMark";
 
 const BUTTON_GAP = 10;
 const RESIZE_WAIT_MS = 150;
-const LINKS_WAIT_MS = 450;
+const LINKS_WAIT_MS = 1000;
 const NAV = [
   "relative -z-1 hidden h-14.5 items-center gap-0.5 px-2 font-text text-[17px]/[1.1] font-bold text-ink wide:flex",
   "[--brush-inset:-0.45em_-11px_-0.4em] [--hold-inset:-9px_-11px] [transition:color_0.25s,translate_0.42s_var(--ease-studio)] motion-reduce:transition-none",
@@ -38,7 +38,7 @@ const PRICE = [
   "group-data-price/bar:visible group-data-price/bar:opacity-100 max-mid:hidden",
 ].join(" ");
 const MENU_BUTTON = [
-  "relative bg-ink text-lime active:rounded-[20px] over-dark:bg-lime over-dark:text-ink",
+  "relative animate-pop bg-ink text-lime [animation-delay:0.35s] motion-reduce:animate-none active:rounded-[20px] over-dark:bg-lime over-dark:text-ink",
   "before:absolute before:inset-0 before:rounded-[inherit] hover:before:animate-ring motion-reduce:hover:before:animate-none",
 ].join(" ");
 const Header: FC = () => {

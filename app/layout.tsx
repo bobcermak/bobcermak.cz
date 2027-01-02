@@ -9,6 +9,7 @@ import PageFrame from "@/components/layout/frame/PageFrame";
 import CookieBanner from "@/components/overlays/CookieBanner";
 import PromoPopup from "@/components/overlays/PromoPopup";
 import Toast from "@/components/overlays/Toast";
+import CallHost from "@/components/layout/call/CallHost";
 import Analytics from "@/components/analytics/Analytics";
 import JsonLd from "@/components/seo/JsonLd";
 import { INTRO_SCRIPT } from "@/lib/motion/intro";
@@ -136,6 +137,7 @@ export default function RootLayout({
             <PromoPopup/>
             <CookieBanner/>
             <Toast/>
+            <CallHost/>
             <Analytics/>
           </ConsentProvider>
         </body>

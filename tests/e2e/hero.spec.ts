@@ -34,7 +34,7 @@ const overlaps = (a: Box, b: Box) => a.left < b.right && b.left < a.right && a.t
 // Boxes of everything in the hero that has to stay readable
 const readable = (page: Page) =>
   hero(page).evaluate((root) => {
-    const parts = [...root.querySelectorAll("[data-letter], [data-lead], [data-actions] a, [data-services] a, [data-sticker]")];
+    const parts = [...root.querySelectorAll("[data-letter], [data-lead], [data-actions] a, [data-actions] button, [data-services] a, [data-sticker]")];
     return parts.map((part) => {
       const { left, top, right, bottom } = part.getBoundingClientRect();
       return { name: part.textContent ?? "", left, top, right, bottom };
@@ -217,7 +217,7 @@ test.describe("with motion", () => {
     await price.waitFor();
     for (let look = 0; look < 12; look += 1) {
       const covered = await hero(page).evaluate((root) =>
-        [...root.querySelectorAll("[data-lead], [data-actions] a")].filter((part) => {
+        [...root.querySelectorAll("[data-lead], [data-actions] a, [data-actions] button")].filter((part) => {
           const { left, top, width, height } = part.getBoundingClientRect();
           if (top + height > innerHeight) return false;
           return !part.contains(document.elementFromPoint(left + width / 2, top + height / 2));

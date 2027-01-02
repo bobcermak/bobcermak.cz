@@ -11,9 +11,9 @@ import { useKnownField } from "@/lib/knownContact";
 import { shakeField } from "@/lib/motion/bubble";
 import { drawFieldOutline } from "@/lib/motion/fieldOutline";
 import { showPhone } from "@/lib/phone";
+import { sendInTime } from "@/lib/sendInTime";
 import { CONTACT_EMAIL, CONTACT_PHONE } from "@/types/contact";
-import { formFailed } from "@/types/formState";
-import { callWindowOf, DEFAULT_WINDOW, NAME_MAX, type CallWindow, type InquiryInput, type InquiryState } from "@/types/inquiry";
+import { callWindowOf, DEFAULT_WINDOW, NAME_MAX, type CallWindow, type InquiryInput } from "@/types/inquiry";
 import { REPLY_WITHIN_HOURS } from "@/types/lead";
 import { PROMO_PARAM } from "@/types/promo";
 import CallWindowPicker from "./CallWindowPicker";
@@ -22,20 +22,7 @@ import MessageField from "./MessageField";
 import { FIELD, LABEL } from "./styles";
 import { useContactField } from "./useContactField";
 
-const WAIT_MS = 20_000;
 const FAILED = `Dotaz se nepodařilo odeslat. Zkuste to prosím znovu, zavolejte na ${CONTACT_PHONE}, nebo napište na ${CONTACT_EMAIL}.`;
-// A lost connection or a silent server counts as a failure, so the form keeps its data
-const send = async (input: InquiryInput): Promise<InquiryState> => {
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const late = new Promise<InquiryState>((resolve) => (timer = setTimeout(() => resolve(formFailed("send", FAILED)), WAIT_MS)));
-  try {
-    return await Promise.race([submitContact(input), late]);
-  } catch {
-    return formFailed("send", FAILED);
-  } finally {
-    clearTimeout(timer);
-  }
-};
 const confirmation = ({ email, phone, callWindow }: InquiryInput, copied: boolean) => {
   if (phone) {
     const { when, between } = callWindowOf(callWindow);
@@ -97,7 +84,7 @@ const QuestionForm: FC = () => {
     busy.current = true;
     setSending(true);
     setFailure("");
-    const state = await send(input);
+    const state = await sendInTime(() => submitContact(input), FAILED);
     busy.current = false;
     setSending(false);
     if (state.status === "failed") {

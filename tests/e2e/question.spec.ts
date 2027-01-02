@@ -237,13 +237,19 @@ test("a typed foreign code moves on to the number and the dial leaves no trace",
   await expect(form.section.getByRole("button", { name: /Předvolba Francie/ })).toBeVisible();
 });
 
+const barHeight = (line: Element) => {
+  const { clipPath } = getComputedStyle(line);
+  const full = (line as HTMLElement).offsetHeight;
+  const [, share = "0", pixels = "0"] = /inset\((?:calc\()?(?:([\d.]+)% ?)?(?:([-+ ]*[\d.]+)px)?/.exec(clipPath) ?? [];
+  return full - (full * Number(share)) / 100 - Number(pixels.replace(/ /g, ""));
+};
 test("the bar under a link springs into a block and the letters are never cut", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop", "needs a mouse");
   await page.emulateMedia({ reducedMotion: "no-preference" });
   const { section } = await start(page);
   const link = section.getByRole("link", { name: "z kalkulačky" });
   const bar = link.locator("[data-bar]");
-  const height = () => bar.evaluate((line) => (line as HTMLElement).offsetHeight);
+  const height = () => bar.evaluate(barHeight);
   const starts = () => link.evaluate((root) => [...root.querySelectorAll("[data-letter]")].map((letter) => letter.getAnimations().map((run) => run.startTime)));
   await expect.poll(height).toBeLessThan(6);
   await link.hover();
@@ -263,6 +269,6 @@ test("with less motion the bar still marks the link and the letters stay", async
   const { section } = await start(page);
   const link = section.getByRole("link", { name: "z kalkulačky" });
   await link.hover();
-  expect(await link.locator("[data-bar]").evaluate((line) => (line as HTMLElement).offsetHeight)).toBeGreaterThan(24);
+  expect(await link.locator("[data-bar]").evaluate(barHeight)).toBeGreaterThan(24);
   expect(await link.evaluate((root) => root.getAnimations({ subtree: true }).length)).toBe(0);
 });

@@ -27,3 +27,9 @@ export const QUESTION_STARTERS = [
   { label: "Mám starý web", text: "Náš současný web je na adrese " },
   { label: "Nevím, co potřebuji", text: "Podnikáme v oboru " },
 ];
+export const CALL_STARTERS = [
+  { label: "Nový web", text: "Nový web pro " },
+  { label: "E-shop", text: "E-shop, kde budeme prodávat " },
+  { label: "Systém", text: "Systém na " },
+  { label: "Nevím, co potřebuji", text: "Podnikáme v oboru " },
+];

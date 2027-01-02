@@ -9,7 +9,6 @@ import { motionAllowed } from "@/lib/motion/setup";
 import { BC_PATH } from "@/types/brand";
 import ReturnCountdown from "./ReturnCountdown";
 
-const TITLE = "Mám to.";
 const SCREEN = [
   "fixed inset-0 z-95 m-0 size-full max-h-none max-w-none content-center overflow-auto border-0 bg-lime px-side py-6",
   "font-text tracking-normal text-ink backdrop:bg-transparent open:grid",
@@ -18,6 +17,7 @@ const MARK = "w-full overflow-visible max-mid:w-[52vw]";
 
 type ConfirmSentProps = {
   lines: string[];
+  title?: string;
   onClose: () => void;
 };
 // Draws the mark, turns it into a tick and lets the text rise
@@ -55,7 +55,7 @@ const play = (screen: HTMLElement) => {
     )
   );
 };
-const ConfirmSent: FC<ConfirmSentProps> = ({ lines, onClose }) => {
+const ConfirmSent: FC<ConfirmSentProps> = ({ lines, title = "Mám to.", onClose }) => {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -93,7 +93,7 @@ const ConfirmSent: FC<ConfirmSentProps> = ({ lines, onClose }) => {
   return (
     <dialog
       ref={ref}
-      aria-label={TITLE}
+      aria-label={title}
       data-surface="lime"
       data-clarity-mask="true"
       onClose={(event) => {
@@ -114,7 +114,7 @@ const ConfirmSent: FC<ConfirmSentProps> = ({ lines, onClose }) => {
         </svg>
         <div>
           <h2 tabIndex={-1} data-rise className="font-heading text-[length:clamp(56px,10.5vw,170px)]/[0.98] font-semibold tracking-heading outline-0">
-            {TITLE}
+            {title}
           </h2>
           {lines.map((line) => (
             <p key={line} data-rise className="mt-4 text-[length:clamp(20px,2vw,28px)]/[1.42] font-semibold text-ink wrap-anywhere">

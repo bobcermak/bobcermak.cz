@@ -7,6 +7,7 @@ export type MessageRow = {
   email: string;
   phone?: string;
   callWindow?: CallWindow;
+  callAt?: string;
   message: string;
 };
 const DUPLICATE_KEY = "23505";
@@ -18,10 +19,11 @@ export const insertMessage = async (row: MessageRow, signal: AbortSignal): Promi
     .from("messages")
     .insert({
       id: row.id,
-      source: "dotazy",
+      source: row.callAt ? "hovor" : "dotazy",
       name: row.name || null,
       email: row.email || null,
       ...(row.phone && { phone: row.phone, call_window: row.callWindow }),
+      ...(row.callAt && { call_at: row.callAt }),
       topic: INQUIRY_TOPIC,
       message: row.message,
       status: "new",

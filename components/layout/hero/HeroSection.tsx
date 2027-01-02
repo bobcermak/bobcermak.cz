@@ -1,11 +1,11 @@
 import type { FC } from "react";
+import CallButton from "@/components/layout/call/CallButton";
 import StudioButton from "@/components/buttons/StudioButton";
 import Headline, { type HeadlinePart } from "@/components/layout/scene/Headline";
 import RisingText from "@/components/layout/scene/RisingText";
 import { discountOffered } from "@/lib/discount";
 import { isShown } from "@/lib/sample";
 import { CASE_STUDY } from "@/types/caseStudy";
-import { CONTACT_SECTION_ID } from "@/types/contact";
 import { PRICE_HREF, PRICE_LABEL } from "@/types/navigation";
 import HeroDrawing from "./HeroDrawing";
 import HeroPaint from "./HeroPaint";
@@ -49,10 +49,10 @@ const HeroSection: FC = () => {
             <StudioButton href={PRICE_HREF} icon="calculator">{PRICE_LABEL}</StudioButton>
           </span>
           <span className={`${BUTTON} [animation-delay:calc(var(--scene)*0.5+0.12s)]`}>
-            <StudioButton href={`/#${CONTACT_SECTION_ID}`} variant="line">
+            <CallButton>
               <span className="max-mid:hidden">{HERO_CALL}</span>
               <span className="mid:hidden">{HERO_CALL_SHORT}</span>
-            </StudioButton>
+            </CallButton>
           </span>
         </div>
       </div>

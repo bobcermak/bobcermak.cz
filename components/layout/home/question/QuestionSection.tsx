@@ -1,4 +1,5 @@
 import type { FC } from "react";
+import CallButton from "@/components/layout/call/CallButton";
 import DrawnLink from "@/components/buttons/DrawnLink";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, CONTACT_SECTION_ID, OLD_CONTACT_SECTION_ID } from "@/types/contact";
 import { REPLY_WITHIN_HOURS } from "@/types/lead";
@@ -23,6 +24,7 @@ const QuestionSection: FC = () => (
       </p>
       <CopyContact text={CONTACT_PHONE} value={CONTACT_PHONE.replace(/\s/g, "")} href={CONTACT_PHONE_HREF}/>
       <CopyContact text={CONTACT_EMAIL} value={CONTACT_EMAIL} href={`mailto:${CONTACT_EMAIL}`}/>
+      <div className="mt-3"><CallButton>Domluvit hovor</CallButton></div>
     </div>
   </section>
 );

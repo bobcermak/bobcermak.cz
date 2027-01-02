@@ -6,4 +6,5 @@ export const ownerCalculationSubject = ({ title, headline }: CalculationSummary)
 export const retrySubject = ({ title, headline }: CalculationSummary, maybeDelivered: boolean) =>
   `Opožděná kalkulace: ${title}, ${headline}${maybeDelivered ? " (možná už dorazilo)" : ""}`;
 export const QUESTION_SUBJECT = `Dotaz dorazil, odpovím do ${REPLY_WITHIN_HOURS} hodin`;
+export const ownerCallSubject = (when: string, phone: string) => `Hovor ${when}, ${phone}`;
 export const ownerQuestionSubject = (contact: string, promoTag?: string) => `Nový dotaz od ${contact}${promoTag ? ` (${promoTag})` : ""}`;

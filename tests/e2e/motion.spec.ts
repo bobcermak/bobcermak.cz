@@ -51,6 +51,17 @@ const swipe = async (page: Page, from: { x: number; y: number }, distance: numbe
   await client.detach();
 };
 // Counts how many of the sampled points of a screenshot are lime
+const restingTip = async (page: Page) => {
+  const tip = page.locator("[data-line-tip]");
+  let last = "";
+  await expect.poll(async () => {
+    const now = JSON.stringify(await tip.boundingBox());
+    const still = now === last && JSON.parse(now).y >= 0;
+    last = now;
+    return still;
+  }, { intervals: [300] }).toBe(true);
+  return (await tip.boundingBox())!;
+};
 const limeShare = async (page: Page, clip?: { x: number; y: number; width: number; height: number }) => {
   const image = (await page.screenshot({ clip, scale: "css" })).toString("base64");
   return page.evaluate(async (data) => {
@@ -452,7 +463,7 @@ for (const motion of ["reduce", "no-preference"] as const) {
         await expect.poll(() => error(page)).toBeLessThan(1);
         return;
       }
-      const box = (await page.locator("[data-line-tip]").boundingBox())!;
+      const box = await restingTip(page);
       const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
       await page.mouse.move(x, y);
       await page.mouse.down();
@@ -470,8 +481,8 @@ for (const motion of ["reduce", "no-preference"] as const) {
       test.skip(isPhone(page), "needs a mouse");
       await visit(page, "/");
       const label = page.locator("[data-line-label]");
+      const box = await restingTip(page);
       const button = (await page.getByRole("button", { name: "Otevřít menu" }).boundingBox())!;
-      const box = (await page.locator("[data-line-tip]").boundingBox())!;
       await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
       await page.mouse.down();
       for (const y of [4, 40, 90, 120]) {
@@ -485,7 +496,7 @@ for (const motion of ["reduce", "no-preference"] as const) {
       test.skip(isPhone(page), "needs a mouse");
       await visit(page, "/");
       const label = page.locator("[data-line-label]");
-      const box = (await page.locator("[data-line-tip]").boundingBox())!;
+      const box = await restingTip(page);
       const x = box.x + box.width / 2;
       await page.mouse.move(x, box.y + box.height / 2);
       await expect(label).toHaveCSS("opacity", "1");
@@ -502,7 +513,7 @@ for (const motion of ["reduce", "no-preference"] as const) {
     test("only the main button moves the page by the line", async ({ page }) => {
       test.skip(isPhone(page), "needs a mouse");
       await visit(page, "/obchodni-podminky");
-      const box = (await page.locator("[data-line-tip]").boundingBox())!;
+      const box = await restingTip(page);
       await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
       await page.mouse.down({ button: "right" });
       await page.mouse.move(box.x + box.width / 2, 500, { steps: 5 });

@@ -399,6 +399,15 @@ test.describe("with motion", () => {
     await expect(page.locator("#otazky details[open]")).toHaveCount(1);
   });
 
+  test("the signature keeps its place before it loads, so Jsem Bob never jumps", async ({ page }) => {
+    await visit(page);
+    const signature = page.locator("#bob [data-signature]");
+    await expect.poll(() => signature.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+    const shape = await signature.evaluate((image: HTMLImageElement) => [image.width / image.height, image.naturalWidth / image.naturalHeight, Number(image.getAttribute("width")) / Number(image.getAttribute("height"))]);
+    expect(Math.abs(shape[0] - shape[2])).toBeLessThan(0.02);
+    expect(Math.abs(shape[1] - shape[2])).toBeLessThan(0.02);
+  });
+
   test("Jsem Bob is drawn only once", async ({ page }) => {
     await visit(page);
     const about = page.locator("#bob");

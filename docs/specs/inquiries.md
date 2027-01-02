@@ -7,7 +7,7 @@ Kód: `lib/actions/`, `lib/calculationInput.ts`, `lib/calculationSummary.ts`, `l
 
 ## Jak funguje
 
-Kalkulace jde přes `submitLead`, dotaz přes `submitContact` ([pravidla dotazu](#dotaz-a-hovor)). Obě postupují podobně:
+Kalkulace jde přes `submitLead`, dotaz přes `submitContact` a hovor přes `submitCall` ([pravidla](#dotaz-a-hovor)). Obě postupují podobně:
 
 1. Vyplněné skryté pole `company`, odeslání do 800 ms nebo chybějící údaj o čase znamená robota. Nic se neuloží ani neodešle, zůstane jen záznam v logu. U kalkulace uvidí v produkci úspěch, u dotazu chybu.
 2. Příliš mnoho pokusů z jedné IP skončí hláškou, ať to zkusí později. Web posílá limit 10 za 10 minut, společný pro oba formuláře. Počítají se jen pokusy, které prošly ověřením, a bez zjištěné IP limit neplatí.
@@ -143,12 +143,13 @@ Formulář má jméno (nepovinné), jedno pole na e-mail nebo telefon a text do 
 | e-mail Bobovi neodejde, server neodpoví nebo volání spadne | chyba s telefonem a e-mailem, vyplněné údaje zůstanou, tlačítko nabídne nový pokus |
 | neodejde jen potvrzení zákazníkovi | úspěch a věta, že kopie neodešla |
 
-### Hovor (návrh)
+### Hovor
 
-Platí pro něj stejná pravidla jako pro dotaz. Potvrzení na obrazovce řekne, že čas Bob ještě potvrdí.
+Okno „Domluvit hovor“ (`components/layout/call/`) otevírá tlačítko v hero a u kontaktů přes `openCall()`. Posílá ho `submitCall` a platí pro něj stejná pravidla jako pro dotaz: roboti, limit pokusů, `id` odeslání, úspěch jen po e-mailu Bobovi. Zákazník e-mail nedostane. Potvrzení na obrazovce řekne, že čas Bob ještě potvrdí.
 
-- Má den, čas a telefon. Prohlížeč nabídne 5 nejbližších pracovních dnů od zítřka bez českých svátků a čas po půlhodinách od 15:00 do 20:00.
-- **Termín hovoru** počítá společná funkce `lib/callSlots.ts` v čase Europe/Prague. Server přijme jen pracovní den v příštích 14 dnech, který není svátek, a čas po půlhodině od 15:00 do 20:00. Když stránka zůstala otevřená přes noc a den už prošel, řekne to a nabídne nové dny.
+- Má den, hodinu (posouvá se slunce po obloze), telefon a nepovinné „O čem si promluvíme“ do 120 znaků. Pod ním jsou tlačítka se začátkem věty jako u dotazu (`CALL_STARTERS`). Prohlížeč nabídne 5 nejbližších pracovních dnů od zítřka bez českých svátků a čas po půlhodinách od 15:00 do 20:00.
+- **Termín hovoru** počítá společná `lib/callSlots.ts` v čase Europe/Prague. Server přijme jen pracovní den v příštích 14 dnech, který není svátek, a čas po půlhodině od 15:00 do 20:00. Když stránka zůstala otevřená přes noc a den už prošel, řekne to a okno nabídne nové dny.
+- Když se žádost nepodaří odeslat, okno to řekne, nabídne telefon a e-mail a vyplněné údaje zůstanou.
 
 ### Data dotazu a hovoru
 

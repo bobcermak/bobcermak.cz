@@ -67,7 +67,7 @@ Obrázky jsou v `public/email/` a e-mail je načítá z `https://bobcermak.cz/em
 
 ## Zkouška ve schránkách
 
-Skript `node scripts/send-test-emails.mjs` vykreslí všech pět e-mailů včetně neuložené a opožděné kalkulace, akce a předplatného s pevnými ukázkovými údaji a pošle je přes `sendEmail`. Běží jen mimo živý web, takže předmět má `[ZKOUŠKA]`. Příjemce je `LEAD_TO_EMAIL`, pro každou schránku se nastaví zvlášť. Odesílatel musí být z domény ověřené v Resendu, zkušební adresa Resendu do cizích schránek neposílá.
+Skript `node scripts/send-test-emails.mjs` vykreslí všech šest e-mailů včetně neuložené a opožděné kalkulace, akce a předplatného s pevnými ukázkovými údaji a pošle je přes `sendEmail`. Běží jen mimo živý web, takže předmět má `[ZKOUŠKA]`. Příjemce je `LEAD_TO_EMAIL`, pro každou schránku se nastaví zvlášť. Odesílatel musí být z domény ověřené v Resendu, zkušební adresa Resendu do cizích schránek neposílá.
 
 Zkouší se Gmail na počítači a v telefonu, Seznam a Outlook (web i program pro Windows, pokud je po ruce). U každého se zapíše, jestli e-mail přišel do doručené pošty a prošel SPF, DKIM a DMARC. Po spuštění webu se zkouška zopakuje s obrázky z bobcermak.cz (T-064).
 
@@ -91,9 +91,9 @@ Jde jen Bobovi a používá stejné díly jako dotaz Bobovi. Předmět je „Nov
 - V rámečku je, kdy se zákazníkovi hodí zavolat.
 - Nad ním je hotová zpráva zákazníkovi ke zkopírování (Bob 2027-01-01): návrh nejbližšího pracovního dne bez svátků a hodiny podle zvolené doby (`lib/callProposal.ts`). Kopírovací tlačítko v e-mailu nejde, pod textem je odkaz, který zprávu otevře jako SMS. Potvrzení na webu zákazníkovi řekne, že zpráva přijde.
 
-## Žádost o hovor (návrh)
+## Žádost o hovor
 
-Jde jen Bobovi. Předmět je „Hovor čt 14. 1. v 17:00, +420 777 123 456“, hlavička „Někdo chce hovor.“, černá s novou kresbou telefonu, tlačítko „Zavolat“ jako u dotazu. Hlavní údaj je den a čas, pod ním věta, že zákazník čeká na potvrzení času.
+Jde jen Bobovi. Předmět je „Hovor čt 14. 1. v 17:00, +420 777 123 456“, hlavička „Někdo chce hovor.“, černá s novou kresbou telefonu, tlačítko „Zavolat“ jako u dotazu. Hlavní údaj je den a čas, pod ním věta, že zákazník čeká na potvrzení času, a téma, když ho vyplnil. Hlavičku kreslí `node scripts/draw-call-header.mjs`.
 
 ## Platba a objednávka voucheru (návrh)
 

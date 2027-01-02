@@ -159,7 +159,7 @@ const caseStudy: Scene = (section) =>
     const number = section.querySelector<HTMLElement>("[data-count]");
     if (picture) {
       drawnByScroll(picture.querySelector("path"), picture, "top 85%", "top 22%");
-      gsap.from(picture.querySelector("img"), { y: 70, rotation: -3, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: picture, start: "top 72%" } });
+      gsap.from(picture.querySelector("img"), { y: 110, rotation: -7, scale: 0.9, duration: 1.2, ease: "back.out(1.5)", scrollTrigger: { trigger: picture, start: "center 82%" } });
     }
     paintHighlight(section);
     if (!number) return;

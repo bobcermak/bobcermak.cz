@@ -8,13 +8,13 @@ import { codeLength, countryOf, OTHER_COUNTRY, type PhoneCountry } from "@/lib/p
 import PhoneDial from "./PhoneDial";
 import PrefixButton from "./PrefixButton";
 import DrawnCheck from "./DrawnCheck";
-import { FIELD, LABEL } from "./styles";
+import { FIELD, FIELD_LIGHT, LABEL } from "./styles";
 import { countDigits, type ContactState } from "./useContactField";
 
 const CHECK_MS = 900;
 
-type ContactFieldProps = { readOnly: boolean; contact: ContactState; error: string; onCheck: () => void; inputRef: RefObject<HTMLInputElement | null> };
-const ContactField: FC<ContactFieldProps> = ({ readOnly, contact, error, onCheck, inputRef }) => {
+type ContactFieldProps = { readOnly: boolean; contact: ContactState; error: string; onCheck: () => void; inputRef: RefObject<HTMLInputElement | null>; phoneOnly?: boolean };
+const ContactField: FC<ContactFieldProps> = ({ readOnly, contact, error, onCheck, inputRef, phoneOnly }) => {
   const id = useId();
   const button = useRef<HTMLButtonElement>(null);
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
@@ -24,6 +24,8 @@ const ContactField: FC<ContactFieldProps> = ({ readOnly, contact, error, onCheck
   const { value, isPhone } = contact;
   const count = countDigits(value);
   const complete = isPhone && !contact.error();
+  const fieldStyle = phoneOnly ? FIELD_LIGHT : FIELD;
+  const isTel = phoneOnly || isPhone || /^[\d+]/.test(value);
 
   useEffect(() => {
     if (!isPhone || !value) return;
@@ -71,8 +73,8 @@ const ContactField: FC<ContactFieldProps> = ({ readOnly, contact, error, onCheck
         if (value.trim() && !event.currentTarget.contains(event.relatedTarget)) onCheck();
       }}
     >
-      <label htmlFor={id} className={LABEL}>E-mail nebo telefon</label>
-      <div className={`mt-1.75 flex ${other ? "gap-1.25" : "gap-1.5"}`}>
+      <label htmlFor={id} className={LABEL}>{phoneOnly ? "Telefon" : "E-mail nebo telefon"}</label>
+      <div className={`mt-1.75 flex ${other ? "gap-1.25" : "gap-1.5"} ${phoneOnly ? "[&>button]:border-2 [&>button]:border-ink" : ""}`}>
         {contact.isPhone && (
           <PrefixButton ref={button} country={country} otherCode={other ? contact.code : ""} open={!!anchor} onToggle={(element) => setAnchor(anchor ? null : element)}/>
         )}
@@ -93,7 +95,7 @@ const ContactField: FC<ContactFieldProps> = ({ readOnly, contact, error, onCheck
                 inputRef.current?.focus({ preventScroll: true });
               }}
               onFocus={(event) => drawFieldOutline(event.currentTarget)}
-              className={`${FIELD} h-full pr-1.5! pl-6.25! font-bold!`}
+              className={`${fieldStyle} h-full pr-1.5! pl-6.25! font-bold!`}
             />
           </span>
         )}
@@ -101,13 +103,13 @@ const ContactField: FC<ContactFieldProps> = ({ readOnly, contact, error, onCheck
           <input
             ref={inputRef}
             id={id}
-            name={isPhone || /^[\d+]/.test(value) ? "tel" : "email"}
-            type="text"
-            inputMode="email"
-            autoComplete={isPhone || /^[\d+]/.test(value) ? "tel" : "email"}
+            name={isTel ? "tel" : "email"}
+            type={phoneOnly ? "tel" : "text"}
+            inputMode={phoneOnly ? "tel" : "email"}
+            autoComplete={isTel ? "tel" : "email"}
             autoCapitalize="none"
             spellCheck={false}
-            placeholder={contact.isPhone ? country.example : "jan@firma.cz nebo 777 123 456"}
+            placeholder={isPhone ? country.example : "jan@firma.cz nebo 777 123 456"}
             value={contact.value}
             readOnly={readOnly}
             onChange={(event) => change(event.target, (event.nativeEvent as InputEvent).inputType === "deleteContentForward")}
@@ -115,22 +117,24 @@ const ContactField: FC<ContactFieldProps> = ({ readOnly, contact, error, onCheck
             onBlur={contact.keep}
             aria-invalid={!!error || undefined}
             aria-describedby={`${id}-error`}
-            className={`${FIELD} ${isPhone ? "pr-16!" : ""}`}
+            className={`${fieldStyle} ${isPhone ? "pr-16!" : ""}`}
           />
           {isPhone && count > 0 && (
-            <span aria-hidden="true" className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-[15px] font-bold text-on-dark-soft tabular-nums">
-              {complete ? <DrawnCheck/> : country.min === country.max && !value.startsWith("+") && `${count}/${country.max}`}
+            <span aria-hidden="true" className={`pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-[15px] font-bold tabular-nums ${phoneOnly ? "text-ink" : "text-on-dark-soft"}`}>
+              {complete ? <DrawnCheck className={phoneOnly ? "[&>path]:stroke-ink" : ""}/> : country.min === country.max && !value.startsWith("+") && `${count}/${country.max}`}
             </span>
           )}
         </div>
       </div>
-      <MailHint
-        value={contact.email}
-        onFix={(next) => {
-          contact.type(next);
-          inputRef.current?.focus({ preventScroll: true });
-        }}
-      />
+      {!phoneOnly && (
+        <MailHint
+          value={contact.email}
+          onFix={(next) => {
+            contact.type(next);
+            inputRef.current?.focus({ preventScroll: true });
+          }}
+        />
+      )}
       <div className="[&>:not(:empty)]:mt-4.5! [&>:not(:empty)]:pb-4!"><ErrorBubble id={`${id}-error`} text={error}/></div>
       {anchor && <PhoneDial current={contact.country} anchor={anchor} onPick={pick} onClose={close}/>}
     </div>

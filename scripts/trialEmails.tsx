@@ -1,5 +1,7 @@
+import { offeredDays } from "@/lib/callSlots";
 import { startDeadline } from "@/lib/deadline";
 import { calculate, type Selection } from "@/lib/pricing";
+import { sendCallEmail } from "@/lib/services/resend/sendCallEmail";
 import { sendCalculationEmails } from "@/lib/services/resend/sendCalculationEmails";
 import { sendContactEmail } from "@/lib/services/resend/sendContactEmail";
 import { sendRetryEmail } from "@/lib/services/resend/sendRetryEmail";
@@ -39,6 +41,7 @@ const SAMPLES: [string, () => Promise<unknown>][] = [
   ["kalkulace", () => calculation(oneTime, true)],
   ["předplatné a neuložená kalkulace", () => calculation(subscription, false)],
   ["opožděná kalkulace", late],
+  ["žádost o hovor", () => sendCallEmail({ id: crypto.randomUUID(), phone: "+420777123456", date: offeredDays()[0], time: "17:00", about: "Web pro kavárnu" })],
   ["dotaz", () => question(false)],
   ["dotaz s akcí", () => question(true)],
 ];

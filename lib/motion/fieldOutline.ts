@@ -1,6 +1,8 @@
 import { motionAllowed } from "./setup";
 
 const GAP = 6;
+const DARK_ERROR = "[[aria-invalid=true]~&]:stroke-error-dark";
+const LIGHT_ERROR = "[[aria-invalid=true]~&]:stroke-error-line";
 const outline = (width: number, height: number) => {
   const radius = Math.min(20, height / 2);
   const [start, bottom, right] = [-GAP, height + GAP, width + GAP];
@@ -14,7 +16,8 @@ export const drawFieldOutline = (field: HTMLElement) => {
   const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
   svg.setAttribute("aria-hidden", "true");
   svg.setAttribute("data-field-outline", "");
-  svg.setAttribute("class", "pointer-events-none absolute z-2 overflow-visible fill-none stroke-lime [[aria-invalid=true]~&]:stroke-error-dark");
+  const surface = field.closest<HTMLElement>("[data-surface], dialog")?.dataset.surface;
+  svg.setAttribute("class", `pointer-events-none absolute z-2 overflow-visible fill-none ${surface === "lime" ? "stroke-paper" : "stroke-lime"} ${surface === "dark" ? DARK_ERROR : LIGHT_ERROR}`);
   svg.setAttribute("stroke-width", "7");
   svg.setAttribute("stroke-linecap", "round");
   svg.setAttribute("stroke-linejoin", "round");

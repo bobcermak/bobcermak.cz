@@ -640,3 +640,18 @@ describe("both schemas after the fifth migration", () => {
     });
   });
 });
+
+describe("the sixth migration turns the offer off", () => {
+  it("switches the row and the default, and keeps the texts", async () => {
+    const db = await openDatabase();
+    await fillPublic(db);
+    await runScript(db, buildMigrationSql("test", BASE));
+    for (const file of [SECOND, THIRD, FOURTH, FIFTH]) await runScript(db, buildMigrationSql("test", file));
+    await db.exec("insert into test.site_settings (id, promo_enabled, promo_cta) values (1, true, 'Uplatnit slevu')");
+    await runScript(db, buildMigrationSql("test", "0006_disable_promo.sql"));
+    expect((await db.query("select promo_enabled, promo_cta from test.site_settings")).rows).toEqual([{ promo_enabled: false, promo_cta: "Uplatnit slevu" }]);
+    await db.exec("delete from test.site_settings; insert into test.site_settings (id) values (1)");
+    expect((await db.query("select promo_enabled from test.site_settings")).rows).toEqual([{ promo_enabled: false }]);
+    await db.close();
+  }, TIMEOUT);
+});

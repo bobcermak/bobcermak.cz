@@ -17,6 +17,8 @@ const TIP_LENGTH = 34;
 const LABEL_TOP = 88;
 const SAMPLE_STEP = 40;
 const SAMPLE_INSET = 18;
+const ABOVE = -12;
+const SHORT_WAY = 200;
 const STAY_MS = 1500;
 const REPAINT_MS = 500;
 const LIME = "#c6ff1a";
@@ -78,7 +80,9 @@ export const startScrollLine = ({ root, paths, fill, edge, tip, label }: LinePar
   let grip = 0;
   let hideTimer = 0;
   let skipped = false;
+  let arrival: gsap.core.Tween | undefined;
   const touch = window.matchMedia("(hover: none)");
+  const entry = { share: motionAllowed() && !touch.matches ? 0 : 1 };
   const painted = new Map<Element, string>();
   const put = (element: Element, content: string) => {
     if (painted.get(element) === content) return;
@@ -99,7 +103,8 @@ export const startScrollLine = ({ root, paths, fill, edge, tip, label }: LinePar
     const middle = root.clientWidth / 2;
     const width = motionAllowed() ? 3 + sway : 0;
     const x = (y: number) => middle + Math.sin(y / 27 + phase) * width;
-    const end = TOP + lineLength() * clampShare(shown / pageLength());
+    const goal = TOP + lineLength() * clampShare(shown / pageLength());
+    const end = ABOVE + (goal - ABOVE) * entry.share;
     skipped = touch.matches && running && !skipped;
     if (!skipped) tint(end);
     let shape = `M${x(-8).toFixed(1)} -8`;
@@ -146,6 +151,7 @@ export const startScrollLine = ({ root, paths, fill, edge, tip, label }: LinePar
   const grab = (event: PointerEvent) => {
     if (event.button !== 0) return;
     event.preventDefault();
+    arrival?.progress(1);
     root.setPointerCapture(event.pointerId);
     dragged = true;
     root.setAttribute("data-dragged", "");
@@ -178,8 +184,11 @@ export const startScrollLine = ({ root, paths, fill, edge, tip, label }: LinePar
   root.addEventListener("pointerleave", leave, { signal });
   size.observe(document.body);
   fit();
+  const short = lineLength() * clampShare(shown / pageLength()) < SHORT_WAY;
+  if (entry.share < 1) arrival = gsap.to(entry, { share: 1, duration: 1.1, delay: 0.6, ease: short ? "back.out(2.6)" : "power3.out", onUpdate: () => void (running || root.hidden || paint()) });
   return () => {
     events.abort();
+    arrival?.kill();
     size.disconnect();
     window.clearInterval(timer);
     window.clearTimeout(hideTimer);

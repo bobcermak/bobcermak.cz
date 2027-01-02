@@ -66,7 +66,7 @@ const AboutSection: FC = () => {
         {ABOUT_TEXTS.map((text) => (
           <p key={text} data-about-text className="mt-5.5 max-w-[27em] text-[clamp(20px,1.9vw,26px)]/[1.42] font-medium text-ink">{text}</p>
         ))}
-        <Image data-signature src={ABOUT_SIGNATURE} alt="Podpis Bob Čermák" width={300} height={90} unoptimized className="mt-8.5 h-auto w-[min(300px,56vw)] brightness-0"/>
+        <Image data-signature src={ABOUT_SIGNATURE} alt="Podpis Bob Čermák" width={500} height={315} loading="eager" unoptimized className="mt-8.5 h-auto w-[min(300px,56vw)] brightness-0"/>
       </div>
     </section>
   );

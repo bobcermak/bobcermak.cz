@@ -40,8 +40,11 @@ export const readTyped = (previous: Contact, typed: string): Contact => {
 const fromInternational = (phone: string): Contact => readTyped({ ...EMPTY, isPhone: true }, showPhone(phone));
 const international = ({ value, country, code }: Contact) => `+${countryOf(country).code || code}${value.replace(/\D/g, "")}`;
 
-export const useContactField = () => {
-  const [contact, setContact] = useState<Contact>(EMPTY);
+const PHONE_EMPTY: Contact = { ...EMPTY, isPhone: true, chosen: true };
+const NOT_PHONE = /[^\d+()\s./-]/g;
+
+export const useContactField = ({ phoneOnly = false } = {}) => {
+  const [contact, setContact] = useState<Contact>(phoneOnly ? PHONE_EMPTY : EMPTY);
 
   useEffect(() => {
     const fill = () =>
@@ -49,13 +52,16 @@ export const useContactField = () => {
         if (current.value) return current;
         const { email, phone } = readKnown();
         if (phone && normalizePhone(phone)) return fromInternational(phone);
-        return email ? { ...EMPTY, value: email } : current;
+        return email && !phoneOnly ? { ...EMPTY, value: email } : current;
       });
     fill();
     window.addEventListener("bc-known", fill);
     return () => window.removeEventListener("bc-known", fill);
-  }, []);
-  const type = useCallback((typed: string) => setContact((current) => readTyped(current, typed)), []);
+  }, [phoneOnly]);
+  const type = useCallback(
+    (typed: string) => setContact((current) => readTyped(current, phoneOnly ? typed.replace(NOT_PHONE, "") : typed)),
+    [phoneOnly]
+  );
   const typeCode = useCallback((typed: string) => {
     const digits = typed.replace(/\D/g, "").replace(/^0+/, "");
     const length = codeLength(digits);
@@ -79,6 +85,7 @@ export const useContactField = () => {
   };
   const keep = () => {
     if (error()) return;
+    if (phoneOnly) return keepKnown({ phone: international(contact) });
     keepKnown(contact.isPhone ? { phone: international(contact), email: "" } : { email: contact.value.trim(), phone: "" });
   };
   const email = contact.isPhone ? "" : contact.value.trim();

@@ -1,7 +1,7 @@
 import { motionAllowed } from "./setup";
 
 export const MARK_DRAWN = {
-  keyframes: [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0)" }] as Keyframe[],
+  keyframes: [{ scale: "0 1" }, { scale: "1 1" }] as Keyframe[],
   timing: { duration: 520, easing: "cubic-bezier(.5,0,.15,1)" },
 };
 const SPREAD_MS = 260;

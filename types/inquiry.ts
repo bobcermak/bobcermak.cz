@@ -22,4 +22,14 @@ export type InquiryInput = {
   company: string;
   promo?: boolean;
 };
+export type CallInput = {
+  id: string;
+  phone: string;
+  date: string;
+  time: string;
+  about: string;
+  elapsedMs: number;
+  company: string;
+};
+export const ABOUT_MAX = 120;
 export type InquiryState = FormState;

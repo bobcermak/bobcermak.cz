@@ -5,7 +5,7 @@ insert into test.site_settings (
   1,
   'K dispozici pro nové projekty',
   true,
-  true,
+  false,
   'Prvních 5 zájemců',
   'Dalších',
   '10 %',

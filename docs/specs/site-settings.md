@@ -14,7 +14,7 @@ Kód: `contexts/`, `components/overlays/`, `components/analytics/`, `lib/service
 
 ## Chyby a výpadky
 
-Když databáze neodpoví nebo chybí klíče, použijí se výchozí texty z `types/siteSettings.ts`. Akce je v nich vypnutá, při výpadku se tedy neukáže (D-008). Zkušební databáze ji má zapnutou, aby šla vidět na náhledu.
+Když databáze neodpoví nebo chybí klíče, použijí se výchozí texty z `types/siteSettings.ts`. Akce je v nich vypnutá, při výpadku se tedy neukáže (D-008). Zkušební texty ji mají také vypnutou. Okno hlídají automatické testy s vlastním nastavením.
 
 ## Konfigurace
 

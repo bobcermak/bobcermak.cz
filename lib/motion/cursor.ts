@@ -13,6 +13,7 @@ const CONTROL = "a, button, label, summary, select";
 const ALWAYS_HELD = "[data-cursor-hold], summary";
 const OPEN_FOLD = "details[open] > summary, [data-fold=whole][open] > [data-fold-body]";
 const TEXT_FIELD = "input:not([type=radio], [type=checkbox], [type=range], [type=color], [type=file], [type=submit]), textarea";
+const CHANGING = "[data-sky]";
 const WINDOW = "[data-closes], dialog, [role=dialog]";
 const SIZE = 38;
 const HOLD_GAP = 18;
@@ -53,6 +54,9 @@ export const startCursor = ({ root, corners, dot, pencil, cross }: CursorParts) 
     if (root.matches(":popover-open")) root.hidePopover();
     root.showPopover();
   };
+  const raiseOpen = () => {
+    if (root.matches(":popover-open")) raise();
+  };
   const look = (next: Element | null) => {
     target = next;
     stale = false;
@@ -71,6 +75,7 @@ export const startCursor = ({ root, corners, dot, pencil, cross }: CursorParts) 
   };
   const step = (_time: number, delta: number) => {
     if (stale || (target && (!target.isConnected || target.matches("dialog")))) look(document.elementFromPoint(mouse.x, mouse.y));
+    if (target?.closest(CHANGING)) root.toggleAttribute("data-dark", liesOnDark(target, held));
     const goal = { x: mouse.x, y: mouse.y, width: SIZE, height: SIZE };
     if (held) {
       const size = held.getBoundingClientRect();
@@ -129,11 +134,11 @@ export const startCursor = ({ root, corners, dot, pencil, cross }: CursorParts) 
   };
   const overlaid = (event: Event) => {
     if (event.target === root || (event as ToggleEvent).newState !== "open" || !(event.target as Element).matches("[popover]")) return;
-    if (shown) raise();
+    raiseOpen();
     recheck();
   };
   const dialogs = new MutationObserver((changes) => {
-    if (shown && changes.some((change) => (change.target as Element).matches("dialog[open]"))) raise();
+    if (changes.some((change) => (change.target as Element).matches("dialog[open]"))) raiseOpen();
     recheck();
   });
   const events = new AbortController();

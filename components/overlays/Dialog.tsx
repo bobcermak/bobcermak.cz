@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type FC, type MouseEvent, type ReactNode } from "react";
+import { twMerge } from "tailwind-merge";
 import { lockScroll, unlockScroll } from "@/lib/lenis";
 import { closeWindow, openWindow, type Opening } from "@/lib/motion/popup";
 
@@ -17,10 +18,11 @@ const CLOSE = [
 type DialogProps = {
   kind: Opening;
   labelledBy: string;
+  className?: string;
   onClose: () => void;
   children: (dismiss: (event: { currentTarget: Element }) => void) => ReactNode;
 };
-const Dialog: FC<DialogProps> = ({ kind, labelledBy, onClose, children }) => {
+const Dialog: FC<DialogProps> = ({ kind, labelledBy, className, onClose, children }) => {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -39,7 +41,7 @@ const Dialog: FC<DialogProps> = ({ kind, labelledBy, onClose, children }) => {
   }, [kind]);
   const dismiss = ({ currentTarget }: { currentTarget: Element }) => {
     const dialog = currentTarget.closest("dialog");
-    if (dialog) closeWindow(dialog, kind === "ball" ? undefined : kind);
+    if (dialog) closeWindow(dialog, kind === "roll" || kind === "swing" ? kind : undefined);
     onClose();
   };
   const handleClick = (event: MouseEvent<HTMLDialogElement>) => {
@@ -60,7 +62,7 @@ const Dialog: FC<DialogProps> = ({ kind, labelledBy, onClose, children }) => {
       onClose={(event) => {
         if (!event.currentTarget.open) onClose();
       }}
-      className={BOX}
+      className={twMerge(BOX, className)}
     >
       <button type="button" aria-label="Zavřít" data-closes onClick={dismiss} className={CLOSE}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" aria-hidden="true" className="size-5">

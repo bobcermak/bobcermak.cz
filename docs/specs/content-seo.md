@@ -28,7 +28,7 @@ Strukturovaná data skládá `lib/seo/structuredData.ts`, textovou verzi webu pr
 Limetková plocha s nadpisem, nakresleným oknem, větou, dvěma tlačítky a seznamem 12 služeb (`components/layout/hero/`). Další sekce přes ni přejede. Pohyb lupy popisuje [motion.md](motion.md#hero-a-lupa).
 
 - Služby jsou v `types/serviceLinks.ts`. Dokud nemají stránky, vedou všechny na kalkulačku. T-035 tam přepne `SERVICE_PAGES_READY` a povedou na `/sluzby/<slug>`.
-- „Nezávazný 20min hovor“ vede na kontakt, domluvení hovoru přidá T-028.
+- „Nezávazný 20min hovor“ otevře [okno hovoru](inquiries.md#hovor).
 - Nadpis a podmalovaná slova jsou v `components/layout/scene/`, aby je použily i další stránky.
 - Texty `heroEyebrow` a `heroAvailable` z nastavení webu nové hero neukazuje.
 

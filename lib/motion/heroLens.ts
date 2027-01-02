@@ -21,7 +21,7 @@ const FINGER_LIFT = 46;
 const GROW = { duration: 0.7, delay: 0.3, ease: "back.out(1.6)" };
 const CONTROL = "a, button";
 const SERVICES = "[data-services]";
-const BESIDE = `${SERVICES} a, [data-actions] a`;
+const BESIDE = `${SERVICES} a, [data-actions] a, [data-actions] button`;
 const FOLLOWED = "data-lens";
 const clamp = (value: number, least: number, most: number) => Math.max(least, Math.min(most, value));
 const isWide = () => window.innerWidth > 900;
