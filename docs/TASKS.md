@@ -600,8 +600,8 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Hotovo když: Kritéria z `Vazby` jsou ověřená.
 - Ověření:
   - Plán: Jednotkové testy termínů včetně svátků a změny času, e2e s výpadkem, zkušební e-mail.
-  - Výsledek: 2027-01-02, kód hotový. AC-016.2 a AC-016.3 hlídá `tests/unit/call.test.ts` (svátky, víkendy, letní čas, hranice 14 dnů, výpadek e-mailu) a `tests/e2e/call.spec.ts` na 390 a 1440 px. Jednotkové testy 531 z 531, celé e2e 324 prošlo a 52 přeskočeno (hlídá druhé zařízení), typy bez chyb, lint 1 starší varování. Cestou opraven zelený proužek po zavření okna a uhýbání lupy tlačítku v hero. Čeká na Boba: zkušební žádost o hovor v `test`, až bude nová hlavička e-mailu na GitHubu.
-- Stav: blokovano
+  - Výsledek: 2027-01-02, kód hotový. AC-016.2 a AC-016.3 hlídá `tests/unit/call.test.ts` (svátky, víkendy, letní čas, hranice 14 dnů, výpadek e-mailu) a `tests/e2e/call.spec.ts` na 390 a 1440 px. Jednotkové testy 531 z 531, celé e2e 324 prošlo a 52 přeskočeno (hlídá druhé zařízení), typy bez chyb, lint 1 starší varování. Cestou opraven zelený proužek po zavření okna a uhýbání lupy tlačítku v hero. Nová hlavička e-mailu je na GitHubu a hovor Bob 2027-01-02 schválil k uzavření.
+- Stav: dokonceno
 - Poznámky: Návrh schválil Bob 2026-12-29 (T-019).
 
 ### T-029
@@ -1155,8 +1155,8 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Hotovo když: Okno se neukáže na náhledu ani na ostrém webu a adresa `?sleva=5` slevu nepřizná.
 - Ověření:
   - Plán: Test migrace v `tests/unit/migrations.test.ts`, e2e s vypnutou akcí. SQL schválí a pustí Bob, nejdřív v `test`, v `public` před spuštěním.
-  - Výsledek: 2027-01-02, migrace `0006_disable_promo.sql` je hotová a hlídá ji `tests/unit/migrations.test.ts`, zkušební texty mají akci vypnutou. Čeká na Boba: pustit SQL v `test` a `public`, pak ověřit náhled a adresu `?sleva=5`.
-- Stav: blokovano
+  - Výsledek: 2027-01-02, migrace `0006_disable_promo.sql` je hotová a hlídá ji `tests/unit/migrations.test.ts`, zkušební texty mají akci vypnutou. SQL pustil Bob. `promo_enabled` je `false` v `test` i `public`. Okno se neukázalo na místním webu proti `test` ani na živém webu, ani s `?sleva=5`, slevu bez zapnuté akce nepřizná ani server (`lead.ts`, `contact.ts`). Náhled na Netlify je vypnutý, proto místní web.
+- Stav: dokonceno
 - Poznámky: Zadal Bob 2027-01-01. Nic na něj nečeká, jde udělat kdykoli dřív.
 
 ### T-063
