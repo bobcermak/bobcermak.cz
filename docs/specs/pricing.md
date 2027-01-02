@@ -3,7 +3,7 @@
 Pokrývá ceny, jejich výpočet a výběr v kalkulačce. Odeslání výběru popisuje [inquiries.md](inquiries.md).
 
 Stav: platí. Vazby: T-025.
-Kód: ceník `types/pricing.ts`, výpočet `lib/pricing.ts`, výběr `lib/calculatorChoice.ts` a `lib/calculatorStore.ts`, zobrazená cena `lib/priceView.ts`, kalkulačka `components/layout/home/calculator/`, panel `components/layout/menu/PricePanel.tsx`, kód slevy `lib/discount.ts` a `app/api/discount/route.ts`. Požadavky: FR-001, FR-005 (stránku ceníku přidá T-036).
+Kód: ceník `types/pricing.ts`, výpočet `lib/pricing.ts`, výběr `lib/calculatorChoice.ts` a `lib/calculatorStore.ts`, zobrazená cena `lib/priceView.ts`, kalkulačka `components/layout/home/calculator/`, panel `components/layout/menu/PricePanel.tsx`, kód slevy `lib/discount.ts` a `app/api/discount/route.ts`. Požadavky: FR-001, FR-005 (stránku ceníku přidá T-040).
 
 ## Jak funguje
 

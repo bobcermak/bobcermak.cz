@@ -14,7 +14,7 @@ Pro firmy z celého Česka, které potřebují web, systém, prodej online, apli
 
 ## Klíčová rozhodnutí (neměnit bez domluvy)
 - Redesign vzniká ve větvi `redesign`. Živý web se nasazuje z větve `production`, každý push do ní je hned vidět. Do spuštění nového webu na ní běží stránka o rekonstrukci.
-- Vzhled navrhuje agent v Artifacts podle `docs/design-brief.md` a `docs/inspiration/`. Bob ho schválil 2026-12-26 (T-084H), další změny vzhledu schvaluje zvlášť. Hlavní barva je zářivá limetkově zelená, hlavní motiv jsou barvy, které se při scrollu a přechodech mezi stránkami samy nakreslí.
+- Vzhled navrhuje agent v Artifacts podle `docs/design-brief.md` a `docs/inspiration/`. Bob ho schválil 2026-12-26 (T-088H), další změny vzhledu schvaluje zvlášť. Hlavní barva je zářivá limetkově zelená, hlavní motiv jsou barvy, které se při scrollu a přechodech mezi stránkami samy nakreslí.
 - Animace jsou v GSAP a Lenis, krátké kresby v CSS a Web Animations podle prototypu (D-064).
 - Zdroj pravdy pro ceny je ceník v Notionu. V kódu jsou ceny na jednom místě a cena poptávky se vždy počítá na serveru.
 - Čísla úkolů jdou v pořadí práce: nový úkol posune nedokončené za sebou (pravidla v hlavičce `docs/TASKS.md`).

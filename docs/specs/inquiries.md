@@ -31,7 +31,7 @@ Web přistupuje do databáze s veřejným klíčem (`SUPABASE_ANON_KEY`) jen ze 
 
 Zápis pokusu zároveň smaže IP adresy starší než 1 den.
 
-Web slibuje smazání poptávek nejdéle do 3 let, v repu ale žádné mazání není. E-maily a IP adresy se zapisují i do logů. Souhlas a zásady zmiňují jen e-mail, jméno a parametry, takže telefon v dotazu a název podniku vyžadují jejich úpravu (T-037).
+Web slibuje smazání poptávek nejdéle do 3 let, v repu ale žádné mazání není. E-maily a IP adresy se zapisují i do logů. Souhlas a zásady zmiňují jen e-mail, jméno a parametry, takže telefon v dotazu a název podniku vyžadují jejich úpravu (T-041).
 
 ## Chyby a výpadky
 
@@ -105,7 +105,7 @@ Databázová část je v migraci `0004_lead_retry.sql`, která přidává tabulk
 - Vyzvednutí řádek zamkne a na 10 minut zablokuje, takže dva běhy nepošlou totéž.
 - Používá stejný klíč `lead-<id>-owner`. Do 24 hodin tak Resend nepošle nic podruhé. Starší e-mail má v předmětu „možná už dorazilo“.
 - Staré řádky bez `pricing_version` se nikdy neposílají.
-- Adresa `/api/health/leads` vrátí chybu 503, když některá kalkulace čeká na e-mail Bobovi déle než hodinu, když chybí klíč nebo když databáze neodpoví, jinak 200. Neukáže počet ani žádný údaj. Výsledek se drží minutu v paměti serveru, každá jeho běžící kopie má vlastní. Hlídač dostupnosti z T-053 na ni Bobovi upozorní, takže se o výpadku Resendu dozví jinou cestou.
+- Adresa `/api/health/leads` vrátí chybu 503, když některá kalkulace čeká na e-mail Bobovi déle než hodinu, když chybí klíč nebo když databáze neodpoví, jinak 200. Neukáže počet ani žádný údaj. Výsledek se drží minutu v paměti serveru, každá jeho běžící kopie má vlastní. Hlídač dostupnosti z T-057 na ni Bobovi upozorní, takže se o výpadku Resendu dozví jinou cestou.
 - Funkce běží jen na živém webu. V ostatních prostředích ji ověřují testy.
 - Bez klíče, `RESEND_API_KEY` nebo `LEAD_TO_EMAIL` funkce nic nepošle a skončí chybou v logu. Odeslání kalkulace na klíči nezávisí, jen se neoznačí odeslaný e-mail. Proto se klíč na živém webu ověří po nasazení zkušební poptávkou.
 
@@ -117,7 +117,7 @@ Dotaz posílá formulář „Máte dotaz?“ (`components/layout/home/question/`
 
 Formulář má jméno (nepovinné), jedno pole na e-mail nebo telefon a text do 2000 znaků. Téma se nevybírá, ukládá se „Dotaz“. U telefonu se ptá, kdy zavolat: `odpoledne`, `vecer`, nebo `kdykoliv`.
 
-- **Souhlas:** zaškrtávací políčko není, u tlačítka je věta „Údaje použiju jen k odpovědi“ s odkazem na osobní údaje (D-059). Kalkulačka souhlas má dál. Stránka o osobních údajích zatím popisuje starý formulář, upraví ji T-037. Nový formulář se do té doby nesmí nasadit.
+- **Souhlas:** zaškrtávací políčko není, u tlačítka je věta „Údaje použiju jen k odpovědi“ s odkazem na osobní údaje (D-059). Kalkulačka souhlas má dál. Stránka o osobních údajích zatím popisuje starý formulář, upraví ji T-041. Nový formulář se do té doby nesmí nasadit.
 - **Psaní telefonu:** mezery se srovnají po každé změně, i uprostřed čísla, a kurzor zůstane u své číslice. Číslice nad délku země pole nepustí a vlastní předvolbu napsanou bez plusu pozná. V poli je počet číslic a po dopsání fajfka, chyba se ukáže po krátké pauze nebo odchodu z pole a počítá dál. Od první číslice prohlížeč napovídá telefony místo e-mailů.
 - **Telefon** se ukládá v mezinárodním tvaru. Server si předvolbu a počet číslic ověří sám stejnou funkcí jako prohlížeč (`lib/phone.ts`).
 - **Opakování:** prohlížeč pošle `id` (UUID) a drží ho, dokud se kterékoli pole nezmění nebo formulář neodejde. Server pod ním uloží řádek a použije ho v klíči e-mailu `message-<id>-owner`, takže dvojí kliknutí ani nový pokus Bobovi nic nezdvojí. Limity a termíny jsou stejné jako u [kalkulace](#odeslání-kalkulace).

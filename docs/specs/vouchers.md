@@ -24,7 +24,7 @@ Stránka `/vouchery/darovat` podle prototypu, tři kroky a náhled, který se m�
 - Hodnota je 1 000, 3 000, 5 000, 10 000 Kč nebo vlastní od 500 do 100 000 Kč, nebo služba: logo, kontrola webu, web START. Ceny služeb jsou z [ceníku](pricing.md#ceník-v-kódu-a-výpočet).
 - Údaje: jméno obdarovaného, od koho (nepovinné, jen na voucher), vzkaz do 90 znaků, komu poslat, jméno a příjmení kupujícího, jeho e-mail a případně e-mail obdarovaného. Pod tlačítkem „Potřebuji fakturu na firmu“ jsou název, IČO a adresa. Jméno kupujícího a firemní údaje v prototypu nejsou, mají vzhled ostatních polí.
 - Ochrana je stejná jako u [kalkulace](inquiries.md#odeslání-kalkulace): skrytá past, minimální doba vyplnění, společný limit pokusů z IP a časové limity. Past se nejmenuje `company` a firemní pole taky ne, aby je automatické vyplnění nespojilo.
-- Vedle tlačítka je cena, že voucher platí 12 měsíců od zaplacení a jde použít jednou, zbytek propadá, že nepoužitý jde vrátit do 14 dní od doručení, a odkaz na obchodní podmínky. Tlačítko se jmenuje „Objednat a zaplatit“, aby bylo jasné, že objednávka zavazuje k platbě (text ověří T-050H).
+- Vedle tlačítka je cena, že voucher platí 12 měsíců od zaplacení a jde použít jednou, zbytek propadá, že nepoužitý jde vrátit do 14 dní od doručení, a odkaz na obchodní podmínky. Tlačítko se jmenuje „Objednat a zaplatit“, aby bylo jasné, že objednávka zavazuje k platbě (text ověří T-054H).
 - Bez [konfigurace](#konfigurace) je prodej vypnutý: stránka vrátí 404 a odkazy na ni nejsou vidět, konfigurátor pro podniky funguje dál.
 
 1. Server ověří údaje a cenu spočítá sám. Když se liší od té, kterou návštěvník viděl, nic neuloží a vrátí novou k potvrzení.
@@ -66,7 +66,7 @@ Bob nemá administraci. Každá objednávka má tajnou adresu `/vouchery/objedna
 ## Voucher a faktura
 
 - Obojí je PDF, které složí server přes `@react-pdf/renderer` s písmy Unbounded a Onest z repa. PDF se neukládá, z uložených údajů jde kdykoliv složit stejné. Voucher vypadá jako lístek z prototypu a nese kód, platnost, vzkaz a návod.
-- Faktura má vlastní řadu `V` + rok + pořadí (`V2026001`), oddělenou od Bobových faktur. Číslo se přidělí až při zaplacení, takže řada nemá díry. Obsahuje dodavatele z `types/legal.ts`, odběratele (jméno a příjmení, nebo firmu, IČO a adresu; jestli je u soukromé osoby nutná i adresa, ověří T-050H), číslo, datum vystavení (den kliknutí, podle něj je i rok řady), datum úhrady (den přijetí platby), položku, částku, „Zaplaceno převodem“ a že Bob není plátce DPH.
+- Faktura má vlastní řadu `V` + rok + pořadí (`V2026001`), oddělenou od Bobových faktur. Číslo se přidělí až při zaplacení, takže řada nemá díry. Obsahuje dodavatele z `types/legal.ts`, odběratele (jméno a příjmení, nebo firmu, IČO a adresu; jestli je u soukromé osoby nutná i adresa, ověří T-054H), číslo, datum vystavení (den kliknutí, podle něj je i rok řady), datum úhrady (den přijetí platby), položku, částku, „Zaplaceno převodem“ a že Bob není plátce DPH.
 - Údaje na faktuře se uloží při zaplacení, pozdější změna ceníku nebo adresy starou fakturu nezmění.
 
 - Písma se do serverové funkce přibalí přes `outputFileTracingIncludes`, jinak by PDF fungovalo jen na počítači.
@@ -78,7 +78,7 @@ Migrace prodeje přidá tabulku `voucher_orders`, čítač čísel podle roku a 
 - Veřejný klíč nesmí tabulku číst ani do ní psát. Web k ní přistupuje jen přes databázové funkce s tajným klíčem `VOUCHER_DB_KEY`, stejným způsobem jako [opakované odeslání](inquiries.md#opakované-odeslání-e-mailu-bobovi).
 - Funkce: založit, načíst podle `id`, změnit stav, zapsat odeslaný e-mail a vyzvednout neodeslané.
 - Mimo živý web se pracuje ve schématu `test`, čísla a kódy mají začátek `TEST` a QR platba nemá účet, takže nejde zaplatit.
-- Údaje obdarovaného se použijí jen k doručení. Jak dlouho se objednávky drží, určí T-050H, faktury mají zákonnou dobu.
+- Údaje obdarovaného se použijí jen k doručení. Jak dlouho se objednávky drží, určí T-054H, faktury mají zákonnou dobu.
 
 ## Chyby a výpadky
 

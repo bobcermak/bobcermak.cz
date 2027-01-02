@@ -147,7 +147,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-019: Grafika se ukládá do Supabase
 - **Datum:** 2026-12-25
 - **Stav:** Platí
-- **Rozhodnutí:** Makety, náhledy projektů a další nová grafika se od teď ukládají do Supabase Storage. Podobu určí návrh v T-069.
+- **Rozhodnutí:** Makety, náhledy projektů a další nová grafika se od teď ukládají do Supabase Storage. Podobu určí návrh v T-073.
 - **Důvod:** Grafika je na jednom místě a jde měnit bez nasazení.
 - **Zamítnuto:** Obrázky jen v repu.
 
@@ -259,14 +259,14 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-035: Příspěvky na sítě se plánují přes Buffer
 - **Datum:** 2026-12-27
 - **Stav:** Platí
-- **Rozhodnutí:** Instagram studia a LinkedIn se plánují přes Buffer a jeho MCP. Agent připravuje koncepty, zveřejnění vždy schvaluje Bob. Story a výběry nahrává Bob ručně. Vazba T-074H, T-075, T-077.
+- **Rozhodnutí:** Instagram studia a LinkedIn se plánují přes Buffer a jeho MCP. Agent připravuje koncepty, zveřejnění vždy schvaluje Bob. Story a výběry nahrává Bob ručně. Vazba T-078H, T-079, T-081.
 - **Důvod:** Obě sítě jsou na jednom místě a koncepty se dají připravit z chatu.
 - **Zamítnuto:** Typefully (neumí Instagram). Ruční nahrávání všeho.
 
 ## D-036: Nabídka bez reklamy a plánu RŮST, oborové balíčky zůstávají
 - **Datum:** 2026-12-27
 - **Stav:** Platí
-- **Vazby:** T-001H, T-065
+- **Vazby:** T-001H, T-069
 - **Rozhodnutí:** Nastavení a správa Meta a Google Ads a plán RŮST se nenabízí a v kalkulačce nejsou. Měsíční plány jsou PÉČE (2 490 Kč) a OBSAH (4 490 Kč). Oborové balíčky zůstávají v cenách podle D-033. Stránky pro obory (FR-006) vzniknou až po spuštění.
 - **Důvod:** Ceník má odpovídat D-011. RŮST stál na správě reklam.
 - **Zamítnuto:** Reklama a RŮST za staré ceny. Stránky pro obory už ke spuštění (zdržely by ho).
@@ -274,7 +274,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-037: Záloha se řídí cenou zakázky
 - **Datum:** 2026-12-27
 - **Stav:** Platí
-- **Vazby:** T-001H, T-050H
+- **Vazby:** T-001H, T-054H
 - **Rozhodnutí:** Do 20 000 Kč včetně se platí 50 % předem a 50 % před spuštěním. Nad 20 000 Kč se platí 40 % předem, 40 % po schválení návrhu a 20 % při spuštění. Stejné znění je v ceníku i v obchodních podmínkách nového webu.
 - **Důvod:** Podmínky na webu tvrdily, že se záloha domlouvá zvlášť, a ceník měl pevná pravidla.
 - **Zamítnuto:** Záloha domlouvaná u každé zakázky zvlášť.
@@ -386,7 +386,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-051: Z tiskových grafik jen vizitka a leták
 - **Datum:** 2026-12-29
 - **Stav:** Platí
-- **Vazby:** T-016, T-021, T-068, FR-015
+- **Vazby:** T-016, T-021, T-072, FR-015
 - **Rozhodnutí:** Pro Boba se vyrobí vizitka a leták. Šablona nabídky a faktury a QR stojánek se nevyrábí. Voucher k tisku zatím ne, stačí elektronický.
 - **Důvod:** Rozhodl Bob nad soupisem grafik.
 - **Zamítnuto:** Vyrobit všechny nakreslené ukázky.
@@ -413,7 +413,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 - **Vazby:** T-017, T-018, D-019, FR-032
 - **Rozhodnutí:** Obrázky e-mailů jsou v repu v `public/email/` a načítají se z bobcermak.cz. Odeslaný soubor se nepřepisuje ani nemaže. Pro tyto obrázky neplatí D-019.
 - **Důvod:** Stejná doména jako web, nic nového se nenastavuje a obrázky fungují i ve starých e-mailech.
-- **Zamítnuto:** Supabase (úložiště navrhne až T-069 a uspaná databáze by obrázky skryla). Obrázky přiložené v e-mailu (větší zpráva, sponka u přílohy, vyšší riziko spamu).
+- **Zamítnuto:** Supabase (úložiště navrhne až T-073 a uspaná databáze by obrázky skryla). Obrázky přiložené v e-mailu (větší zpráva, sponka u přílohy, vyšší riziko spamu).
 
 ## D-055: Dotaz je úspěšný, až když e-mail Bobovi odejde
 - **Datum:** 2026-12-29
@@ -452,7 +452,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 - **Stav:** Platí
 - **Vazby:** T-019, T-025, FR-016, D-050
 - **Rozhodnutí:** U tlačítka je věta, že údaje slouží jen k odpovědi, a odkaz na osobní údaje. Kalkulačka souhlas má dál.
-- **Důvod:** Rozhodl Bob. Návštěvník o odpověď sám žádá. Text potvrdí T-050H.
+- **Důvod:** Rozhodl Bob. Návštěvník o odpověď sám žádá. Text potvrdí T-054H.
 - **Zamítnuto:** Povinné políčko jako na dnešním webu.
 
 ## D-060: Fakturu k voucheru vystaví web ve vlastní řadě
@@ -466,7 +466,7 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-061: Voucher jde použít jednou a do 14 dní vrátit
 - **Datum:** 2026-12-29
 - **Stav:** Platí
-- **Vazby:** T-019, T-025, FR-012, T-046H, T-050H
+- **Vazby:** T-019, T-025, FR-012, T-050H, T-054H
 - **Rozhodnutí:** Voucher se uplatní najednou, dražší práci zákazník doplatí a zbytek z levnější propadá. Nepoužitý jde vrátit do 14 dní od doručení voucheru. Stránka i podmínky to říkají před objednáním.
 - **Důvod:** Rozhodl Bob, je to jednoduché a nikdo nehlídá zůstatek.
 - **Zamítnuto:** Čerpání na víckrát. Vrácení kdykoliv během platnosti.
@@ -498,8 +498,8 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 ## D-065: Homepage má všechny sekce z návrhu, i když jejich cíle ještě nejsou
 - **Datum:** 2026-12-30
 - **Stav:** Platí
-- **Vazby:** T-024, T-025, T-063
-- **Rozhodnutí:** Na homepage je všechno z návrhu, i pozvánka k Lupě a vouchery. Jejich odkazy vedou na adresy, které vzniknou v dalších úkolech. Že všechny odkazy něco dělají, se zkontroluje na konci v T-063.
+- **Vazby:** T-024, T-025, T-067
+- **Rozhodnutí:** Na homepage je všechno z návrhu, i pozvánka k Lupě a vouchery. Jejich odkazy vedou na adresy, které vzniknou v dalších úkolech. Že všechny odkazy něco dělají, se zkontroluje na konci v T-067.
 - **Důvod:** Rozhodl Bob. Homepage jde vidět a posoudit celá.
 - **Zamítnuto:** Skrýt sekci, dokud nemá cíl. Vést ji zatím na dotaz.
 
@@ -518,3 +518,11 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 - **Rozhodnutí:** U „Chci systém“ není funkce povinná. Bez ní je cena „od 45 700 Kč“ a v poptávce je „Funkce podle domluvy“.
 - **Důvod:** Rozhodl Bob. Zákazník často neví, kterou funkci potřebuje, a kalkulačka ho nemá zastavit.
 - **Zamítnuto:** Spočítat ji jako BYZNYS za 29 900 Kč, cena by byla nižší než výsledná. Nechat funkci povinnou.
+
+## D-068: Sekce homepage jsou viditelné, dokud je skript nepřipraví
+- **Datum:** 2027-01-02
+- **Stav:** Platí
+- **Vazby:** T-031, T-032, T-033, FR-033
+- **Rozhodnutí:** Obsah sekcí je v HTML hotový a viditelný. Do výchozí polohy animace ho posune až skript, když je část sekce ještě pod obrazovkou. Každá část se přehraje jednou do obnovení stránky a nejvýš 1 s. Telefon má stejné animace s méně kusy, je to výjimka z D-025.
+- **Důvod:** Chyba skriptu, pomalé načtení ani vyhledávač nesmí přijít o text. Návštěvník čte a kliká hned.
+- **Zamítnuto:** Skrýt obsah v CSS a ukázat ho až animací, při chybě by zůstalo prázdno. Vázat animace na scroll, při rychlém posouvání by zůstaly napůl. Přehrávat je při každém návratu, zdržovaly by při hledání.

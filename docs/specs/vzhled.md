@@ -67,25 +67,25 @@ Výška 58 px (v liště cookies 50 px), text Onest 700 17 px. Ikona je ve vlast
 
 ## Grafika
 
-Stav k 2026-12-29. "Prototyp" je https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf. Ukládání do Supabase řeší T-069 (D-019).
+Stav k 2026-12-29. "Prototyp" je https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf. Ukládání do Supabase řeší T-073 (D-019).
 
 | Grafika | Stav | Rozměr (px) | Kde |
 |---|---|---|---|
 | Logo | hotové, je na webu | SVG, se jménem 1700 × 460 | `public/images/brand`: `znak-*.svg` a `logo-*.svg` v černé, bílé a limetkové (jen na tmavou) |
 | Favicona a ikona pro telefon | hotové | SVG, ICO 16 až 48, PNG 96, 180, 192, 512 | `public/images/brand`, `public/favicon.ico` |
-| Obrázek pro sdílení odkazu | návrh, web má starý (T-052) | 1200 × 630 | prototyp `identita/v-praxi` |
+| Obrázek pro sdílení odkazu | návrh, web má starý (T-056) | 1200 × 630 | prototyp `identita/v-praxi` |
 | Profilovka | hotová | 1080 × 1080 | prototyp `prispevky/instagram/avatar.png` |
-| Příspěvky na Instagram | hotové, staré ceny opraví T-075 | 1080 × 1350 | prototyp `prispevky/instagram/prispevky` |
+| Příspěvky na Instagram | hotové, staré ceny opraví T-079 | 1080 × 1350 | prototyp `prispevky/instagram/prispevky` |
 | Story, výběry, reels s obálkami | hotové | 1080 × 1920 | prototyp `prispevky/instagram` |
 | LinkedIn banner a příspěvek | hotové | 1584 × 396, 1080 × 1350 | prototyp `prispevky/linkedin` |
 | Podpis e-mailu | hotový | 1120 × 340 | `public/email/podpis-3.gif`, podpis do pošty prototyp `e-mail` |
 | QR kód | hotový | SVG | prototyp `obrazky/qr.svg` |
-| Makety a náhledy projektů | hotové, nové udělá T-070 | různé | `public/images/content`, prototyp `obrazky` |
+| Makety a náhledy projektů | hotové, nové udělá T-074 | různé | `public/images/content`, prototyp `obrazky` |
 | E-maily | kalkulace a dotaz hotové, ostatní návrh, popisuje [emails.md](emails.md) | hlavičky 1200 × 480 | prototyp `e-maily`, `obrazky/mail` |
-| Vizitka, leták | návrh, tisková data chybí (T-068) | určí T-068 | prototyp `identita/v-praxi` |
+| Vizitka, leták | návrh, tisková data chybí (T-072) | určí T-072 | prototyp `identita/v-praxi` |
 | Voucher | hotový na obrazovce, QR kód má kulaté body a rohy ve tvaru tlačítek a nese kód voucheru, k tisku není potřeba | - | prototyp `identita/voucher` |
 | Šablona nabídky a faktury, QR stojánek | není potřeba (D-051) | - | - |
-| Ukázky prací k ceníku | chybí (T-047H) | - | - |
+| Ukázky prací k ceníku | chybí (T-051H) | - | - |
 
 ## Kalkulačka
 

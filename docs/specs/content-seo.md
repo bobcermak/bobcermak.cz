@@ -15,7 +15,7 @@ Kód: `app/`, `types/`, `lib/seo/`, `lib/projects.ts`. Požadavky: FR-004 až FR
 
 Stránky se obnovují nejdřív po 5 minutách, protože layout čte nastavení webu s touto platností.
 
-Texty jsou v `types/` a v komponentách. Projekty jsou na dvou místech: ty na homepage v `types/projects.ts`, všechny v `types/projectCatalog.ts`. Sloučí je T-034.
+Texty jsou v `types/` a v komponentách. Projekty jsou na dvou místech: ty na homepage v `types/projects.ts`, všechny v `types/projectCatalog.ts`. Sloučí je T-038.
 
 Neznámá adresa ukáže „Tady nic není“ (`app/not-found.tsx`). Když stránka spadne, `app/error.tsx` ukáže tlačítko na nový pokus, telefon a e-mail. Chybu v samotném layoutu nezachytí.
 
@@ -27,7 +27,7 @@ Strukturovaná data skládá `lib/seo/structuredData.ts`, textovou verzi webu pr
 
 Limetková plocha s nadpisem, nakresleným oknem, větou, dvěma tlačítky a seznamem 12 služeb (`components/layout/hero/`). Další sekce přes ni přejede. Pohyb lupy popisuje [motion.md](motion.md#hero-a-lupa).
 
-- Služby jsou v `types/serviceLinks.ts`. Dokud nemají stránky, vedou všechny na kalkulačku. T-035 tam přepne `SERVICE_PAGES_READY` a povedou na `/sluzby/<slug>`.
+- Služby jsou v `types/serviceLinks.ts`. Dokud nemají stránky, vedou všechny na kalkulačku. T-039 tam přepne `SERVICE_PAGES_READY` a povedou na `/sluzby/<slug>`.
 - „Nezávazný 20min hovor“ otevře [okno hovoru](inquiries.md#hovor).
 - Nadpis a podmalovaná slova jsou v `components/layout/scene/`, aby je použily i další stránky.
 - Texty `heroEyebrow` a `heroAvailable` z nastavení webu nové hero neukazuje.
@@ -49,7 +49,7 @@ Sekce jsou v `components/layout/home/`, texty v `types/homepage.ts`, `needs.ts`,
 
 - Kotvy: `#sluzby`, `#projekty`, `#postup`, `#lupa`, `#ceny`, `#kalkulacka`, `#voucher`, `#otazky`, `#bob`, `#kontakt`. Starší `#napis-mi` vede na dotaz.
 - Na počítači jde obrázek projektu za myší nebo se ukáže u řádku vybraného klávesnicí. Na telefonu je u každého řádku.
-- Vybrané projekty a „Celý příběh“ vedou na `/projekty`, na stránku projektu je přepne T-034.
+- Vybrané projekty a „Celý příběh“ vedou na `/projekty`, na stránku projektu je přepne T-038.
 - Pozvánka k Lupě přenese zadanou adresu na `/lupa` přes paměť karty (`bc-lupa-v1`), ne v odkazu. Vouchery vedou na `/vouchery` a `/vouchery/darovat`. Sekce jsou vidět, i když tyhle stránky zatím nejsou (D-065).
 - Tlačítko videa je jen u recenze, která video má. Výjimka je ukázková případová studie mimo živý web: tlačítko tam je podle návrhu a po kliknutí řekne, že video ještě není. Video se načte až po kliknutí.
 - Otázky a ceny se rozbalují po jedné. Bez JavaScriptu, nebo když se skript do 5 s nenačte, jsou rozbalené všechny.
@@ -74,7 +74,7 @@ Tvar značky, jméno a barva jsou na jednom místě v `types/brand.ts`. Vzhled p
 - `components/layout/header/Logo.tsx` v hlavičce a v menu, `components/layout/footer/FooterMark.tsx` v patičce
 - `public/images/brand/` má faviconu (`icon.svg`, `icon-96.png` pro Google, k tomu `public/favicon.ico` se 16, 32 a 48 px), ikony pro Android (`icon-192.png`, `icon-512.png` a `icon-maskable-512.png`, vypisuje je `app/manifest.ts`) a ikonu pro iPhone (`apple-touch-icon.png`, 180 × 180 px na bílé, protože iPhone průhledné místo vyplní černou). Soubory ke stažení a do grafik jsou `znak-*.svg` a `logo-*.svg` (se jménem) v černé, bílé a limetkové, text je převedený na křivky, totéž v PNG je ve složce `png/`. Limetková patří jen na tmavý podklad
 - `public/email/logo.png` je v e-mailech přes `components/emails/EmailLogo.tsx`, nové e-maily mají logo v obrázku hlavičky
-- `app/opengraph-image.tsx` logo zatím nemá (T-052)
+- `app/opengraph-image.tsx` logo zatím nemá (T-056)
 
 Že se staré logo nevrátí, hlídá `tests/unit/brand.test.ts`.
 
@@ -123,13 +123,13 @@ Adresy: `weby`, `e-shopy`, `systemy`, `aplikace`, `ai`, `ai-chatboti`, `zakaznic
 
 ### Právní stránky (návrh)
 
-Texty se převezmou z prototypu. Částky, telefon, e-mail a údaje o podnikateli berou z `types/pricing.ts`, `types/contact.ts` a `types/legal.ts`. Každá stránka má shrnutí, řadu odkazů a obsah bez bočního panelu (D-026). Na stránce cookies je tlačítko „Změnit souhlas“ a seznam všeho, co si web v prohlížeči ukládá. Texty zkontroluje Bob v T-050H.
+Texty se převezmou z prototypu. Částky, telefon, e-mail a údaje o podnikateli berou z `types/pricing.ts`, `types/contact.ts` a `types/legal.ts`. Každá stránka má shrnutí, řadu odkazů a obsah bez bočního panelu (D-026). Na stránce cookies je tlačítko „Změnit souhlas“ a seznam všeho, co si web v prohlížeči ukládá. Texty zkontroluje Bob v T-054H.
 
 Co si web ukládá v prohlížeči: souhlas s cookies, rozepsaný dotaz (7 dní), kód slevy (30 dní) a do zavření karty výběr v kalkulačce, vyplněné jméno, e-mail a telefon, předvolba, adresa pro Lupu a zavřená okna.
 
 ### Metadata nových stránek (návrh)
 
-Stránky projektů a služeb se do sitemapy přidají z dat. Strukturovaná data a obrázky pro sdílení řeší T-052.
+Stránky projektů a služeb se do sitemapy přidají z dat. Strukturovaná data a obrázky pro sdílení řeší T-056.
 
 ## Převod prototypu
 

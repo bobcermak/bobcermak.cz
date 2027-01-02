@@ -2,8 +2,8 @@
 
 Pokrývá plynulý scroll, animace sekcí, loader a chování při omezeném pohybu. Vzhled jednotlivých sekcí sem nepatří.
 
-Stav: platí. Vazby: T-025.
-Kód: `lib/motion/`, `components/layout/header/`, `components/layout/menu/`, `components/layout/frame/`, `components/layout/PageReady.tsx`, `components/animations/`, `components/layout/wrappers/`, `components/layout/hero/`, `components/layout/scene/`, `components/layout/home/`, `lib/lenis.ts`, `lib/firstInteraction.ts`, `lib/visitedRoutes.ts`. Požadavky: FR-009, FR-013, FR-017, NFR-001 (zatím nesplněné).
+Stav: platí. Vazby: T-025, T-030, T-031, T-032, T-033.
+Kód: `lib/motion/`, `components/layout/header/`, `components/layout/menu/`, `components/layout/frame/`, `components/layout/PageReady.tsx`, `components/animations/`, `components/layout/wrappers/`, `components/layout/hero/`, `components/layout/scene/`, `components/layout/home/`, `lib/lenis.ts`, `lib/firstInteraction.ts`, `lib/visitedRoutes.ts`. Požadavky: FR-009, FR-013, FR-017, FR-033, NFR-001 (zatím nesplněné).
 
 ## Jak funguje
 
@@ -108,7 +108,50 @@ Kreslí je `PageFrame` v layoutu, vzhled popisuje [vzhled.md](vzhled.md#kurzor-l
 - **Chyba odeslání** (`SendError.tsx`) nabídne nový pokus, telefon a e-mail. Po zavření zůstane hláška ve formuláři a vyplněná pole se nemažou. Stejně se chová ztracené spojení.
 - Lišta cookies není okno: neblokuje stránku. Sušenka jde ukousnout, po „Ano“ ji lišta sní, po „Ne“ odletí.
 - Při omezeném pohybu se vše jen ukáže a zmizí.
-- Staré okno `Modal` používá už jen detail projektu, smaže ho T-034.
+- Staré okno `Modal` používá už jen detail projektu, smaže ho T-038.
+
+## Animace sekcí homepage (návrh)
+
+Devět sekcí dostane vlastní příjezd (FR-033, D-068). Ostatní sekce, texty a rozložení se nemění.
+
+### Základ, služby, čísla a fáze podniku (návrh)
+
+Pravidla platí pro všech devět sekcí.
+
+- **Část:** každá sekce má vyjmenované části (tabulka níže), každá se spouští a měří zvlášť. Jedna část trvá nejvýš 1 s i se zpožděním svých kusů.
+- **Start:** část se spustí, když je na obrazovce čtvrtina jejího nehybného obalu, u obalu vyššího než obrazovka čtvrtina výšky obrazovky. Nikdy se nespouští podle celé sekce, jinak by doběhla mimo obraz.
+- **Příprava:** obsah je v HTML viditelný a hotový. Skript část přesune do výchozí polohy, jen když je celá pod obrazovkou. Co je vidět dřív, zůstane hotové.
+- **Nic nezůstane skryté:** připravená část, která je z kousku vidět 300 ms a nespustila se, se ukáže hotová. Část, která skončí nad obrazovkou, se dokončí hned. Chyba při přípravě i běhu vrátí všechny části do hotového stavu.
+- **Jednou:** do obnovení stránky. Po Zpět a při návratu z jiné stránky webu je homepage rovnou hotová. Plynulý posun na kotvu projeté části dokončí bez přehrání.
+- **Po přechodu mezi stránkami** se připravuje, až když nová stránka stojí na svém místě a tahy odjely. `pageTransition.ts` na to vydá signál, při prvním načtení platí konec úvodu.
+- **Klepnutí:** klikací plocha (`label`, `a`, `summary`, tlačítko) stojí a hýbe se jen obal uvnitř. Animaci ukončí až `click`, `change` nebo fokus, ne stisk, aby se klepnutí neztratilo.
+- **Cizí prvky:** příjezd má vlastní vnitřní obal a nesahá na prvky, které už hýbe jiný skript (naklonění voucheru, magnet, kroky kalkulačky, rozbalování, obrázek řádku). Před změnou volby nebo rozbalením se dokončí dřív, než si tyto skripty změří polohu.
+- **Cena** má jednoho zapisovače: příjezd běží uvnitř `PriceNumber` a `PlanPicker` se stejným zastavením jako běžný přepočet. Nula se zapíše až při spuštění, nikdy při přípravě.
+- **Čtečka:** text rozdělený na písmena je pro ni skrytý už ze serveru a vedle je celý. U čísel a cen dostane jen konečnou hodnotu.
+- **Dokončí ji** skrytá karta, tisk a změna šířky okna. Změna výšky ne, tu dělá adresní řádek a klávesnice telefonu. Při omezeném pohybu se nic nepřipravuje ani nespouští.
+- **Výkon:** hýbe se jen `transform`, `opacity`, `clip-path`, maska QR kódu a kreslená čára, výška stránky se nemění.
+
+| Sekce | Části | Animace | Na telefonu |
+|---|---|---|---|
+| Weby, Systémy, AI, Aplikace | každý řádek | tužka natáhne linku zleva doprava, slovo se zpod ní s pružením vytlačí nahoru; nahradí dnešní posun názvů podle scrollu | stejně |
+| Čísla | každé číslo | číslice se natočí od nuly jako počítadlo, „+“ a „h“ nakonec naskočí s otočkou | stejně |
+| Začínám / Rostu / Zrychluji | tři názvy, pak text s cenou | „Začínám“ se píše po písmenech, „Rostu“ vyroste z malého, „Zrychluji“ přisviští zprava a zabrzdí; cena vybrané volby se dopočítá od nuly | stejně |
+
+### Lupa, ceny a kalkulačka (návrh)
+
+| Sekce | Části | Animace | Na telefonu |
+|---|---|---|---|
+| Lupa | nadpis, pak pole na adresu | nakreslená lupa přejede přes nadpis, písmena pod ní se zvětší, „lupou“ se za ní vybarví bíle; tužka obtáhne pole | zvětší se celé slovo |
+| Kolik to stojí | každý řádek s cenou | řádky se rozloží jako poskládaná účtenka, sklad po skladu shora dolů | bez prostorového naklonění, řádky jen sjedou ze skladu |
+| Kalkulačka | volby prvního kroku, pak cena | volby spadnou jako kostky a odskočí, cena se roztočí od nuly; rozdělaná kalkulačka, předvolba z adresy nebo jiný krok jsou rovnou hotové | bez otáčení, počítá cena v dolní liště |
+
+### Vouchery, otázky a dotaz (návrh)
+
+| Sekce | Části | Animace | Na telefonu |
+|---|---|---|---|
+| Vouchery | voucher | vyjede trhaně z tiskárny, proděraví se perforace a QR kód odkryje maska po 36 čtvercích | 9 čtverců |
+| Otázky | každá otázka, první odpověď | otázky naskáčou jako zprávy z levého dolního rohu; místo první odpovědi poskakují tři tečky, nejpozději po 0,4 s je nahradí odpověď, místo pro ni je od začátku volné | stejně |
+| Máte dotaz? | formulář, pak kontakty | jeden limetkový tah přejede po okrajích polí shora dolů a zmizí, okraje polí jsou vidět pořád; telefon, e-mail a hovor naskočí | stejně |
 
 ## Společný základ nového webu (návrh)
 

@@ -71,7 +71,7 @@ Hlavní cesty: odeslání kalkulace, odeslání dotazu, chybně vyplněné pole,
 - Před spuštěním se ověří, že obě adresy vedou na `127.0.0.1`. Jinak testy skončí chybou dřív, než se web spustí.
 - Pořadí: místní server, kontrola adres, smazání uložených odpovědí z minula (`.next/cache/fetch-cache`), build, start webu, testy. Stránky čtou nastavení už při buildu, proto musí server běžet před ním.
 - Když Supabase nebo Resend neodpoví vůbec, platí limity z [inquiries.md](inquiries.md#odeslání-kalkulace), hlídá je `tests/e2e/calculator.spec.ts`.
-- Safari a Firefox se přidávají až v kontrole před spuštěním (T-056).
+- Safari a Firefox se přidávají až v kontrole před spuštěním (T-060).
 - Snímky obrazovek se ukládají jen k prohlédnutí, neporovnávají se automaticky.
 - Build stahuje písma od Googlu a při výpadku spojení spadne. Pak stačí pustit testy znovu.
 - Testy se neopakují samy. Test, který projde jen někdy, je chyba k opravě.
@@ -98,4 +98,4 @@ Příkazy: `npm test` (výpočty, akce a migrace), `npm run test:e2e` (ostrý bu
 
 ## Konfigurace
 
-Náhled větve `redesign` vyžaduje zapnuté Branch deploys na Netlify. Bob ho zatím nechce, zapne a ověří se v T-063. Do té doby se zkouší z počítače: `npm run build`, `npm start` a `npm run test:preview` s `PREVIEW_URL` na místní adresu. Tahle zkouška zapisuje do skutečného schématu `test` a posílá e-maily Bobovi. V Supabase musí být `test` mezi zpřístupněnými schématy až za `public` (Data API → Exposed schemas). Po změně se zkontroluje, že živý web dál ukazuje své texty. Proměnné popisuje [inquiries.md](inquiries.md#konfigurace).
+Náhled větve `redesign` vyžaduje zapnuté Branch deploys na Netlify. Bob ho zatím nechce, zapne a ověří se v T-067. Do té doby se zkouší z počítače: `npm run build`, `npm start` a `npm run test:preview` s `PREVIEW_URL` na místní adresu. Tahle zkouška zapisuje do skutečného schématu `test` a posílá e-maily Bobovi. V Supabase musí být `test` mezi zpřístupněnými schématy až za `public` (Data API → Exposed schemas). Po změně se zkontroluje, že živý web dál ukazuje své texty. Proměnné popisuje [inquiries.md](inquiries.md#konfigurace).

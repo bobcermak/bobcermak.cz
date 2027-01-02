@@ -43,9 +43,9 @@ Co projekt musí umět.
 ## Předpoklady
 
 - Vzhled webu, voucheru a obou konfigurátorů i nové logo vznikne v Artifacts a schválí ho Bob. Práce na UI na ně čeká.
-- Podoba, kterou popisují FR-004, FR-005, FR-007, FR-010, FR-013, FR-012, FR-017 až FR-019 a FR-022 až FR-027, je v prototypu v Artifacts, který Bob schválil 2026-12-26 (T-084H).
+- Podoba, kterou popisují FR-004, FR-005, FR-007, FR-010, FR-013, FR-012, FR-017 až FR-019 a FR-022 až FR-027, je v prototypu v Artifacts, který Bob schválil 2026-12-26 (T-088H).
 - Oborové balíčky zůstávají, reklama a plán RŮST se nenabízí a stránky z FR-006 vzniknou až po spuštění (D-036).
-- Do spuštění se pracuje s ukázkovými daty (recenze, video, fotky, čísla). Před spuštěním je nahradí skutečná data (T-046H, T-048).
+- Do spuštění se pracuje s ukázkovými daty (recenze, video, fotky, čísla). Před spuštěním je nahradí skutečná data (T-050H, T-052).
 - Hlavní projekt je CarElectronic (D-012). Zbytek výběru určí Bob `[DOPLNIT]`.
 - Případová studie CarElectronic potřebuje skutečná čísla a souhlas majitele s citátem, fotkou a videem `[DOPLNIT]`.
 - Systémové jádro stojí 7 900 Kč podle ceníku (D-033). Údaj 4 900 Kč v zadání kalkulačky je překlep.
@@ -205,7 +205,7 @@ Co projekt musí umět.
 - Schváleno: 2026-12-29, Bob.
 - AC:
   - AC-012.1: Podmínky: Bob potvrdí příchozí platbu. Výsledek: hned a jen jednou odejde e-mail s voucherem v PDF a unikátním kódem, který jde uplatnit jen jednou, a s fakturou. Ověření: zkušební objednávka, dvojí potvrzení platby a dvojí uplatnění.
-  - AC-012.2: Podmínky: objednávka částky i služby, dvojí kliknutí, změna částky po nepovedeném pokusu a podvržená cena. Výsledek: jedna objednávka s posledními údaji a cenou ze serveru, QR platba nese správný účet, částku a variabilní symbol. Ověření: test akce, přečtení QR kódu testem a na živém webu načtení bankovní aplikací (T-064).
+  - AC-012.2: Podmínky: objednávka částky i služby, dvojí kliknutí, změna částky po nepovedeném pokusu a podvržená cena. Výsledek: jedna objednávka s posledními údaji a cenou ze serveru, QR platba nese správný účet, částku a variabilní symbol. Ověření: test akce, přečtení QR kódu testem a na živém webu načtení bankovní aplikací (T-068).
   - AC-012.3: Podmínky: otevření odkazu z e-mailu bez klepnutí, neplatný token, přímé volání tlačítka jen s `id` objednávky a volání databáze veřejným klíčem. Výsledek: nic se nezmění a nic se neukáže. Ověření: test stránky a test migrací.
   - AC-012.4: Podmínky: výpadek databáze při objednávce, výpadek e-mailu Bobovi, kupujícímu a při doručení voucheru. Výsledek: bez uložení se platba neukáže, neodeslaný e-mail se pošle znovu nebo ho jde poslat tlačítkem a kód ani číslo faktury se nezmění. Ověření: průchod s místním serverem.
   - AC-012.5: Podmínky: voucher pro obdarovaného. Výsledek: obdarovaný dostane voucher bez faktury, kupující kopii voucheru a fakturu. Ověření: zkušební objednávka.
@@ -458,6 +458,22 @@ Co projekt musí umět.
   - AC-032.5: Podmínky: nejdelší možný výběr v kalkulačce, zpráva s 2000 znaky, dlouhé slovo a HTML ve zprávě, adresa `a@b.cz?bcc=x%40y.cz`. Výsledek: e-mail má nejvýš 90 kB, nerozšíří se, HTML se vypíše jako text a tlačítko nepředvyplní skrytou kopii. Ověření: test vykreslení.
   - AC-032.6: Podmínky: dotaz, u kterého Resend odmítne adresu pro odpověď, a dotaz, u kterého e-mail Bobovi neodejde vůbec. Výsledek: v prvním případě Bob e-mail dostane, ve druhém návštěvník uvidí chybu s telefonem a e-mailem, text zůstane a potvrzení neodejde. Ověření: test serverové akce a průchod s místním serverem.
   - AC-032.7: Podmínky: dotaz s nárokem na akci a bez něj. Výsledek: rámeček akce a údaj pro Boba jsou jen u prvního. Ověření: test serverové akce.
+
+## FR-033
+
+- Název: Každá sekce homepage má vlastní animaci.
+- Popis: Velké názvy služeb, čísla, Začínám / Rostu / Zrychluji, Lupa, Kolik to stojí, Kalkulačka, Vouchery, Otázky a Máte dotaz? se při prvním zobrazení přehrají každá svým způsobem. Ostatní sekce zůstávají, jak jsou.
+- Původ: Bob, 2027-01-02.
+- Stav: schváleno
+- Schváleno: 2027-01-02, Bob.
+- AC:
+  - AC-033.1: Podmínky: plynulé rolování přes všech 9 sekcí, návrat nahoru, Zpět z jiné stránky. Výsledek: každá část se přehraje právě jednou a začne, až když je sama vidět. Po návratu se neopakuje. Ověření: e2e na 390 a 1440 px.
+  - AC-033.2: Podmínky: animace části právě běží. Výsledek: do 1 s od spuštění je konečný text celý viditelný a první stisk na volbu, pole nebo tlačítko platí. První odpověď v Otázkách nahradí tři tečky nejpozději po 0,4 s. Ověření: e2e, stisk a puštění myši nebo prstu na souřadnicích během animace.
+  - AC-033.3: Podmínky: zapnuté `prefers-reduced-motion`. Výsledek: všech 9 sekcí je rovnou hotových. Ověření: e2e.
+  - AC-033.4: Podmínky: vypnutý JavaScript, nenačtený skript, chyba při přípravě nebo spuštění, skok na konec stránky a cesta zpátky nahoru, zastavení těsně před spuštěním. Výsledek: vše na obrazovce je nejpozději do 0,5 s čitelné a žádná cena není nula. Ověření: e2e.
+  - AC-033.5: Podmínky: animace běží, stránka se otevře s kotvou `#kalkulacka`, nebo se na ni přejde z jiné stránky. Výsledek: výška sekcí se nemění, stránka neposkočí a kotva trefí své místo. Ověření: e2e.
+  - AC-033.6: Podmínky: telefon. Výsledek: stejná animace s méně hýbajícími se kusy a schování adresního řádku ji neutne. Při projetí stránky se čtyřikrát zpomaleným procesorem nepřidá žádnou úlohu delší než 100 ms proti stavu před změnou a Lighthouse splní NFR-001. Ověření: e2e na 390 px se změnou výšky okna, záznam projetí před změnou a po ní, medián ze 3 měření Lighthouse.
+  - AC-033.7: Podmínky: cena nebo číslo se dopočítává a návštěvník během toho změní volbu, přijde předvolba z adresy nebo sleva. Výsledek: příjezd se ukončí, běžný přepočet skončí přesně na ceně z ceníku a čtečka dostane jen konečnou. Ověření: e2e na počítači i v dolní liště na telefonu.
 
 ## NFR-001
 
