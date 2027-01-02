@@ -451,3 +451,50 @@ test.describe("with motion", () => {
     await expect(page.locator('dialog[aria-label="Rychlá kalkulačka"]')).toBeHidden();
   });
 });
+
+test.describe("under the mouse", () => {
+  test.use({ contextOptions: { reducedMotion: "no-preference" } });
+
+  test("buttons that jump out next to the mouse end in their full size", async ({ page }, info) => {
+    test.skip(info.project.name === "mobil", "a phone has no mouse");
+    const section = await start(page);
+    for (const name of ["Pokračovat na funkce", "Rozsah doladíme spolu, poslat rovnou"]) {
+      await press(section, name);
+      await expect(section.getByRole("button", { name, exact: true })).toHaveCount(0);
+      const row = (await section.locator("[data-actions]").boundingBox())!;
+      for (let step = 0; step < 50; step += 1) {
+        await page.mouse.move(row.x + 250 + (step % 9), row.y + 25 + (step % 5));
+        await page.waitForTimeout(10);
+      }
+      await page.waitForTimeout(1200);
+      const sizes = await section.locator("[data-actions] button").evaluateAll((buttons) =>
+        (buttons as HTMLElement[]).map((button) => button.getBoundingClientRect().width / button.offsetWidth)
+      );
+      for (const size of sizes) expect(size).toBeCloseTo(1, 2);
+    }
+  });
+
+  test("a sheet under the mouse lifts smoothly and the area it reacts to stays", async ({ page }, info) => {
+    test.skip(info.project.name === "mobil", "a phone has no hover");
+    const section = await start(page);
+    await toScope(section);
+    const spot = section.locator("label", { has: page.locator('[name="pages"]') }).nth(9);
+    await spot.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(1200);
+    const before = await spot.boundingBox();
+    await spot.evaluate((label) => {
+      const sheet = label.querySelector("[data-sheet]")!;
+      const places = new Set<string>();
+      Object.assign(window, { places });
+      const read = () => {
+        places.add(getComputedStyle(sheet).translate);
+        requestAnimationFrame(read);
+      };
+      read();
+    });
+    await spot.hover();
+    await page.waitForTimeout(700);
+    expect(await page.evaluate(() => (window as unknown as { places: Set<string> }).places.size)).toBeGreaterThan(5);
+    expect(await spot.boundingBox()).toEqual(before);
+  });
+});

@@ -14,7 +14,7 @@ test("the live build writes to the public schema and mails the customer", async 
   const [row] = log.filter((item) => item.path === "/rest/v1/leads");
   expect(row.headers["content-profile"]).toBe("public");
   const mails = log.filter((item) => item.path === "/emails").map((item) => item.body);
-  expect(mails.map((mail) => mail.to)).toEqual(["zakaznik@example.com", "majitel@example.com"]);
+  expect(mails.map((mail) => mail.to).sort()).toEqual(["majitel@example.com", "zakaznik@example.com"]);
   expect(mails.filter((mail) => mail.subject.includes("[ZKOUŠKA]"))).toEqual([]);
 });
 

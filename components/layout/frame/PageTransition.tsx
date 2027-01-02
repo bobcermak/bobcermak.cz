@@ -26,12 +26,16 @@ const PageTransition: FC = () => {
   return (
     <div ref={stageRef} data-sweep hidden aria-hidden="true" className="pointer-events-none fixed inset-0 z-110 overflow-hidden">
       {STROKES.map((path) => (
-        <div key={path} className={STROKE}>
+        <div key={path} data-stroke className={STROKE}>
           <svg viewBox={STROKE_VIEWBOX} preserveAspectRatio="none" className="size-full">
             <path fillRule="evenodd" d={path}/>
           </svg>
         </div>
       ))}
+      <svg data-waiting-line className="absolute inset-0 size-full fill-none stroke-ink [stroke-linecap:round] [stroke-linejoin:round]">
+        <path/>
+        <path/>
+      </svg>
     </div>
   );
 };

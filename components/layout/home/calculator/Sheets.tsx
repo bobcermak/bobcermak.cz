@@ -5,7 +5,7 @@ import { BASES, PAGES } from "@/types/pricing";
 const ALL = Array.from({ length: PAGES.max }, (_, index) => index + 1);
 const SPOT = [
   "group/sheet relative row-start-1 -mx-0.75 cursor-pointer px-0.75 select-none has-checked:z-1 has-checked:cursor-default hover:z-2",
-  "after:absolute after:inset-x-0 after:-top-4 after:-bottom-5 max-mid:-mx-0.5 max-mid:px-0.5 max-mid:after:hidden max-mid:nth-[n+8]:row-start-3",
+  "max-mid:-mx-0.5 max-mid:px-0.5 max-mid:nth-[n+8]:row-start-3",
 ].join(" ");
 const SHEET = [
   "pointer-events-none relative grid aspect-3/4 min-h-13 w-full items-end rounded-[10px_10px_10px_0] pb-1.75 pl-2 font-heading text-[17px]/none font-semibold tracking-heading text-ink inset-ring-2 inset-ring-ink",
@@ -39,7 +39,7 @@ const Sheets: FC<SheetsProps> = ({ base, pages, wanted, onPages }) => (
   <div data-part="sheets" className="grid grid-cols-12 gap-x-1.5 max-mid:grid-cols-7 max-mid:gap-x-1.25">
     {ALL.map((count) => (
       <label key={count} className={SPOT}>
-        <input type="radio" name="pages" value={count} checked={count === pages} aria-label={pagesText(count)} onChange={() => onPages(count)} className="absolute inset-0 m-0 size-full cursor-[inherit] opacity-0"/>
+        <input type="radio" name="pages" value={count} checked={count === pages} aria-label={pagesText(count)} onChange={() => onPages(count)} className="absolute inset-x-0 -top-4 m-0 h-[calc(100%+36px)] w-full cursor-[inherit] opacity-0 max-mid:top-0 max-mid:h-full"/>
         <span aria-hidden="true" data-sheet data-in={count <= pages || undefined} data-off={count > BASES[base].maxPages || undefined} data-wanted={count === wanted || undefined} className={SHEET}>{count === PAGES.max ? `${count}+` : count}</span>
       </label>
     ))}

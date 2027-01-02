@@ -12,6 +12,7 @@ type Router = {
 };
 type Phase = "idle" | "covering" | "waiting" | "revealing";
 const GIVE_UP_MS = 4000;
+const LOAD_MS = 8000;
 const nextFrames = () => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
 const startPage = (url: URL) => {
   const target = url.hash ? document.getElementById(url.hash.slice(1)) : null;
@@ -45,7 +46,7 @@ export const startPageTransition = (sweep: Sweep, router: Router) => {
     reset();
     router.stay();
     window.location.assign(url.href);
-    void finish(sweep.reveal());
+    timer = window.setTimeout(() => void finish(sweep.reveal()), LOAD_MS);
   };
   const go = async (url: URL, covered: Promise<unknown>) => {
     const current = ++run;
@@ -55,6 +56,7 @@ export const startPageTransition = (sweep: Sweep, router: Router) => {
     if (current !== run) return;
     phase = "waiting";
     timer = window.setTimeout(() => giveUp(url), GIVE_UP_MS);
+    sweep.wait();
     open(url);
   };
   const follow = (event: MouseEvent) => {

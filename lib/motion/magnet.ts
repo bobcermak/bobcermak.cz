@@ -4,6 +4,7 @@ const REACH = 46;
 type Magnet = { button: HTMLElement; icon: HTMLElement | null; limit: number; near: boolean };
 const magnets = new Set<Magnet>();
 const canPull = () => window.matchMedia(MOUSE).matches && motionAllowed();
+const isPlaying = (button: HTMLElement) => button.getAnimations().some(({ playState }) => playState === "running");
 const moveTo = (magnet: Magnet, x: number, y: number, settle = false) => {
   const how = settle
     ? { duration: 0.7, ease: "elastic.out(1,.45)", clearProps: "transform", overwrite: true }
@@ -14,6 +15,7 @@ const moveTo = (magnet: Magnet, x: number, y: number, settle = false) => {
 const pull = (event: PointerEvent) => {
   if (event.pointerType === "touch" || !canPull()) return;
   magnets.forEach((magnet) => {
+    if (isPlaying(magnet.button)) return;
     const box = magnet.button.getBoundingClientRect();
     const byX = event.clientX - box.left - box.width / 2 + Number(gsap.getProperty(magnet.button, "x"));
     const byY = event.clientY - box.top - box.height / 2 + Number(gsap.getProperty(magnet.button, "y"));

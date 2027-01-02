@@ -14,7 +14,7 @@ Pracuje se odshora podle čísla. Nový úkol dostane číslo podle svého míst
 | T-006H | Vytáhnout strukturu databáze ze Supabase | Bob | hotovo |
 | T-007 | Zkušební prostředí: databáze, e-maily, značka na stránkách | agent | hotovo |
 | T-008 | Navrhnout ceník v kódu a kalkulačku v2, z návrhu vzniknou úkoly na kód | agent | hotovo |
-| T-009 | Kalkulačka v2, zastřešuje T-010 až T-015 a T-029 | agent | Sprint 1 |
+| T-009 | Kalkulačka v2, zastřešuje T-010 až T-015 a T-029 | agent | hotovo |
 | T-010 | Kalkulačka: ceník v kódu a výpočet | agent | hotovo |
 | T-011 | Kalkulačka: uložení a odeslání poptávky | agent | hotovo |
 | T-012 | Kalkulačka: opakované odeslání a kontrolní adresa | agent | hotovo |
@@ -33,8 +33,8 @@ Pracuje se odshora podle čísla. Nový úkol dostane číslo podle svého míst
 | T-025 | Stránky a formuláře nového webu, zastřešuje T-020, T-022 až T-024, T-026 až T-028 a T-034 až T-040 | agent | Sprint 1 |
 | T-026 | Základ webu: barvy, písma, hlavička, menu a patička | agent | hotovo |
 | T-027 | Dotaz z webu | agent | hotovo |
-| T-028 | Domluvení hovoru | agent | Sprint 1 |
-| T-029 | Kalkulačka na novém webu | agent | Sprint 1 |
+| T-028 | Domluvení hovoru | agent | hotovo |
+| T-029 | Kalkulačka na novém webu | agent | hotovo |
 | T-030 | Lupa na web, zastřešuje T-031, T-032 a T-041 až T-044 | agent | Sprint 1 |
 | T-031 | Lupa: přijmout adresu a hlídat limity | agent | Sprint 1 |
 | T-032 | Lupa: přečíst stránku a vrátit 6 kontrol | agent | Sprint 1 |
@@ -303,7 +303,7 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Požadavky: FR-001, FR-002, FR-003, FR-024, část FR-005.
 - Rozhraní: žádná.
 - Rizika: Rozdílná cena → AC-001.1 až AC-001.4, AC-001.8, AC-002.1, AC-003.1, AC-005.1. Poptávka se neuloží nebo neodejde → AC-002.2, AC-002.4 až AC-002.6, AC-002.8 až AC-002.10. Animace zpomalí web nebo oddálí obsah → AC-001.10, kalkulačka 3D nemá. Změna databáze rozbije živý web → AC-002.3, AC-002.9. Únik interních údajů → AC-002.7, kontrolní adresa neukáže žádný údaj, v kódu jsou jen veřejné ceny.
-- Stav: nezahajeno
+- Stav: dokonceno
 - Poznámky: Návrh schválil Bob 2026-12-28 (T-008).
 
 ### T-010
@@ -610,14 +610,14 @@ Na konci sprintu se spustí celá sada testů a `ui-critic` na všechno, co ve s
 - Cíl: Návštěvník spočítá cenu a pošle poptávku na novém webu.
 - Rodič: T-009
 - Vazby: AC-001.5, AC-001.6, AC-001.7, AC-001.9, AC-001.10, AC-002.2, AC-002.5, AC-002.6, AC-017.1, AC-017.5, AC-021.1, D-049, D-050.
-- Rozsah: `pricing.md#kroky-kalkulačky-návrh`, `pricing.md#v-prohlížeči-návrh`, `inquiries.md#poznámka-návrh` včetně migrace, odmítnutí spěchu u START na serveru. Kalkulačka na homepage i v panelu podle prototypu, předvolba z adresy, stavy odeslání. Poznámku přidá i do e-mailů kalkulace. Přidá volbu kontroly. Předvolbu ověří z homepage, ze stránek služeb a ceníku ji ověří T-035 a T-036. Smaže starou kalkulačku, stará okna `FormErrorModal` a `FormSuccessModal` (`Modal` používá i detail projektu, smaže ho T-034), její ceny, výpočet, akci a starý e-mail s jeho díly (`emails.md#stavba`) a převede na nový ceník i obchodní podmínky a sekci služeb.
+- Rozsah: `pricing.md#kroky-kalkulačky`, `pricing.md#v-prohlížeči`, `inquiries.md#poznámka` včetně migrace, odmítnutí spěchu u START na serveru. Kalkulačka na homepage i v panelu podle prototypu, předvolba z adresy, stavy odeslání. Poznámku přidá i do e-mailů kalkulace. Přidá volbu kontroly. Předvolbu ověří z homepage, ze stránek služeb a ceníku ji ověří T-035 a T-036. Smaže starou kalkulačku, stará okna `FormErrorModal` a `FormSuccessModal` (`Modal` používá i detail projektu, smaže ho T-034), její ceny, výpočet, akci a starý e-mail s jeho díly (`emails.md#stavba`) a převede na nový ceník i obchodní podmínky a sekci služeb.
 - Závislosti: T-010, T-011, T-012, T-013H, T-014, T-015.
 - Riziko: Animace zdrží cestu k ceně, nebo zůstane stará cena.
 - Hotovo když: Kritéria z `Vazby` jsou ověřená, ve starém kódu nezůstala žádná cena a T-009 jde uzavřít.
 - Ověření:
   - Plán: `npm test`, `npm run test:e2e` na 390 a 1440 px, hledání starých cen v kódu, zkušební odeslání na mobilu.
-  - Výsledek:
-- Stav: nezahajeno
+  - Výsledek: 2027-01-02. Kritéria hlídají `tests/e2e/calculator.spec.ts`, `tests/e2e/calculatorPrices.spec.ts` a `tests/unit/calculatorChoice.test.ts` na 390 a 1440 px, jednotkové testy 661 z 661, typy bez chyb, lint 1 starší varování, kontrola ostrého sestavení 4 ze 4. Zkušební odeslání doručilo oba e-maily, na skutečném telefonu se nezkoušelo (T-061H). `/code-review` 8 nálezů: 6 opravených, poznámka v kopii zákazníkovi je podle D-050, akci s odkazem `?sleva=5` nezapínat, dokud kalkulačka nárok z odkazu nepřenese. `ui-critic` bez šablonovitých nálezů, návrhy na změnu schváleného vzhledu dostal Bob. Cestou: funkce u systému nepovinná (D-067), celá animovaná patička, čmáranice při dlouhém načítání stránky, tlačítka u myši se už nezmenšují.
+- Stav: dokonceno
 - Poznámky: Návrh schválil Bob 2026-12-28. Před Lupu a stránky služeb ho posunul Bob 2027-01-01, aby byla homepage hotová. Původně T-040.
 
 ### T-030

@@ -100,13 +100,45 @@ test.describe("page transition", () => {
     for (const [width, height] of sizes) {
       await page.setViewportSize({ width, height });
       await visit(page, "/cookies");
-      await page.addStyleTag({ content: "[data-cursor] { visibility: hidden }" });
+      await page.addStyleTag({ content: "[data-cursor], [data-waiting-line] { visibility: hidden }" });
       await footerLink(page, "Obchodní podmínky").click();
       await page.waitForTimeout(1300);
       expect(await limeShare(page), `${width} x ${height}`).toBe(1);
       await page.unrouteAll({ behavior: "ignoreErrors" });
       await holdPageData(page, 3500);
     }
+  });
+
+  test("a long wait draws a wild line that leaves with the strokes", async ({ page }) => {
+    await holdPageData(page, 3300);
+    await visit(page, "/cookies");
+    await page.evaluate(() => {
+      const stage = document.querySelector<HTMLElement>("[data-sweep]")!;
+      const strokes = [...stage.querySelectorAll("[data-stroke]")];
+      const path = stage.querySelector("[data-waiting-line] path")!;
+      const seen = { covered: 0, started: 0, dashes: new Set<string>() };
+      Object.assign(window, { seen });
+      const read = (now: number) => {
+        const still = !stage.hidden && strokes.every((stroke) => Math.abs(new DOMMatrix(getComputedStyle(stroke).transform).e) < 1);
+        if (still) seen.covered ||= now;
+        if (path.hasAttribute("d")) {
+          seen.started ||= now;
+          seen.dashes.add(getComputedStyle(path).strokeDasharray);
+        }
+        requestAnimationFrame(read);
+      };
+      requestAnimationFrame(read);
+    });
+    await footerLink(page, "Obchodní podmínky").click();
+    await expect(page.getByRole("heading", { level: 1, name: "Obchodní podmínky" })).toBeVisible();
+    await expect(sweep(page)).toBeHidden();
+    const { wait, moves } = await page.evaluate(() => {
+      const { seen } = window as unknown as { seen: { covered: number; started: number; dashes: Set<string> } };
+      return { wait: seen.started - seen.covered, moves: seen.dashes.size };
+    });
+    expect(wait).toBeGreaterThan(300);
+    expect(moves).toBeGreaterThan(10);
+    await expect(page.locator("[data-waiting-line] path[d]")).toHaveCount(0);
   });
 
   test("AC-022.1 a link works even when the animation cannot start", async ({ page }) => {
@@ -176,10 +208,12 @@ test.describe("page transition", () => {
       new MutationObserver(() => console.log(`strokes ${stage.hidden ? "gone" : "shown"} on ${location.pathname}`)).observe(stage, { attributeFilter: ["hidden"] });
     });
     const shown = page.waitForEvent("console", (message) => message.text() === "strokes shown on /cookies");
-    const gone = page.waitForEvent("console", { predicate: (message) => message.text() === "strokes gone on /cookies", timeout: 7000 });
+    const gone = page.waitForEvent("console", { predicate: (message) => message.text() === "strokes gone on /cookies", timeout: 16_000 });
     await footerLink(page, "Obchodní podmínky").click({ noWaitAfter: true });
     await shown;
+    const start = Date.now();
     await gone;
+    expect(Date.now() - start).toBeGreaterThan(10_000);
   });
 
   test("AC-022.2 Back during covering cancels the change", async ({ page }) => {

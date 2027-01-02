@@ -88,7 +88,8 @@ Kreslí je `PageFrame` v layoutu, vzhled popisuje [vzhled.md](vzhled.md#kurzor-l
 1. Klepnutí na odkaz v rámci webu zachytí `lib/motion/pageTransition.ts`. Nová karta, stažení, soubor, jiný web, klepnutí s klávesou Ctrl nebo Shift a kotva na stejné stránce jdou beze změny.
 2. Stránka se začne načítat hned, tahy mezitím zakryjí starou (0,8 s).
 3. Adresa se změní, až když je zakryto. Nová stránka začne nahoře nebo u kotvy a tahy se smažou (0,75 s), až když je vykreslená.
-4. Když nová stránka není do 4 s po zakrytí, prohlížeč ji otevře běžným načtením. Tahy odjedou hned, do načtení je vidět stará stránka. Když animace selže, odkaz funguje jako obyčejný. Tahy nikdy nezůstanou přes stránku.
+4. Když stránka není hotová ani 0,4 s po zakrytí, začne po limetkové ploše lítat tlustá černá čára (`lib/motion/waitingLine.ts`): udělá smyčky přes celou obrazovku, složí se do obřího „bc“, to poskočí a rozmotá se do další čmáranice, pokaždé jiné. Běží, dokud se čeká, a zmizí do 0,22 s souběžně s tahy, odkrytí nezdrží. Rychlé načtení ji neukáže (Bob 2027-01-02).
+5. Když nová stránka není do 4 s po zakrytí, prohlížeč ji otevře běžným načtením. Čmáranice přitom běží dál, stará stránka se neukáže (Bob 2027-01-02). Když se do dalších 8 s neotevře nic, tahy odjedou a stará stránka zase funguje. Když animace selže, odkaz funguje jako obyčejný. Tahy nikdy nezůstanou přes stránku.
 
 - **Hlášení stránky:** nová stránka se bere jako vykreslená, až když se ohlásí její vlastní obsah. Každá stránka proto obsahuje `PageReady` (`LegalPage` a `StatusPage` ho mají v sobě), hlídá to `tests/unit/pageReady.test.ts`.
 - Další klepnutí během zakrývání a čekání se ignoruje, kromě tlačítka Zpět. Klepnutí na jiný odkaz během mazání platí: tahy se vrátí a web pokračuje na novou stránku (Bob 2026-12-29).
