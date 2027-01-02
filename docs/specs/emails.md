@@ -45,7 +45,7 @@ Předloha je v [prototypu](https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf) ve
 
 ## Stavba
 
-- Nové díly jsou v `components/emails/mail/` vedle starých. Staré (`EmailShell`, `EmailLogo`, `emailTheme`, `PriceBreakdown`, `ProcessSteps`) používá ještě `LeadCustomerEmail` a smaže je s ním T-029. Logo v nich už je nové (`logo.png`).
+- Společné díly jsou v `components/emails/mail/`. Poznámka z kalkulačky a text dotazu se vypisují jen jako prostý text (`VisitorText`).
 - Rozložení je z tabulek a stylů přímo na prvcích, přes React Email. Styl v hlavičce jen vylepšuje: telefon, Gmail na iPhonu a písma. E-mail musí být čitelný i bez něj.
 - Každý pás má barvu pozadí i textu na stejné buňce, aby text nezmizel, když aplikace jednu z nich změní.
 - Písma jsou Unbounded a Onest s náhradou Google Sans, Roboto a Arial. Gmail a Outlook vlastní písma nenačtou, proto jsou nadpisy, názvy kroků a popisky tlačítek obrázky (Bob, 2026-12-29). Hlavní i měsíční částka se skládá z obrázků číslic, stejná částka je v rozpisu i textem. Jména, adresy, názvy položek a delší text zůstávají textem a v Gmailu mají náhradní písmo.

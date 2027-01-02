@@ -7,8 +7,7 @@ const PHONE_SHIFT = -21;
 const SCRIBBLE = { left: 0.216, bottom: 1.126, gap: 34 };
 const NAMESPACE = "http://www.w3.org/2000/svg";
 const CORNER = 44;
-const DECODE_WAIT_MS = 1500;
-const after = (wait: number) => new Promise<void>((resolve) => window.setTimeout(resolve, wait));
+const WORD_LEAD_MS = 120;
 const NARROW = "(max-width: 900px)";
 type Parts = { photo: HTMLElement; under: SVGPathElement; image: HTMLImageElement; title: HTMLElement; signature: HTMLElement; word: SVGPathElement; line: SVGPathElement };
 const node = (name: string, attributes: Record<string, string | number>, children: Element[] = []) => {
@@ -213,39 +212,46 @@ export const playAbout = (section: HTMLElement) => {
     .timeline({ paused: true, onComplete: finish })
     .from(photo, { rotation: -9, scale: 0.86, duration: 1.5, ease: "elastic.out(1,.6)" }, 0)
     .set(under, { opacity: 1 }, 0.02)
-    .to(under, { strokeDashoffset: 0, duration: 1.15, ease: "power1.inOut" }, 0)
-    .to(reveal, { strokeDashoffset: 0, duration: 1.35, ease: "power1.inOut" }, 0.2)
+    .to(under, { strokeDashoffset: 0, duration: 0.9, ease: "power1.inOut" }, 0)
+    .to(reveal, { strokeDashoffset: 0, duration: 1, ease: "power1.inOut" }, 0.1)
     .fromTo(
       letters,
       { yPercent: 110, rotation: (index: number) => (index % 2 ? 26 : -26), autoAlpha: 0 },
-      { yPercent: 0, rotation: 0, autoAlpha: 1, duration: 0.6, stagger: 0.05, ease: "back.out(2)" },
-      0.3
+      { yPercent: 0, rotation: 0, autoAlpha: 1, duration: 0.5, stagger: 0.03, ease: "back.out(2)" },
+      0
     )
-    .fromTo(texts, { y: 34, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.55, stagger: 0.14, ease: "power3.out" }, 0.6)
-    .to(signature, { clipPath: "inset(-10% 0% -10% 0)", duration: 1.1, ease: "power2.inOut" }, 1.25)
-    .set(image, { autoAlpha: 1 }, 1.6)
-    .to(front, { opacity: 0, duration: 0.2 }, 1.62);
+    .fromTo(texts, { y: 34, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.45, stagger: 0.08, ease: "power3.out" }, 0.1)
+    .to(signature, { clipPath: "inset(-10% 0% -10% 0)", duration: 0.9, ease: "power2.inOut" }, 0.6)
+    .set(image, { autoAlpha: 1 }, 1.15)
+    .to(front, { opacity: 0, duration: 0.2 }, 1.17);
   let alive = true;
   let timer = 0;
   let lineTimer = 0;
+  const load = () => {
+    image.loading = "eager";
+    image.decode().catch(() => {}).then(() => alive && picture.setAttribute("href", image.currentSrc || image.src));
+  };
   const start = () => {
     draw(word, 650, 0, "cubic-bezier(.5,0,.8,.6)");
     lineTimer = window.setTimeout(brush.write, 560);
-    image.loading = "eager";
-    const ready = Promise.race([image.decode(), after(DECODE_WAIT_MS)]).catch(() => {}).then(() => picture.setAttribute("href", image.currentSrc || image.src));
-    timer = window.setTimeout(() => void ready.then(() => void (alive && timeline.play())), 420);
+    timer = window.setTimeout(() => timeline.play(), WORD_LEAD_MS);
   };
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      start();
-    },
-    { rootMargin: "0px 0px -38% 0px" }
-  );
+  const once = (run: () => void, rootMargin: string) =>
+    new IntersectionObserver(
+      ([entry], self) => {
+        if (!entry.isIntersecting) return;
+        self.disconnect();
+        run();
+      },
+      { rootMargin }
+    );
+  const loader = once(load, "150% 0px");
+  const observer = once(start, "0px 0px -12% 0px");
+  loader.observe(photo);
   observer.observe(photo);
   return () => {
     alive = false;
+    loader.disconnect();
     observer.disconnect();
     window.clearTimeout(timer);
     window.clearTimeout(lineTimer);

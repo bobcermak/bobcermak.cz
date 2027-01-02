@@ -1,47 +1,10 @@
 import { getServerSupabase } from "../server";
 import type { Calculation } from "@/lib/calculationInput";
 import { oneTimeLabel } from "@/lib/calculationSummary";
-import type { CalculatorType } from "@/lib/calculator";
 import { PRICING_VERSION } from "@/types/pricing";
 
-export type LeadSource = "kalkulacka" | "dotazy";
-export type LeadRow = {
-  source: LeadSource;
-  email: string;
-  name: string;
-  projectType: CalculatorType;
-  pages: number;
-  extras: string[];
-  rush: boolean;
-  yearly: boolean;
-  priceLabel: string;
-  priceLow: number;
-};
-export const insertLead = async (lead: LeadRow): Promise<boolean> => {
-  const supabase = getServerSupabase();
-  if (!supabase) return false;
-  const { error } = await supabase.from("leads").insert({
-    source: lead.source,
-    email: lead.email,
-    name: lead.name || null,
-    project_type: lead.projectType,
-    pages: lead.pages,
-    extras: lead.extras,
-    rush: lead.rush,
-    yearly: lead.yearly,
-    price_label: lead.priceLabel,
-    price_low: lead.priceLow,
-    status: "new",
-  });
-  if (error) {
-    console.error("[leads] Zápis selhal:", error.message);
-    return false;
-  }
-  console.info("[leads] Uloženo");
-  return true;
-};
 const DUPLICATE_KEY = "23505";
-export const calculationRow = ({ id, email, selection, price, discountFoundAt }: Omit<Calculation, "discountRefused">) => ({
+export const calculationRow = ({ id, email, note, selection, price, discountFoundAt }: Omit<Calculation, "discountRefused">) => ({
   id,
   source: "kalkulacka",
   status: "new",
@@ -61,6 +24,7 @@ export const calculationRow = ({ id, email, selection, price, discountFoundAt }:
   price_from: price.from,
   price_label: oneTimeLabel(price),
   savings: price.savings,
+  ...(note && { note }),
   discount_found_at: discountFoundAt,
   pricing_version: PRICING_VERSION,
 });

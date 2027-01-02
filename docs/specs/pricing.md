@@ -2,43 +2,16 @@
 
 Pokrývá ceny, jejich výpočet a výběr v kalkulačce. Odeslání výběru popisuje [inquiries.md](inquiries.md).
 
-Stav: platí. Vazby: T-025, T-029.
-Kód: nový ceník `types/pricing.ts` a výpočet `lib/pricing.ts`, kód slevy `lib/discount.ts` a `app/api/discount/route.ts`, stará kalkulačka `lib/calculator.ts`, `types/calculator.ts`, `components/layout/calculator/`. Požadavky: FR-001, FR-005 (zatím nesplněné, změní je návrh kalkulačky v2).
+Stav: platí. Vazby: T-025.
+Kód: ceník `types/pricing.ts`, výpočet `lib/pricing.ts`, výběr `lib/calculatorChoice.ts` a `lib/calculatorStore.ts`, zobrazená cena `lib/priceView.ts`, kalkulačka `components/layout/home/calculator/`, panel `components/layout/menu/PricePanel.tsx`, kód slevy `lib/discount.ts` a `app/api/discount/route.ts`. Požadavky: FR-001, FR-005 (stránku ceníku přidá T-036).
 
 ## Jak funguje
 
-Kalkulačka na webu, její e-maily a obchodní podmínky zatím používají starý ceník a výpočet, dokud je T-029 nenahradí. Strukturovaná data a texty pro vyhledávače už berou nový ceník ([níže](#ceník-v-kódu-a-výpočet)), proto se do té doby ceny liší. Větev `redesign` se s oběma ceníky nesmí nasadit.
-
-1. Návštěvník vybere typ projektu (`static`, `admin`, `system`, `app`), počet stránek (1 až 12), doplňky a spěch.
-2. `calculatePrice()` sečte základ typu, příplatek za rozsah a doplňky. Spěch násobí součet 1,2 a zaokrouhlí na 500 Kč.
-3. Výsledek obsahuje rozmezí do +18 %, cenu před slevou dopočítanou ze `discount` a rozpad položek.
-4. Stejná funkce počítá cenu v prohlížeči i na serveru.
-
-Jiná část webu předvybere typ přes `openCalculator(type)`, který vyvolá událost `calculator:select` v okně. Kalkulačka ji zachytí, jen když už je na stránce načtená. Od nové homepage ji nic nevolá, smaže ji T-029.
-
-## Data
-
-Ceny staré kalkulačky:
-
-| Co | Kde |
-|---|---|
-| typy, doplňky, roční správa, koeficient spěchu | `types/calculator.ts` |
-| příplatek za rozsah a rozmezí 1,18 | `lib/calculator.ts` |
-| text „+20 %“ | `types/calculator.ts`, `lib/calculator.ts`, `CalculatorPanel.tsx` |
-
-Typy projektu používá i sekce služeb (jen předvolbu), roční správu i obchodní podmínky. Zdroj pravdy je ceník v Notionu, do `types/pricing.ts` se přepisuje ručně.
-
-Výběr je jen v paměti stránky a po obnovení zmizí.
-
-## Chyby a výpadky
-
-Roční správa není v jednorázové ceně a kalkulačka ji ukazuje zvlášť. Poznámka pod kalkulačkou a obchodní podmínky přesto tvrdí, že v ceně už je.
-
-Výpočet nepotřebuje síť. Neznámý typ projektu se nahradí prvním typem.
+Kalkulačka je na homepage (`#kalkulacka`) a její první krok i v panelu za tlačítkem „Spočítat cenu“ v hlavičce a v menu. Obě místa mají společný výběr i cenu. Cenu v prohlížeči i na serveru počítá stejná funkce, takže výpočet nepotřebuje síť. Zdroj pravdy je ceník v Notionu, do `types/pricing.ts` se přepisuje ručně.
 
 ## Ceník v kódu a výpočet
 
-Všechny ceny nového ceníku jsou v `types/pricing.ts` s verzí ceníku (`PRICING_VERSION`). Berou je strukturovaná data a texty pro vyhledávače. Kalkulačka a e-maily je začnou brát s T-011 a T-029, stránka ceníku s [návrhem stránek](content-seo.md#ceník-návrh).
+Všechny ceny jsou v `types/pricing.ts` s verzí ceníku (`PRICING_VERSION`). Berou je kalkulačka, e-maily, obchodní podmínky, sekce homepage, strukturovaná data a texty pro vyhledávače, později i stránka ceníku ([návrh](content-seo.md#ceník-návrh)).
 
 Každá položka má `id` shodné s ID v ceníku v Notionu, pokud ho tam má, název, cenu, skupinu (`base`, `module`, `extra`, `design`, `service`) a případně značku „od“. Výběr návštěvníka:
 
@@ -85,21 +58,24 @@ Výpočet v tomto pořadí:
 
 Výsledek nese značku „od“, když ji má některá položka nebo je vybraných 12 a víc stránek. Výpočet je jedna funkce `calculate()` bez závislosti na prohlížeči, aby ji mohl použít i server. „Web se systémem“ stojí od 45 700 Kč (BYZNYS, základ systému a nejlevnější funkce).
 
-## Kroky kalkulačky (návrh)
+## Kroky kalkulačky
 
-1. **Co potřebuju:** osm voleb „Chci…“ z prototypu. Volba jen nastaví `base` a předvybere položky, vlastní cenu nemá.
-2. **Funkce a doplňky:** položky, které jdou k vybranému základu. Patří sem i rezervace termínů, rezervace ubytování a denní menu, bez zvýraznění (D-011).
+1. **Základ:** osm voleb „Chci…“. Volba jen nastaví `base` a předvybere položky, vlastní cenu nemá.
+2. **Funkce:** položky, které jdou k vybranému základu. Patří sem i rezervace termínů, rezervace ubytování a denní menu, bez zvýraznění (D-011).
 3. **Rozsah a péče:** počet stránek, spěch, péče a způsob platby. Krok je jen u `start` a `byznys`.
 
-- „Chci systém“ chce aspoň jednu funkci. Do té doby je místo součtu „od 45 700 Kč“ a tlačítko řekne, co vybrat.
+- „Chci systém“ jde poslat i bez funkce (D-067). Do výběru se pak přidá položka „Funkce podle domluvy“ (`function-open`) s cenou nejlevnější funkce a značkou „od“, takže cena je „od 45 700 Kč“. V nabídce položek není a s vybranou funkcí ji výpočet odmítne.
 - Spěch jde jen s BYZNYS (D-049). U `start` se nenabídne, `checkSelection()` ho odmítne a při přechodu na START se vypne s hláškou.
-- START s víc než 3 stránkami nabídne přechod na BYZNYS a ukáže rozdíl ceny.
+- START s víc než 3 stránkami nabídne přechod na BYZNYS a ukáže rozdíl ceny i se slevou 5 %. U měsíční platby uvede měsíční cenu a jednorázový příplatek za stránky navíc.
 - Nedostupná volba zůstane vidět s důvodem, například „Předplatné jde jen bez funkcí systému“. Když výběr znemožní už zvolenou platbu nebo spěch, volba se vypne a kalkulačka to napíše.
 - „Asistent na míru“ cenu nemá, místo odeslání nabídne hovor.
 - K odeslání stačí e-mail a souhlas, poznámka je nepovinná (D-050).
 - Cena jednorázově, ročně, měsíčně a za první rok i úspora jsou vidět po celou dobu, na mobilu dole. Nulové řádky se neukazují.
-- Mezi kroky jde přecházet bez ztráty výběru. Výběr zůstane v kartě prohlížeče i po obnovení stránky, po změně verze ceníku se jen přepočítá.
-- Předvolbu z jiné stránky nese adresa, takže funguje i při příchodu odjinud.
+- Mezi kroky jde přecházet bez ztráty výběru. Výběr, poznámka a souhlas zůstanou v kartě prohlížeče (`bc-calculator` v `sessionStorage`) i po obnovení stránky. Po načtení se výběr znovu zkontroluje a přepočítá.
+- Předvolbu z jiné stránky nese [adresa](content-seo.md#odkaz-s-předvolbou), takže funguje i při příchodu odjinud.
+- Hláška s tlačítkem „Zpět“ platí jen pro výběr, ke kterému vznikla. Jakmile se výběr změní jinde, zmizí.
+- Potvrzení i hláška o změněné ceně uvádí jednorázovou i měsíční částku. Když se liší jen roční správa, hláška řekne ji.
+- Volba „Víc funkcí dohromady“ se u „Chci systém“ neukazuje, nemá vlastní položky.
 
 Vzhled všech kroků a stavů odpovídá prototypu ([vzhled.md](vzhled.md#kalkulačka)).
 
@@ -113,6 +89,6 @@ Adresa `POST /api/discount` vydá kód s časem nalezení podepsaný klíčem `D
 - Po 30 dnech jde slevu najít znovu a server vydá nový kód.
 - Bez `DISCOUNT_SECRET` se kódy nevydávají ani neuplatní.
 
-### V prohlížeči (návrh)
+### V prohlížeči
 
-Kód najde a uloží [lupa v hero](content-seo.md#sleva-pod-lupou). Kalkulačka si ho přečte přes `readSavedDiscount()`, slevu ukáže a kód odešle s poptávkou. Kalkulačku přidá T-029.
+Kód najde a uloží [lupa v hero](content-seo.md#sleva-pod-lupou). Kalkulačka si ho přečte přes `readSavedDiscount()`, slevu ukáže a kód odešle s poptávkou. Kód, který server odmítl, už znovu nepoužije.

@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/metadata";
 import DrawnLink from "@/components/buttons/DrawnLink";
 import LegalPage from "@/components/layout/legal/LegalPage";
-import { formatCzk } from "@/lib/calculator";
+import { formatCzk } from "@/lib/formatCzk";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF } from "@/types/contact";
 import { ARES_URL, BUSINESS_ADDRESS, BUSINESS_ICO, BUSINESS_NAME, BUSINESS_REGISTRY } from "@/types/legal";
-import { YEARLY_PRICE } from "@/types/calculator";
+import { YEARLY } from "@/types/pricing";
 
 export const metadata: Metadata = pageMetadata({
   title: "Obchodní podmínky",
@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/obchodni-podminky",
 });
 const TermsPage = () => (
-  <LegalPage title="Obchodní podmínky" updated="14. 10. 2026" path="/obchodni-podminky">
+  <LegalPage title="Obchodní podmínky" updated="2. 1. 2027" path="/obchodni-podminky">
     <p>
       Tenhle text popisuje, jak u mě probíhá spolupráce. Nenahrazuje smlouvu. Tu na každou
       zakázku uzavíráme zvlášť a má přednost před tím, co je tady.
@@ -68,9 +68,10 @@ const TermsPage = () => (
     </p>
     <h2>Provoz a údržba</h2>
     <p>
-      Roční správa je součástí každé zakázky, není to volitelný doplněk. Stojí{" "}
-      {formatCzk(YEARLY_PRICE)} Kč/rok, běží od předání a obsahuje hosting, e-mailovou doménu,
+      Roční správa je součástí každého webu, není to volitelný doplněk. Stojí{" "}
+      {formatCzk(YEARLY.web)} Kč/rok, u webu s funkcí systému {formatCzk(YEARLY.system)} Kč/rok, běží od předání a obsahuje hosting, e-mailovou doménu,
       opravy a aktualizace. V jednorázové ceně z kalkulačky není, kalkulačka ji ukazuje zvlášť. Fakturuje se rok dopředu.
+      U předplatného je správa už v měsíční ceně, u aplikace její cena záleží na rozsahu.
     </p>
     <p>
       Když platba za další rok nedorazí, ozvu se vám a upozorním na to. Od té výzvy máte 14 dnů na

@@ -4,24 +4,25 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { buildMigrationSql } from "../../scripts/migration-sql.mjs";
 import { calculate, type Selection } from "@/lib/pricing";
 import { calculationRow } from "@/lib/services/supabase/queries/leads";
-import { calculatorExtras, PAGES_MAX, PAGES_MIN, projectTypes } from "@/types/calculator";
+import { NOTE_MAX } from "@/types/calculation";
 import { MESSAGE_MAX } from "@/types/contact";
 import { PRICE_ITEMS } from "@/types/pricing";
 import { DEFAULT_SITE_SETTINGS } from "@/types/siteSettings";
 import { asRole, insertAs, openDatabase, readContent, readStructure, runScript, type Role, type Schema } from "../support/migrationDb";
 
 const DIR = "supabase/migrations";
-const [BASE, SECOND, THIRD, FOURTH, FIFTH] = readdirSync(DIR).sort();
+const [BASE, SECOND, THIRD, FOURTH, FIFTH, SIXTH, SEVENTH] = readdirSync(DIR).sort();
 const SEED = readFileSync("supabase/seed/test_site_settings.sql", "utf8");
 const SCHEMAS: Schema[] = ["test", "public"];
 const TIMEOUT = 60_000;
+const OLD_WEB = { types: ["static", "admin", "system", "app"], extras: ["multilang", "ai", "eshop", "blog", "newsletter", "seo"], pagesMax: 12 };
 
 const lead = {
   source: "kalkulacka",
   email: "a@b.cz",
   name: null,
   project_type: "static",
-  pages: PAGES_MIN,
+  pages: 1,
   extras: [] as string[],
   rush: false,
   yearly: true,
@@ -227,13 +228,13 @@ describe("both schemas after the second migration", () => {
 
   describe.each(SCHEMAS)("in %s", (schema) => {
     it("accepts everything the forms can send", async () => {
-      for (const { id } of projectTypes) await insertAs(db, "anon", `${schema}.leads`, { ...lead, project_type: id });
+      for (const project_type of OLD_WEB.types) await insertAs(db, "anon", `${schema}.leads`, { ...lead, project_type });
       await insertAs(db, "anon", `${schema}.leads`, {
         ...lead,
         email: `${"a".repeat(195)}@b.cz`,
         name: "a".repeat(100),
-        pages: PAGES_MAX,
-        extras: calculatorExtras.map(({ id }) => id),
+        pages: OLD_WEB.pagesMax,
+        extras: OLD_WEB.extras,
         rush: true,
       });
       for (const topic of CONTACT_TOPICS) await insertAs(db, "anon", `${schema}.messages`, { ...message, topic });
@@ -247,7 +248,7 @@ describe("both schemas after the second migration", () => {
       ["leads", { ...lead, email: "a@b" }],
       ["leads", { ...lead, email: "a".repeat(201) }],
       ["leads", { ...lead, name: "a".repeat(101) }],
-      ["leads", { ...lead, pages: PAGES_MAX + 1 }],
+      ["leads", { ...lead, pages: OLD_WEB.pagesMax + 1 }],
       ["leads", { ...lead, price_low: -1 }],
       ["leads", { ...lead, extras: Array(21).fill("x") }],
       ["messages", { ...message, source: "x" }],
@@ -323,8 +324,8 @@ describe("both schemas after the third migration", () => {
     const table = `${schema}.leads`;
 
     it("AC-002.3 and AC-002.9 still accepts everything the old web sends", async () => {
-      for (const { id } of projectTypes) await insertAs(db, "anon", table, { ...lead, project_type: id });
-      await insertAs(db, "anon", table, { ...lead, name: "a".repeat(100), pages: PAGES_MAX, extras: calculatorExtras.map(({ id }) => id), rush: true });
+      for (const project_type of OLD_WEB.types) await insertAs(db, "anon", table, { ...lead, project_type });
+      await insertAs(db, "anon", table, { ...lead, name: "a".repeat(100), pages: OLD_WEB.pagesMax, extras: OLD_WEB.extras, rush: true });
     });
 
     it.each<[string, Partial<Selection>]>([
@@ -648,10 +649,95 @@ describe("the sixth migration turns the offer off", () => {
     await runScript(db, buildMigrationSql("test", BASE));
     for (const file of [SECOND, THIRD, FOURTH, FIFTH]) await runScript(db, buildMigrationSql("test", file));
     await db.exec("insert into test.site_settings (id, promo_enabled, promo_cta) values (1, true, 'Uplatnit slevu')");
-    await runScript(db, buildMigrationSql("test", "0006_disable_promo.sql"));
+    await runScript(db, buildMigrationSql("test", SIXTH));
     expect((await db.query("select promo_enabled, promo_cta from test.site_settings")).rows).toEqual([{ promo_enabled: false, promo_cta: "Uplatnit slevu" }]);
     await db.exec("delete from test.site_settings; insert into test.site_settings (id) values (1)");
     expect((await db.query("select promo_enabled from test.site_settings")).rows).toEqual([{ promo_enabled: false }]);
     await db.close();
   }, TIMEOUT);
+});
+
+describe("both schemas after the seventh migration", () => {
+  const KEY = "test-only-key";
+  const claim = (db: PGlite, schema: Schema, key: string) => asRole(db, "anon", `select * from ${schema}.lead_retry_claim($1)`, [key]);
+  const readFunctions = async (db: PGlite, schema: Schema) =>
+    (await db.query("select proname, prosecdef, proacl::text, proconfig, pg_get_function_result(oid) as result from pg_proc where pronamespace = $1::regnamespace and proname like 'lead_retry_%' order by 1", [schema])).rows as Record<string, unknown>[];
+  let db: PGlite;
+  let before: Record<string, unknown>[];
+
+  beforeAll(async () => {
+    db = await openDatabase();
+    await fillPublic(db);
+    await runScript(db, buildMigrationSql("test", BASE));
+    await runScript(db, buildMigrationSql("public", BASE, { record: true }));
+    for (const file of [SECOND, THIRD, FOURTH, FIFTH, SIXTH]) for (const schema of SCHEMAS) await runScript(db, buildMigrationSql(schema, file));
+    before = await readFunctions(db, "public");
+    await runScript(db, buildMigrationSql("test", SEVENTH));
+  }, TIMEOUT);
+  afterAll(() => db.close());
+
+  it("changes test first and leaves public alone", async () => {
+    await insertAs(db, "anon", "test.leads", { ...calculation(), note: "x" });
+    await expect(insertAs(db, "anon", "public.leads", { ...calculation(), note: "x" })).rejects.toThrow("does not exist");
+  });
+
+  it("keeps the rows in public and leaves the note empty", async () => {
+    const old = (await readContent(db, "public")).leads;
+    await runScript(db, buildMigrationSql("public", SEVENTH));
+    expect(old.length).toBeGreaterThan(0);
+    const { rows } = await db.query<{ note: unknown }>("select note from public.leads");
+    expect(rows).toEqual(old.map(() => ({ note: null })));
+  });
+
+  it("ends with the same structure in both schemas", async () => {
+    expect(await readStructure(db, "test")).toEqual(await readStructure(db, "public"));
+  });
+
+  describe.each(SCHEMAS)("in %s", (schema) => {
+    const table = `${schema}.leads`;
+    const add = (part: Record<string, unknown> = {}) => insertAs(db, "anon", table, { ...calculation(), ...part });
+
+    it("accepts a calculation without a note and with a note up to the limit of the form", async () => {
+      await add();
+      await add({ note: "x" });
+      await add({ note: "ž".repeat(NOTE_MAX) });
+    });
+
+    it("still accepts everything the old web sends", async () => {
+      for (const project_type of OLD_WEB.types) await insertAs(db, "anon", table, { ...lead, project_type });
+      await insertAs(db, "anon", table, { ...lead, name: "a".repeat(100), pages: OLD_WEB.pagesMax, extras: OLD_WEB.extras, rush: true });
+    });
+
+    it.each([
+      { note: "" }, { note: "a".repeat(NOTE_MAX + 1) }, { source: "x" }, { status: "done" }, { project_type: "x" }, { email: "a@b" }, { name: "a".repeat(101) },
+      { pages: 13 }, { price_low: -1 }, { extras: Array(41).fill("x") }, { extras: ["x".repeat(1001)] }, { price_label: "x".repeat(201) }, { langs: 6 },
+      { care: "x" }, { payment: "x" }, { one_time: -1 }, { yearly_price: -1 }, { monthly: -1 }, { savings: "[null]" }, { discount_found_at: "2100-01-01T00:00:00Z" },
+      { pricing_version: "" }, { created_at: "2026-01-01T00:00:00Z" }, { owner_notified_at: "2027-01-01T00:00:00Z" }, { owner_retry_at: "2027-01-01T00:00:00Z" },
+    ])("rejects %o", async (part) => {
+      await expect(add(part)).rejects.toThrow("row-level security");
+    });
+
+    it("still hides the rows from the public key", async () => {
+      await expect(asRole(db, "anon", `select note from ${table}`)).rejects.toThrow("permission denied");
+      await expect(asRole(db, "anon", `update ${table} set note = null`)).rejects.toThrow("permission denied");
+    });
+
+    it("leaves the rights and the safe setting of the retry functions as they were", async () => {
+      const plain = (rows: Record<string, unknown>[]) =>
+        rows.map((row) => ({ ...row, result: undefined, proconfig: String(row.proconfig).replace(/search_path=\w+/, "search_path") }));
+      expect(before).toHaveLength(3);
+      expect(plain(await readFunctions(db, schema))).toEqual(plain(before));
+      for (const role of ["authenticated", "service_role"] as const) expect(await canExecute(db, role, `${schema}.lead_retry_claim(text)`)).toBe(false);
+    });
+
+    it("AC-002.7 hands the note over only with the key", async () => {
+      await db.query(`insert into ${schema}.lead_retry_key (key_hash) values (sha256(convert_to($1, 'UTF8')))`, [KEY]);
+      await db.exec(`truncate ${table}`);
+      await add({ note: "Adresa webu" });
+      await db.exec(`update ${table} set created_at = now() - interval '30 minutes'`);
+      await expect(claim(db, schema, "wrong")).rejects.toMatchObject({ code: "42501" });
+      expect(await claim(db, schema, KEY)).toEqual([expect.objectContaining({ email: "a@b.cz", note: "Adresa webu", price_from: true })]);
+      expect(await claim(db, schema, KEY)).toEqual([]);
+    });
+  });
 });

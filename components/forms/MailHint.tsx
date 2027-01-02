@@ -1,14 +1,16 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, type FC } from "react";
-import { fixMail } from "@/lib/mailTypo";
+import { fixMail, offerDomains } from "@/lib/mailTypo";
 import { leaveLater } from "@/lib/motion/leave";
 import { motionAllowed } from "@/lib/motion/setup";
+import MailDomains from "./MailDomains";
+import type { Surface } from "./Starters";
 
 const PAUSE_MS = 800;
 const BOX = [
   "group/hint mt-4.5 flex min-h-12.5 w-full cursor-pointer items-center justify-between gap-3 rounded-[0_17px_17px_17px] border-2 border-dashed border-[#8b9182] py-2 pr-2 pl-3.75",
-  "text-left font-text text-[17px]/[1.3] font-medium tracking-normal focus-visible:shadow-none! focus-visible:outline-lime!",
+  "text-left font-text text-[17px]/[1.3] font-medium tracking-normal focus-visible:shadow-none! over-dark:focus-visible:outline-lime!",
 ].join(" ");
 const FIX = [
   "flex-none rounded-[11px_11px_11px_0] bg-lime px-3 py-2 text-[16px] font-bold text-ink",
@@ -66,15 +68,21 @@ const Hint: FC<{ fixed: string; onFix: () => void }> = ({ fixed, onFix }) => {
     </div>
   );
 };
-// Offers the right domain after a short pause in typing, one tap fixes it
-const MailHint: FC<{ value: string; onFix: (next: string) => void }> = ({ value, onFix }) => {
+// Finishes the address after the at sign and after a short pause in typing offers to fix a slip
+const MailHint: FC<{ value: string; surface?: Surface; onFix: (next: string) => void }> = ({ value, surface = "dark", onFix }) => {
   const [offered, setOffered] = useState({ value: "", fixed: "" });
-  const fixed = offered.value === value ? offered.fixed : "";
+  const domains = offerDomains(value);
+  const fixed = !domains.length && offered.value === value ? offered.fixed : "";
 
   useEffect(() => {
     const timer = setTimeout(() => setOffered({ value, fixed: fixMail(value) }), PAUSE_MS);
     return () => clearTimeout(timer);
   }, [value]);
-  return <div role="status">{fixed && <Hint key={fixed} fixed={fixed} onFix={() => onFix(fixed)}/>}</div>;
+  return (
+    <>
+      {domains.length > 0 && <MailDomains domains={domains} surface={surface} onPick={(domain) => onFix(`${value.trim().split("@")[0]}@${domain}`)}/>}
+      <div role="status">{fixed && <Hint key={fixed} fixed={fixed} onFix={() => onFix(fixed)}/>}</div>
+    </>
+  );
 };
 export default MailHint;

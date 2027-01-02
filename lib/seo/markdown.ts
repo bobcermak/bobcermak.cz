@@ -1,5 +1,5 @@
 import { yearsSince } from "@/lib/age";
-import { formatCzk } from "@/lib/calculator";
+import { formatCzk } from "@/lib/formatCzk";
 import { systemFrom } from "@/lib/pricing";
 import { ABOUT_BIRTH, ABOUT_STACK, aboutBio } from "@/types/about";
 import { apis } from "@/types/apis";

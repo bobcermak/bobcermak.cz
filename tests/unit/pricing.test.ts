@@ -106,6 +106,7 @@ describe("selection rules", () => {
   it.each([
     ["a module without BYZNYS", pick({ base: "start", pages: 3, items: ["eshop"] })],
     ["a START with 4 pages", pick({ base: "start", pages: 4 })],
+    ["a START in a hurry", pick({ base: "start", pages: 3, rush: true })],
     ["a blog with START", pick({ base: "start", pages: 3, items: ["blog"] })],
     ["a subscription with a module", pick({ items: ["inquiry"], payment: "subscription" })],
     ["a subscription in a hurry", pick({ payment: "subscription", rush: true })],

@@ -1,4 +1,3 @@
-import { CALCULATOR_SECTION_ID } from "@/lib/calculator";
 import { ABOUT_SECTION_ID } from "./about";
 import { CONTACT_SECTION_ID } from "./contact";
 
@@ -7,6 +6,7 @@ export type NavigationLink = {
   label: string;
   inHeader: boolean;
 };
+export const CALCULATOR_SECTION_ID = "kalkulacka";
 export const UNFINISHED_PAGES = ["/cenik", "/lupa", "/vouchery"];
 const ALL_LINKS: NavigationLink[] = [
   { href: "/projekty", label: "Projekty", inHeader: true },

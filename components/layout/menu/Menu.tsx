@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type FC, type KeyboardEvent, type MouseEvent, type RefObject } from "react";
+import { useRef, type FC, type MouseEvent, type RefObject } from "react";
 import { useGSAP } from "@gsap/react";
 import NavLink from "@/components/buttons/NavLink";
 import SiteLink from "@/components/buttons/SiteLink";
@@ -11,9 +11,10 @@ import WormMark, { WORM_BUTTON } from "@/components/layout/header/WormMark";
 import { lockScroll, unlockScroll } from "@/lib/lenis";
 import { createKnotColors } from "@/lib/motion/knotColors";
 import { createMenuItems } from "@/lib/motion/menuItems";
-import { createRings } from "@/lib/motion/rings";
+import { copyLayers, createRings } from "@/lib/motion/rings";
+import { trapFocus } from "@/lib/trapFocus";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, SOCIAL_LINKS } from "@/types/contact";
-import { MENU_LINKS, PRICE_HREF, PRICE_LABEL } from "@/types/navigation";
+import { MENU_LINKS, PRICE_LABEL } from "@/types/navigation";
 
 const DIALOG = [
   "fixed inset-0 z-95 m-0 size-full max-h-none max-w-none overflow-hidden overscroll-contain border-0 bg-transparent p-0",
@@ -58,12 +59,13 @@ const SOCIAL = [
 type MenuProps = {
   open: boolean;
   onClose: () => void;
+  onPrice: (menuCopy: HTMLElement) => void;
   buttonRef: RefObject<HTMLButtonElement | null>;
   crossRef: RefObject<SVGSVGElement | null>;
 };
 const isInside = (box: DOMRect, { clientX, clientY }: MouseEvent) =>
   clientX >= box.left && clientX <= box.right && clientY >= box.top && clientY <= box.bottom;
-const Menu: FC<MenuProps> = ({ open, onClose, buttonRef, crossRef }) => {
+const Menu: FC<MenuProps> = ({ open, onClose, onPrice, buttonRef, crossRef }) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -120,17 +122,9 @@ const Menu: FC<MenuProps> = ({ open, onClose, buttonRef, crossRef }) => {
       if (target.closest("a")) onClose();
       return;
     }
-    const covered = [...(panelRef.current?.querySelectorAll("a") ?? [])].find((link) => isInside(link.getBoundingClientRect(), event));
+    const covered = [...(panelRef.current?.querySelectorAll<HTMLElement>("a, button") ?? [])].find((link) => isInside(link.getBoundingClientRect(), event));
     if (covered) covered.click();
     else onClose();
-  };
-  const handleKey = (event: KeyboardEvent<HTMLDialogElement>) => {
-    if (event.key !== "Tab") return;
-    const stops = [...event.currentTarget.querySelectorAll<HTMLElement>("a, button")];
-    const [edge, next] = event.shiftKey ? [stops[0], stops.at(-1)] : [stops.at(-1), stops[0]];
-    if (document.activeElement !== edge) return;
-    event.preventDefault();
-    next?.focus();
   };
   return (
     <dialog
@@ -138,7 +132,7 @@ const Menu: FC<MenuProps> = ({ open, onClose, buttonRef, crossRef }) => {
       aria-label="Menu"
       data-surface="dark"
       onClick={handleClick}
-      onKeyDown={handleKey}
+      onKeyDown={(event) => trapFocus(event, "a, button")}
       onCancel={(event) => {
         event.preventDefault();
         onClose();
@@ -190,7 +184,7 @@ const Menu: FC<MenuProps> = ({ open, onClose, buttonRef, crossRef }) => {
                 </SiteLink>
               ))}
             </div>
-            <StudioButton href={PRICE_HREF} variant="lime" icon="calculator">
+            <StudioButton type="button" variant="lime" icon="calculator" opens onClick={() => onPrice(copyLayers(dialogRef.current!))}>
               {PRICE_LABEL}
             </StudioButton>
           </div>

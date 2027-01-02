@@ -4,7 +4,7 @@ import { useEffect, useState, type FC } from "react";
 import StudioButton from "@/components/buttons/StudioButton";
 import { useSiteSettings } from "@/contexts/SiteSettingsContext";
 import { useConsent } from "@/contexts/ConsentContext";
-import { CALCULATOR_SECTION_ID } from "@/lib/calculator";
+import { CALCULATOR_SECTION_ID } from "@/types/navigation";
 import { PROMO_STORAGE_KEY, promoHref } from "@/types/promo";
 import Dialog from "./Dialog";
 

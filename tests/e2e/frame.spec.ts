@@ -92,16 +92,26 @@ for (const motion of ["reduce", "no-preference"] as const) {
       await expect.poll(() => page.evaluate(() => document.documentElement.style.overflow)).toBe("");
     });
 
-    test("the price button leads to the calculator from every page", async ({ page }) => {
+    test("AC-017.1 the price button opens the quick calculator and leads to the home page", async ({ page }) => {
       for (const path of ["/", "/projekty"]) {
         await visit(page, path);
         await menuButton(page).click();
-        const price = menu(page).getByRole("link", { name: "Spočítat cenu" });
-        await expect(price).toHaveAttribute("href", HOME_PRICE);
-        await price.click();
-        await expect(page).toHaveURL(/\/#kalkulacka$/);
+        await menu(page).getByRole("button", { name: "Spočítat cenu" }).click();
+        const panel = page.getByRole("dialog", { name: "Rychlá kalkulačka" });
+        await expect(panel).toBeVisible();
         await expect(menu(page)).toBeHidden();
+        await page.keyboard.press("Escape");
+        await expect(panel).toBeHidden();
+        await expect(menuButton(page)).toBeFocused();
+        await menuButton(page).click();
+        await menu(page).getByRole("button", { name: "Spočítat cenu" }).click();
+        const next = panel.getByRole("link", { name: "Pokračovat v kalkulačce" });
+        await expect(next).toHaveAttribute("href", HOME_PRICE);
+        await next.click();
+        await expect(page).toHaveURL(/\/#kalkulacka$/);
+        await expect(panel).toBeHidden();
         await expect(page.getByRole("region", { name: "Kalkulačka ceny" })).toBeInViewport({ ratio: 0.3 });
+        await expect.poll(() => page.evaluate(() => document.documentElement.style.overflow)).toBe("");
       }
     });
   });
@@ -183,7 +193,7 @@ test("menu, header and footer never lead nowhere", async ({ page, request }) => 
 test("D-043 the header links hide while scrolling down and return on the way up", async ({ page }) => {
   await visit(page, "/");
   const links = page.getByRole("navigation", { name: "Hlavní menu" });
-  const price = page.locator("header").getByRole("link", { name: "Spočítat cenu" });
+  const price = page.locator("header").getByRole("button", { name: "Spočítat cenu" });
   if (isPhone(page)) {
     await expect(links).toBeHidden();
     await expect(price).toBeHidden();
@@ -289,7 +299,7 @@ test("a crashed page shows contacts and can be tried again", async ({ page }) =>
       return (original as (...rest: unknown[]) => string).apply(this, args);
     } as typeof original;
   });
-  await page.getByRole("region", { name: "Kalkulačka ceny" }).getByRole("button", { name: /Blog/ }).click();
+  await page.getByRole("region", { name: "Kalkulačka ceny" }).getByText("Chci systém").click();
   const main = page.getByRole("main");
   await expect(main.getByRole("heading", { level: 1, name: "Stránka spadla" })).toBeInViewport();
   await expect(main.getByRole("link", { name: "+420 774 377 630" })).toHaveAttribute("href", "tel:+420774377630");
@@ -490,6 +500,15 @@ test.describe("drawn lines", () => {
     });
     expect(trip.redrawn).toBe(false);
     expect(trip.furthest).toBeGreaterThan(1920);
+  });
+
+  test("every part of the footer comes in once and stays", async ({ page }) => {
+    await visit(page, "/tohle-neexistuje");
+    const states = () =>
+      page.locator("footer [data-enter]").evaluateAll((parts) => parts.map((part) => ({ waits: part.getAnimations().length > 0, opacity: getComputedStyle(part).opacity, transform: getComputedStyle(part).transform })));
+    expect(await states()).toHaveLength(9);
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await expect.poll(states, { timeout: 8000 }).toEqual(Array(9).fill({ waits: false, opacity: "1", transform: "none" }));
   });
 
   test("the logo in the footer is drawn step by step", async ({ page }) => {

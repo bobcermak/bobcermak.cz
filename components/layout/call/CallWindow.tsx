@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type FC, type SubmitEvent } from "react";
 import DrawnLink from "@/components/buttons/DrawnLink";
+import Honeypot from "@/components/forms/Honeypot";
 import StudioButton from "@/components/buttons/StudioButton";
 import Starters from "@/components/forms/Starters";
 import { useStarter } from "@/components/forms/useStarter";
@@ -101,7 +102,7 @@ const CallWindow: FC<CallWindowProps> = ({ onClose, onSent }) => {
         <div data-lenis-prevent className={LAYOUT}>
           <SunSky date={date} time={time} ring={`${date}|${contact.value}`} onTime={(next) => { setTime(next); setFailure(""); }}/>
           <form onSubmit={submit} onInput={() => setFailure("")} noValidate data-clarity-mask="true" className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-4 p-[clamp(18px,3.4vw,46px)] max-mid:gap-3 [&_div[role=alert]]:mt-0 [&_div[role=alert]]:min-h-0 [&_div[role=alert]]:pb-0">
-            <input type="text" name="company" defaultValue="" readOnly tabIndex={-1} autoComplete="off" aria-hidden="true" data-lpignore="true" data-1p-ignore data-form-type="other" className="pointer-events-none absolute size-px opacity-0"/>
+            <Honeypot/>
             <h2 id="call-title" className="mt-6 font-heading text-[length:clamp(28px,3.4vw,46px)]/[1.08] font-semibold tracking-heading max-mid:mt-0">
               Domluvit hovor
             </h2>

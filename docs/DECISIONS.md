@@ -510,3 +510,11 @@ Proč je projekt navržený tak, jak je, a co jsme zamítli.
 - **Rozhodnutí:** Ukázkový údaj je označený jen v kódu příznakem `sample` a atributem `data-sample`. Slovo „Ukázka“ se na webu neukazuje.
 - **Důvod:** Rozhodl Bob, popisek se k webu nehodí. Na živý web se ukázková data dál nedostanou, hlídá to test ostrého buildu.
 - **Zamítnuto:** Zelený štítek. Šedý popisek bez podkladu.
+
+## D-067: Systém jde poptat bez vybrané funkce
+- **Datum:** 2027-01-02
+- **Stav:** Platí
+- **Vazby:** T-029, AC-001.7
+- **Rozhodnutí:** U „Chci systém“ není funkce povinná. Bez ní je cena „od 45 700 Kč“ a v poptávce je „Funkce podle domluvy“.
+- **Důvod:** Rozhodl Bob. Zákazník často neví, kterou funkci potřebuje, a kalkulačka ho nemá zastavit.
+- **Zamítnuto:** Spočítat ji jako BYZNYS za 29 900 Kč, cena by byla nižší než výsledná. Nechat funkci povinnou.

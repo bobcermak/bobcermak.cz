@@ -1,0 +1,1 @@
+export const formatCzk = (value: number) => String(Math.round(value)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");

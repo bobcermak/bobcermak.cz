@@ -3,7 +3,7 @@
 Pokrývá barvy, písma, rozměry, tlačítka, pole, okna a pohyb nového vzhledu. Nepatří sem obsah stránek, ceny, odesílání formulářů ani plynulý scroll současného webu (`motion.md`).
 
 Stav: schváleno. Vazby: T-025.
-Kód: tokeny v `app/globals.css`, tlačítka `components/buttons/StudioButton.tsx`, ikony `components/icons/`, hlavička, menu a patička `components/layout/`. Ostatní je zatím jen v prototypu. Požadavky: FR-009, FR-013, FR-017.
+Kód: tokeny v `app/globals.css`, tlačítka `components/buttons/StudioButton.tsx`, ikony `components/icons/`, hlavička, menu a patička `components/layout/`, homepage a kalkulačka `components/layout/home/`, panel s cenou `components/layout/menu/PricePanel.tsx`. Ostatní je zatím jen v prototypu. Požadavky: FR-009, FR-013, FR-017.
 
 Vzorem je prototyp „Bob Čermák, homepage a identita“ v Artifacts (https://claude.ai/artifact/NVka9489uwN5SaBmn4tJvf), který Bob schválil 2026-12-26 a 2026-12-27 doplnil. Rozhodnutí jsou v D-010 až D-031. Tvary ilustrací, tahů štětcem a animací se přebírají z kódu prototypu, spec je popisem nenahrazuje.
 
@@ -89,9 +89,9 @@ Stav k 2026-12-29. "Prototyp" je https://claude.ai/artifact/NVka9489uwN5SaBmn4tJ
 
 ## Kalkulačka
 
-Schválil Bob 2026-12-29 (T-015). Co jde vybrat a jak se počítá, popisuje [pricing.md](pricing.md#kroky-kalkulačky-návrh). Stavy jsou v prototypu ve složce Web, část Okna a stavy.
+Schválil Bob 2026-12-29 (T-015). Co jde vybrat a jak se počítá, popisuje [pricing.md](pricing.md#kroky-kalkulačky). Stavy jsou v prototypu ve složce Web, část Okna a stavy.
 
-- **Hover:** volba, která jde vybrat, se přemaluje limetkovým štětcem, povyskočí a nakloní se. Vybraná na hover nereaguje a právě odškrtnutá počká, až kurzor odejde. U listů se zvednou i všechny před ním. Na telefonu totéž vyvolá dotyk.
+- **Hover:** volba, která jde vybrat, se přemaluje limetkovým štětcem, povyskočí a nakloní se. Vybraná na hover nereaguje a právě odškrtnutá počká, až kurzor odejde. U listů se zvednou i všechny před ním. Na telefonu se [dotykem](#odkazy-a-hover) nepřebarví, rozsvítí se až vybraná.
 - **Podtržení:** textové akce mají stejnou rovnou čáru, která při hoveru vyskočí do bloku, jako [odkazy ve větě](#odkazy-a-hover). Vlnku z prototypu Bob 2027-01-01 zamítl.
 - **Pohyb při změně:** vybraná volba plynule dosedne z polohy, ve které byla při hoveru, a vystříknou z ní čárky, z předchozí štětec barvu setře, co mizí, odjede, listy se zalijí po jednom, cena poskočí, nové řádky rozpisu přijedou zprava a nová okénka se rozbalí. Obsah nikdy neposkočí: co zůstává, dojede na nové místo a výška formuláře se plynule změní, i u chybových hlášek. S omezeným pohybem se jen změní stav.
 - **Kroky:** 1. Základ, 2. Funkce, 3. Rozsah a péče (na telefonu „3. Rozsah“) a Odeslat. Ze druhého kroku jde rozsah přeskočit a poslat rovnou.
@@ -101,7 +101,7 @@ Schválil Bob 2026-12-29 (T-015). Co jde vybrat a jak se počítá, popisuje [pr
 - **Termín a platba:** dvě volby vedle sebe, na telefonu pod sebou. START termín nenabízí (D-049). U volby „Měsíčně“ je napsané, že platí nejméně 24 měsíců, kolik to je za balíček celkem a že potom zbývá jen roční správa. **Péče:** tři řádky s cenou vpravo.
 - **Nedostupná volba:** čárkovaný okraj, přeškrtnutý název, důvod a pod ní odkaz, který překážku odstraní, když to jde. Když kalkulačka sama přepne platbu, řekne to černý pruh s tlačítkem „Zpět“.
 - **Cena:** na počítači vpravo a zůstává na očích, součet za první rok je v černém bloku. Na telefonu je to černý pruh u spodního okraje bez tlačítek, na konci formuláře se zastaví nad tlačítkem. Bez jednorázové ceny je velká měsíční.
-- **Změněná cena:** stará je přeškrtnutá tahem, hláška řekne důvod a tlačítko nese novou cenu („Poslat za 29 900 Kč“). Na telefonu je stará cena v textu hlášky.
+- **Změněná cena:** stará je přeškrtnutá tahem, hláška řekne důvod a tlačítko nese novou cenu („Poslat za 29 900 Kč“, u jednorázové i měsíční částky najednou „Poslat s novou cenou“). Na telefonu je stará cena v textu hlášky.
 - **Údaje k odeslání:** e-mail, nepovinná poznámka a souhlas s nakreslenou fajfkou, vedle něj odkaz na osobní údaje. Chybějící souhlas ohlásí stejná bublina jako špatný e-mail.
 - **Odesílání:** formulář je zamčený a zesvětlený, po 3 s se objeví „Trvá to déle než obvykle“.
 - **Chyba:** okno papírové koule s novým pokusem, po druhé chybě nabídne obnovit stránku. Po zavření zůstane nad tlačítkem hláška s telefonem a e-mailem.
@@ -141,7 +141,9 @@ Schválil Bob 2026-12-29 (T-015). Co jde vybrat a jak se počítá, popisuje [pr
 - **Texty tlačítka při odesílání** a slova v hlášce naskakují stejným pohybem.
 - **Předvolba telefonu:** tlačítko s vlajkou vedle čísla otevře vytáčecí ciferník s 9 zeměmi a volbou „jiná“. Vybraná země se dotočí k zarážce. „Jiná“ přidá políčko, kam se předvolba napíše, a tlačítko pak místo vlajky ukáže zkratku země, třeba FR. Vložené číslo s předvolbou zemi vybere samo a počet číslic se hlídá podle země.
 - **E-mail nebo telefon:** formulář „Máte dotaz?“ má na kontakt jedno pole. Po dvou číslicích nebo znaku + se před ním objeví předvolba, po písmenu zase zmizí. U telefonu se rozbalí otázka, kdy se hodí zavolat: odpoledne (15 až 17 h), večer (17 až 20 h) nebo kdykoliv.
-- **Překlep v e-mailu:** pod každým e-mailovým polem se po krátké pauze v psaní objeví „Nemysleli jste jan@seznam.cz?“ a opraví se jedním klepnutím. Nabízí se jen u známých poskytovatelů a odeslání nezdržuje.
+- **Překlep v e-mailu:** pod každým e-mailovým polem se po krátké pauze v psaní objeví „Nemysleli jste jan@seznam.cz?“ a opraví se jedním klepnutím. Domény opravuje jen u známých poskytovatelů, i rozepsané („gmai“) a bez zavináče. U každé adresy opraví mezeru, dvojitý zavináč, čárku místo tečky a tečku na konci (Bob 2027-01-02). Odeslání nezdržuje.
+- **Konec e-mailu:** hned po „@“ se pod polem nabídnou tři nejčastější domény (`MailDomains.tsx`), s dalším písmenem jen ty, které sedí. U firemní domény zmizí. Dokud jsou vidět, návrh na opravu se neukazuje (Bob 2027-01-02).
+- **Začátky textu:** pod poznámkou v kalkulačce jsou tlačítka s předlohou jako u „Máte dotaz?“ (`Starters.tsx`), u kontroly webu a aplikace mají vlastní texty.
 - **Rozepsaný dotaz:** zůstane v prohlížeči 7 dní, po odeslání zmizí. Vedle návodných tlačítek je „Uloženo“ nebo „Z minula“ a tlačítko „Smazat“, po kterém jde dotaz vrátit přes „Zpět“.
 - **Toast:** černý dole uprostřed s limetkovým okrajem, zmizí po 2,6 s.
 - **Pozvánka k Lupě:** vyjede zprava po 10 s, pravidla jsou v FR-027.

@@ -70,7 +70,7 @@ Hlavní cesty: odeslání kalkulace, odeslání dotazu, chybně vyplněné pole,
 - Testy samy nastaví všechny proměnné, které web čte. Klíče z `.env.local` se nepoužijí, ty nepotřebné se nastaví na prázdné.
 - Před spuštěním se ověří, že obě adresy vedou na `127.0.0.1`. Jinak testy skončí chybou dřív, než se web spustí.
 - Pořadí: místní server, kontrola adres, smazání uložených odpovědí z minula (`.next/cache/fetch-cache`), build, start webu, testy. Stránky čtou nastavení už při buildu, proto musí server běžet před ním.
-- Chování, když Supabase nebo Resend neodpoví vůbec, dnes web neřeší. U kalkulace to určuje [inquiries.md](inquiries.md#odeslání-kalkulace) a testy vzniknou v T-011 a T-029.
+- Když Supabase nebo Resend neodpoví vůbec, platí limity z [inquiries.md](inquiries.md#odeslání-kalkulace), hlídá je `tests/e2e/calculator.spec.ts`.
 - Safari a Firefox se přidávají až v kontrole před spuštěním (T-056).
 - Snímky obrazovek se ukládají jen k prohlédnutí, neporovnávají se automaticky.
 - Build stahuje písma od Googlu a při výpadku spojení spadne. Pak stačí pustit testy znovu.

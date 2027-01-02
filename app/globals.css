@@ -157,6 +157,27 @@
     @slot;
   }
 }
+@custom-variant lively {
+  @media (hover: hover) {
+    &:hover:not([data-calm], [aria-current], :disabled, :has(:checked, :disabled)) {
+      @slot;
+    }
+  }
+}
+@custom-variant lively-in {
+  @media (hover: hover) {
+    :is(label, button):hover:not([data-calm], [aria-current], :disabled, :has(:checked, :disabled)) & {
+      @slot;
+    }
+  }
+}
+@custom-variant lively-before {
+  @media (hover: hover) {
+    label:has(~ label:hover) &:not([data-off]) {
+      @slot;
+    }
+  }
+}
 @custom-variant link-hover {
   @media (hover: hover) {
     :is(a, button, summary, label):hover & {
@@ -585,24 +606,6 @@ body {
   }
 }
 
-@keyframes heroLinesDrift {
-  from {
-    transform: translate3d(0, 0, 0) scale(1.05);
-  }
-  to {
-    transform: translate3d(-2.5%, -2%, 0) scale(1.14);
-  }
-}
-
-@keyframes drawLines {
-  from {
-    stroke-dashoffset: 5000;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
 @layer components {
   p {
     @apply text-body font-normal leading-relaxed text-text-2 text-left;
@@ -652,90 +655,5 @@ body {
   li,
   a {
     overflow-wrap: break-word;
-  }
-}
-
-@layer components {
-  .hero-lines-anim {
-    width: 100%;
-    height: 100%;
-    animation: heroLinesDrift 30s ease-in-out infinite alternate;
-    animation-play-state: paused;
-  }
-
-  .hero-lines-anim.is-live {
-    animation-play-state: running;
-  }
-
-  .hero-lines-anim path {
-    stroke-dasharray: 5000;
-    stroke-dashoffset: 5000;
-  }
-
-  .hero-lines-anim.is-drawn path {
-    animation: drawLines 2.5s ease-in-out forwards;
-    animation-delay: var(--line-delay, 0s);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-lines-anim {
-      animation: none;
-    }
-
-    .hero-lines-anim path,
-    .hero-lines-anim.is-drawn path {
-      animation: none;
-      stroke-dashoffset: 0;
-    }
-  }
-
-  .price-donut {
-    transform: rotate(-90deg);
-    transform-origin: 50% 50%;
-  }
-
-  .price-donut__arc {
-    transition: stroke-dasharray 500ms cubic-bezier(0.2, 0.8, 0.25, 1);
-    transform-box: view-box;
-    transform-origin: 50% 50%;
-  }
-
-  .price-donut[data-donut="opening"] .price-donut__arc {
-    animation: price-donut-spin 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
-    transition-duration: 900ms;
-  }
-
-  @keyframes price-donut-spin {
-    from {
-      transform: rotate(-360deg);
-    }
-
-    to {
-      transform: rotate(0deg);
-    }
-  }
-
-  .price-donut[data-donut="closed"] .price-donut__arc {
-    transition: none;
-  }
-
-  .price-donut__track {
-    transition: opacity 500ms cubic-bezier(0.2, 0.8, 0.25, 1);
-  }
-
-  .price-donut[data-donut="closed"] .price-donut__track {
-    opacity: 0;
-    transition: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .price-donut__arc,
-    .price-donut__track {
-      transition: none;
-    }
-
-    .price-donut[data-donut="opening"] .price-donut__arc {
-      animation: none;
-    }
   }
 }

@@ -103,13 +103,14 @@ test("a starter button begins the question", async ({ page }) => {
   await expect(form.message).toHaveValue("Potřebujeme to spustit do ");
 });
 
-test("AC-028.4 the name and e-mail are filled in the calculator too", async ({ page }) => {
+test("AC-028.4 the e-mail is filled in the calculator too", async ({ page }) => {
   const form = await start(page);
   await form.name.fill("Jana");
   await form.contact.fill("jana@vasefirma.cz");
   await form.message.click();
   const calculator = page.getByRole("region", { name: "Kalkulačka ceny" });
-  await expect(calculator.getByRole("textbox", { name: "Jméno" })).toHaveValue("Jana");
+  await calculator.getByRole("radio", { name: "Chci zkontrolovat web" }).check();
+  await calculator.getByRole("button", { name: "Chci kontrolu" }).click();
   await expect(calculator.getByRole("textbox", { name: "E-mail" })).toHaveValue("jana@vasefirma.cz");
   await page.reload();
   await expect(fields(page).contact).toHaveValue("jana@vasefirma.cz");

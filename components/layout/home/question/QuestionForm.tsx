@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type FC, type SubmitEvent } from "react";
 import DrawnLink from "@/components/buttons/DrawnLink";
+import Honeypot from "@/components/forms/Honeypot";
 import StudioButton from "@/components/buttons/StudioButton";
 import PromoClaim from "@/components/layout/PromoClaim";
 import ConfirmSent from "@/components/overlays/ConfirmSent";
@@ -106,7 +107,7 @@ const QuestionForm: FC = () => {
   return (
     <>
       <form ref={formRef} onSubmit={submit} onInput={() => setFailure("")} noValidate data-clarity-mask="true" className="grid min-w-0 content-start gap-4.5 max-mid:pr-2.5 [&_div[role=alert]]:mt-0 [&_div[role=alert]]:min-h-0 [&_div[role=alert]]:pb-0">
-        <input type="text" name="company" defaultValue="" readOnly tabIndex={-1} autoComplete="off" aria-hidden="true" data-lpignore="true" data-1p-ignore data-form-type="other" className="pointer-events-none absolute size-px opacity-0"/>
+        <Honeypot/>
         <div className="text-ink empty:hidden [&>p]:bg-lime!"><PromoClaim/></div>
         <div>
           <label htmlFor="question-name" className={LABEL}>Jméno</label>

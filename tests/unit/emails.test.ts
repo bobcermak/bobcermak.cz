@@ -28,8 +28,8 @@ const mails = async () => (await entries()).filter((entry) => entry.created).map
 const mailTo = async (to: string) => (await mails()).find((mail) => mail.to === to)!;
 const question = (fields: Partial<InquiryInput> = {}) =>
   submitContact({ id: crypto.randomUUID(), name: "Jan", email: CUSTOMER, message: "Potřebujeme rezervace.\nJde to?", elapsedMs: 5000, company: "", ...fields });
-const calculation = (selection = byznys, stored = true, email = CUSTOMER) =>
-  sendCalculationEmails({ id: ID, email, selection, price: calculate(selection), stored, deadline: startDeadline(10_000) });
+const calculation = (selection = byznys, stored = true, email = CUSTOMER, note?: string) =>
+  sendCalculationEmails({ id: ID, email, note, selection, price: calculate(selection), stored, deadline: startDeadline(10_000) });
 // Reads the big amount back from its pictures
 const priceOf = (html: string) =>
   [.../<p class="h"[\s\S]*?<\/p>/.exec(html)![0].matchAll(/alt="([^"]*)"/g)].map(([, alt]) => alt).join("");
@@ -104,12 +104,14 @@ describe("AC-032.1 calculation e-mails", () => {
     const lead = {
       id: ID, email: CUSTOMER, created_at: "2026-12-29T10:00:00Z", project_type: "byznys", pages: 7, extras: ["lang"], langs: 1, care: "none",
       payment: "once", rush: false, one_time: 35800, yearly_price: 6000, monthly: 0, price_from: false, savings: [], discount_found_at: null,
+      note: "Adresa je <i>vasefirma.cz</i>",
     };
     expect(await sendRetryEmail(lead, () => AbortSignal.timeout(4000))).toBe(true);
     const { text, html } = await mailTo(OWNER);
     expect(text).toContain("Opožděná kalkulace");
     expect(text).toContain("35 800 Kč");
     expect(html).toContain("h-bob-kalkulace-2.png");
+    expect(html).toContain("&lt;i&gt;vasefirma.cz");
     checkImages(html);
   });
 });
@@ -174,7 +176,7 @@ describe("addresses in the text", () => {
 describe("AC-032.5 extreme content", () => {
   it("keeps every e-mail small and shows HTML from the visitor as text", async () => {
     const items = PRICE_ITEMS.filter((item) => item.group !== "service" && !("quote" in item) && item.id !== "res-accommodation" && !["logo", "cards", "social"].includes(item.id)).map((item) => item.id);
-    await calculation({ ...byznys, pages: 12, items, langs: 3, care: "pece", rush: true });
+    await calculation({ ...byznys, pages: 12, items, langs: 3, care: "pece", rush: true }, true, CUSTOMER, "<b>ř</b>".repeat(125));
     const message = `<img src=x onerror=alert(1)> ${"a".repeat(300)} ${"<b>ř</b>".repeat(300)}`.slice(0, MESSAGE_MAX);
     await question({ message });
     for (const mail of await mails()) expect(Buffer.byteLength(mail.html)).toBeLessThan(90_000);

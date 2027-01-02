@@ -16,7 +16,7 @@ export const PRICE_ITEMS: PriceItem[] = [
   { id: "res-accommodation", label: "Rezervace ubytování", price: 24900, group: "module" },
   { id: "vouchers", label: "Dárkové vouchery online", price: 19900, group: "module" },
   { id: "eshop", label: "E-shop do 50 produktů", price: 24900, group: "module" },
-  { id: "payments", label: "Platby kartou", price: 7900, group: "module" },
+  { id: "payments", label: "Platební brána", price: 7900, group: "module" },
   { id: "inquiry", label: "Přehled poptávek", price: 7900, group: "module" },
   { id: "configurator", label: "Kalkulačka ceny pro zákazníky", price: 12900, group: "module" },
   { id: "accounts", label: "Zákaznický účet", price: 12900, group: "module" },
@@ -39,6 +39,13 @@ export const PRICE_ITEMS: PriceItem[] = [
   { id: "check-web", label: "Kontrola webu", price: 3900, group: "service" },
   { id: "check-system", label: "Kontrola systému", price: 6900, group: "service", from: true },
 ];
+export const OPEN_FUNCTION: PriceItem = {
+  id: "function-open",
+  label: "Funkce podle domluvy",
+  price: Math.min(...PRICE_ITEMS.filter(({ group }) => group === "module").map(({ price }) => price)),
+  group: "module",
+  from: true,
+};
 export const LANG_ID = "lang";
 export const PAGES = { min: 1, included: 7, max: 12, fee8to11: 6000, fee12: 12000 };
 export const LANGS_MAX = 5;

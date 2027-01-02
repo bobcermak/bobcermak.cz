@@ -6,14 +6,16 @@ type CalculationRetryEmailProps = {
   subject: string;
   summary: CalculationSummary;
   customer: string;
+  note?: string;
   createdAt: string;
   maybeDelivered: boolean;
 };
-const CalculationRetryEmail: FC<CalculationRetryEmailProps> = ({ subject, summary, customer, createdAt, maybeDelivered }) => (
+const CalculationRetryEmail: FC<CalculationRetryEmailProps> = ({ subject, summary, customer, note, createdAt, maybeDelivered }) => (
   <CalculationOwnerEmail
     subject={subject}
     summary={summary}
     customer={customer}
+    note={note}
     notice={{
       label: "Opožděná kalkulace",
       text: `Zákazník ji odeslal ${pragueTime(createdAt)}. ${

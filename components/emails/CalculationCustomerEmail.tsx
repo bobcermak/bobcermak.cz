@@ -4,10 +4,12 @@ import Band from "./mail/Band";
 import CustomerSignature from "./mail/CustomerSignature";
 import MailLayout from "./mail/MailLayout";
 import MailText from "./mail/MailText";
+import NoticeBox from "./mail/NoticeBox";
 import PriceHeadline from "./mail/PriceHeadline";
 import PriceRows from "./mail/PriceRows";
 import SectionTitle from "./mail/SectionTitle";
 import TextImage from "./mail/TextImage";
+import VisitorText from "./mail/VisitorText";
 import { mobileAmountSize } from "./mail/amount";
 import type { TextImageName } from "./mail/textImages";
 import { BODY_FONT, HEADING_FONT, LIME, mailtoHref, SITE_URL, WHITE } from "./mail/theme";
@@ -18,13 +20,14 @@ import { DISCOUNT_PERCENT } from "@/types/pricing";
 type CalculationCustomerEmailProps = {
   subject: string;
   summary: CalculationSummary;
+  note?: string;
   replyTo: string;
   discounted: boolean;
 };
 const STEP_IMAGES: TextImageName[] = ["k-zadani", "k-navrh", "k-vyvoj", "k-upravy", "k-spusteni"];
 const NUMBER_IMAGES: TextImageName[] = ["c-1", "c-2", "c-3", "c-4", "c-5"];
 const sentence = (text: string) => `${text.charAt(0).toUpperCase()}${text.slice(1)}.`;
-const CalculationCustomerEmail: FC<CalculationCustomerEmailProps> = ({ subject, summary, replyTo, discounted }) => (
+const CalculationCustomerEmail: FC<CalculationCustomerEmailProps> = ({ subject, summary, note, replyTo, discounted }) => (
   <MailLayout
     subject={subject}
     preview={`${summary.headline}. Ozvu se vám osobně do ${REPLY_WITHIN_HOURS} hodin.`}
@@ -52,6 +55,13 @@ const CalculationCustomerEmail: FC<CalculationCustomerEmailProps> = ({ subject, 
         {discounted && ` Sleva ${DISCOUNT_PERCENT} % platí jednou na zákazníka.`}
       </MailText>
     </Band>
+    {note && (
+      <Band padding="0 36px 30px">
+        <NoticeBox label="Vaše poznámka">
+          <VisitorText text={note} />
+        </NoticeBox>
+      </Band>
+    )}
     <Band tone="panel" padding="32px 36px 14px">
       <SectionTitle name="n-dal" color={WHITE} />
       <table role="presentation" className="rows" width="100%" cellPadding="0" cellSpacing="0" border={0}>

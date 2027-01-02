@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/zasady-ochrany-osobnich-udaju",
 });
 const PrivacyPage = () => (
-  <LegalPage title="Zásady ochrany osobních údajů" updated="14. 10. 2026" path="/zasady-ochrany-osobnich-udaju">
+  <LegalPage title="Zásady ochrany osobních údajů" updated="2. 1. 2027" path="/zasady-ochrany-osobnich-udaju">
     <p>
       Tenhle web provozuju já, Bohuslav Čermák. Když mi přes formulář napíšete, zpracovávám vaše údaje
       jako správce. Níže je popsané, co se s nimi děje.
@@ -26,8 +26,8 @@ const PrivacyPage = () => (
     <h2>Jaké údaje sbírám</h2>
     <ul>
       <li>
-        <strong>Kalkulačka ceny:</strong> e-mail, nepovinně jméno a parametry, které jste si
-        naklikali (typ projektu, rozsah, doplňky).
+        <strong>Kalkulačka ceny:</strong> e-mail, poznámka, pokud ji napíšete, a co jste si
+        vybrali i s cenou (typ projektu, rozsah, funkce, doplňky, platba).
       </li>
       <li>
         <strong>Kontaktní formulář:</strong> e-mail, nepovinně jméno, téma a text zprávy.

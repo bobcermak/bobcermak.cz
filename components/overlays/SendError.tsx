@@ -9,8 +9,9 @@ import Dialog from "./Dialog";
 type SendErrorProps = {
   onClose: () => void;
   onRetry: () => void;
+  again?: boolean;
 };
-const SendError: FC<SendErrorProps> = ({ onClose, onRetry }) => (
+const SendError: FC<SendErrorProps> = ({ onClose, onRetry, again }) => (
   <Dialog kind="ball" labelledBy="send-error-title" onClose={onClose}>
     {(dismiss) => (
       <>
@@ -18,7 +19,7 @@ const SendError: FC<SendErrorProps> = ({ onClose, onRetry }) => (
           Nepodařilo se to <span className="box-decoration-clone bg-lime px-[0.08em]">odeslat</span>
         </h2>
         <p className="mt-4.5 mb-6 text-[19px]/[1.42] text-ink">
-          Nic se neztratilo, vaše údaje zůstaly vyplněné. Zkuste to znovu, zavolejte na{" "}
+          {again ? "Ani podruhé to nevyšlo. Obnovte stránku, výběr i e-mail v ní zůstanou. Nebo zavolejte na" : "Nic se neztratilo, vaše údaje zůstaly vyplněné. Zkuste to znovu, zavolejte na"}{" "}
           <DrawnLink href={CONTACT_PHONE_HREF}>{CONTACT_PHONE}</DrawnLink>, nebo napište na{" "}
           <DrawnLink href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</DrawnLink>.
         </p>
@@ -29,7 +30,7 @@ const SendError: FC<SendErrorProps> = ({ onClose, onRetry }) => (
             onRetry();
           }}
         >
-          Zkusit znovu
+          {again ? "Obnovit stránku" : "Zkusit znovu"}
         </StudioButton>
       </>
     )}

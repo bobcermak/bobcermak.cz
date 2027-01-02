@@ -12,7 +12,7 @@ const email = "ukazka@example.com";
 const oneTime: Selection = { base: "byznys", pages: 7, items: ["lang"], langs: 1, care: "none", payment: "once", rush: false };
 const subscription: Selection = { base: "start", pages: 3, items: [], langs: 0, care: "none", payment: "subscription", rush: false };
 const calculation = (selection: Selection, stored: boolean) =>
-  sendCalculationEmails({ id: crypto.randomUUID(), email, selection, price: calculate(selection), stored, deadline: startDeadline(15_000) });
+  sendCalculationEmails({ id: crypto.randomUUID(), email, note: "Ukázková poznámka: web je na adrese ukazka.cz.", selection, price: calculate(selection), stored, deadline: startDeadline(15_000) });
 const question = (promo: boolean) =>
   sendContactEmail({ id: crypto.randomUUID(), name: "Ukázka", email, message: "Ukázková zpráva: potřebujeme rezervace na web.\nDá se to do jara?", promo });
 const late = () =>
@@ -33,6 +33,7 @@ const late = () =>
       rush: false,
       discount_found_at: null,
       savings: [],
+      note: "Ukázková poznámka: web je na adrese ukazka.cz.",
       created_at: new Date(Date.now() - 60 * 60 * 1000).toISOString(),
     },
     () => AbortSignal.timeout(10_000)

@@ -19,7 +19,7 @@ export const sendRetryEmail = async (lead: WaitingLead, signal: () => AbortSigna
     resend,
     "opožděná kalkulace majiteli",
     { from: calculatorFrom(), to: owner, replyTo: lead.email, subject },
-    <CalculationRetryEmail subject={subject} summary={summary} customer={lead.email} createdAt={lead.created_at} maybeDelivered={maybeDelivered} />,
+    <CalculationRetryEmail subject={subject} summary={summary} customer={lead.email} note={lead.note ?? undefined} createdAt={lead.created_at} maybeDelivered={maybeDelivered} />,
     { idempotencyKey: ownerEmailKey(lead.id), signal, replyToOptional: true }
   );
 };

@@ -6,13 +6,15 @@ import { useGSAP } from "@gsap/react";
 import NavLink from "@/components/buttons/NavLink";
 import StudioButton from "@/components/buttons/StudioButton";
 import Menu from "@/components/layout/menu/Menu";
+import PricePanel from "@/components/layout/menu/PricePanel";
+import { usePresetLinks } from "@/lib/calculatorStore";
 import { watchHeader, type HeaderLook } from "@/lib/motion/headerScroll";
 import { introStarted } from "@/lib/motion/intro";
 import { createSwallow } from "@/lib/motion/swallow";
 import { motionAllowed } from "@/lib/motion/setup";
 import { fitWholePixels } from "@/lib/motion/wholePixels";
 import { createWorm } from "@/lib/motion/worm";
-import { HEADER_LINKS, PRICE_HREF, PRICE_LABEL } from "@/types/navigation";
+import { HEADER_LINKS, PRICE_LABEL } from "@/types/navigation";
 import Logo from "./Logo";
 import WormMark, { WORM_BUTTON } from "./WormMark";
 
@@ -43,9 +45,9 @@ const MENU_BUTTON = [
 ].join(" ");
 const Header: FC = () => {
   const pathname = usePathname();
-  const [openedAt, setOpenedAt] = useState<string | null>(null);
-  const menuOpen = openedAt === pathname;
-  if (openedAt !== null && !menuOpen) setOpenedAt(null);
+  const [opened, setOpened] = useState<{ at: string; window: "menu" | "price" } | null>(null);
+  const menuOpen = opened?.window === "menu";
+  if (opened && opened.at !== pathname) setOpened(null);
   const [ready, setReady] = useState(false);
   const [linksOut, setLinksOut] = useState(false);
   const [look, setLook] = useState<HeaderLook>({
@@ -64,7 +66,17 @@ const Header: FC = () => {
   const priceShownRef = useRef(look.priceShown);
   const wormMotion = useRef<ReturnType<typeof createWorm> | null>(null);
   const swallowMotion = useRef<ReturnType<typeof createSwallow> | null>(null);
-  const closeMenu = useCallback(() => setOpenedAt(null), []);
+  const originRef = useRef<HTMLElement>(null);
+  const menuCopyRef = useRef<HTMLElement>(null);
+  const closeMenu = useCallback(() => setOpened((now) => (now?.window === "menu" ? null : now)), []);
+  const closePrice = useCallback(() => setOpened((now) => (now?.window === "price" ? null : now)), []);
+  const openPrice = (origin: HTMLElement | null, menuCopy: HTMLElement | null = null) => {
+    originRef.current = origin;
+    menuCopyRef.current = menuCopy;
+    setOpened({ at: pathname, window: "price" });
+  };
+  usePresetLinks();
+
 
   useGSAP(() => {
     const [nav, price, button, worm, cross] = [navRef, priceRef, buttonRef, wormRef, crossRef].map((ref) => ref.current);
@@ -135,7 +147,7 @@ const Header: FC = () => {
           ))}
         </nav>
         <div ref={priceRef} className={PRICE}>
-          <StudioButton href={PRICE_HREF} variant={look.surface === "dark" ? "lime" : "ink"} icon="calculator" pull={3}>
+          <StudioButton type="button" variant={look.surface === "dark" ? "lime" : "ink"} icon="calculator" pull={3} opens onClick={({ currentTarget }) => openPrice(currentTarget)}>
             {PRICE_LABEL}
           </StudioButton>
         </div>
@@ -145,13 +157,14 @@ const Header: FC = () => {
           aria-label="Otevřít menu"
           aria-haspopup="dialog"
           aria-expanded={menuOpen}
-          onClick={() => setOpenedAt(pathname)}
+          onClick={() => setOpened({ at: pathname, window: "menu" })}
           className={`${WORM_BUTTON} ${MENU_BUTTON}`}
         >
           <WormMark ref={wormRef}/>
         </button>
       </div>
-      <Menu open={menuOpen} onClose={closeMenu} buttonRef={buttonRef} crossRef={crossRef}/>
+      <Menu open={menuOpen} onClose={closeMenu} onPrice={(copy) => openPrice(buttonRef.current, copy)} buttonRef={buttonRef} crossRef={crossRef}/>
+      <PricePanel open={opened?.window === "price"} originRef={originRef} menuCopyRef={menuCopyRef} onClose={closePrice}/>
     </header>
   );
 };

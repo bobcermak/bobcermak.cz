@@ -1,9 +1,6 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { createElement } from "react";
-import { render } from "@react-email/components";
 import { describe, expect, it } from "vitest";
-import LeadCustomerEmail from "@/components/emails/LeadCustomerEmail";
 
 const root = join(__dirname, "..", "..");
 const sources = ["app", "components", "lib", "types"]
@@ -22,10 +19,5 @@ describe("AC-008.1 old logo is gone", () => {
       expect(existsSync(join(root, "public/images/brand", file)), file).toBe(true);
     for (const file of ["favicon-16x16.png", "favicon-32x32.png", "apple-touch-icon.png", "logo.webp"])
       expect(existsSync(join(root, "public/images/assets", file)), file).toBe(false);
-  });
-
-  it("shows the new logo in the e-mail that still uses the old layout", async () => {
-    const html = await render(createElement(LeadCustomerEmail, { name: "Jan", typeLabel: "Web", accent: "#000000", replyTo: "bob@example.com", result: { rangeLabel: "9 900 Kč", rows: [] } } as never));
-    expect(html).toContain('/logo.png"');
   });
 });

@@ -36,7 +36,7 @@ export const NEEDS: Need[] = [
     name: "Chci systém",
     text: "Web napojený na systém, který za vás udělá opakovanou práci.",
     options: [
-      { name: "Web se systémem", text: "Stránky, administrace a aspoň jedna funkce podle toho, co potřebujete", base: "byznys", system: true },
+      { name: "Web se systémem", text: "Stránky, administrace a funkce podle toho, co potřebujete", base: "byznys", system: true },
       { name: "Víc funkcí dohromady", text: "Objednávky, poptávky, platby nebo zákaznické účty na jednom místě", note: "Podle rozsahu" },
     ],
     yearly: "system",
@@ -89,7 +89,7 @@ export const NEEDS: Need[] = [
     text: "Chatbot nebo asistent, který za vás odpovídá a hledá ve vašich podkladech.",
     options: [
       { name: "Chatbot na web", text: "Odpovídá zákazníkům podle vašich textů, i v\u00a0noci", items: ["ai"] },
-      { name: "Asistent na míru", text: "Pracuje s vašimi daty a systémy", note: "Cenu řeknu po hovoru" },
+      { name: "Asistent na míru", text: "Pracuje s vašimi daty a systémy", items: ["assistant"], note: "Cenu řeknu po hovoru" },
     ],
     note: "Doplněk k webu, provoz AI platíte podle spotřeby",
     example: { project: "chris" },

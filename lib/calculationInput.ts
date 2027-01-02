@@ -1,11 +1,11 @@
 import { readDiscount } from "@/lib/discount";
 import { calculate, checkSelection, type Price, type Selection } from "@/lib/pricing";
-import type { SeenPrice } from "@/types/calculation";
+import { NOTE_MAX, type SeenPrice } from "@/types/calculation";
 import { MIN_FILL_MS } from "@/types/lead";
 import { LANGS_MAX, type BaseId, type CareId, type PaymentId } from "@/types/pricing";
 
 type Raw = Record<string, unknown>;
-export type Calculation = { id: string; email: string; selection: Selection; price: Price; discountFoundAt?: string; discountRefused: boolean };
+export type Calculation = { id: string; email: string; note?: string; selection: Selection; price: Price; discountFoundAt?: string; discountRefused: boolean };
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const EMAIL_MAX = 200;
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
@@ -29,7 +29,9 @@ export const isSamePrice = (price: Price, seen: unknown) => {
 export const readCalculation = (input: Raw): Calculation | string => {
   const email = typeof input.email === "string" ? input.email.trim() : "";
   if (email.length > EMAIL_MAX || !EMAIL.test(email)) return "Zadejte platný e-mail.";
-  if (input.consent !== true) return "Potřebuju souhlas se zpracováním e-mailu.";
+  if (input.consent !== true) return "Potřebuju váš souhlas se zpracováním údajů.";
+  const note = typeof input.note === "string" ? input.note.trim() : "";
+  if (note.length > NOTE_MAX) return `Poznámka může mít nejvýš ${NOTE_MAX} znaků.`;
   const id = typeof input.id === "string" ? input.id.toLowerCase() : "";
   if (!UUID.test(id)) return "Kalkulaci se nepovedlo načíst. Obnovte prosím stránku.";
   const selection = readSelection(input.selection);
@@ -38,5 +40,5 @@ export const readCalculation = (input: Raw): Calculation | string => {
   const foundAt = readDiscount(input.discount);
   const price = calculate(selection, { discount: Boolean(foundAt) });
   const applied = price.savings.some((saving) => saving.id === "discount");
-  return { id, email, selection, price, discountFoundAt: applied ? foundAt! : undefined, discountRefused: Boolean(input.discount) && !foundAt };
+  return { id, email, note: note || undefined, selection, price, discountFoundAt: applied ? foundAt! : undefined, discountRefused: Boolean(input.discount) && !foundAt };
 };

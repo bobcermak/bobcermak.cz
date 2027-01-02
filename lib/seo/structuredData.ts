@@ -45,19 +45,13 @@ export const websiteSchema = () => ({
   inLanguage: SITE_LANG,
   publisher: { "@id": PERSON_ID },
 });
-const startingPrice = (calc?: string) => {
-  if (calc === "static") return BASES.start.price;
-  if (calc === "admin") return BASES.byznys.price;
-  if (calc === "system") return systemFrom();
-  return calc === "app" ? BASES.app.price : 0;
-};
 export const servicesSchema = () => ({
   "@context": "https://schema.org",
   "@type": "OfferCatalog",
   name: "Co dělám",
   url: absoluteUrl("/"),
   itemListElement: services.map((service, index) => {
-    const price = startingPrice(service.calc);
+    const price = service.price === "system" ? systemFrom() : BASES[service.price].price;
     return {
       "@type": "Offer",
       position: index + 1,
@@ -68,7 +62,9 @@ export const servicesSchema = () => ({
         provider: { "@id": PERSON_ID },
         areaServed: { "@type": "Country", name: "Česko" },
       },
-      ...(price > 0 ? { price, priceCurrency: "CZK", availability: "https://schema.org/InStock" } : {}),
+      price,
+      priceCurrency: "CZK",
+      availability: "https://schema.org/InStock",
     };
   }),
 });

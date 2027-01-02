@@ -32,7 +32,7 @@ type SharedProps = {
   children: ReactNode;
 };
 type LinkProps = SharedProps & { href: string; type?: never; busy?: never; done?: never; disabled?: never };
-type NativeProps = SharedProps & { href?: never; type: "button" | "submit"; busy?: boolean; done?: boolean; disabled?: boolean };
+type NativeProps = SharedProps & { href?: never; type: "button" | "submit"; busy?: boolean; done?: boolean; disabled?: boolean; opens?: boolean };
 const StudioButton: FC<LinkProps | NativeProps> = (props) => {
   const { variant = "ink", icon = variant === "line" ? undefined : "arrow", pull, onClick, children, busy, done, disabled } = props;
   const shownIcon = done ? "check" : icon;
@@ -74,6 +74,7 @@ const StudioButton: FC<LinkProps | NativeProps> = (props) => {
       data-cursor-hold
       aria-busy={busy || undefined}
       aria-disabled={blocked || undefined}
+      aria-haspopup={props.opens ? "dialog" : undefined}
       onClick={blocked ? (event) => event.preventDefault() : onClick}
       className={className}
     >

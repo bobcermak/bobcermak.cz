@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { formatCzk } from "@/lib/calculator";
+import { formatCzk } from "@/lib/formatCzk";
 import { calculate } from "@/lib/pricing";
 import { buildLlmsFull } from "@/lib/seo/markdown";
 import { servicesSchema } from "@/lib/seo/structuredData";

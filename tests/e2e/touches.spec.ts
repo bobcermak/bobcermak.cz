@@ -13,7 +13,7 @@ test("the menu button, the links and the pencil arrive on the first load", async
     const seen = { button: new Set<string>(), links: new Set<string>(), pencil: new Set<string>() };
     Object.assign(window, { seen });
     const read = () => {
-      const button = document.querySelector("header button[aria-haspopup=dialog]");
+      const button = document.querySelector("header button[aria-label='Otevřít menu']");
       const link = document.querySelector("header nav > *");
       const pencil = document.querySelector<HTMLElement>("[data-line-tip]");
       if (button) seen.button.add(getComputedStyle(button).transform);

@@ -15,12 +15,14 @@ export const open = async (page: Page, region: string) => {
   await page.waitForTimeout(1000);
   return section;
 };
+// Goes from the first step straight to sending with the blog added to BYZNYS
 export const fillCalculator = async (page: Page, email = "zakaznik@example.com") => {
   const section = await open(page, "Kalkulačka ceny");
-  await section.getByRole("button", { name: /Blog/ }).click();
-  await section.getByRole("textbox", { name: "Jméno" }).fill("Test");
+  await section.getByRole("button", { name: "Pokračovat na funkce" }).click();
+  await section.getByRole("checkbox", { name: /Blog/ }).check();
+  await section.getByRole("button", { name: "Rozsah doladíme spolu, poslat rovnou" }).click();
   await section.getByRole("textbox", { name: "E-mail" }).fill(email);
-  await section.getByText("Souhlasím se zpracováním").click();
+  await section.getByRole("checkbox", { name: /Souhlasím se zpracováním/ }).check();
   return section;
 };
 export const fillQuestion = async (page: Page, email = "zakaznik@example.com") => {
@@ -30,6 +32,5 @@ export const fillQuestion = async (page: Page, email = "zakaznik@example.com") =
   await section.getByRole("textbox", { name: "Na co se chcete zeptat" }).fill("Potřebuju web.");
   return section;
 };
-export const sendCalculation = (section: Locator) =>
-  section.getByRole("button", { name: "Odeslat poptávku a zobrazit rozpad ceny" });
+export const sendCalculation = (section: Locator) => section.getByRole("button", { name: "Poslat kalkulaci" });
 export const sendQuestion = (section: Locator) => section.getByRole("button", { name: "Poslat dotaz" });

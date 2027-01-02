@@ -1,13 +1,12 @@
-import { BASES, CARE, CORE, DEALS, DISCOUNT_PERCENT, INCLUDED_WITH, LANG_ID, LANGS_MAX, PAGES, PRICE_ITEMS, RUSH_PERCENT, WHOLE_BRAND, YEARLY, type BaseId, type CareId, type Deal, type PaymentId, type PriceItem } from "@/types/pricing";
+import { BASES, CARE, CORE, DEALS, DISCOUNT_PERCENT, INCLUDED_WITH, LANG_ID, LANGS_MAX, OPEN_FUNCTION, PAGES, PRICE_ITEMS, RUSH_PERCENT, WHOLE_BRAND, YEARLY, type BaseId, type CareId, type Deal, type PaymentId, type PriceItem } from "@/types/pricing";
 
 export type Selection = { base: BaseId; pages: number; items: string[]; langs: number; care: CareId; payment: PaymentId; rush: boolean };
 export type PriceLine = { id: string; label: string; price: number; from: boolean; group: PriceItem["group"] | "base" };
 export type Saving = { id: string; amount: number };
-const itemById = (id: string) => PRICE_ITEMS.find((item) => item.id === id);
+export const itemById = (id: string) => (id === OPEN_FUNCTION.id ? OPEN_FUNCTION : PRICE_ITEMS.find((item) => item.id === id));
 const isDesign = (deal: Deal) => deal.items.every((id) => itemById(id)?.group === "design");
 const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
-export const systemFrom = () =>
-  BASES.byznys.price + CORE.price + Math.min(...PRICE_ITEMS.filter((item) => item.group === "module").map((item) => item.price));
+export const systemFrom = () => BASES.byznys.price + CORE.price + OPEN_FUNCTION.price;
 // Says why a selection is not offered, or null when it is fine
 export const checkSelection = ({ base, pages, items, langs, care, payment, rush }: Selection): string | null => {
   if (base !== "none" && !Object.hasOwn(BASES, base)) return "Neznámý základ.";
@@ -15,6 +14,7 @@ export const checkSelection = ({ base, pages, items, langs, care, payment, rush 
   const picked = items.map(itemById);
   if (picked.some((item) => !item)) return "Neznámá položka.";
   if (picked.some((item) => item!.quote)) return "Cenu asistenta na míru řeknu po hovoru.";
+  if (items.includes(OPEN_FUNCTION.id) && picked.filter((item) => item!.group === "module").length > 1) return "Funkce podle domluvy jde jen bez vybrané funkce.";
   if (!Object.hasOwn(CARE, care)) return "Neznámý plán péče.";
   if (payment !== "once" && payment !== "subscription") return "Neznámý způsob platby.";
   if (!Number.isInteger(langs) || langs < 0 || langs > LANGS_MAX) return `Dalších jazyků může být nejvýš ${LANGS_MAX}.`;
@@ -34,6 +34,7 @@ export const checkSelection = ({ base, pages, items, langs, care, payment, rush 
   }
   if (base === "none" && !items.length) return "Vyberte aspoň jednu položku.";
   if (!website && (care !== "none" || rush || payment === "subscription")) return "Péče, spěch a předplatné patří k webu.";
+  if (base === "start" && rush) return "Dodání do 3 týdnů jde jen s balíčkem BYZNYS.";
   if (payment === "subscription" && picked.some((item) => item!.group === "module")) return "Předplatné jde jen bez funkcí systému.";
   if (payment === "subscription" && rush) return "Předplatné nejde se spěchem.";
   return null;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ChangeEvent, type FC, type ReactNode } from "react";
-import { formatCzk } from "@/lib/calculator";
+import { formatCzk } from "@/lib/formatCzk";
 import { countTo } from "@/lib/motion/countTo";
 
 // The price of the chosen plan runs from the previous one, the choice itself is done by the radios and CSS

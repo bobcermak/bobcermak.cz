@@ -14,7 +14,8 @@ const EDGE = {
 };
 const ONE_ROW = "mid:flex-wrap max-mid:-mx-4.5 max-mid:overflow-x-auto max-mid:px-4.5 max-mid:py-1 max-mid:[scrollbar-width:none] [&>button]:flex-none";
 
-type StartersProps = { starters: Starter[]; surface: keyof typeof EDGE; oneRow?: boolean; onPick: (text: string) => void };
+export type Surface = keyof typeof EDGE;
+type StartersProps = { starters: Starter[]; surface: Surface; oneRow?: boolean; onPick: (text: string) => void };
 const Starters: FC<StartersProps> = ({ starters, surface, onPick, oneRow }) => (
   <div className={`flex gap-2 ${oneRow ? ONE_ROW : "flex-wrap"}`}>
     {starters.map(({ label, text }) => (

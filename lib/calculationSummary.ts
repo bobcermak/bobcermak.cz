@@ -1,18 +1,19 @@
-import { formatCzk, type BreakdownRow } from "@/lib/calculator";
-import type { Price, Saving, Selection } from "@/lib/pricing";
-import { BASES, CARE, DEALS, DISCOUNT_PERCENT, LANG_ID, PAGES, PRICE_ITEMS, RUSH_PERCENT, type BaseId, type CareId } from "@/types/pricing";
+import { formatCzk } from "@/lib/formatCzk";
+import { itemById, type Price, type Saving, type Selection } from "@/lib/pricing";
+import { BASES, CARE, DEALS, DISCOUNT_PERCENT, LANG_ID, PAGES, RUSH_PERCENT, type BaseId, type CareId } from "@/types/pricing";
 
 const czk = (value: number, from = false) => `${from ? "od " : ""}${formatCzk(value)} Kč`;
 type Totals = Pick<Price, "oneTime" | "yearly" | "monthly" | "from">;
 export const oneTimeLabel = ({ oneTime, from }: Totals) => czk(oneTime, from);
 export const baseLabel = ({ base }: Pick<Selection, "base">) =>
   base === "none" ? "Grafika, kontrola nebo vylepšení webu" : BASES[base].label;
-const pagesRow = (pages: number) => ({ label: "Počet stránek", value: pages >= PAGES.max ? `${PAGES.max} a víc` : String(pages) });
+export const PAGES_LABEL = "Počet stránek";
+const pagesRow = (pages: number) => ({ label: PAGES_LABEL, value: pages >= PAGES.max ? `${PAGES.max} a víc` : String(pages) });
 const savingRow = ({ id, amount }: Saving) => {
   const label = DEALS.find((deal) => deal.id === id)?.label ?? `Sleva ${DISCOUNT_PERCENT} %`;
   return { label, value: `-${czk(amount)}` };
 };
-export type SummaryRow = BreakdownRow & { total?: boolean };
+export type SummaryRow = { label: string; value: string; total?: boolean };
 const totalRows = (totals: Totals) => {
   const rows: SummaryRow[] = [];
   if (totals.oneTime) rows.push({ label: "Celkem jednorázově", value: oneTimeLabel(totals), total: true });
@@ -20,8 +21,13 @@ const totalRows = (totals: Totals) => {
   if (totals.monthly) rows.push({ label: "Celkem měsíčně", value: czk(totals.monthly), total: true });
   return rows;
 };
-const headlineOf = (totals: Totals) =>
+export const headlineOf = (totals: Totals) =>
   [totals.oneTime && oneTimeLabel(totals), totals.monthly && `${czk(totals.monthly)} měsíčně`].filter(Boolean).join(" a ");
+// Both prices as texts that really differ, the yearly one when what is paid first stays the same
+export const priceChange = (old: Totals, next: Totals) => {
+  const texts = [old, next].map(headlineOf);
+  return texts[0] === texts[1] ? [old, next].map(({ yearly }) => `${czk(yearly ?? 0)} ročně`) : texts;
+};
 // The big amount is the one-time price, or the monthly one when nothing is paid at once
 const priceOf = (totals: Totals) => ({
   headline: headlineOf(totals),
@@ -63,6 +69,7 @@ export type StoredCalculation = {
   price_from: boolean | null;
   savings: unknown[] | null;
   discount_found_at: string | null;
+  note: string | null;
 };
 const isSaving = (value: unknown): value is Saving => {
   const { id, amount } = (value ?? {}) as Partial<Saving>;
@@ -81,7 +88,7 @@ export const summarizeStored = (row: StoredCalculation): CalculationSummary => {
     from: Boolean(row.price_from),
   };
   const rows: SummaryRow[] = row.extras.map((id) => {
-    const label = PRICE_ITEMS.find((item) => item.id === id)?.label ?? id;
+    const label = itemById(id)?.label ?? id;
     return { label: id === LANG_ID ? `${label} (${row.langs ?? 1}×)` : label, value: "vybráno" };
   });
   if (website) rows.push(pagesRow(row.pages));

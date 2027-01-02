@@ -2,7 +2,7 @@ import type { FC } from "react";
 import BrushText from "@/components/buttons/BrushText";
 import StudioButton from "@/components/buttons/StudioButton";
 import RisingText from "@/components/layout/scene/RisingText";
-import { formatCzk } from "@/lib/calculator";
+import { formatCzk } from "@/lib/formatCzk";
 import { calculatorHref, optionPrice } from "@/lib/needs";
 import { PLANS } from "@/types/homepage";
 import { NEEDS } from "@/types/needs";

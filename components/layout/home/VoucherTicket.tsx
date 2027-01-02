@@ -1,5 +1,5 @@
 import type { FC } from "react";
-import { formatCzk } from "@/lib/calculator";
+import { formatCzk } from "@/lib/formatCzk";
 import { qrArt } from "@/lib/qrArt";
 import { BC_PATH, BRAND_NAME } from "@/types/brand";
 import { SAMPLE_VOUCHER, VOUCHER_MONTHS } from "@/types/voucher";

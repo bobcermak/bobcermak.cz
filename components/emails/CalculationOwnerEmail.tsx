@@ -9,6 +9,7 @@ import PriceHeadline from "./mail/PriceHeadline";
 import PriceRows from "./mail/PriceRows";
 import QuietLink from "./mail/QuietLink";
 import SectionTitle from "./mail/SectionTitle";
+import VisitorText from "./mail/VisitorText";
 import { mobileAmountSize } from "./mail/amount";
 import { mailtoHref, WHITE } from "./mail/theme";
 import type { CalculationSummary } from "@/lib/calculationSummary";
@@ -17,9 +18,10 @@ type CalculationOwnerEmailProps = {
   subject: string;
   summary: CalculationSummary;
   customer: string;
+  note?: string;
   notice?: { label: string; text: ReactNode };
 };
-const CalculationOwnerEmail: FC<CalculationOwnerEmailProps> = ({ subject, summary, customer, notice }) => (
+const CalculationOwnerEmail: FC<CalculationOwnerEmailProps> = ({ subject, summary, customer, note, notice }) => (
   <MailLayout
     subject={subject}
     preview={`${customer}, ${summary.title}.`}
@@ -39,6 +41,13 @@ const CalculationOwnerEmail: FC<CalculationOwnerEmailProps> = ({ subject, summar
       <Band padding="28px 36px 0">
         <NoticeBox label={notice.label}>
           {notice.text}
+        </NoticeBox>
+      </Band>
+    )}
+    {note && (
+      <Band padding="28px 36px 0">
+        <NoticeBox label="Poznámka od zákazníka" large>
+          <VisitorText text={note} />
         </NoticeBox>
       </Band>
     )}

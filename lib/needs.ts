@@ -1,12 +1,14 @@
-import { CALCULATOR_SECTION_ID, formatCzk } from "./calculator";
+import { formatCzk } from "./formatCzk";
 import { calculate, systemFrom } from "./pricing";
-import { YEARLY } from "@/types/pricing";
+import { CALCULATOR_SECTION_ID } from "@/types/navigation";
+import { PRICE_ITEMS, YEARLY } from "@/types/pricing";
 import type { Need, NeedOption } from "@/types/needs";
 
 export type OptionPrice = { amount: number; from: boolean };
 export const optionPrice = ({ base = "none", items = [], system }: NeedOption): OptionPrice | null => {
   if (system) return { amount: systemFrom(), from: true };
   if (base === "none" && !items.length) return null;
+  if (items.some((id) => PRICE_ITEMS.find((item) => item.id === id)?.quote)) return null;
   const price = calculate({ base, pages: 1, items, langs: 0, care: "none", payment: "once", rush: false });
   return { amount: price.oneTime, from: price.from };
 };

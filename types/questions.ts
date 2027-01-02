@@ -1,4 +1,4 @@
-import { formatCzk } from "@/lib/calculator";
+import { formatCzk } from "@/lib/formatCzk";
 import { YEARLY } from "./pricing";
 
 export type Question = { question: string; answer: string };

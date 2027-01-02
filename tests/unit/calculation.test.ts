@@ -87,6 +87,46 @@ describe("a calculation that goes through", () => {
   });
 });
 
+describe("D-050 the note", () => {
+  const note = "Web je vasefirma.cz\n<b>hlavně</b> rezervace";
+
+  it("is stored without spaces around it and reaches both e-mails as plain text", async () => {
+    expect(await submitCalculation(input({ note: `  ${note}\n ` }))).toEqual({ status: "sent", confirmationSent: true });
+    expect((await created(LEADS))[0].body).toMatchObject({ note });
+    for (const to of [CUSTOMER, OWNER]) {
+      const { html, text } = await mailTo(to);
+      expect(html).toContain("&lt;b&gt;hlavně&lt;/b&gt; rezervace");
+      expect(html).not.toContain("<b>hlavně");
+      expect(text).toContain("vasefirma.cz");
+    }
+  });
+
+  it.each([["missing", {}], ["empty", { note: "" }], ["only spaces", { note: " \n " }]])("leaves no trace when %s", async (_name, part) => {
+    expect(await submitCalculation(input(part))).toMatchObject({ status: "sent" });
+    expect((await created(LEADS))[0].body).not.toHaveProperty("note");
+    for (const to of [CUSTOMER, OWNER]) expect((await mailTo(to)).text).not.toMatch(/Poznámka/i);
+  });
+
+  it("has at most 1000 characters", async () => {
+    expect(await submitCalculation(input({ note: "a".repeat(1001) }))).toMatchObject({ status: "failed", kind: "form", message: expect.stringContaining("1000") });
+    await expectNothing();
+    expect(await submitCalculation(input({ note: ` ${"a".repeat(1000)} ` }))).toMatchObject({ status: "sent" });
+  });
+});
+
+describe("AC-001.9 choices the web does not offer", () => {
+  const start: Selection = { base: "start", pages: 3, items: [], langs: 0, care: "none", payment: "once", rush: false };
+  it.each<[string, Selection]>([
+    ["START with 4 pages", { ...start, pages: 4 }],
+    ["START in a hurry", { ...start, rush: true }],
+    ["a subscription with a function of the system", { ...byznys, payment: "subscription" }],
+    ["a subscription in a hurry", { ...byznys, items: [], payment: "subscription", rush: true }],
+  ])("refuses %s", async (_name, selection) => {
+    expect(await submitCalculation({ ...input(), selection })).toMatchObject({ status: "failed", kind: "form" });
+    await expectNothing();
+  });
+});
+
 describe("AC-002.1 a forged or outdated price", () => {
   it.each([
     ["one-time", { oneTime: 1 }], ["yearly", { yearly: 0 }], ["monthly", { monthly: 0 }], ["starting", { from: true }],

@@ -2,30 +2,28 @@
 
 Pokrývá odeslání kalkulace a dotazu, ochranu proti spamu, uložení a e-maily. Výpočet ceny popisuje [pricing.md](pricing.md).
 
-Stav: platí. Vazby: T-025, T-029.
-Kód: `lib/actions/`, `lib/calculationInput.ts`, `lib/calculationSummary.ts`, `lib/deadline.ts`, `lib/antiSpam.ts`, `lib/leadRetry.ts`, `netlify/functions/lead-retry.mts`, `app/api/health/leads/`, `lib/services/supabase/`, `lib/services/resend/`, `components/emails/`. Požadavky: FR-002, FR-003, FR-016 (zatím nesplněné).
+Stav: platí. Vazby: T-025.
+Kód: `lib/actions/`, `lib/calculationInput.ts`, `lib/calculationSummary.ts`, `lib/deadline.ts`, `lib/antiSpam.ts`, `lib/leadRetry.ts`, `netlify/functions/lead-retry.mts`, `app/api/health/leads/`, `lib/services/supabase/`, `lib/services/resend/`, `components/emails/`. Požadavky: FR-002, FR-003, FR-016.
 
 ## Jak funguje
 
-Kalkulace jde přes `submitLead`, dotaz přes `submitContact` a hovor přes `submitCall` ([pravidla](#dotaz-a-hovor)). Obě postupují podobně:
+[Kalkulace](#odeslání-kalkulace) jde přes `submitCalculation`, [dotaz](#dotaz-a-hovor) přes `submitContact` a hovor přes `submitCall`. Všechny postupují podobně:
 
-1. Vyplněné skryté pole `company`, odeslání do 800 ms nebo chybějící údaj o čase znamená robota. Nic se neuloží ani neodešle, zůstane jen záznam v logu. U kalkulace uvidí v produkci úspěch, u dotazu chybu.
-2. Příliš mnoho pokusů z jedné IP skončí hláškou, ať to zkusí později. Web posílá limit 10 za 10 minut, společný pro oba formuláře. Počítají se jen pokusy, které prošly ověřením, a bez zjištěné IP limit neplatí.
-3. Server ověří kontakt, u kalkulace souhlas a u dotazu text. U kalkulace přijme jen známý typ a doplňky a cenu spočítá znovu sám.
+1. Vyplněné skryté pole `company`, odeslání do 800 ms nebo chybějící údaj o čase znamená robota. Nic se neuloží ani neodešle, zůstane jen záznam v logu a odesílatel uvidí chybu s telefonem a e-mailem.
+2. Příliš mnoho pokusů z jedné IP skončí hláškou, ať to zkusí později. Web posílá limit 10 za 10 minut, společný pro všechny formuláře. Počítají se jen pokusy, které prošly ověřením, a bez zjištěné IP limit neplatí.
+3. Server ověří kontakt, u kalkulace souhlas a u dotazu text. U kalkulace přijme jen platný výběr a cenu spočítá znovu sám.
 4. Zapíše řádek do Supabase a pošle e-maily. Mimo živý web se zapisuje do schématu `test` a oba e-maily jdou jen Bobovi ([testing.md](testing.md#zkušební-e-maily)).
 
-Vzhled a texty e-mailů popisuje [emails.md](emails.md). Kalkulace přes `submitLead` pošle Bobovi stejný e-mail jako zákazníkovi, s adresou zákazníka pro odpověď.
+Vzhled a texty e-mailů popisuje [emails.md](emails.md).
 
 ## Data
 
 | Tabulka | Co obsahuje |
 |---|---|
-| `leads` | `source`, kontakt, typ projektu, stránky, doplňky, spěch, textová cena, `price_low`, `yearly`, stav `new` |
+| `leads` | `source`, kontakt, typ projektu, stránky, doplňky, spěch, ceny ([sloupce](#uložení-kalkulace)), poznámka, stav `new` |
 | `messages` | `source`, e-mail nebo telefon, kdy zavolat, téma, text, stav `new` |
 
-- `price_low` je základ a doplňky bez rozsahu a spěchu, takže to není skutečná jednorázová cena.
-- `yearly` je vždy `true`.
-- Nárok na akci se neukládá, je jen v e-mailech.
+- Nárok na akci se neukládá, je jen v e-mailech dotazu. Kalkulačka ho nepřenáší.
 - Zápis neznámého sloupce selže celý. Nové sloupce proto musí být nepovinné nebo mít výchozí hodnotu a migrace musí proběhnout před nasazením kódu.
 - Pole pro název podniku se nesmí jmenovat `company`, jinak by každá poptávka skončila jako robot.
 
@@ -37,19 +35,7 @@ Web slibuje smazání poptávek nejdéle do 3 let, v repu ale žádné mazání 
 
 ## Chyby a výpadky
 
-Výpadky dotazu jsou v [jeho sekci](#dotaz-a-hovor).
-
-| Situace | Co se stane |
-|---|---|
-| kalkulace: selže zápis i e-mail zákazníkovi | návštěvník uvidí chybu a e-mail na Boba, vyplněné údaje zůstanou; kopie Bobovi přitom mohla odejít |
-| kalkulace: zápis projde, e-mail Bobovi ne | návštěvník uvidí úspěch, Bob se o poptávce nedozví, dokud se nepodívá do databáze |
-| kalkulace: selže jen zápis | návštěvník uvidí úspěch, Bob má jen e-mail |
-| kalkulace: selže zápis i e-mail Bobovi, zákazníkovi dojde | návštěvník uvidí úspěch, ale Bob se o poptávce nedozví |
-| kalkulace: skryté pole vyplní prohlížeč sám | návštěvník uvidí úspěch, poptávka je ztracená |
-| kalkulace: volání akce spadne (offline, vypršení, stará verze stránky) | formulář chybu nezachytí a web nemá vlastní chybovou stránku; podle kódu se ukáže obecná chyba a vyplněné údaje zmizí |
-| selže limit pokusů | odeslání pokračuje bez limitu |
-
-Případy, kdy se poptávka ztratí nebo o ní Bob neví, vyřeší návrh kalkulačky v2 (FR-002).
+Výpadky kalkulace jsou v [její sekci](#odeslání-kalkulace), dotazu v [jeho](#dotaz-a-hovor). Když selže limit pokusů, odeslání pokračuje bez něj.
 
 ## Konfigurace
 
@@ -59,11 +45,11 @@ Případy, kdy se poptávka ztratí nebo o ní Bob neví, vyřeší návrh kalku
 
 ## Odeslání kalkulace
 
-Serverová akce `submitCalculation` pro nový výběr. Stránka ji zatím nevolá, nahradí s ní `submitLead` v T-029, a to včetně části pro prohlížeč. Dotaz popisuje [sekce níže](#dotaz-a-hovor).
+Kalkulačka volá serverovou akci `submitCalculation`.
 
-Prohlížeč pošle e-mail, souhlas, výběr, cenu, kterou návštěvník viděl, a `id` odeslání (UUID). Stejné `id` použije i při opakování a drží ho v kartě spolu s výběrem a e-mailem, takže přežije i obnovení stránky. Nové vznikne po úspěchu, po změně výběru či e-mailu a po potvrzení nové ceny ze serveru. Když první pokus prošel a jen se ztratila odpověď, vznikne tak druhý řádek a další e-maily s novou cenou, platí ten poslední. Server:
+Prohlížeč pošle e-mail, souhlas, výběr, cenu, kterou návštěvník viděl, a `id` odeslání (UUID). Stejné `id` použije i při opakování a drží ho v kartě spolu s výběrem a e-mailem, takže přežije i obnovení stránky. Nové vznikne po úspěchu, po změně výběru, e-mailu či poznámky a po potvrzení nové ceny ze serveru. Když první pokus prošel a jen se ztratila odpověď, vznikne tak druhý řádek a další e-maily s novou cenou, platí ten poslední. Server:
 
-1. Vyřadí roboty a hlídá limit pokusů jako dnes. Robotovi už netvrdí úspěch, ukáže chybu s telefonem a e-mailem.
+1. Vyřadí roboty a hlídá limit pokusů. Robotovi ukáže chybu s telefonem a e-mailem.
 2. Ověří e-mail, souhlas a výběr a spočítá cenu ([pricing.md](pricing.md#ceník-v-kódu-a-výpočet)). Poslaná cena slouží jen k porovnání. Když se liší, nic neuloží ani neodešle a vrátí novou cenu i s rozpadem k potvrzení. Po potvrzení posílá prohlížeč k porovnání cenu ze serveru, ne svůj výpočet.
 3. Uloží řádek do `leads` pod `id` odeslání obyčejným `insert`. Chyba 23505 znamená, že už uložený je.
 4. Pošle e-mail Bobovi a zákazníkovi. Když se řádek neuložil, pošle nejdřív Bobovi a zákazníkovi jen po jeho úspěchu.
@@ -85,9 +71,11 @@ Každý e-mail nese klíč opakování (`lead-<id>-owner`, `lead-<id>-customer`)
 | selže jen e-mail zákazníkovi | úspěch, obrazovka řekne, že potvrzení neodešlo |
 | volání spadne nebo vyprší | stejná chyba jako výše, opakování nic nezdvojí. Po druhém pádu nabídne obnovit stránku, po novém nasazení je totiž stará verze nefunkční |
 
-### Poznámka (návrh)
+### Poznámka
 
-Prohlížeč pošle i nepovinnou poznámku, nejvýš 1000 znaků (D-050). Server z ní odstraní krajní mezery, delší odmítne, a uloží ji do nového nepovinného sloupce `note` tabulky `leads`. Vypíše ji v obou e-mailech i v opakovaném e-mailu Bobovi. Text je od návštěvníka, v e-mailu se proto vypisuje jen jako prostý text. Text souhlasu i zásady zmíní poznámku. Migrace musí proběhnout před nasazením kódu, SQL schválí Bob.
+Prohlížeč pošle i nepovinnou poznámku, nejvýš 1000 znaků (D-050). Server z ní odstraní krajní mezery, delší odmítne, a uloží ji do nepovinného sloupce `note` tabulky `leads` (migrace `0007_calculation_note.sql`). Vypíše ji v obou e-mailech i v opakovaném e-mailu Bobovi. Text je od návštěvníka, v e-mailu se proto vypisuje jen jako prostý text. Text souhlasu i zásady poznámku zmiňují. Bez migrace se kalkulace s poznámkou neuloží a Bob ji dostane jen e-mailem, proto musí proběhnout před nasazením kódu.
+
+Co návštěvník změní v panelu během odesílání, po úspěchu zůstane. Ostatní se vymaže.
 
 ## Uložení kalkulace
 

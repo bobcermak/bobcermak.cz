@@ -7,6 +7,7 @@ import { BRAND_FULL_NAME } from "@/types/brand";
 import { SOCIAL_LINKS } from "@/types/contact";
 import { ARES_URL, BUSINESS_ICO, LEGAL_LINKS, SOURCE_REPO } from "@/types/legal";
 import BackToTop from "./BackToTop";
+import FooterFrame from "./FooterFrame";
 import FooterMark from "./FooterMark";
 import FooterWave from "./FooterWave";
 
@@ -42,15 +43,14 @@ const POWERED = [
 ].join(" ");
 
 const Footer: FC = () => (
-  <footer
-    data-surface="dark"
+  <FooterFrame
     className="overflow-x-clip bg-ink px-side pt-[clamp(40px,5vw,80px)] font-text text-[16px]/[1.5] font-normal tracking-normal text-on-dark-mute max-mid:pb-9"
   >
     <div className="flex items-end justify-between gap-10 pb-[clamp(36px,4.4vw,64px)] max-mid:flex-col max-mid:items-start">
       <FooterMark/>
-      <nav aria-label="Sociální sítě" className="grid flex-[0_1_560px] gap-2.5 max-mid:w-full max-mid:flex-none">
+      <nav aria-label="Sociální sítě" data-footer-row className="grid flex-[0_1_560px] gap-2.5 max-mid:w-full max-mid:flex-none">
         {SOCIAL_LINKS.map((link) => (
-          <SiteLink key={link.icon} href={link.href} data-cursor-hold className={SOCIAL}>
+          <SiteLink key={link.icon} href={link.href} data-cursor-hold data-enter="slide" className={SOCIAL}>
             <Icon name={link.icon} stroke={2} className={`${SOCIAL_ICON} ${NETWORK}`}/>
             <span className="relative">{link.label}</span>
             <Icon name="arrow" stroke={2.6} className={`${SOCIAL_ICON} ${ARROW}`}/>
@@ -58,8 +58,8 @@ const Footer: FC = () => (
         ))}
       </nav>
     </div>
-    <div className={LEGAL}>
-      <div>
+    <div data-footer-row className={LEGAL}>
+      <div data-enter="rise">
         <p className="text-[16px]/[1.5] text-balance text-inherit">
           © {new Date().getFullYear()} {BRAND_FULL_NAME}. Všechna práva vyhrazena
         </p>
@@ -72,22 +72,24 @@ const Footer: FC = () => (
       </div>
       <nav aria-label="Právní informace" className="flex flex-wrap gap-x-8 max-mid:flex-col">
         {LEGAL_LINKS.map((link) => (
-          <NavLink key={link.href} href={link.href} className={`${LEGAL_LINK} min-h-11`}>
-            {link.label}
-          </NavLink>
+          <span key={link.href} data-enter="rise" className="inline-flex">
+            <NavLink href={link.href} className={`${LEGAL_LINK} min-h-11`}>
+              {link.label}
+            </NavLink>
+          </span>
         ))}
       </nav>
-      <SiteLink href={SOURCE_REPO} className={`${LEGAL_LINK} min-h-11`}>
+      <SiteLink href={SOURCE_REPO} data-enter="rise" className={`${LEGAL_LINK} min-h-11`}>
         <BrushText>tenhle web je open source ↗</BrushText>
       </SiteLink>
     </div>
     <FooterWave/>
-    <div className={BOTTOM}>
-      <SiteLink href="/" aria-label="powered by #BobČermák" className={POWERED}>
+    <div data-footer-row className={BOTTOM}>
+      <SiteLink href="/" aria-label="powered by #BobČermák" data-enter="rise" className={POWERED}>
         powered by #<b className="font-outfit text-[20px]/[1.2] font-bold text-lime">Bob</b>Čermák
       </SiteLink>
-      <BackToTop/>
+      <div data-enter="pop"><BackToTop/></div>
     </div>
-  </footer>
+  </FooterFrame>
 );
 export default Footer;

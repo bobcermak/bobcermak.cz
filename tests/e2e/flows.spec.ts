@@ -13,7 +13,7 @@ const sent = async (path: string) => {
 const recipients = async () => (await sent("/emails")).map((item) => item.body.to);
 
 const forms = [
-  { name: "calculation", fill: fillCalculator, button: sendCalculation, table: "/rest/v1/leads", heading: "Díky, Test!", copy: "letí na", failed: "Tohle se nepovedlo" },
+  { name: "calculation", fill: fillCalculator, button: sendCalculation, table: "/rest/v1/leads", heading: "Mám to.", copy: "Kopie s cenou jde i na váš e-mail.", failed: "Nepodařilo se to odeslat" },
   { name: "question", fill: fillQuestion, button: sendQuestion, table: "/rest/v1/messages", heading: "Mám to.", copy: "Kopii dotazu máte", failed: "Nepodařilo se to odeslat" },
 ];
 
@@ -66,7 +66,7 @@ for (const form of forms) {
         await setMode({ rejectEmail: true });
         const section = await form.fill(page);
         await form.button(section).click();
-        await expect(page.getByRole("dialog")).toContainText("Potvrzovací e-mail se ale nepodařilo odeslat");
+        await expect(page.getByRole("dialog")).toContainText("Kopie na e-mail neodešla, ozvu se i tak.");
         expect(await sent(form.table)).toHaveLength(1);
       });
     } else {
@@ -102,9 +102,10 @@ for (const form of forms) {
 
 test("stores the calculation with the price shown on the page", async ({ page }) => {
   const section = await fillCalculator(page);
-  await expect(section.getByText("29 000 až 34 000 Kč")).toBeVisible();
+  await expect(section.getByRole("status").filter({ hasText: "Jednorázově 35 800 Kč" })).toBeAttached();
   await sendCalculation(section).click();
-  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.getByRole("dialog")).toContainText("BYZNYS, 35 800 Kč.");
   const [row] = await sent("/rest/v1/leads");
-  expect(row.body.price_label).toBe("29 000 až 34 000 Kč");
+  expect(row.body).toMatchObject({ project_type: "byznys", extras: ["blog"], one_time: 35800, yearly_price: 6000 });
+  expect(row.body.name ?? null).toBeNull();
 });
