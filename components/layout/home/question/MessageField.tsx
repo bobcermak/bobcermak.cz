@@ -45,7 +45,7 @@ const MessageField: FC<MessageFieldProps> = ({ readOnly, value, onChange, error,
     if (!next.trim()) return store(next);
     saving.current = setTimeout(() => store(next), SAVE_MS);
   };
-  const { write, stop: stopTyping } = useStarter({ fieldRef, starters: QUESTION_STARTERS, read: () => latest.current, onChange: change });
+  const { write, stop: stopTyping } = useStarter({ fieldRef, onChange: change });
   useEffect(() => {
     const restore = requestAnimationFrame(() => {
       const old = readDraft();

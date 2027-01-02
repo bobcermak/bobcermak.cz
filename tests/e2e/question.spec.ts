@@ -98,6 +98,9 @@ test("a starter button begins the question", async ({ page }) => {
   const form = await start(page);
   await form.section.getByRole("button", { name: "Cena" }).click();
   await expect(form.message).toHaveValue("Kolik by stál ");
+  await form.message.fill("Vlastní text");
+  await form.section.getByRole("button", { name: "Termín" }).click();
+  await expect(form.message).toHaveValue("Potřebujeme to spustit do ");
 });
 
 test("AC-028.4 the name and e-mail are filled in the calculator too", async ({ page }) => {

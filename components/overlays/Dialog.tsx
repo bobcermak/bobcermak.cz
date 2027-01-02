@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, type FC, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useRef, type FC, type MouseEvent, type ReactNode } from "react";
 import { twMerge } from "tailwind-merge";
 import { lockScroll, unlockScroll } from "@/lib/lenis";
+import { ownUrl } from "@/lib/motion/pageLinks";
 import { closeWindow, openWindow, type Opening } from "@/lib/motion/popup";
 
 const BOX = [
@@ -41,10 +42,21 @@ const Dialog: FC<DialogProps> = ({ kind, labelledBy, className, onClose, childre
   }, [kind]);
   const dismiss = ({ currentTarget }: { currentTarget: Element }) => {
     const dialog = currentTarget.closest("dialog");
-    if (dialog) closeWindow(dialog, kind === "roll" || kind === "swing" ? kind : undefined);
+    if (!dialog || dialog.hasAttribute("data-dismissed")) return;
+    dialog.setAttribute("data-dismissed", "");
+    closeWindow(dialog, kind === "roll" || kind === "swing" ? kind : undefined);
     onClose();
   };
+  const leave = useEffectEvent(() => {
+    if (ref.current) dismiss({ currentTarget: ref.current });
+  });
+  useEffect(() => {
+    const back = () => leave();
+    window.addEventListener("popstate", back);
+    return () => window.removeEventListener("popstate", back);
+  }, []);
   const handleClick = (event: MouseEvent<HTMLDialogElement>) => {
+    if (ownUrl(event.nativeEvent)) return dismiss(event);
     if (event.target !== event.currentTarget) return;
     const box = event.currentTarget.getBoundingClientRect();
     const inside = event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;

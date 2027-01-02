@@ -51,8 +51,6 @@ const CallWindow: FC<CallWindowProps> = ({ onClose, onSent }) => {
   const aboutRef = useRef<HTMLInputElement>(null);
   const starter = useStarter({
     fieldRef: aboutRef,
-    starters: CALL_STARTERS,
-    read: () => aboutRef.current?.value ?? "",
     onChange: (next) => setAbout(next.slice(0, ABOUT_MAX)),
   });
   const checkPhone = useCallback(() => setWrongPhone(true), []);

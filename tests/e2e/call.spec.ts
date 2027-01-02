@@ -57,7 +57,7 @@ test("the hero button opens the same window, which asks for the phone", async ({
   expect(await sent("/rest/v1/messages")).toHaveLength(0);
 });
 
-test("a starter button begins the topic and own words stay", async ({ page }) => {
+test("a starter button begins the topic and replaces what was there", async ({ page }) => {
   const call = await openCall(page);
   const about = call.dialog.getByRole("textbox", { name: /O čem si promluvíme/ });
   await call.dialog.getByRole("button", { name: "Nový web" }).click();
@@ -66,11 +66,24 @@ test("a starter button begins the topic and own words stay", async ({ page }) =>
   await expect(about).toHaveValue("Systém na ");
   await about.fill("Kavárna");
   await call.dialog.getByRole("button", { name: "Nový web" }).click();
-  await expect(about).toHaveValue("Kavárna Nový web pro ");
+  await expect(about).toHaveValue("Nový web pro ");
   const [form, field] = [(await call.dialog.locator("form").boundingBox())!, (await about.boundingBox())!];
   expect(field.x + field.width).toBeLessThan(form.x + form.width);
   expect((await call.send.boundingBox())!.y + 50).toBeLessThan(page.viewportSize()!.height);
   await page.screenshot({ path: test.info().outputPath("call-starters.png") });
+});
+
+test("the window closes when its link or the back button leads to another page", async ({ page }) => {
+  const call = await openCall(page);
+  await call.dialog.getByRole("link", { name: "Osobní údaje" }).click();
+  await expect(call.dialog).toHaveCount(0);
+  await expect(page).toHaveURL(/zasady-ochrany-osobnich-udaju$/);
+  await page.evaluate(() => window.dispatchEvent(new Event("bc-call")));
+  await expect(call.dialog).toBeVisible();
+  await page.goBack();
+  await expect(call.dialog).toHaveCount(0);
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator("html")).not.toHaveCSS("overflow", "hidden");
 });
 
 test("AC-016.3 keeps the data and offers phone and e-mail when it fails", async ({ page }) => {

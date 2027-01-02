@@ -97,7 +97,7 @@ Kreslí je `PageFrame` v layoutu, vzhled popisuje [vzhled.md](vzhled.md#kurzor-l
 
 ## Okna
 
-- Vyskakovací okna nového webu stojí na jednom základu `components/overlays/Dialog.tsx` nad prvkem `<dialog>`: otevření podle druhu (srolovaný plakát pro akci, papírová koule pro chybu, zvonící telefon pro hovor), limetková linka kolem okna, zámek scrollu, Escape, klepnutí mimo a návrat fokusu.
+- Vyskakovací okna nového webu stojí na jednom základu `components/overlays/Dialog.tsx` nad prvkem `<dialog>`: otevření podle druhu (srolovaný plakát pro akci, papírová koule pro chybu, zvonící telefon pro hovor), limetková linka kolem okna, zámek scrollu, Escape, klepnutí mimo a návrat fokusu. Okno se zavře i tehdy, když z něj odkaz nebo tlačítko Zpět vede na jinou stránku webu. Telefon a e-mail ho nechají otevřené.
 - Zavírá se kopií okna, která odletí, zatímco skutečné okno je hned pryč. Plakát s akcí se sroluje a odletí nahoru, ostatní okna střídají pět způsobů (`lib/motion/popup.ts`). Další druhy otevření přidají úkoly, které je použijí.
 - Okno s akcí se otevírá samo, proto čeká na odpověď o cookies a nevyskočí přes jiné okno, menu, pole s fokusem ani rozepsaný formulář. Zkusí to znovu po vteřině. Pozvánka k Lupě zatím není, v pořadí bude po akci.
 - **Potvrzení odeslání** (`ConfirmSent.tsx`) se ukáže až po úspěchu ze serveru: obrazovku přemaluje černá, bílá a limetková, fokus jde na nadpis, „Zpět na web“ i Escape vrátí návštěvníka zpět.

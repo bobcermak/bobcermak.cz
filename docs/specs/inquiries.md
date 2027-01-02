@@ -147,7 +147,7 @@ Formulář má jméno (nepovinné), jedno pole na e-mail nebo telefon a text do 
 
 Okno „Domluvit hovor“ (`components/layout/call/`) otevírá tlačítko v hero a u kontaktů přes `openCall()`. Posílá ho `submitCall` a platí pro něj stejná pravidla jako pro dotaz: roboti, limit pokusů, `id` odeslání, úspěch jen po e-mailu Bobovi. Zákazník e-mail nedostane. Potvrzení na obrazovce řekne, že čas Bob ještě potvrdí.
 
-- Má den, hodinu (posouvá se slunce po obloze), telefon a nepovinné „O čem si promluvíme“ do 120 znaků. Pod ním jsou tlačítka se začátkem věty jako u dotazu (`CALL_STARTERS`). Prohlížeč nabídne 5 nejbližších pracovních dnů od zítřka bez českých svátků a čas po půlhodinách od 15:00 do 20:00.
+- Má den, hodinu (posouvá se slunce po obloze), telefon a nepovinné „O čem si promluvíme“ do 120 znaků. Pod ním jsou tlačítka se začátkem věty jako u dotazu (`CALL_STARTERS`). V obou formulářích začátek přepíše, co v poli bylo (Bob 2027-01-02). Prohlížeč nabídne 5 nejbližších pracovních dnů od zítřka bez českých svátků a čas po půlhodinách od 15:00 do 20:00.
 - **Termín hovoru** počítá společná `lib/callSlots.ts` v čase Europe/Prague. Server přijme jen pracovní den v příštích 14 dnech, který není svátek, a čas po půlhodině od 15:00 do 20:00. Když stránka zůstala otevřená přes noc a den už prošel, řekne to a okno nabídne nové dny.
 - Když se žádost nepodaří odeslat, okno to řekne, nabídne telefon a e-mail a vyplněné údaje zůstanou.
 

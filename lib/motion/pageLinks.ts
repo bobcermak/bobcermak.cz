@@ -3,7 +3,7 @@ import { scrollToTarget } from "@/lib/lenis";
 const FILE = /\.\w+$/;
 const clickedLink = (event: MouseEvent) => (event.target as Element).closest<HTMLAnchorElement>("a[href]");
 // Address that this web opens in the same tab, nothing for other webs, files, new tabs and clicks with a key
-const ownUrl = (event: MouseEvent): URL | null => {
+export const ownUrl = (event: MouseEvent): URL | null => {
   const link = clickedLink(event);
   if (!link?.href || link.hasAttribute("download")) return null;
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return null;
